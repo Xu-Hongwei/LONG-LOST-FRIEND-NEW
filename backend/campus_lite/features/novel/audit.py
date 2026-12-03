@@ -44,7 +44,6 @@ class NovelAuditMixin:
             audit["review_status"] = "needs_revision" if self._audit_requires_rewrite(audit, target_length) else "passed"
             return {**audit, "warnings": [*local_check["warnings"], *audit.get("warnings", [])][:12]}
         except Exception as exc:
-            llm.last_chat_error = type(exc).__name__
             return {"pass": False, "hard_fail": False, "rewrite_required": False, "review_status": "unavailable",
                     "issues": ["正文审稿未完成，已保留草稿，暂不更新交接和后续规划。"],
                     "warnings": local_check["warnings"], "source": "audit_fallback"}

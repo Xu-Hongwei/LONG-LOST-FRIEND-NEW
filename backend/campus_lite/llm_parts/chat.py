@@ -38,7 +38,6 @@ class LlmChatMixin:
             response = await client.post(f"{self.provider['base_url'].rstrip('/')}/chat/completions", headers=headers, json=body)
             response.raise_for_status()
             payload = response.json()
-        self.last_chat_error = None
         choice = payload["choices"][0]
         content = choice["message"]["content"].strip()
         if require_complete and choice.get('finish_reason') != 'stop':

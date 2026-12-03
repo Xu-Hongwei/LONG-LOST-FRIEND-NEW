@@ -36,7 +36,6 @@ class NovelGenerationBeatsMixin:
                 raise ValueError("Empty scene beats")
             return beats, "remote"
         except Exception as exc:
-            llm.last_chat_error = type(exc).__name__
             return fallback, "mock"
 
     def _beat_system_prompt(self) -> str:

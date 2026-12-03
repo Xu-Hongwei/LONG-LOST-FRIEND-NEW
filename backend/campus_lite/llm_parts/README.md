@@ -11,6 +11,15 @@ LLM 组合入口是 `backend/campus_lite/llm.py`，具体能力拆在当前目�
 - `analysis.py`：记忆抽取、角色状态评分、关系事件抽取、turn analysis、角色卡 AI 草稿。
 - `parsing.py`：LLM JSON 解析、角色草稿 payload 清洗和字段规范化。
 - `mock.py`：无远程 LLM 或调用失败时的本地角色化回复。
+- `results.py`：每次调用独立的 `ModelResult` 与旧值接口适配。
+
+## 调用结果与诊断
+
+需要诊断的业务调用使用 `model_result(client, operation, ...)`，读取返回值的 `value`、`error` 和 `diagnostics`。原生分析和 embedding 实现由 `*_result` 方法返回这些信息，不再保存或读取客户端实例上的 `last_chat_error`、`last_analysis_error`、`last_embedding_error` 和 `last_character_draft_diagnostics`。
+
+记忆提取的正常空列表与失败均可保持旧值形状，通过 error 区分；角色草稿保留 core/pack、partial、fallback 等诊断。取消异常继续向上传播。原始 `chat_complete` 仍返回文本或抛出异常，调用方在局部处理，旧小说的 fallback 继续使用本次异常生成报告。
+
+原有值接口保留为带 `value_adapter` 标记的包装，方便只需要数据的旧调用者。`model_result` 遇到原生包装时调用对应结果接口；注入的旧实现或子类覆盖仍调用其原方法，返回普通值则包装为成功结果，返回 ModelResult 则直接使用。此类实现需要通过返回 ModelResult 或抛异常报告失败，写 last_* 字段不再有效。新业务需要诊断时不要使用值接口猜测成功或失败。
 
 ## Provider 顺序
 

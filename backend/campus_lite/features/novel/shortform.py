@@ -45,6 +45,7 @@ class NovelShortformMixin:
         state = self.state_service.get_state(session_id, character)
         bond = self.bond_service.get_bond(visitor_id, character.id, character)
         source = self._build_source(character, messages, memories, story_items, state, bond, request)
+        error = None
         if llm.configured():
             try:
                 text = await llm.chat_complete([
@@ -65,7 +66,7 @@ class NovelShortformMixin:
                     },
                 )
             except Exception as exc:
-                llm.last_chat_error = type(exc).__name__
+                error = type(exc).__name__
         fallback = self._mock_response(character, messages, memories, story_items, request)
         return NovelGenerateResponse(
             **fallback,
@@ -79,7 +80,7 @@ class NovelShortformMixin:
                 "perspective": request.perspective,
                 "fidelity": request.fidelity,
                 "atmosphere": request.atmosphere,
-                "error": llm.last_chat_error,
+                "error": error,
             },
         )
 

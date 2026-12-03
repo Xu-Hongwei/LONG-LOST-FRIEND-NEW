@@ -73,7 +73,6 @@ class StoryService:
                     "fallback_reason": "remote_empty",
                 }
             except Exception as exc:
-                llm.last_chat_error = type(exc).__name__
                 fallback = self._fallback_items(messages, memories, existing)
                 return fallback, {
                     "source": "fallback",

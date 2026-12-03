@@ -151,6 +151,6 @@ class NovelGenerationPostprocessMixin:
                             "updated_at": datetime.now(timezone.utc).isoformat(),
                         }
                         storage.update_novel_chapter(chapter_id, {"scene_card": latest_scene_card}, "system")
-                    llm.last_chat_error = type(exc).__name__
+
             except NovelConflictError:
                 guard.supersede_progress(chapter_id)

@@ -148,7 +148,6 @@ class NovelCanvasMixin:
         except NovelConflictError:
             raise
         except Exception as exc:
-            llm.last_chat_error = type(exc).__name__
             if event_pool_delta:
                 self._clear_initial_canvas_event_bindings(canvas)
                 setting_type = str(self._json_dict(canvas.get("diagnostics")).get("setting_type") or "modern_daily")
@@ -331,7 +330,6 @@ class NovelCanvasMixin:
         except NovelConflictError:
             raise
         except Exception as exc:
-            llm.last_chat_error = type(exc).__name__
             extension = {
                 **fallback,
                 "diagnostics": {

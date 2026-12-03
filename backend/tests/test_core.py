@@ -381,12 +381,13 @@ class CampusLiteCoreTest(OfflineTestCase):
                     self.active_calls -= 1
 
         client = FakeSplitDraftLlm()
-        draft = asyncio.run(client.generate_character_draft("reliable workplace partner", None, "workplace", "adult cofounder relationship"))
+        result = asyncio.run(client.generate_character_draft_result("reliable workplace partner", None, "workplace", "adult cofounder relationship"))
+        draft = result.value
 
         self.assertGreaterEqual(client.max_active_calls, 2)
-        self.assertEqual(client.last_character_draft_diagnostics["source"], "remote")
-        self.assertEqual(client.last_character_draft_diagnostics["core_source"], "remote")
-        self.assertEqual(client.last_character_draft_diagnostics["pack_source"], "remote")
+        self.assertEqual(result.diagnostics["source"], "remote")
+        self.assertEqual(result.diagnostics["core_source"], "remote")
+        self.assertEqual(result.diagnostics["pack_source"], "remote")
         self.assertEqual(client.timeouts, [60000, 60000])
         self.assertEqual(draft["name"], "Lin Yue")
         self.assertEqual(draft["story_seed_pool"]["places"], ["meeting room door"])
@@ -422,13 +423,14 @@ class CampusLiteCoreTest(OfflineTestCase):
                 }, ensure_ascii=False)
 
         client = FakePartialDraftLlm()
-        draft = asyncio.run(client.generate_character_draft("cyber detective, calm and reliable", None, "sci_fi", "near-future rain city"))
+        result = asyncio.run(client.generate_character_draft_result("cyber detective, calm and reliable", None, "sci_fi", "near-future rain city"))
+        draft = result.value
 
-        self.assertEqual(client.last_character_draft_diagnostics["source"], "partial")
-        self.assertEqual(client.last_character_draft_diagnostics["core_source"], "remote")
-        self.assertEqual(client.last_character_draft_diagnostics["pack_source"], "fallback")
-        self.assertEqual(client.last_character_draft_diagnostics["pack_error"], "TimeoutError")
-        self.assertIsNone(client.last_analysis_error)
+        self.assertEqual(result.diagnostics["source"], "partial")
+        self.assertEqual(result.diagnostics["core_source"], "remote")
+        self.assertEqual(result.diagnostics["pack_source"], "fallback")
+        self.assertEqual(result.diagnostics["pack_error"], "TimeoutError")
+        self.assertIsNone(result.error)
         self.assertEqual(draft["name"], "Cen Jing")
         self.assertTrue(draft["story_seed_pool"]["places"])
         self.assertTrue(draft["voice"]["sample_lines"])
@@ -5612,7 +5614,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                     1000,
                 )
             )
-            self.assertEqual(llm.last_chat_error, "ValueError")
+            self.assertIn("ValueError", chapter.scene_card["chapter_audit"]["issues"])
             self.assertNotIn("recent_emotion", chapter.body)
             self.assertNotIn("stable_user_info", chapter.body)
             self.assertNotIn("user_preference", chapter.body)

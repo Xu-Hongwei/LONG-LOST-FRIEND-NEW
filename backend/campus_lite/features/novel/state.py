@@ -115,8 +115,8 @@ class NovelStateMixin:
                 next_state = self._parse_novel_state(text, next_state)
                 next_state["chapter_handoffs"] = [entry["handoff"] for entry in trusted_entries][-8:]
                 next_state["last_completed_chapter_order"] = trusted_entries[-1]["chapter_order"]
-        except Exception as exc:
-            llm.last_chat_error = type(exc).__name__
+        except Exception:
+            pass  # Preserve the locally rebuilt state when remote enrichment fails.
         with guard.write():
             storage.update_novel_project(project_id, {"novel_state": next_state})
 

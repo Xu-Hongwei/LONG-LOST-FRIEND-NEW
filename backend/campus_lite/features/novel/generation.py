@@ -147,7 +147,6 @@ class NovelGenerationMixin:
             except NovelConflictError:
                 raise
             except Exception as exc:
-                llm.last_chat_error = type(exc).__name__
                 source_name = "mock"
                 mark_progress("fallback", 100, f"远程正文失败，已返回本地正文草稿：{type(exc).__name__}", "local")
                 parsed = self._mock_chapter(project, chapter, materials, target_length, scene_card, scene_beats)

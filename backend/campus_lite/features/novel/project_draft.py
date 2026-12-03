@@ -72,7 +72,6 @@ class NovelProjectDraftMixin:
                 diagnostics={**diagnostics, "source": "remote", "fields": self._filled_project_fields(project)},
             )
         except Exception as exc:
-            llm.last_chat_error = type(exc).__name__
             logger.warning("novel project draft generation failed: %s", exc)
             return NovelProjectDraftGenerateResponse(
                 project=self._fallback_project_draft(payload.prompt, current, character),

@@ -161,10 +161,6 @@ class NovelEventPoolEditMixin:
         except NovelConflictError:
             raise
         except Exception as exc:
-            try:
-                llm.last_chat_error = type(exc).__name__
-            except Exception:
-                pass
             with guard.write():
                 self._mark_event_contract_remote_status(project_id, chapter_id, "failed", type(exc).__name__)
         return self.project_response(project_id)

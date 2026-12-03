@@ -3,6 +3,8 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from .results import ModelResult, value_adapter
+
 import httpx
 
 
@@ -18,14 +20,16 @@ class LlmEmbeddingMixin:
             return None
         return f"{self.embedding_provider['name']}:{self.embedding_provider['model']}"
 
+    @value_adapter
     async def embed_texts(self, texts: list[str]) -> list[list[float]]:
+        return (await self.embed_texts_result(texts)).value
+
+    async def embed_texts_result(self, texts: list[str]) -> ModelResult[list[list[float]]]:
         clean_texts = [text.strip() for text in texts if text and text.strip()]
         if not clean_texts:
-            self.last_embedding_error = None
-            return []
+            return ModelResult([])
         if not self.embedding_provider:
-            self.last_embedding_error = "not_configured"
-            return []
+            return ModelResult([], error="not_configured")
         body = {
             "model": self.embedding_provider["model"],
             "input": clean_texts,
@@ -45,9 +49,7 @@ class LlmEmbeddingMixin:
                 response.raise_for_status()
             payload = response.json()
             vectors = [item["embedding"] for item in sorted(payload.get("data", []), key=lambda item: item.get("index", 0))]
-            self.last_embedding_error = None
-            return [[float(value) for value in vector] for vector in vectors]
+            return ModelResult([[float(value) for value in vector] for vector in vectors])
         except Exception as exc:
-            self.last_embedding_error = type(exc).__name__
             logger.warning("embedding failed: %s", exc)
-            return []
+            return ModelResult([], error=type(exc).__name__)

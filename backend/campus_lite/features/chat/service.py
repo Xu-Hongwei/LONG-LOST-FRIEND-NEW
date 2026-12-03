@@ -11,6 +11,7 @@ from fastapi import BackgroundTasks, HTTPException
 from ...characters import CharacterStore
 from ...composer import ComposeInput, ContextComposer
 from ...llm import LlmClient
+from ...llm_parts.results import model_result
 from ...schemas import (
     ChatMessage,
     CharacterCard,
@@ -160,7 +161,8 @@ class ChatService:
         user_message_id = receipt['user_message_id']
         after_user_ms = int((time.perf_counter() - started) * 1000)
 
-        query_vectors = await self.llm.embed_texts([user_text])
+        embedding = await model_result(self.llm, 'embed_texts', [user_text])
+        query_vectors = embedding.value
         embedding_provider = self.llm.embedding_provider_name() if query_vectors else None
         recall = self.memory.recall(
             payload.session_id,
@@ -197,7 +199,6 @@ class ChatService:
             reply_source = "remote"
             reply_error = None
         except Exception as exc:
-            self.llm.last_chat_error = type(exc).__name__
             logger.warning("reply generation failed, using mock reply: %s", exc)
             reply = self.llm.mock_reply(card, user_text, [item.content for item in prompt_memories])
             reply_source = "mock"
@@ -265,7 +266,7 @@ class ChatService:
                     "reply_source": reply_source,
                     "reply_error": reply_error,
                     "embedding_provider": embedding_provider,
-                    "embedding_error": self.llm.last_embedding_error,
+                    "embedding_error": embedding.error,
                     "post_processing": "queued",
                     "postprocess": postprocess_diagnostics,
                 },

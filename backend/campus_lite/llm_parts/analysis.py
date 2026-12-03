@@ -6,6 +6,8 @@ import logging
 import os
 from typing import Any
 
+from .results import ModelResult, value_adapter
+
 from ..setting_types import normalize_setting_type, setting_guidance
 from ..schemas import CharacterCard, MemoryItem
 
@@ -107,19 +109,38 @@ CHARACTER_DRAFT_STRUCTURED_PROMPT = (
 
 
 class LlmAnalysisMixin:
-    async def generate_character_draft(
+    @value_adapter
+    async def generate_character_draft(self, *args, **kwargs):
+        return (await self.generate_character_draft_result(*args, **kwargs)).value
+
+    @value_adapter
+    async def extract_memories(self, *args, **kwargs):
+        return (await self.extract_memories_result(*args, **kwargs)).value
+
+    @value_adapter
+    async def score_character_state(self, *args, **kwargs):
+        return (await self.score_character_state_result(*args, **kwargs)).value
+
+    @value_adapter
+    async def extract_relationship_events(self, *args, **kwargs):
+        return (await self.extract_relationship_events_result(*args, **kwargs)).value
+
+    @value_adapter
+    async def analyze_turn(self, *args, **kwargs):
+        return (await self.analyze_turn_result(*args, **kwargs)).value
+
+
+    async def generate_character_draft_result(
         self,
         prompt: str,
         template: dict[str, Any] | None = None,
         setting_type: str = "modern_daily",
         setting_notes: str = "",
         draft_mode: str = "complete",
-    ) -> dict[str, Any]:
+    ) -> ModelResult:
         normalized_setting = normalize_setting_type(setting_type)
         normalized_mode = "rewrite" if draft_mode == "rewrite" else "complete"
         effective_template = self._rewrite_anchor_template(template) if normalized_mode == "rewrite" else template
-        self.last_analysis_error = None
-        self.last_character_draft_diagnostics = {}
         mode_instruction = (
             "生成模式：整卡重写。只保留模板里的角色名、题材类型和题材补充作为锚点；"
             "用户粗设定是新的核心。其他旧字段不要沿用，可以大幅重写成完整角色卡。"
@@ -138,14 +159,14 @@ class LlmAnalysisMixin:
             "boundaries、interaction_policy、voice 和 visual。请扩写成完整角色卡 JSON。不要保存角色，只返回草稿。"
         )
         if not self.provider:
-            self.last_character_draft_diagnostics = {
+            diagnostics = {
                 "source": "fallback",
                 "core_source": "fallback",
                 "pack_source": "fallback",
                 "error": "llm_not_configured",
                 "timeout_ms": CHARACTER_DRAFT_TIMEOUT_MS,
             }
-            return self._fallback_character_draft(prompt, effective_template, normalized_setting, setting_notes)
+            return ModelResult(self._fallback_character_draft(prompt, effective_template, normalized_setting, setting_notes), error='llm_not_configured', diagnostics=diagnostics)
         fallback = self._fallback_character_draft(prompt, effective_template, normalized_setting, setting_notes)
         core_task = self._generate_character_draft_part(
             "core",
@@ -188,8 +209,8 @@ class LlmAnalysisMixin:
             source = "partial"
         else:
             source = "fallback"
-        self.last_analysis_error = None if source in {"remote", "partial"} else (errors[0] if errors else "CharacterDraftFallback")
-        self.last_character_draft_diagnostics = {
+        error = None if source in {"remote", "partial"} else (errors[0] if errors else "CharacterDraftFallback")
+        diagnostics = {
             "source": source,
             "core_source": core_source,
             "pack_source": pack_source,
@@ -200,7 +221,7 @@ class LlmAnalysisMixin:
             "parallel": True,
             "provider": self.provider_name(),
         }
-        return merged
+        return ModelResult(merged, error=error, diagnostics=diagnostics)
 
     async def _generate_character_draft_part(
         self,
@@ -527,9 +548,9 @@ class LlmAnalysisMixin:
     def _fallback_seed_forbidden(self) -> list[str]:
         return ["不套用无关默认场景", "不提前写死章节剧情", "不把关系突然推进到既定结局"]
 
-    async def extract_memories(self, user_message: str, assistant_reply: str) -> list[dict[str, Any]]:
+    async def extract_memories_result(self, user_message: str, assistant_reply: str) -> ModelResult:
         if not self.provider:
-            return []
+            return ModelResult([], error='not_configured')
         system = self.memory_extraction_system_prompt()
         user = f"用户消息：{user_message}\n角色回复：{assistant_reply}"
         try:
@@ -537,13 +558,12 @@ class LlmAnalysisMixin:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ], timeout_ms=RELATIONSHIP_STAGE_TIMEOUT_MS)
-            return self._parse_memory_json(text)
+            return ModelResult(self._parse_memory_json(text))
         except Exception as exc:
-            self.last_chat_error = type(exc).__name__
             logger.warning("memory extraction failed: %s", exc)
-            return []
+            return ModelResult([], error=type(exc).__name__)
 
-    async def score_character_state(
+    async def score_character_state_result(
         self,
         character: CharacterCard,
         previous_state: dict[str, Any],
@@ -551,9 +571,9 @@ class LlmAnalysisMixin:
         user_message: str,
         assistant_reply: str,
         recalled_memories: list[MemoryItem],
-    ) -> dict[str, Any] | None:
+    ) -> ModelResult:
         if not self.provider:
-            return None
+            return ModelResult(None, error='not_configured')
         recent = "\n".join(f"{item['role']}: {item['content']}" for item in recent_messages[-8:])
         memories = "\n".join(
             f"- {item.memory_scope}/{item.memory_type}: {item.content}"
@@ -572,13 +592,12 @@ class LlmAnalysisMixin:
                 {"role": "system", "content": self.character_state_system_prompt()},
                 {"role": "user", "content": user},
             ], timeout_ms=RELATIONSHIP_STAGE_TIMEOUT_MS)
-            return self._parse_state_json(text)
+            return ModelResult(self._parse_state_json(text))
         except Exception as exc:
-            self.last_chat_error = type(exc).__name__
             logger.warning("character state scoring failed: %s", exc)
-            return None
+            return ModelResult(None, error=type(exc).__name__)
 
-    async def extract_relationship_events(
+    async def extract_relationship_events_result(
         self,
         character: CharacterCard,
         previous_bond: dict[str, Any],
@@ -587,9 +606,9 @@ class LlmAnalysisMixin:
         user_message: str,
         assistant_reply: str,
         recalled_memories: list[MemoryItem],
-    ) -> dict[str, Any] | None:
+    ) -> ModelResult:
         if not self.provider:
-            return None
+            return ModelResult(None, error='not_configured')
         recent = "\n".join(f"{item['role']}: {item['content']}" for item in recent_messages[-8:])
         memories = "\n".join(
             f"- {item.memory_scope}/{item.memory_type}: {item.content}"
@@ -630,11 +649,10 @@ class LlmAnalysisMixin:
                 response_format={"type": "json_object"},
                 temperature=0.2,
             )
-            return self._parse_relationship_events_json(text)
+            return ModelResult(self._parse_relationship_events_json(text))
         except Exception as exc:
-            self.last_chat_error = type(exc).__name__
             logger.warning("relationship event extraction failed: %s", exc)
-            return []
+            return ModelResult([], error=type(exc).__name__)
 
     async def score_character_bond(
         self,
@@ -656,7 +674,7 @@ class LlmAnalysisMixin:
             recalled_memories,
         )
 
-    async def analyze_turn(
+    async def analyze_turn_result(
         self,
         character: CharacterCard,
         previous_state: dict[str, Any],
@@ -665,9 +683,9 @@ class LlmAnalysisMixin:
         user_message: str,
         assistant_reply: str,
         recalled_memories: list[MemoryItem],
-    ) -> dict[str, Any]:
+    ) -> ModelResult:
         if not self.provider:
-            return {"state": None, "bond": None, "memories": []}
+            return ModelResult({"state": None, "bond": None, "memories": []}, error='not_configured')
         recent = "\n".join(f"{item['role']}: {item['content']}" for item in recent_messages[-8:])
         memories = "\n".join(
             f"- {item.memory_scope}/{item.memory_type}: {item.content}"
@@ -687,9 +705,8 @@ class LlmAnalysisMixin:
                 {"role": "system", "content": self.turn_analysis_system_prompt()},
                 {"role": "user", "content": user},
             ])
-            self.last_analysis_error = None
-            return self._parse_turn_analysis_json(text)
+
+            return ModelResult(self._parse_turn_analysis_json(text))
         except Exception as exc:
-            self.last_analysis_error = type(exc).__name__
             logger.warning("turn analysis failed: %s", exc)
-            return {"state": None, "bond": None, "memories": []}
+            return ModelResult({"state": None, "bond": None, "memories": []}, error=type(exc).__name__)

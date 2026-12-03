@@ -7,6 +7,7 @@ from weakref import WeakValueDictionary
 
 from ...characters import CharacterStore
 from ...llm import LlmClient
+from ...llm_parts.results import model_result
 from ...schemas import CharacterCard
 from ...storage import Storage
 from .bond import CharacterBondService
@@ -127,8 +128,8 @@ class RelationshipPostprocessService:
                 set_stage("memory", {"status": "skipped", "reason": "session_frozen", "finished_at": utc_timestamp()})
             else:
                 set_stage("memory", {"status": "running", "started_at": utc_timestamp()})
-                extracted = await self.llm.extract_memories(user_text, reply)
-                memory_error = self.llm.last_chat_error
+                memory_result = await model_result(self.llm, 'extract_memories', user_text, reply)
+                extracted, memory_error = memory_result.value, memory_result.error
                 session = self.storage.get_session(session_id)
                 frozen = bool(session["frozen"]) if session else True
                 if frozen:
@@ -171,8 +172,8 @@ class RelationshipPostprocessService:
 
             state_started = time.perf_counter()
             set_stage("state", {"status": "running", "started_at": utc_timestamp()})
-            scored_state = await self.llm.score_character_state(card, previous_state, recent, user_text, reply, recalled)
-            state_error = self.llm.last_chat_error
+            state_result = await model_result(self.llm, 'score_character_state', card, previous_state, recent, user_text, reply, recalled)
+            scored_state, state_error = state_result.value, state_result.error
             if state_error:
                 set_stage(
                     "state",
@@ -198,7 +199,7 @@ class RelationshipPostprocessService:
 
             bond_started = time.perf_counter()
             set_stage("bond", {"status": "running", "started_at": utc_timestamp()})
-            extracted_events = await self.llm.extract_relationship_events(
+            bond_result = await model_result(self.llm, 'extract_relationship_events',
                 card,
                 previous_bond,
                 previous_state,
@@ -207,7 +208,7 @@ class RelationshipPostprocessService:
                 reply,
                 recalled,
             )
-            bond_error = self.llm.last_chat_error
+            extracted_events, bond_error = bond_result.value, bond_result.error
             if bond_error:
                 set_stage(
                     "bond",

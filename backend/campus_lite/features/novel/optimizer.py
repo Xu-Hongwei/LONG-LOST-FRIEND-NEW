@@ -58,7 +58,6 @@ class NovelInstructionOptimizerMixin:
                 return NovelInstructionOptimizeResponse(instruction=instruction, source="remote", diagnostics=diagnostics)
             return NovelInstructionOptimizeResponse(instruction=fallback, source="fallback", diagnostics={**diagnostics, "reason": "empty_remote_instruction"})
         except Exception as exc:
-            llm.last_chat_error = type(exc).__name__
             return NovelInstructionOptimizeResponse(instruction=fallback, source="fallback", diagnostics={**diagnostics, "reason": type(exc).__name__})
 
     def _instruction_optimizer_system_prompt(self) -> str:

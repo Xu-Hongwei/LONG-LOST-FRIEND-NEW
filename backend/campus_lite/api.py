@@ -17,6 +17,7 @@ from .features.relationship.bond import CharacterBondService
 from .features.relationship.memory import MemoryService
 from .features.relationship.state import CharacterStateService
 from .llm import LlmClient
+from .llm_parts.results import model_result
 from .novel import NovelService
 from .schemas import (
     CharacterDraftGenerateRequest,
@@ -87,19 +88,18 @@ def create_app(
     @app.post("/api/characters/draft", response_model=CharacterDraftGenerateResponse)
     async def generate_character_draft(payload: CharacterDraftGenerateRequest) -> CharacterDraftGenerateResponse:
         storage.resolve_visitor(payload.visitor_id)
-        character = await llm.generate_character_draft(
+        result = await model_result(llm, 'generate_character_draft',
             payload.prompt,
             payload.template,
             payload.setting_type,
             payload.setting_notes,
             payload.draft_mode,
         )
-        diagnostics = getattr(llm, "last_character_draft_diagnostics", None)
-        if not diagnostics:
-            diagnostics = {
-                "source": "remote" if llm.provider and not llm.last_analysis_error else "fallback",
-                "error": llm.last_analysis_error,
-            }
+        character = result.value
+        diagnostics = result.diagnostics or {
+            "source": "remote" if llm.provider and not result.error else "fallback",
+            "error": result.error,
+        }
         return CharacterDraftGenerateResponse(
             character=character,
             diagnostics=diagnostics,

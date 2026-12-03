@@ -29,7 +29,6 @@ class NovelHandoffMixin:
             handoff = self._parse_chapter_handoff(text, fallback)
             return self._sanitize_chapter_handoff(project, chapter, scene_card, parsed, handoff, fallback), "remote"
         except Exception as exc:
-            llm.last_chat_error = type(exc).__name__
             return fallback, "mock"
 
     def _handoff_system_prompt(self) -> str:
