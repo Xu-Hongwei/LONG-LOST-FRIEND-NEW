@@ -229,8 +229,10 @@ export function useNovelProjectActions(options: {
       options.syncProjectDraft(options.activeNovelProject.value);
       options.syncChapterDraft(options.activeNovelChapter.value, true);
       await loadChapterVersions();
+      return true;
     } catch (err) {
       if (isCurrent()) options.error.value = readableError(err);
+      return false;
     }
   }
 

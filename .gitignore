@@ -87,6 +87,7 @@ htmlcov/
 runtime/
 # Local browser captures and generated writing samples
 /output/
+/.playwright-cli/
 data/*.db
 data/*.db-*
 data/*.sqlite
