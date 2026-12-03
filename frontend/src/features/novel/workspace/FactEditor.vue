@@ -2,10 +2,10 @@
 import { computed, toRef } from 'vue';
 import { evidenceSpans, editEvidence, factReady } from './facts';
 import { useFactEditor } from './useFactEditor';
-import type { Fact } from './types';
+import type { FactDraft } from './types';
 
-const props = defineProps<{ facts: Fact[]; body: string; disabled: boolean; canSave: boolean }>();
-const emit = defineEmits<{ 'update:facts': [facts: Fact[]]; save: []; cancel: [] }>();
+const props = defineProps<{ facts: FactDraft[]; body: string; disabled: boolean; canSave: boolean }>();
+const emit = defineEmits<{ 'update:facts': [facts: FactDraft[]]; save: []; cancel: [] }>();
 const facts = computed({ get: () => props.facts, set: value => emit('update:facts', value) });
 const editor = useFactEditor(facts, toRef(props, 'disabled'));
 const { query, category, selected, visible, undoStack, notice, mergeDraft, mergeIndices, keepEvidence, proposed, canMerge } = editor;

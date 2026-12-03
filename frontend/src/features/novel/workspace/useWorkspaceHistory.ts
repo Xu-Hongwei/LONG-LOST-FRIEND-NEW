@@ -5,8 +5,8 @@ import type { Workspace, Chapter, History } from "./types";
 // History is read-only until the coordinator explicitly restores a version.
 export function useWorkspaceHistory(owner: Ref<string>, project: Ref<Workspace | null>, chapter: Ref<Chapter | null>,
   capture: () => () => boolean, makeApi = workspaceApi) {
-  const history = ref<History>({ plans: [], versions: [] });
-  function clearHistory() { history.value = { plans: [], versions: [] }; }
+  const history = ref<History>({ plans: [], versions: [], acceptances: [] });
+  function clearHistory() { history.value = { plans: [], versions: [], acceptances: [] }; }
   async function loadHistory() {
     if (!project.value || !chapter.value) return;
     const p = project.value.id, c = chapter.value.id, who = owner.value, current = capture();

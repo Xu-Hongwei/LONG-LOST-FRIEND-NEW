@@ -1,16 +1,16 @@
-import { clone, type Chapter, type Fact, type FactEvidence, type FactSnapshot } from "./types";
+import { clone, type Chapter, type Fact, type FactDraft, type FactEvidence, type FactSnapshot } from "./types";
 
-export function evidenceSpans(fact: Fact): FactEvidence[] {
+export function evidenceSpans(fact: FactDraft): FactEvidence[] {
   return typeof fact.evidence === "string" ? [{ text: fact.evidence }] : fact.evidence;
 }
 
-export function factReady(fact: Fact): boolean {
+export function factReady(fact: FactDraft): fact is Fact {
   const spans = evidenceSpans(fact);
   return ['event', 'knowledge', 'open_thread'].includes(fact.category) && !!fact.statement.trim() && (fact.category !== "knowledge" || !!fact.subject.trim()) &&
     spans.length > 0 && spans.length <= 3 && spans.every(s => !!s.text.trim());
 }
 
-export function prepareFactMerge(facts: Fact[]): Fact {
+export function prepareFactMerge(facts: FactDraft[]): FactDraft {
   if (facts.length < 2) throw new Error('请至少选择两条事实。');
   const same = (key: 'category' | 'subject' | 'statement') => facts.every(f => f[key] === facts[0][key]) ? facts[0][key] : '';
   const seen = new Set<string>();
@@ -23,7 +23,7 @@ export function prepareFactMerge(facts: Fact[]): Fact {
   return { category: same('category'), subject: same('subject'), statement: same('statement'), evidence };
 }
 
-export function replaceMergedFacts(facts: Fact[], indices: number[], merged: Fact): Fact[] {
+export function replaceMergedFacts(facts: FactDraft[], indices: number[], merged: FactDraft): FactDraft[] {
   const selected = [...new Set(indices)].sort((a, b) => a - b);
   if (selected.length < 2 || selected.some(i => !Number.isInteger(i) || i < 0 || i >= facts.length)) throw new Error('所选事实已变化，请重新选择。');
   if (!factReady(merged)) throw new Error('请核对合并表述、类别、人物和一至三段证据。');
@@ -31,7 +31,7 @@ export function replaceMergedFacts(facts: Fact[], indices: number[], merged: Fac
   return facts.flatMap((fact, i) => i === selected[0] ? [clone(merged)] : chosen.has(i) ? [] : [clone(fact)]);
 }
 
-export function editEvidence(fact: Fact, index: number, text: string) {
+export function editEvidence(fact: FactDraft, index: number, text: string) {
   const spans = evidenceSpans(fact);
   // Changed quotes must be located again by the server, never reuse stale offsets.
   if (spans[index]?.text !== text) spans[index] = { text };

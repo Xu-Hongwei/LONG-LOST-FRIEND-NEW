@@ -1,6 +1,6 @@
 import { ref, type Ref } from "vue";
 import { evidenceSpans, factReady, editEvidence, factExport } from "./facts";
-import { clone, type Chapter, type Fact, type FactSnapshot } from "./types";
+import { clone, type Chapter, type FactDraft, type FactSnapshot } from "./types";
 import type { ChapterActionPayloads } from './commands';
 
 type Correction = ChapterActionPayloads['facts-correction'];
@@ -11,7 +11,7 @@ export function useWorkspaceFacts(options: {
   refresh: () => Promise<void>; download: (name: string, content: string, mime: string) => void;
 }) {
   const { chapter, currentFacts, error, download } = options;
-  const factDraft = ref<Fact[] | null>(null);
+  const factDraft = ref<FactDraft[] | null>(null);
   let factEditBase: { acceptance_id: string; expected_fact_id: string | null } | null = null;
   const message = (e: unknown) => e instanceof Error ? e.message : String(e);
   function editFacts() {
@@ -41,7 +41,7 @@ export function useWorkspaceFacts(options: {
   }
   async function saveFacts() {
     if (!factDraft.value || !chapter.value || !factEditBase || options.blocked()) return;
-    if (factDraft.value.some(f => !factReady(f))) {
+    if (!factDraft.value.every(factReady)) {
       error.value = '请填写每条事实及对应的正文原文；人物认知或打算需注明人物。'; return;
     }
     const editing = factDraft.value;

@@ -5,7 +5,7 @@ import type { Activity, Chapter, Workspace } from "./types";
 // Polling changes diagnostics only. A late model result never installs editor content.
 export function useWorkspaceActivity(owner: Ref<string>, project: Ref<Workspace | null>, chapter: Ref<Chapter | null>,
   blocked: () => boolean, makeApi = workspaceApi) {
-  const activity = ref<Activity>({ tasks: [], reviews: [], facts: [] });
+  const activity = ref<Activity>({ tasks: [], reviews: [], facts: [], working_version_id: null });
   const taskError = ref(""), submitting = ref(false), instruction = ref("");
   let generation = 0, timer: ReturnType<typeof setTimeout> | undefined, disposed = false, reading = false;
   const active = computed(() => activity.value.tasks.some(t => ["queued", "running"].includes(t.status) && t.kind !== "extract_facts"));
@@ -34,7 +34,7 @@ export function useWorkspaceActivity(owner: Ref<string>, project: Ref<Workspace 
     if (!disposed) timer = setTimeout(poll, 2000);
   }
   watch(identity, () => {
-    generation++; activity.value = { tasks: [], reviews: [], facts: [] }; taskError.value = ""; instruction.value = "";
+    generation++; activity.value = { tasks: [], reviews: [], facts: [], working_version_id: null }; taskError.value = ""; instruction.value = "";
     void refreshActivity();
   }, { immediate: true });
   timer = setTimeout(poll, 2000);

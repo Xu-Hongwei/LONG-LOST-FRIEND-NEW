@@ -1,12 +1,12 @@
 import { computed, ref, watch, type Ref } from 'vue';
-import { clone, type Fact } from './types';
+import { clone, type FactDraft } from './types';
 import { editEvidence, evidenceSpans, factReady, prepareFactMerge, replaceMergedFacts } from './facts';
 
-export function useFactEditor(facts: Ref<Fact[]>, disabled: Ref<boolean>) {
+export function useFactEditor(facts: Ref<FactDraft[]>, disabled: Ref<boolean>) {
   const query = ref(''), category = ref(''), selected = ref<number[]>([]);
-  const undoStack = ref<Fact[][]>([]), notice = ref('');
+  const undoStack = ref<FactDraft[][]>([]), notice = ref('');
   let editingGroup = '';
-  const mergeDraft = ref<Fact | null>(null), mergeIndices = ref<number[]>([]), keepEvidence = ref<boolean[]>([]);
+  const mergeDraft = ref<FactDraft | null>(null), mergeIndices = ref<number[]>([]), keepEvidence = ref<boolean[]>([]);
   const visible = computed(() => facts.value.map((fact, index) => ({ fact, index })).filter(({ fact }) =>
     (!category.value || fact.category === category.value) && (!query.value.trim() || `${fact.subject} ${fact.statement}`.includes(query.value.trim()))));
   const proposed = computed(() => mergeDraft.value ? { ...mergeDraft.value, evidence: evidenceSpans(mergeDraft.value).filter((_, i) => keepEvidence.value[i]) } : null);
@@ -14,7 +14,7 @@ export function useFactEditor(facts: Ref<Fact[]>, disabled: Ref<boolean>) {
   const blocked = () => disabled.value || !!mergeDraft.value;
   const endEdit = () => { editingGroup = ''; };
   watch([query, category], () => { selected.value = []; endEdit(); });
-  function commit(next: Fact[], message: string, group = '') {
+  function commit(next: FactDraft[], message: string, group = '') {
     if (!group || editingGroup !== group) {
       undoStack.value.push(clone(facts.value));
       if (undoStack.value.length > 10) undoStack.value.shift();
@@ -33,7 +33,7 @@ export function useFactEditor(facts: Ref<Fact[]>, disabled: Ref<boolean>) {
     const chosen = new Set(indices);
     commit(facts.value.filter((_, i) => !chosen.has(i)).map(clone), '已从本次确认列表移除，可撤销；原始记录仍保留。');
   }
-  function update(index: number, change: (fact: Fact) => void, group = '') {
+  function update(index: number, change: (fact: FactDraft) => void, group = '') {
     if (blocked() || !facts.value[index]) return;
     const next = clone(facts.value); change(next[index]);
     if (JSON.stringify(next) !== JSON.stringify(facts.value)) commit(next, '编辑保存在本次核对中，尚未确认。', group);

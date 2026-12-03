@@ -39,7 +39,7 @@ function fixture(): Workspace {
 function page(server = fixture()) {
   const source = { value: server }, owner = ref("owner");
   const api = { list: async () => [{ id: "p", title: "作品" }], legacy: async () => [], get: async () => clone(source.value),
-    history: async () => ({ plans: [], versions: [] }),
+    history: async () => ({ acceptances: [], plans: [], versions: [] }),
     update: async (_p: string, payload: any) => {
       assert.equal(payload.expected_revision, source.value.revision);
       source.value.title = payload.title; source.value.settings = clone(payload.settings);
@@ -67,11 +67,11 @@ test("draft keys isolate owner, project and chapter without a session", () => {
 
 test('late history from an earlier chapter cannot replace the selected chapter history', async () => {
   const p = page(); await tick();
-  const old = deferred<{ plans: never[]; versions: any[] }>();
-  p.api.history = async (_project?: string, chapter?: string) => chapter === 'b' ? old.promise : { plans: [], versions: [clone(p.source.value.chapters[0].working_version!)] };
+  const old = deferred<{ acceptances: never[]; plans: never[]; versions: any[] }>();
+  p.api.history = async (_project?: string, chapter?: string) => chapter === 'b' ? old.promise : { acceptances: [], plans: [], versions: [clone(p.source.value.chapters[0].working_version!)] };
   const earlier = p.state.selectChapter('b');
   await p.state.selectChapter('a');
-  old.resolve({ plans: [], versions: [clone(p.source.value.chapters[1].working_version!)] });
+  old.resolve({ acceptances: [], plans: [], versions: [clone(p.source.value.chapters[1].working_version!)] });
   await earlier;
   assert.equal(p.state.chapterId.value, 'a');
   assert.equal(p.state.history.value.versions[0].id, 'a-v1');
@@ -79,7 +79,7 @@ test('late history from an earlier chapter cannot replace the selected chapter h
 
 test('clearing owner clears every editor and ignores an outstanding history response', async () => {
   const p = page(); await tick();
-  const old = deferred<{ plans: never[]; versions: any[] }>();
+  const old = deferred<{ acceptances: never[]; plans: never[]; versions: any[] }>();
   p.api.history = () => old.promise;
   const pending = p.state.selectChapter('b');
   p.state.draft.value.body = 'private unsaved body';
@@ -89,8 +89,8 @@ test('clearing owner clears every editor and ignores an outstanding history resp
   assert.equal(p.state.draft.value.body, '');
   assert.equal(p.state.settings.value.worldview, '');
   assert.equal(p.state.busy.value, false);
-  old.resolve({ plans: [], versions: [clone(p.source.value.chapters[1].working_version!)] }); await pending;
-  assert.deepEqual(p.state.history.value, { plans: [], versions: [] });
+  old.resolve({ acceptances: [], plans: [], versions: [clone(p.source.value.chapters[1].working_version!)] }); await pending;
+  assert.deepEqual(p.state.history.value, { acceptances: [], plans: [], versions: [] });
   assert.equal(p.state.error.value, '');
 });
 
