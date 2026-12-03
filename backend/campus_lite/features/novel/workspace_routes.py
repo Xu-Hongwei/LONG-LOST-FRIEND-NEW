@@ -10,6 +10,8 @@ from ...novel_workspace_models import ChapterPlanContent, WorkspaceSettings
 from ...storage import Storage, StoragePayloadError
 from ...storage_parts.novel_workspace import NovelWorkspaceConflictError, NovelWorkspaceNotFoundError
 from ...storage_parts.novel_workspace_import import import_workspace
+from ...storage_parts.workspace_acceptance import SqliteAcceptanceRepository
+from .workspace_acceptance import AcceptTextCommand, AcceptWorkspaceText
 from .workspace_execution import WorkspaceExecutor, FactResult
 
 
@@ -84,6 +86,7 @@ class CorrectFacts(RevisionRequest):
 def register_workspace_routes(app: FastAPI, storage: Storage, llm):
     prefix = "/api/novel/v2"
     executor = WorkspaceExecutor(storage, llm)
+    acceptance = AcceptWorkspaceText(SqliteAcceptanceRepository(storage))
     executor.install_lifespan(app)
     app.state.workspace_executor = executor
 
@@ -161,7 +164,8 @@ def register_workspace_routes(app: FastAPI, storage: Storage, llm):
 
     @app.post(chapter_prefix + "/acceptance")
     async def accept(project_id: str, chapter_id: str, payload: AcceptText, visitor_id: str = Query(min_length=1)):
-        result = mutate(visitor_id, project_id, lambda: storage.accept_novel_workspace_text(visitor_id, project_id, chapter_id, **payload.model_dump()))
+        command = AcceptTextCommand(owner_id=visitor_id, project_id=project_id, chapter_id=chapter_id, **payload.model_dump())
+        result = mutate(visitor_id, project_id, lambda: acceptance.execute(command))
         head = next(c for c in result['chapters'] if c['id'] == chapter_id)
         if head['fact_task'] and head['fact_task']['status'] == 'queued':
             executor.launch(visitor_id, head['fact_task']['id'])

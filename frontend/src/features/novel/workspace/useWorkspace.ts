@@ -6,6 +6,7 @@ import { useWorkspaceHistory } from "./useWorkspaceHistory";
 import { useWorkspaceFacts } from "./useWorkspaceFacts";
 import { useWorkspaceMigration } from "./useWorkspaceMigration";
 import { clone, type Workspace, type ProjectListItem } from "./types";
+import type { ChapterAction, ChapterActionPayloads } from './commands';
 type SaveArea = "settings" | "plan" | "text";
 
 export function useWorkspace(owner: Ref<string>, makeApi = workspaceApi) {
@@ -68,7 +69,7 @@ export function useWorkspace(owner: Ref<string>, makeApi = workspaceApi) {
     finally { if (view === token) busy.value = false; }
   }
 
-  function act(action: string, payload: object, success: string, preserve?: "plan" | "text") {
+  function act<A extends ChapterAction>(action: A, payload: ChapterActionPayloads[A], success: string, preserve?: "plan" | "text") {
     const p = project.value, c = chapter.value;
     if (!p || !c || busy.value) return;
     operationArea.value = ["plans", "plan-selection"].includes(action) ? "plan" : ["versions", "acceptance", "restore"].includes(action) ? "text" : null;
@@ -82,10 +83,10 @@ export function useWorkspace(owner: Ref<string>, makeApi = workspaceApi) {
   const selectPlan = () => chapter.value?.candidate_plan_id && act("plan-selection", { plan_id: chapter.value.candidate_plan_id }, "已采用这份章节计划。", "text");
   const saveText = () => act("versions", { title: draft.value.title, body: draft.value.body }, "正文草稿已保存，正式版本未改变。", "plan");
   function adopt() {
-    if (dirty.value || !chapter.value?.working_version_id) return;
-    const p = project.value!, c = chapter.value;
-    const requestKey = `adopt:${c.working_version_id}:${c.selected_plan_id || "manual"}:${p.revision}`;
-    return act("acceptance", { version_id: c.working_version_id, plan_id: c.selected_plan_id, request_key: requestKey.slice(0, 120) }, "正文已采用，已建立事实整理任务；结果请查看下方故事事实。");
+    const p = project.value, c = chapter.value, versionId = c?.working_version_id;
+    if (dirty.value || !p || !c || !versionId) return;
+    const requestKey = `adopt:${versionId}:${c.selected_plan_id || "manual"}:${p.revision}`;
+    return act("acceptance", { version_id: versionId, plan_id: c.selected_plan_id, request_key: requestKey.slice(0, 120) }, "正文已采用，已建立事实整理任务；结果请查看下方故事事实。");
   }
   const restore = (id: string, plan: boolean) => !dirty.value && act("restore", { version_id: id, restore_plan: plan }, "历史正文已恢复为新草稿，正式正文未改变。");
   async function create() {

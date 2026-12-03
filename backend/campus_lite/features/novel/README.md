@@ -4,6 +4,18 @@
 
 小说域由 `backend/campus_lite/novel.py` 组合 mixin。当前目录保存短篇、长篇项目、Story Canvas、项目事件池、章节生成、版本和 Novel State 逻辑。
 
+## v2 正文采用用例
+
+`workspace_acceptance.py` 的 `AcceptWorkspaceText` 负责采用条件、请求键重放、修订号、当前计划和前文依据校验。它只依赖 `AcceptanceRepository` 协议，输入为 `AcceptTextCommand`，输出为 `AcceptanceReceipt`，不执行 SQL 或模型调用。
+
+`storage_parts/workspace_acceptance.py` 提供 SQLite 适配器：先在事务中验证作品与章节所有权，再读取版本与依据；校验通过后一次提交采用记录、章节采用指针、后续章节失效标记、旧任务失效、新事实任务和作品修订号。适配器复用现有 `Storage.transaction()`，迁移中的采用仍加入外层事务，任一步失败整体回滚。
+
+HTTP 路由显式构造该用例，事务提交后才启动 queued 事实任务。HTTP 仍返回完整工作区；兼容入口 `Storage.accept_novel_workspace_text()` 返回原有字典收据，并由旧迁移代码调用。两条入口共用同一套采用规则。`novel_workspace_errors.py` 保存共享错误类型，旧存储模块继续导出同名类型。
+
+同键同版本/计划的重放先于修订号校验，返回原采用记录，不重新激活已被替代的采用；同键不同内容冲突。空正文、旧模拟正文、计划不匹配、前文未就绪及过期依据不能采用。存储适配器仍负责 SQL 查询所需的依赖范围；其余工作区用例将在后续批次逐条拆分。
+
+验证覆盖独立用例规则、两个连接并发同键只写一次、任务落库失败整体回滚、独立连接观察提交后启动，以及现有迁移采用和后续章节失效回归。数据库版本、默认库路径和 HTTP URL 均未改变。
+
 ## 核心数据边界
 
 - `story_bible`：项目规则、已确认事实、关系边界和素材摘要。

@@ -1,5 +1,8 @@
 """M2 HTTP workflow and atomic legacy migration, with isolated databases."""
 import json
+import sqlite3
+from contextlib import closing
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from campus_lite.api import create_app
@@ -59,6 +62,43 @@ class WorkspaceApiTest(OfflineTestCase):
         self.assertEqual(chapter["working_version"]["body"], "已经约好明早查档。")
         with self.store.connect() as conn:
             self.assertEqual(conn.execute("SELECT count(*) FROM sessions").fetchone()[0], 0)
+
+    def test_acceptance_launch_observes_committed_receipt_and_keeps_workspace_response(self):
+        self.action('versions', title='第一章', body='已完成预约。')
+        version = self.project['chapters'][0]['working_version_id']
+        launched = []
+
+        def launch(owner, task_id):
+            # A separate connection can see the task only after the outer route transaction commits.
+            self.assertIsNone(self.store._transaction_connection.get())
+            with closing(sqlite3.connect(self.store.db_path)) as conn:
+                row = conn.execute('SELECT t.acceptance_id, a.version_id FROM novel_v2_tasks t JOIN novel_v2_acceptances a ON a.id=t.acceptance_id WHERE t.id=?', (task_id,)).fetchone()
+                self.assertEqual(row[1], version)
+            launched.append((owner, task_id))
+
+        with patch.object(self.client.app.state.workspace_executor, 'launch', side_effect=launch):
+            result = self.action('acceptance', version_id=version, plan_id=None, request_key='committed')
+        self.assertEqual(result.status_code, 200, result.text)
+        payload = result.json()
+        self.assertEqual(payload['id'], self.pid)
+        self.assertIn('settings', payload)
+        self.assertIn('origin', payload)
+        head = payload['chapters'][0]
+        self.assertEqual(head['accepted_version_id'], version)
+        self.assertEqual(launched, [(self.owner, head['fact_task']['id'])])
+
+    def test_acceptance_rollback_does_not_launch_or_change_workspace(self):
+        self.action('versions', title='第一章', body='已完成预约。')
+        before = self.store.get_novel_workspace(self.owner, self.pid)
+        with self.store.connect() as conn:
+            conn.execute("CREATE TRIGGER fail_acceptance_task BEFORE INSERT ON novel_v2_tasks BEGIN SELECT RAISE(ABORT, 'task insert failed'); END")
+        with patch.object(self.client.app.state.workspace_executor, 'launch') as launch:
+            with self.assertRaises(sqlite3.IntegrityError):
+                self.action('acceptance', version_id=before['chapters'][0]['working_version_id'], request_key='rollback')
+            launch.assert_not_called()
+        self.assertEqual(self.store.get_novel_workspace(self.owner, self.pid), before)
+        with self.store.connect() as conn:
+            self.assertEqual(conn.execute('SELECT count(*) FROM novel_v2_acceptances').fetchone()[0], 0)
 
     def test_ownership_missing_objects_stale_edits_and_strict_validation(self):
         path = f"/projects/{self.pid}"

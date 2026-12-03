@@ -1,6 +1,8 @@
 """M1 persistence and transition checks. All databases are temporary; no models."""
 import json
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 
 from campus_lite.storage import Storage, StoragePayloadError
 from campus_lite.storage_parts.novel_workspace import NovelWorkspaceConflictError, NovelWorkspaceNotFoundError
@@ -200,6 +202,27 @@ class NovelWorkspaceTest(OfflineTestCase):
             expected_revision=revision, request_key="accept-1")
         self.assertEqual(replayed, accepted)
         self.assertEqual(len(self.history()["acceptances"]), 1)
+
+    def test_two_connections_adopting_same_request_commit_one_acceptance_and_fact_task(self):
+        from campus_lite.features.novel.workspace_acceptance import AcceptTextCommand, AcceptWorkspaceText
+        from campus_lite.storage_parts.workspace_acceptance import SqliteAcceptanceRepository
+
+        version, revision = self.text(), self.revision()
+        command = AcceptTextCommand(self.owner, self.pid, self.cid, version, revision, 'parallel-adopt')
+        stores = [Storage(self.path), Storage(self.path)]
+        barrier = Barrier(2)
+
+        def adopt(store):
+            barrier.wait(timeout=5)
+            return AcceptWorkspaceText(SqliteAcceptanceRepository(store)).execute(command)
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            first, second = list(pool.map(adopt, stores))
+        self.assertEqual(first, second)
+        self.assertEqual(self.revision(), revision + 1)
+        with self.store.connect() as conn:
+            self.assertEqual(conn.execute('SELECT count(*) FROM novel_v2_acceptances').fetchone()[0], 1)
+            self.assertEqual(conn.execute('SELECT count(*) FROM novel_v2_tasks').fetchone()[0], 1)
 
     def test_idempotency_key_cannot_be_reused_with_other_content(self):
         self.accept(self.text("原文"))

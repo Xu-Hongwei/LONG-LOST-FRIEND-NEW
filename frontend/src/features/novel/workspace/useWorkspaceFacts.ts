@@ -1,8 +1,9 @@
 import { ref, type Ref } from "vue";
 import { evidenceSpans, factReady, editEvidence, factExport } from "./facts";
 import { clone, type Chapter, type Fact, type FactSnapshot } from "./types";
+import type { ChapterActionPayloads } from './commands';
 
-type Correction = { acceptance_id: string; expected_fact_id: string | null; content: { facts: Fact[] } };
+type Correction = ChapterActionPayloads['facts-correction'];
 export function useWorkspaceFacts(options: {
   chapter: Ref<Chapter | null>; currentFacts: Ref<FactSnapshot | undefined>;
   blocked: () => boolean; error: Ref<string>;

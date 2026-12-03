@@ -1,16 +1,16 @@
 import { ref, type Ref } from "vue";
 import { workspaceApi } from "./api";
 import type { MigrationPreview, ProjectListItem } from "./types";
+import type { MigrationChoice, MigrationRequest } from './commands';
 
-type Choice = { plan_source: string; adopt_current: boolean };
 export function useWorkspaceMigration(options: {
   owner: Ref<string>; busy: Ref<boolean>; error: Ref<string>; notice: Ref<string>;
   begin: () => () => boolean; capture: () => () => boolean; canLeave: () => boolean;
-  importProject: (id: string, payload: { fingerprint: string; choices: (Choice & { chapter_id: string })[] }) => Promise<boolean>;
+  importProject: (id: string, payload: MigrationRequest) => Promise<boolean>;
 }, makeApi = workspaceApi) {
   const { owner, busy, error, notice } = options;
   const legacyProjects = ref<ProjectListItem[]>([]), preview = ref<MigrationPreview | null>(null);
-  const choices = ref<Record<string, Choice>>({});
+  const choices = ref<Record<string, MigrationChoice>>({});
   const message = (e: unknown) => e instanceof Error ? e.message : String(e);
   async function showPreview(id: string) {
     if (busy.value) return;

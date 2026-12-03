@@ -15,12 +15,8 @@ from ..novel_workspace_models import ChapterPlanContent, WorkspaceSettings, plan
 from .common import StoragePayloadError
 
 
-class NovelWorkspaceConflictError(StoragePayloadError):
-    """An outdated edit, dependency or idempotency key must not change content."""
-
-
-class NovelWorkspaceNotFoundError(StoragePayloadError):
-    """Absent and foreign-owned objects deliberately have the same result."""
+# Re-export old import paths for callers outside the acceptance slice.
+from ..novel_workspace_errors import NovelWorkspaceConflictError, NovelWorkspaceNotFoundError
 
 
 def _id(prefix):
@@ -245,48 +241,11 @@ class NovelWorkspaceStorageMixin:
             self._nw_bump(conn, project_id)
             return {"version_id": restored, "candidate_plan_id": candidate_id, "revision": expected_revision + 1}
 
-    def _nw_acceptance_receipt(self, conn, project, chapter, acceptance):
-        task = conn.execute("SELECT id FROM novel_v2_tasks WHERE acceptance_id = ?", (acceptance["id"],)).fetchone()
-        return {"acceptance_id": acceptance["id"], "version_id": acceptance["version_id"],
-                "task_id": task["id"], "active": chapter["acceptance_id"] == acceptance["id"], "revision": project["revision"]}
-
     def accept_novel_workspace_text(self, owner_id, project_id, chapter_id, version_id, *, plan_id=None, expected_revision, request_key):
-        _text(request_key, "请求标识", 120, required=True)
-        request = _json({"version_id": version_id, "plan_id": plan_id})
-        with self.transaction() as conn:
-            project = self._nw_project(conn, owner_id, project_id)
-            chapter = self._nw_chapter(conn, owner_id, project_id, chapter_id)
-            previous_request = conn.execute("SELECT * FROM novel_v2_acceptances WHERE chapter_id = ? AND request_key = ?", (chapter_id, request_key)).fetchone()
-            if previous_request:
-                if previous_request["request_json"] != request:
-                    raise NovelWorkspaceConflictError("同一请求标识不能采用不同内容")
-                return self._nw_acceptance_receipt(conn, project, chapter, previous_request)
-            self._nw_check_revision(project, expected_revision)
-            version = self._nw_record(conn, "novel_v2_versions", chapter_id, version_id)
-            if not version["body"].strip():
-                raise StoragePayloadError("空正文只能保存为草稿，不能采用")
-            if version["source"] == "legacy_mock":
-                raise StoragePayloadError("旧模拟正文不能直接采用，请先编辑并保存")
-            if plan_id != chapter["selected_plan_id"]:
-                raise NovelWorkspaceConflictError("请选择当前有效计划后再采用正文")
-            basis = self._nw_basis(conn, chapter)
-            if not self._nw_prior_ready(conn, chapter) or json.loads(version["basis_json"]) != basis:
-                raise NovelWorkspaceConflictError("前文尚未采用或依据已变化，请核对后重新保存正文")
-            if plan_id:
-                plan = self._nw_record(conn, "novel_v2_plans", chapter_id, plan_id)
-                if json.loads(plan["basis_json"]) != basis:
-                    raise NovelWorkspaceConflictError("章节计划已过期，请核对并保存新计划")
-            acceptance_id, task_id = _id("accept"), _id("task")
-            review = conn.execute('SELECT id FROM novel_v2_reviews WHERE chapter_id=? AND version_id=? AND plan_id IS ? AND basis_json=? ORDER BY rowid DESC LIMIT 1', (chapter_id, version_id, plan_id, _json(basis))).fetchone()
-            conn.execute("INSERT INTO novel_v2_acceptances(id, chapter_id, version_id, plan_id, basis_json, request_key, request_json, review_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                         (acceptance_id, chapter_id, version_id, plan_id, _json(basis), request_key, request, review['id'] if review else None))
-            conn.execute("UPDATE novel_v2_chapters SET accepted_version_id = ?, acceptance_id = ?, dependency_status = 'current' WHERE id = ?",
-                         (version_id, acceptance_id, chapter_id))
-            conn.execute("UPDATE novel_v2_chapters SET dependency_status = 'stale' WHERE project_id = ? AND chapter_order > ? AND acceptance_id IS NOT NULL",
-                         (project_id, chapter["chapter_order"]))
-            conn.execute("UPDATE novel_v2_tasks SET status = 'superseded' WHERE chapter_id IN (SELECT id FROM novel_v2_chapters WHERE project_id = ? AND chapter_order >= ?) AND status IN ('queued', 'running')",
-                         (project_id, chapter["chapter_order"]))
-            conn.execute("INSERT INTO novel_v2_tasks(id, chapter_id, acceptance_id, kind, input_json) VALUES (?, ?, ?, 'extract_facts', ?)",
-                         (task_id, chapter_id, acceptance_id, _json({"version_id": version_id, "acceptance_id": acceptance_id, "basis": basis})))
-            self._nw_bump(conn, project_id)
-            return {"acceptance_id": acceptance_id, "version_id": version_id, "task_id": task_id, "active": True, "revision": expected_revision + 1}
+        """Compatibility entry for migration and existing non-HTTP callers."""
+        from dataclasses import asdict
+        from ..features.novel.workspace_acceptance import AcceptTextCommand, AcceptWorkspaceText
+        from .workspace_acceptance import SqliteAcceptanceRepository
+
+        command = AcceptTextCommand(owner_id, project_id, chapter_id, version_id, expected_revision, request_key, plan_id)
+        return asdict(AcceptWorkspaceText(SqliteAcceptanceRepository(self)).execute(command))
