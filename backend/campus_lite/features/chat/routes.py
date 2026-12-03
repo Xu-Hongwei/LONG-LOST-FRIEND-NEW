@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 from fastapi import BackgroundTasks, FastAPI
+from fastapi.responses import JSONResponse
 
 from ...characters import CharacterStore
 from ...composer import ContextComposer
 from ...llm import LlmClient
 from ...schemas import (
     ChatResponse,
+    ChatRequestStatus,
     CreateSessionRequest,
     MemoryItemPatchRequest,
     MemoryPaneResponse,
@@ -47,14 +50,32 @@ def register_chat_routes(
         llm=llm,
     )
     relationship = RelationshipService(storage=storage, memory=memory, llm=llm)
+    app.state.chat_service = service
 
     @app.post("/api/sessions", response_model=SessionResponse)
     def create_session(payload: CreateSessionRequest) -> SessionResponse:
         return service.create_session(payload)
 
-    @app.post("/api/chat/send", response_model=ChatResponse)
-    async def send_message(payload: SendMessageRequest, background_tasks: BackgroundTasks) -> ChatResponse:
-        return await service.send_message(payload, background_tasks)
+    previous_lifespan = app.router.lifespan_context
+
+    @asynccontextmanager
+    async def lifespan(application):
+        async with previous_lifespan(application):
+            storage.interrupt_chat_requests()
+            yield
+
+    app.router.lifespan_context = lifespan
+
+    @app.get('/api/sessions/{session_id}/requests/{request_key}', response_model=ChatRequestStatus)
+    def request_status(session_id: str, request_key: str, visitor_id: str):
+        return service.request_status(visitor_id, session_id, request_key)
+
+    @app.post("/api/chat/send", response_model=ChatResponse | ChatRequestStatus)
+    async def send_message(payload: SendMessageRequest, background_tasks: BackgroundTasks) -> ChatResponse | JSONResponse:
+        result = await service.send_message(payload, background_tasks)
+        if isinstance(result, dict):
+            return JSONResponse(status_code=202 if result['status'] == 'processing' else 200, content=ChatRequestStatus.model_validate(result).model_dump(mode='json'))
+        return result
 
     @app.get("/api/sessions/{session_id}/memory", response_model=MemoryPaneResponse)
     def get_memory(session_id: str) -> MemoryPaneResponse:

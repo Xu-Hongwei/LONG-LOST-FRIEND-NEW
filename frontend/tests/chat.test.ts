@@ -139,3 +139,35 @@ test("stale memory edits cannot replace another session's pane or busy state", a
   pending.resolve({ ...pane(), manual_note: "old note" }); await action;
   assert.equal(memory.value.manual_note, "new note"); assert.equal(busy.value, true);
 });
+
+test('reopening a persisted processing request blocks sending until its status is known', async () => {
+  const chat = setup({ recoverSend: async () => ({ status: 'processing', message: 'hello' }) });
+  await chat.selectCharacter('a');
+  assert.equal(chat.needsReload.value, true);
+  assert.equal(chat.canSend.value, false);
+  assert.match(chat.postprocessNotice.value, /服务端处理/);
+});
+
+test('late recovery status cannot block or overwrite a different character', async () => {
+  const lookup = deferred();
+  const chat = setup({ recoverSend: (_owner: string, session: string) => session === 'a' ? lookup.promise : Promise.resolve(null) });
+  const opening = chat.selectCharacter('a'); await tick();
+  await chat.selectCharacter('b');
+  lookup.resolve({ status: 'processing', message: 'a text' }); await opening;
+  assert.equal(chat.sessionId.value, 'b');
+  assert.equal(chat.needsReload.value, false);
+  assert.equal(chat.canSend.value, true);
+});
+
+test('completed recovery reloads saved messages and preserves unrelated typing', async () => {
+  let completed = false;
+  const chat = setup({
+    createSession: async () => ({ ...session('a'), messages: completed ? [reply().message] : session('a').messages }),
+    recoverSend: async () => { completed = true; return { status: 'succeeded', message: 'old text', postprocess_status: 'interrupted' }; },
+  });
+  await chat.selectCharacter('a');
+  assert.equal(chat.messages.value[0].id, 'reply-m1');
+  assert.match(chat.postprocessNotice.value, /中断/);
+  chat.draft.value = 'new draft'; await chat.openSession();
+  assert.equal(chat.draft.value, 'new draft');
+});

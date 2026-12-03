@@ -34,7 +34,7 @@ class RelationshipService:
         timeout_seconds: float = 45.0,
     ) -> MemoryPaneResponse:
         deadline = time.perf_counter() + max(1.0, min(timeout_seconds, 90.0))
-        terminal_statuses = {"succeeded", "failed", "skipped", "partial"}
+        terminal_statuses = {"succeeded", "failed", "skipped", "partial", "interrupted"}
         while True:
             pane = self.get_memory(session_id)
             diagnostics = pane.diagnostics or {}

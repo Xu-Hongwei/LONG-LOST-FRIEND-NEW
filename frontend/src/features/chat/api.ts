@@ -1,4 +1,6 @@
 import { request } from "../../lib/apiClient";
+import { sendWithReceipt } from './sendRecovery';
+export { recoverSend, acknowledgeSend } from './sendRecovery';
 import type {
   CharacterCard,
   ChatResponse,
@@ -28,10 +30,7 @@ export async function createSession(visitorId: string, characterId: string): Pro
 }
 
 export async function sendMessage(visitorId: string, sessionId: string, message: string): Promise<ChatResponse> {
-  return request("/api/chat/send", {
-    method: "POST",
-    body: JSON.stringify({ visitor_id: visitorId, session_id: sessionId, message })
-  });
+  return sendWithReceipt(visitorId, sessionId, message);
 }
 
 export async function patchMemory(sessionId: string, patch: { frozen?: boolean; manual_note?: string }): Promise<MemoryPane> {

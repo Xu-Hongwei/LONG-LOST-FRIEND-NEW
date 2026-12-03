@@ -23,7 +23,8 @@ function analysisNotice(pane: MemoryPane | null) {
     succeeded: "记忆与关系整理已完成。",
     partial: "回复已保存，部分记忆或关系整理失败，可在记忆面板查看详情。",
     failed: "回复已保存，后台整理失败，可在记忆面板查看详情。",
-    skipped: "回复已保存，本轮未执行后台整理。"
+    skipped: "回复已保存，本轮未执行后台整理。",
+    interrupted: "回复已保存，后台整理因服务中断未完成。"
   };
   return notices[status] || "";
 }
@@ -129,6 +130,31 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
       if (!pending.has(key)) uncertain.delete(key);
       needsReload.value = pending.has(key);
       postprocessNotice.value = pending.has(key) ? "上一条消息仍在处理，请稍后重新加载会话核对。" : analysisNotice(session.memory_pane);
+      try {
+        const recovered = await api.recoverSend(targetVisitor, session.session_id);
+        if (!isCurrent()) return;
+        if (recovered?.status === 'processing') {
+          needsReload.value = true;
+          postprocessNotice.value = '上一条消息仍在服务端处理，请稍后重新加载查询。';
+        } else if (recovered?.status === 'succeeded') {
+          const refreshed = await api.createSession(targetVisitor, targetCharacter);
+          if (!isCurrent()) return;
+          messages.value = refreshed.messages;
+          memoryPane.value = refreshed.memory_pane;
+          api.acknowledgeSend(targetVisitor, session.session_id, recovered.request_key);
+          if (draft.value.trim() === recovered.message) { draft.value = ''; drafts.set(key, ''); }
+          postprocessNotice.value = recovered.postprocess_status === 'interrupted'
+            ? '回复已保存，后台整理因服务中断未完成。' : '已确认上一条回复保存成功。';
+        } else if (recovered) {
+          if (!draft.value) { draft.value = recovered.message; drafts.set(key, recovered.message); }
+          postprocessNotice.value = recovered.status === 'not_sent' ? '未找到上一条发送记录，可以重新发送。'
+            : '上一条请求失败或中断。发送原内容可重试，可能再次调用模型；已保存的用户消息不会重复写入。';
+        }
+      } catch {
+        if (!isCurrent()) return;
+        needsReload.value = true;
+        postprocessNotice.value = '暂时无法确认上一条发送状态，请稍后重新加载，避免重复发送。';
+      }
       try { await options.onSessionOpened?.(session.session_id, isCurrent); }
       catch { if (isCurrent()) postprocessNotice.value = "会话已打开，附加内容加载失败，可重新加载。"; }
       if (isCurrent()) await scrollChatToBottom();

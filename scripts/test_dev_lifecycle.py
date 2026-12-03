@@ -64,6 +64,23 @@ def main():
             original_records = state()
             assert len(original_records) == 2 and (workspace / 'test.db').exists()
             assert health(backend)['instance_id'] == health(frontend)['instance_id']
+            def api(path, body=None):
+                request = urllib.request.Request(f'http://127.0.0.1:{frontend}{path}',
+                    data=json.dumps(body).encode() if body is not None else None,
+                    headers={'Content-Type': 'application/json'})
+                with urllib.request.urlopen(request, timeout=10) as response:
+                    return json.load(response)
+
+            visitor = api('/api/visitors/resolve', {})['visitor_id']
+            session = api('/api/sessions', {'visitor_id': visitor, 'character_id': 'lin_wanzhi'})['session_id']
+            payload = {'visitor_id': visitor, 'session_id': session, 'message': 'synthetic lifecycle message', 'request_key': 'lifecycle-request'}
+            first = api('/api/chat/send', payload)
+            assert api('/api/chat/send', payload) == first
+            receipt = api(f'/api/sessions/{session}/requests/lifecycle-request?visitor_id={visitor}')
+            assert receipt['status'] == 'succeeded' and receipt['response'] == first
+            messages = api('/api/sessions', {'visitor_id': visitor, 'character_id': 'lin_wanzhi'})['messages']
+            assert len([message for message in messages if message['role'] == 'user']) == 1
+            print('PASS: chat duplicate POST and owner-scoped receipt lookup through frontend proxy', flush=True)
             start(success=False)
             assert state() == original_records
             run('stop-dev.ps1', '-WhatIf')

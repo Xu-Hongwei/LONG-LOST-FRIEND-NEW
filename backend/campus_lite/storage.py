@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from .storage_parts.base import BaseStorageMixin
+from .storage_parts.chat_requests import ChatRequestStorageMixin
 from .storage_parts.characters import CharacterStorageMixin
 from .storage_parts.common import DB_PATH, StoragePayloadError, now_sql
 from .storage_parts.memories import MemoryStorageMixin
@@ -15,6 +16,7 @@ from .storage_parts.stories import StoryStorageMixin
 
 class Storage(
     BaseStorageMixin,
+    ChatRequestStorageMixin,
     CharacterStorageMixin,
     SessionStorageMixin,
     StoryStorageMixin,

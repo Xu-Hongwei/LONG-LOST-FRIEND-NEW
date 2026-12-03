@@ -131,6 +131,8 @@ class SendMessageRequest(BaseModel):
     visitor_id: str
     session_id: str
     message: str
+    request_key: str | None = Field(default=None, min_length=1, max_length=120)
+    retry_attempt: str | None = Field(default=None, min_length=1, max_length=120)
 
 
 NovelPerspective = Literal["third_person", "user_view", "character_view", "dual_view"]
@@ -404,6 +406,14 @@ class ChatResponse(BaseModel):
     prompt_slots: list[ContextSlot]
     timings: dict[str, int]
     diagnostics: dict[str, Any] = Field(default_factory=dict)
+
+
+class ChatRequestStatus(BaseModel):
+    request_key: str
+    status: Literal['processing', 'succeeded', 'failed', 'interrupted']
+    attempt_id: str
+    postprocess_status: str
+    response: ChatResponse | None = None
 
 
 class MemoryPatchRequest(BaseModel):

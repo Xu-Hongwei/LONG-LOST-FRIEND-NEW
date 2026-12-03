@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import asyncio
+import json
+import uuid
 import logging
 import time
 
@@ -18,6 +21,7 @@ from ...schemas import (
     StoryPaneResponse,
 )
 from ...storage import Storage
+from ...storage_parts.chat_requests import ChatRequestConflict
 from ...story import StoryService
 from ..relationship.bond import CharacterBondService
 from ..relationship.memory import MemoryService
@@ -91,7 +95,55 @@ class ChatService:
             memory_pane=self.memory.build_pane(session_id),
         )
 
-    async def send_message(self, payload: SendMessageRequest, background_tasks: BackgroundTasks) -> ChatResponse:
+    def request_status(self, owner, session_id, key):
+        row = self.storage.chat_request(owner, session_id, key)
+        if row is None:
+            raise HTTPException(404, "Request not found")
+        return {"request_key": key, "status": row["status"], "attempt_id": row["attempt_id"],
+                "postprocess_status": row["postprocess_status"],
+                "response": json.loads(row["response_json"]) if row["response_json"] else None}
+
+    async def send_message(self, payload: SendMessageRequest, background_tasks: BackgroundTasks):
+        text = payload.message.strip()
+        if not text:
+            raise HTTPException(400, "Message is empty")
+        key = payload.request_key or uuid.uuid4().hex
+        try:
+            receipt, claimed = self.storage.claim_chat_request(payload.visitor_id, payload.session_id, key, text, payload.retry_attempt)
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        except ChatRequestConflict as exc:
+            raise HTTPException(409, str(exc)) from exc
+        if not claimed:
+            if receipt['status'] == 'succeeded':
+                return ChatResponse.model_validate_json(receipt['response_json'])
+            return self.request_status(payload.visitor_id, payload.session_id, key)
+        try:
+            return await self._send_claimed(payload, background_tasks, receipt)
+        except asyncio.CancelledError:
+            self.storage.stop_chat_request(payload.session_id, key, receipt['attempt_id'], 'interrupted')
+            raise
+        except ChatRequestConflict as exc:
+            self.storage.stop_chat_request(payload.session_id, key, receipt['attempt_id'], 'failed')
+            raise HTTPException(409, str(exc)) from exc
+        except Exception:
+            self.storage.stop_chat_request(payload.session_id, key, receipt['attempt_id'], 'failed')
+            raise
+
+    async def _postprocess_receipt(self, receipt, *args):
+        session, key = receipt['session_id'], receipt['request_key']
+        self.storage.chat_postprocess_status(session, key, 'running')
+        try:
+            await self.postprocess.run(*args)
+            self.storage.chat_postprocess_status(session, key, 'finished')
+        except asyncio.CancelledError:
+            self.storage.chat_postprocess_status(session, key, 'interrupted')
+            raise
+        except Exception:
+            self.storage.chat_postprocess_status(session, key, 'failed')
+            logger.exception('chat postprocess failed')
+
+    async def _send_claimed(self, payload: SendMessageRequest, background_tasks: BackgroundTasks, receipt) -> ChatResponse:
         started = time.perf_counter()
         session = self.storage.get_session(payload.session_id)
         if not session or session["visitor_id"] != payload.visitor_id:
@@ -102,10 +154,10 @@ class ChatService:
         if not user_text:
             raise HTTPException(status_code=400, detail="Message is empty")
 
-        previous_messages = self.storage.session_messages(payload.session_id, 1)
+        previous_messages = [m for m in self.storage.session_messages(payload.session_id, 2) if m['id'] != receipt['user_message_id']]
         last_message_at = previous_messages[-1]["created_at"] if previous_messages else ""
         time_awareness = build_time_awareness(last_message_at)
-        user_message_id = self.storage.add_message(payload.session_id, payload.visitor_id, card.id, "user", user_text)
+        user_message_id = receipt['user_message_id']
         after_user_ms = int((time.perf_counter() - started) * 1000)
 
         query_vectors = await self.llm.embed_texts([user_text])
@@ -151,70 +203,75 @@ class ChatService:
             reply_source = "mock"
             reply_error = type(exc).__name__
 
-        assistant_message_id = self.storage.add_message(payload.session_id, payload.visitor_id, card.id, "assistant", reply)
-        assistant_message = self.storage.get_message(assistant_message_id) or {
-            "id": assistant_message_id,
-            "role": "assistant",
-            "content": reply,
-            "created_at": "",
-        }
-        after_reply_ms = int((time.perf_counter() - started) * 1000)
-        postprocess_diagnostics = {
-            "status": "queued",
-            "user_message_id": user_message_id,
-            "assistant_message_id": assistant_message_id,
-            "queued_at": utc_timestamp(),
-        }
-        self.storage.set_postprocess_diagnostics(payload.session_id, postprocess_diagnostics)
-        background_tasks.add_task(
-            self.postprocess.run,
-            payload.visitor_id,
-            payload.session_id,
-            user_message_id,
-            card.id,
-            user_text,
-            reply,
-            prompt_memories,
-            recent,
-            current_state,
-            current_bond,
-        )
+        with self.storage.transaction():
+            self.storage.check_chat_attempt(payload.session_id, receipt['request_key'], receipt['attempt_id'])
+            assistant_message_id = self.storage.add_message(payload.session_id, payload.visitor_id, card.id, "assistant", reply)
+            assistant_message = self.storage.get_message(assistant_message_id) or {
+                "id": assistant_message_id,
+                "role": "assistant",
+                "content": reply,
+                "created_at": "",
+            }
+            after_reply_ms = int((time.perf_counter() - started) * 1000)
+            postprocess_diagnostics = {
+                "status": "queued",
+                "user_message_id": user_message_id,
+                "assistant_message_id": assistant_message_id,
+                "queued_at": utc_timestamp(),
+            }
+            self.storage.set_postprocess_diagnostics(payload.session_id, postprocess_diagnostics)
+            background_tasks.add_task(
+                self._postprocess_receipt,
+                receipt,
+                payload.visitor_id,
+                payload.session_id,
+                user_message_id,
+                card.id,
+                user_text,
+                reply,
+                prompt_memories,
+                recent,
+                current_state,
+                current_bond,
+            )
 
-        recent_pane = self.memory.build_pane(payload.session_id, recall)
-        return ChatResponse(
-            session_id=payload.session_id,
-            visitor_id=payload.visitor_id,
-            character_id=card.id,
-            reply=reply,
-            message=ChatMessage(
-                id=assistant_message["id"],
-                role=assistant_message["role"],
-                content=assistant_message["content"],
-                created_at=assistant_message["created_at"],
-            ),
-            character_state=current_state,
-            character_bond=current_bond,
-            memory_pane=recent_pane,
-            prompt_slots=slots,
-            timings={
-                "storeUserMs": after_user_ms,
-                "composeMs": after_compose_ms,
-                "replyMs": after_reply_ms,
-                "analysisMs": 0,
-                "totalMs": int((time.perf_counter() - started) * 1000),
-                "replySource": 0 if reply_source == "mock" else 1,
-                "embeddingSource": 1 if embedding_provider else 0,
-                "postProcessQueued": 1,
-            },
-            diagnostics={
-                "reply_source": reply_source,
-                "reply_error": reply_error,
-                "embedding_provider": embedding_provider,
-                "embedding_error": self.llm.last_embedding_error,
-                "post_processing": "queued",
-                "postprocess": postprocess_diagnostics,
-            },
-        )
+            recent_pane = self.memory.build_pane(payload.session_id, recall)
+            response = ChatResponse(
+                session_id=payload.session_id,
+                visitor_id=payload.visitor_id,
+                character_id=card.id,
+                reply=reply,
+                message=ChatMessage(
+                    id=assistant_message["id"],
+                    role=assistant_message["role"],
+                    content=assistant_message["content"],
+                    created_at=assistant_message["created_at"],
+                ),
+                character_state=current_state,
+                character_bond=current_bond,
+                memory_pane=recent_pane,
+                prompt_slots=slots,
+                timings={
+                    "storeUserMs": after_user_ms,
+                    "composeMs": after_compose_ms,
+                    "replyMs": after_reply_ms,
+                    "analysisMs": 0,
+                    "totalMs": int((time.perf_counter() - started) * 1000),
+                    "replySource": 0 if reply_source == "mock" else 1,
+                    "embeddingSource": 1 if embedding_provider else 0,
+                    "postProcessQueued": 1,
+                },
+                diagnostics={
+                    "reply_source": reply_source,
+                    "reply_error": reply_error,
+                    "embedding_provider": embedding_provider,
+                    "embedding_error": self.llm.last_embedding_error,
+                    "post_processing": "queued",
+                    "postprocess": postprocess_diagnostics,
+                },
+            )
+            self.storage.complete_chat_request(payload.session_id, receipt['request_key'], receipt['attempt_id'], response.model_dump(mode='json'))
+            return response
 
     def export_session(self, session_id: str) -> dict[str, object]:
         session = self.storage.get_session(session_id)
