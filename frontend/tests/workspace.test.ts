@@ -21,6 +21,11 @@ beforeEach(() => {
 afterEach(() => scopes.forEach(scope => scope.stop()));
 const cached = (): CachedDraft => ({ version: 2, base: "base", draft: { title: "章", body: "草稿", plan: emptyPlan() } });
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>(done => { resolve = done; });
+  return { promise, resolve };
+}
 
 function fixture(): Workspace {
   return { id: "p", owner_id: "owner", title: "作品", revision: 1, settings_revision: 0, origin: null,
@@ -58,6 +63,83 @@ function page(server = fixture()) {
 test("draft keys isolate owner, project and chapter without a session", () => {
   assert.notEqual(workspaceDraftKey("a:b", "p", "c"), workspaceDraftKey("a", "b:p", "c"));
   assert.notEqual(workspaceDraftKey("a", "p", "c"), workspaceDraftKey("b", "p", "c"));
+});
+
+test('late history from an earlier chapter cannot replace the selected chapter history', async () => {
+  const p = page(); await tick();
+  const old = deferred<{ plans: never[]; versions: any[] }>();
+  p.api.history = async (_project?: string, chapter?: string) => chapter === 'b' ? old.promise : { plans: [], versions: [clone(p.source.value.chapters[0].working_version!)] };
+  const earlier = p.state.selectChapter('b');
+  await p.state.selectChapter('a');
+  old.resolve({ plans: [], versions: [clone(p.source.value.chapters[1].working_version!)] });
+  await earlier;
+  assert.equal(p.state.chapterId.value, 'a');
+  assert.equal(p.state.history.value.versions[0].id, 'a-v1');
+});
+
+test('clearing owner clears every editor and ignores an outstanding history response', async () => {
+  const p = page(); await tick();
+  const old = deferred<{ plans: never[]; versions: any[] }>();
+  p.api.history = () => old.promise;
+  const pending = p.state.selectChapter('b');
+  p.state.draft.value.body = 'private unsaved body';
+  p.state.settings.value.worldview = 'private settings';
+  p.owner.value = '';
+  assert.equal(p.state.project.value, null);
+  assert.equal(p.state.draft.value.body, '');
+  assert.equal(p.state.settings.value.worldview, '');
+  assert.equal(p.state.busy.value, false);
+  old.resolve({ plans: [], versions: [clone(p.source.value.chapters[1].working_version!)] }); await pending;
+  assert.deepEqual(p.state.history.value, { plans: [], versions: [] });
+  assert.equal(p.state.error.value, '');
+});
+
+test('late fact save cannot clear the next owner fact editing session', async () => {
+  const server = fixture(); server.chapters[0].acceptance_id = 'accept';
+  const p = page(server); await tick();
+  const old = deferred<Workspace>(); p.api.act = () => old.promise;
+  p.state.editFacts(); p.state.addFact();
+  Object.assign(p.state.factDraft.value![0], { statement: '旧事实', evidence: '旧原文' });
+  const pending = p.state.saveFacts();
+  p.owner.value = 'new-owner'; await tick();
+  p.state.editFacts(); p.state.addFact();
+  Object.assign(p.state.factDraft.value![0], { statement: '新事实', evidence: '新原文' });
+  old.resolve(clone(server)); await pending;
+  assert.equal(p.state.factDraft.value![0].statement, '新事实');
+  assert.equal(p.state.canLeave(), false);
+});
+
+test('late migration preview is discarded after owner changes', async () => {
+  const p = page(); await tick();
+  const old = deferred<any>(); Object.assign(p.api, { preview: () => old.promise });
+  const pending = p.state.showPreview('old');
+  p.owner.value = 'new-owner'; await tick();
+  old.resolve({ project_id: 'old', chapters: [] }); await pending;
+  assert.equal(p.state.preview.value, null); assert.deepEqual(p.state.choices.value, {});
+  assert.equal(p.state.busy.value, false);
+});
+
+test('late migration completion cannot clear a new owner preview', async () => {
+  const p = page(); await tick();
+  const old = deferred<Workspace>();
+  Object.assign(p.api, { preview: async (id: string) => ({ project_id: id, source_fingerprint: id, chapters: [] }), migrate: () => old.promise });
+  await p.state.showPreview('old'); const pending = p.state.migrate();
+  p.owner.value = 'new-owner'; await tick(); await p.state.showPreview('new');
+  old.resolve(clone(p.source.value)); await pending;
+  assert.equal(p.state.preview.value?.project_id, 'new');
+});
+
+test('successful migration remains successful when refreshing the legacy list fails', async () => {
+  const p = page(); await tick(); let payload: any;
+  Object.assign(p.api, {
+    preview: async () => ({ project_id: 'old', source_fingerprint: 'fingerprint', chapters: [{ chapter_id: 'old-chapter' }] }),
+    migrate: async (_id: string, input: unknown) => { payload = input; return clone(p.source.value); },
+    legacy: async () => { throw Error('legacy list offline'); },
+  });
+  await p.state.showPreview('old'); await p.state.migrate();
+  assert.deepEqual(payload, { fingerprint: 'fingerprint', choices: [{ chapter_id: 'old-chapter', plan_source: 'editor', adopt_current: false }] });
+  assert.equal(p.state.preview.value, null); assert.equal(p.state.error.value, '');
+  assert.match(p.state.notice.value, /已迁移/); assert.match(p.state.notice.value, /列表暂未刷新/);
 });
 
 test("facts can be added without a model snapshot; empty or unowned facts cannot be saved", async () => {

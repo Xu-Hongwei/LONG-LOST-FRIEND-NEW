@@ -1,6 +1,6 @@
 # Novel 前端域
 
-新的“小说工坊”入口使用 `workspace/NovelWorkspace.vue`，支持独立作品、统一计划、正文版本、旧作品迁移和独立模型任务。`workspace/useWorkspace.ts` 管理编辑操作，`workspace/drafts.ts` 保护本机草稿，`workspace/useWorkspaceActivity.ts` 读取任务与报告，不自动覆盖正文。旧短篇和未迁移项目仍使用下文组件。实施范围见 [M2 实施记录](../../../../docs/novel-workflow-m2.md) 与 [M3 实施记录](../../../../docs/novel-workflow-m3.md)。
+新的“小说工坊”入口使用 `workspace/NovelWorkspace.vue`，支持独立作品、统一计划、正文版本、旧作品迁移和独立模型任务。`workspace/useWorkspace.ts` 协调保存与导航，草稿、历史、事实修正和迁移分别由独立模块维护，见[工作区模块说明](workspace/README.md)。`workspace/useWorkspaceActivity.ts` 读取任务与报告，不自动覆盖正文。旧短篇和未迁移项目仍使用下文组件。实施范围见 [M2 实施记录](../../../../docs/novel-workflow-m2.md) 与 [M3 实施记录](../../../../docs/novel-workflow-m3.md)。
 
 小说工作台把当前会话素材组织成短篇草稿或长篇项目。长篇模式围绕 Story Bible、Story Canvas、项目事件池、章节编辑、场景卡、生成指令和版本回退协作。
 
