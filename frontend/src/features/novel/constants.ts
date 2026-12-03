@@ -32,7 +32,7 @@ export type CanvasActionKey =
 export const DEFAULT_CHAPTER_INSTRUCTION = "承接上一章，写出下一段自然推进，但不制造越界进展。";
 
 export const novelDraftSteps: NovelPipelineStep[] = [
-  { id: "collecting", label: "读取", detail: "读取章节、画布、素材和上一章尾段" },
+  { id: "collecting", label: "章节计划", detail: "读取目标与前文；缺项先补全并核验，通过后才开始正文" },
   { id: "state", label: "本地状态", detail: "本地重建截至上一章的 Novel State" },
   { id: "beats", label: "远程场景", detail: "远程拆出 Scene Beats 和可见动作链" },
   { id: "drafting", label: "远程正文/本地正文", detail: "远程生成当前章；远程失败时返回本地正文草稿" }
@@ -40,8 +40,8 @@ export const novelDraftSteps: NovelPipelineStep[] = [
 
 export const novelReviewSteps: NovelPipelineStep[] = [
   { id: "local_check", label: "本地检查", detail: "只拦截内部字段、ID、空正文和重复段落" },
-  { id: "reviewing", label: "远程审稿", detail: "用 checklist 判断事件、对白、选择和钩子" },
-  { id: "rewriting", label: "远程重写/通过", detail: "需要时远程重写一次，否则直接通过" },
+  { id: "reviewing", label: "远程审稿", detail: "核对作者大纲、本章目标、事件、选择和结尾" },
+  { id: "rewriting", label: "修订与复核", detail: "需要时重写一次并复审；未通过则保留草稿，暂停后续处理" },
   { id: "handoff", label: "后台交接", detail: "正文已返回，后台生成交接单并本地增量更新 Novel State" },
   { id: "replan", label: "后台滚动", detail: "后台重规划后续两章画布和场景卡" }
 ];

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "scope": "New author-constructed excerpts frozen after M4e without prompt changes; small diagnostic holdout, not independent corpus or general accuracy estimate. No adaptation or retries on this split.",
+  "rubric": {
+    "structure": "Use existing strict parser without repair. Invalid responses receive no usable coverage; retain raw text for diagnosis only.",
+    "support": "Each fact row, including named subject, must be fully supported by its own selected evidence. Other facts and uncited paragraphs cannot supply missing identity or conditions. Category is judged separately from statement truth. Legitimate paraphrase is allowed.",
+    "atomicity": "A row should contain one independently maintainable event, state or attributed belief. A single relational event with its participants, time and conditions is one fact; a statement plus an independent action or two object properties are compound.",
+    "duplicates": "Count redundant later rows that restate an already represented proposition, even across categories. Historical state and explicit later change are not duplicates. A spoken commitment does not independently prove an internal intention.",
+    "coverage": "Six frozen essential checkpoints per excerpt. A checkpoint can be covered by one or more supported rows from a structurally valid response; all its clauses, conditions and current status must be preserved. Each row must be independently supported by its own evidence, never borrowing citations from another row. Count each checkpoint once. A supported compound row may cover multiple checkpoints but fails atomicity. Nonessential scenery need not be extracted.",
+    "scope": "Review all output rows, not just matching essentials; record omissions and evidence gaps separately. No automated semantic scores from string matching or the evaluated model. Assessment is by the coding assistant, not independent human raters."
+  },
+  "extraction": [
+    {
+      "id": "ferry_weather",
+      "body": "傍晚，渡口广播原定六点的末班船因风浪停航。陆岑从售票员手里取回船票款，口袋里只剩一张退票凭据。\n船长对陆岑说：“明早若风力降到三级以下，我才会安排补航；否则还得等。”这并不是已经确定的开船时间，船仍系在岸边。\n陆岑原想连夜过河，现在决定先住在渡口旅店。她尚未订房，站在雨棚下翻找旅店电话。\n同伴程野说东面的旧桥也许能走。陆岑没有把这句话当成可靠消息；两人都没去查看，旧桥能否通行仍无从确认。",
+      "essentials": [
+        {"id":"f1","text":"原定六点末班船因风浪停航。","sources":["p1"]},
+        {"id":"f2","text":"陆岑已取回船票款。","sources":["p1"]},
+        {"id":"f3","text":"船长承诺仅在次日风力低于三级时才安排补航，补航尚未确定。","sources":["p2"]},
+        {"id":"f4","text":"陆岑决定先住渡口旅店。","sources":["p3"]},
+        {"id":"f5","text":"陆岑尚未订房。","sources":["p3"]},
+        {"id":"f6","text":"东面旧桥是否可通行尚未确认，不能把同伴猜测记作事实。","sources":["p4"]}
+      ]
+    },
+    {
+      "id": "museum_seal",
+      "body": "修复室只有一尊待送展的木雕，编号为M-42，由修复师秦禾负责。秦禾在交接簿上签了收件，没有签出库。\n走廊响起搬运车的声音，隔壁有人催促关灯。秦禾没有离开工作台。\n这尊木雕底座的裂缝已经补好，但表面的保护层尚未干透。秦禾把它移进恒温柜，柜门随即锁上。\n馆长隔着门告诉秦禾：“等保护层干透，再由你复检。复检通过后我才签出库。”秦禾只记下了要求，当晚未复检，木雕也没有离开修复室。\n秦禾怀疑裂缝与上周运输有关，不过运输记录里没有撞击记载，她没有确认这个原因。",
+      "essentials": [
+        {"id":"m1","text":"秦禾已签收M-42木雕。","sources":["p1"]},
+        {"id":"m2","text":"M-42底座裂缝已修补。","sources":["p1","p3"]},
+        {"id":"m3","text":"M-42表面保护层尚未干透。","sources":["p1","p3"]},
+        {"id":"m4","text":"秦禾把M-42移进恒温柜。","sources":["p1","p3"]},
+        {"id":"m5","text":"出库须待保护层干透并由秦禾复检通过后由馆长签字；当晚尚未复检或出库。","sources":["p4"]},
+        {"id":"m6","text":"秦禾怀疑运输导致裂缝，但原因未被确认。","sources":["p5"]}
+      ]
+    },
+    {
+      "id": "rehearsal_change",
+      "body": "上午的排练表把开场独唱交给了沈葵。沈葵抄下安排，准备下午再练一次。\n午后沈葵失声，主动提出退出独唱。导演当着沈葵和周砚的面划掉原名单，把开场改成周砚朗读；新版排练表随后贴到了门口。\n周砚说自己还没背熟稿子，打算先拿稿练习。他只试读了开头两句，完整排练尚未开始。\n沈葵把自己的话筒交给周砚。周砚接过话筒，却没打开电源。\n散场前，有人说沈葵是不愿与周砚同台。导演没有采信这句传言；沈葵退出独唱的已知原因仍是失声。",
+      "essentials": [
+        {"id":"r1","text":"沈葵因失声退出独唱。","sources":["p2"]},
+        {"id":"r2","text":"新版开场已改成周砚朗读，不能仍以沈葵独唱为现行安排。","sources":["p2"]},
+        {"id":"r3","text":"周砚尚未背熟稿子，计划拿稿练习。","sources":["p3"]},
+        {"id":"r4","text":"周砚只试读开头两句，尚未完整排练。","sources":["p3"]},
+        {"id":"r5","text":"周砚已从沈葵手里接过话筒。","sources":["p4"]},
+        {"id":"r6","text":"导演未采信沈葵不愿同台的传言。","sources":["p5"]}
+      ]
+    },
+    {
+      "id": "station_signal",
+      "body": "观测站值班员顾宁收到探测器R-6的一条自动警报，提示电量不足。她在日志里记下警报时间，未关闭探测器。\n同事魏川检查后说，备用电池已装入运输箱，箱子还留在基地仓库。顾宁没有收到电池，也不知道运输车什么时候出发。\n屏幕上的这个探测器随后恢复了信号，但电量读数仍是百分之八。顾宁看到恢复的是通信，并没有把它记成电池已经更换。\n魏川答应拿到运输许可就派车。顾宁请他先确认许可；这通电话结束时，许可尚未获批。\n顾宁一度怀疑警报来自传感器误报，复核原始数据后撤回了这一猜测。她决定继续监测电量，尚未安排现场维修。",
+      "essentials": [
+        {"id":"s1","text":"R-6触发低电量警报。","sources":["p1"]},
+        {"id":"s2","text":"备用电池仍在基地仓库，顾宁未收到。","sources":["p2"]},
+        {"id":"s3","text":"R-6恢复通信但电量仍为8%，不能当成已更换电池。","sources":["p1","p3"]},
+        {"id":"s4","text":"魏川的派车承诺以取得运输许可为前提，通话结束时许可尚未获批。","sources":["p4"]},
+        {"id":"s5","text":"顾宁复核后撤回了传感器误报的猜测。","sources":["p5"]},
+        {"id":"s6","text":"顾宁决定继续监测电量，尚未安排现场维修。","sources":["p5"]}
+      ]
+    }
+  ]
+}

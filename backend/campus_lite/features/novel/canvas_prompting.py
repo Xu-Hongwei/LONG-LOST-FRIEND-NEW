@@ -10,6 +10,26 @@ from .setting_profiles import character_story_seed_pool, infer_novel_setting_typ
 
 
 class NovelCanvasPromptMixin:
+    def _author_outline_prompt(self, project: Any) -> str:
+        return "\n".join([
+            "[作品大纲：作者的规划意图，不是已发生事实]",
+            str(project["outline"] or "").strip() or "未指定",
+            "规划应落实大纲中的事件顺序和目标，不要用角色种子或事件池中的无关事件替换主线。"
+            "已保存正文约束过去事实；作者大纲约束未来事件，二者不可互相替代。"
+            "交接单中的钩子、猜测和行动意向不是必须执行的新大纲；可以简短承接，但不得替换作者指定的章节目标。"
+            "若过去事实与未来目标无法接合，应明确报告冲突，不要悄悄改写主线。大纲中的未来事件不得提前当成已发生。",
+        ])
+
+    def _chapter_author_intent_prompt(self, project: Any, chapter: Any) -> str:
+        return "\n\n".join([
+            self._author_outline_prompt(project),
+            f"[第{chapter['chapter_order']}章必须落实的剧情目标]",
+            str(chapter['goal'] or '').strip() or "未指定，请依据大纲中对应章节的安排。",
+            "逐项落实本章的事件、关键信息、人物选择和结束位置。仅出现相同人物、道具或地点不等于完成目标。"
+            "动作清单、候选事件和场景卡是实现目标的手段；遗漏或冲突时应修正这些中间规划，不能改变本章目标来迁就它们。"
+            "后续章节的目标仅作为边界，不要在本章提前完成。",
+        ])
+
     def _canvas_system_prompt(self) -> str:
         return (
             "你是长篇小说 Story Canvas 规划师。你的任务是根据作品设定、Story Bible 和素材，"
@@ -64,6 +84,7 @@ class NovelCanvasPromptMixin:
             self._canvas_identity_mapping(project),
             f"世界观：{self._clean_material_text(project['worldview'])}",
             f"关系设定：{self._clean_material_text(project['relationship_setup'])}",
+            self._author_outline_prompt(project),
             "[题材事件池]",
             self._canvas_setting_guidance(project),
             "[Project Progression Protocol]",
@@ -102,6 +123,7 @@ class NovelCanvasPromptMixin:
             self._canvas_identity_mapping(project),
             f"世界观：{self._clean_material_text(project['worldview'])}",
             f"关系设定：{self._clean_material_text(project['relationship_setup'])}",
+            self._author_outline_prompt(project),
             "[题材事件池]",
             self._canvas_setting_guidance(project),
             "[Project Progression Protocol]",
@@ -193,6 +215,7 @@ class NovelCanvasPromptMixin:
             f"protagonist: {project['protagonist']}",
             f"worldview: {self._clean_material_text(project['worldview'])}",
             f"relationship_setup: {self._clean_material_text(project['relationship_setup'])}",
+            self._author_outline_prompt(project),
             "[Story Bible]",
             self._story_bible_prompt(story_bible),
             "[Novel State]",
@@ -342,6 +365,7 @@ class NovelCanvasPromptMixin:
             self._canvas_identity_mapping(project),
             f"世界观：{self._clean_material_text(project['worldview'])}",
             f"关系设定：{self._clean_material_text(project['relationship_setup'])}",
+            self._author_outline_prompt(project),
             "[题材事件池]",
             self._canvas_setting_guidance(project),
             "[Project Progression Protocol]",

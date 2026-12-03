@@ -2,8 +2,35 @@ import { afterEach, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { computed, effectScope, ref } from "vue";
 import { useNovelProjectActions } from "../src/features/novel/useNovelProjectActions";
+import { normalizeStoryCanvas, sceneCardDraftFromCanvas } from "../src/features/novel/canvas";
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
+
+test("canvas normalization retains author ownership and review state", () => {
+  const canvas = normalizeStoryCanvas({ authoring: { outline_source: "author" }, chapters: [{
+    id: "plan-2", chapter_order: 2, planning: { source: "author", locked: true, needs_review: true, affected_by_chapter_order: 1 }
+  }] });
+  assert.equal(canvas.authoring?.outline_source, "author");
+  assert.deepEqual(canvas.chapters[0].planning, { source: "author", locked: true, needs_review: true, affected_by_chapter_order: 1 });
+});
+
+test("pending review stays separate from the active plan after normalization", () => {
+  const pending = { report: { status: "needs_revision", issues: ["遗漏预约"] },
+    proposal: { chapters: [{ id: "new", goal: "神秘人支线" }] }, based_on_revision: 4 };
+  const canvas = normalizeStoryCanvas({ chapters: [{ id: "old", goal: "电话预约" }], pending_plan: pending });
+  assert.equal(canvas.chapters[0].goal, "电话预约");
+  assert.deepEqual(canvas.pending_plan, pending);
+});
+
+test("loading an explicitly cleared scene does not restore old planning defaults", () => {
+  const chapter = { goal: "新目标", trigger_event: "旧事件", obstacle_escalation: "旧阻碍", ending_hook: "旧结尾" } as any;
+  const cleared = sceneCardDraftFromCanvas({ surface_event: "", tension: "", ending_beat: "", required_facts: [] }, chapter);
+  assert.equal(cleared.surface_event, "");
+  assert.equal(cleared.tension, "");
+  assert.equal(cleared.ending_beat, "");
+  assert.equal(cleared.required_facts, "");
+  assert.equal(sceneCardDraftFromCanvas({}, chapter).surface_event, "旧事件");
+});
 const response = (value: unknown) => new Response(JSON.stringify(value), { status: 200 });
 function deferred() {
   let resolve!: (value: any) => void;
@@ -75,6 +102,25 @@ function setup() {
   const actions = scope.run(() => useNovelProjectActions(options))!;
   return { options, actions, scope };
 }
+
+test("save and generate submit the same chapter planning patch", async () => {
+  const patches: unknown[] = [];
+  fetcher = async (path, init) => {
+    if (path.endsWith("/draft")) patches.push(JSON.parse(String(init.body)));
+    return path.endsWith("/versions") ? response([]) : response(project("a"));
+  };
+  for (const generate of [false, true]) {
+    const { options, actions } = setup();
+    options.chapterDraft.value.goal = "作者的新目标";
+    options.chapterDraft.value.scene_card = { required_facts: [], current_scene: "" };
+    options.storyCanvasDraft.value = { chapters: [{ id: "plan-1", chapter_order: 1, goal: "旧目标" }] };
+    if (generate) await actions.generateActiveChapter();
+    else await actions.saveNovelChapter();
+    assert.equal(options.error.value, "");
+  }
+  assert.equal(patches.length, 2);
+  assert.deepEqual(patches[0], patches[1]);
+});
 
 test("late save cannot change a different project or release its new operation", async () => {
   const a = deferred(), b = deferred();
@@ -183,6 +229,18 @@ test("an unchanged draft accepts background completion", async () => {
   await fire(5000); await tick();
   assert.equal(options.chapterDraft.value.body, "completed");
   assert.equal(options.novelProgressStage.value, "done");
+});
+
+test("background polling continues beyond two minutes and preserves backend completion detail", async () => {
+  const { options } = await startBackground();
+  fetcher = async path => path.endsWith('/versions') ? response([]) : response(project('a', 'generated', 'pending'));
+  for (let i = 0; i < 26; i++) { await fire(5000); await tick(); }
+  assert.notEqual(options.novelProgressStage.value, 'superseded');
+  const completed: any = project('a', 'generated', 'done');
+  completed.chapters[0].scene_card.generation_progress.detail = '后续候选未采用';
+  fetcher = async path => path.endsWith('/versions') ? response([]) : response(completed);
+  await fire(5000); await tick();
+  assert.equal(options.novelProgressDetail.value, '后续候选未采用');
 });
 
 test("late failures after session change do not display errors in the new view", async () => {

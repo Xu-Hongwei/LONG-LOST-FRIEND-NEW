@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
-import type { CanvasActionKey } from "./constants";
+import { computed, ref, watch } from "vue";
+import { canvasActionChainFields, type CanvasActionKey } from "./constants";
 import type { ChapterSceneCardDraft } from "./canvas";
 import type { NovelChapter, NovelChapterStatus, StoryCanvasChapter, StoryCanvasEvent } from "../../types";
 import { formatNovelChapterTitle } from "./chapterTitle";
@@ -56,6 +56,11 @@ const emit = defineEmits<{
 }>();
 
 const confirmingDiscard = ref(false);
+const missingPlanningFields = computed(() => [
+  ...canvasActionChainFields.filter(field => !String(props.activeCanvasChapter?.[field.key] || "").trim()).map(field => field.label),
+  ...props.sceneCardFields.filter(field => ["current_scene", "pov", "present_characters", "character_desire", "tension", "ending_beat"].includes(field.key)
+    && !String(chapterDraft.value.scene_card[field.key] || "").trim()).map(field => field.label)
+]);
 watch(() => [props.activeNovelChapter.id, props.chapterDraftDirty], () => { confirmingDiscard.value = false; });
 function discardDraft() { confirmingDiscard.value = false; emit("discardDraft"); }
 
@@ -272,8 +277,9 @@ function contractList(chapter: StoryCanvasChapter | null, key: "continuity_hits"
         <div>
           <p class="eyebrow">Canvas Link</p>
           <strong>对应画布动作链</strong>
-          <small>剧情推进以这里为准，保存后会反向写回故事画布。</small>
+          <small>动作链用于落实本章剧情概述，保存后同步到故事画布。</small>
         </div>
+        <p v-if="missingPlanningFields.length" role="status">本章规划待补全：{{ missingPlanningFields.join("、") }}。点击生成时会先补全空项并检查，已有填写内容会保留；通过后才开始写正文。</p>
         <div class="canvas-action-grid">
           <label v-for="item in activeCanvasActionChain" :key="item.label">
             <span>{{ item.label }}</span>
@@ -293,7 +299,7 @@ function contractList(chapter: StoryCanvasChapter | null, key: "continuity_hits"
       <textarea v-model="chapterInstruction" rows="10" />
     </label>
     <label class="range-field">
-      <span>项目章节目标长度 {{ projectChapterTargetLength }} 字</span>
+      <span>本章目标长度 {{ projectChapterTargetLength }} 字</span>
       <input v-model.number="projectChapterTargetLength" type="range" min="400" max="6000" step="200" />
     </label>
     <div class="chapter-length-panel" :class="`tone-${chapterLengthGuide.tone}`">

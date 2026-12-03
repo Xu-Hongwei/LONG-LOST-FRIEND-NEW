@@ -172,7 +172,7 @@ class NovelCanvasPlanningMixin:
             canvas_chapter,
         )
         compacted = self._compact_story_canvas(next_canvas)
-        storage.update_novel_project(project_id, {"story_canvas": compacted, "outline": self._canvas_outline(compacted)})
+        storage.update_novel_project(project_id, {"story_canvas": compacted, "outline": self._outline_after_canvas_change(project, compacted)})
 
     def _merge_extended_canvas(
         self,
@@ -181,21 +181,37 @@ class NovelCanvasPlanningMixin:
         from_order: int,
         scoring_context: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        kept_chapters = [item for item in self._canvas_chapters(current) if int(item.get("chapter_order") or 0) <= from_order]
+        current = json.loads(json.dumps(current, ensure_ascii=False))
+        if not current.get("authoring"):
+            for node in self._canvas_chapters(current):
+                if not (node.get("planning") or {}).get("source"):
+                    node["planning"] = {"source": "legacy", "locked": True, "needs_review": True}
+        context = scoring_context or {}
+        extension_chapters = self._canvas_chapters(extension)
+        end_order = int(context.get("replace_through_order") or (from_order + len(extension_chapters)))
+        protected = set(context.get("protected_orders") or [])
+        kept_chapters = [item for item in self._canvas_chapters(current)
+                         if not from_order < int(item.get("chapter_order") or 0) <= end_order
+                         or int(item.get("chapter_order") or 0) in protected
+                         or (item.get("planning") or {}).get("locked")
+                         or item.get("status") in {"locked", "complete", "completed"}]
+        kept_orders = {int(c.get("chapter_order") or 0) for c in kept_chapters}
         kept_ids = {str(item.get("id")) for item in kept_chapters}
         kept_scenes = [item for item in self._canvas_scenes(current) if str(item.get("chapter_id")) in kept_ids]
-        extension_chapters = self._canvas_chapters(extension)
         extension_scenes = self._canvas_scenes(extension)
         remap: dict[str, str] = {}
         normalized_chapters: list[dict[str, Any]] = []
         for index, item in enumerate(extension_chapters):
             order = from_order + index + 1
+            if order > end_order or order in kept_orders or order in protected:
+                continue
             old_id = str(item.get("id") or f"canvas_ch_ext_{index + 1}")
             new_id = f"canvas_ch_{order}"
             remap[old_id] = new_id
             scene_ids = [f"scene_{order}_{scene_index + 1}" for scene_index, _scene in enumerate([s for s in extension_scenes if str(s.get("chapter_id")) == old_id] or [{}])]
             normalized_chapters.append({
                 **item,
+                "planning": {"source": "model", "locked": False, "needs_review": False},
                 "id": new_id,
                 "chapter_order": order,
                 "title": self._normalize_chapter_title(str(item.get("title") or ""), order),
@@ -226,6 +242,10 @@ class NovelCanvasPlanningMixin:
         for index, item in enumerate(extension_threads[:12]):
             if not isinstance(item, dict):
                 continue
+            if not normalized_chapters:
+                continue
+            if any(item.get(key) and str(item[key]) not in remap for key in ("setup_chapter_id", "payoff_chapter_id")):
+                continue
             normalized_threads.append({
                 **item,
                 "id": f"thread_{from_order + 1}_{index + 1}",
@@ -244,15 +264,15 @@ class NovelCanvasPlanningMixin:
         if isinstance(extension.get("progression_protocol"), dict) and not progression_canvas.get("progression_protocol", {}).get("manual_edited"):
             progression_canvas["progression_protocol"] = extension.get("progression_protocol")
         progression_canvas = normalize_story_progression(progression_canvas, scoring_context.get("project") if isinstance(scoring_context, dict) else None)
-        merged_chapters = [*kept_chapters, *normalized_chapters]
-        for chapter in merged_chapters:
+        merged_chapters = sorted([*kept_chapters, *normalized_chapters], key=lambda c: int(c.get("chapter_order") or 0))
+        for chapter in normalized_chapters:
             chapter.update(chapter_progression_defaults(chapter, progression_canvas, scoring_context.get("project") if isinstance(scoring_context, dict) else None))
         merged_scenes = [*kept_scenes, *normalized_scenes]
         merged_threads = [*kept_threads, *normalized_threads][-24:]
         event_pool_source = extension.get("event_pool") if isinstance(extension.get("event_pool"), dict) else current.get("event_pool")
         event_pool = normalize_story_event_pool(event_pool_source, str(diagnostics.get("setting_type") or "modern_daily"))
         event_pool = apply_story_event_pool_delta(event_pool, extension.get("event_pool_delta"), str(diagnostics.get("setting_type") or "modern_daily"))
-        return self._compact_story_canvas({
+        result = self._compact_story_canvas({
             **current,
             "version": self._coerce_int(current.get("version"), 1, 1, 99),
             "mode": "story_canvas",
@@ -265,7 +285,17 @@ class NovelCanvasPlanningMixin:
             "threads": merged_threads,
             "quality_rules": self._unique_short_list([*(current.get("quality_rules") if isinstance(current.get("quality_rules"), list) else []), *(extension.get("quality_rules") if isinstance(extension.get("quality_rules"), list) else [])], 20),
             "diagnostics": diagnostics,
-        }, scoring_context)
+        }, {**context, "bind_only_orders": {int(c["chapter_order"]) for c in normalized_chapters}})
+        # Normalization and event binding are allowed to change only new plans.
+        kept_by_order = {int(c["chapter_order"]): c for c in kept_chapters}
+        result["chapters"] = [kept_by_order.get(int(c["chapter_order"]), c) for c in result["chapters"]]
+        result["scenes"] = [*kept_scenes, *[s for s in result["scenes"] if s.get("chapter_id") not in kept_ids]]
+        chapter_orders = {c["id"]: int(c["chapter_order"]) for c in result["chapters"]}
+        result["scenes"].sort(key=lambda s: (chapter_orders.get(s.get("chapter_id"), 0), int(s.get("scene_order") or 0)))
+        result["threads"] = [*kept_threads, *normalized_threads]
+        result["diagnostics"]["replanned_orders"] = sorted(int(c["chapter_order"]) for c in normalized_chapters)
+        result["diagnostics"]["protected_orders"] = sorted(o for o in kept_orders | protected if from_order < o <= end_order)
+        return result
 
     def _compact_story_canvas(self, canvas: dict[str, Any], scoring_context: dict[str, Any] | None = None) -> dict[str, Any]:
         if not canvas:
@@ -313,6 +343,8 @@ class NovelCanvasPlanningMixin:
         ]
         by_id = {str(item.get("id") or ""): item for item in events if isinstance(item, dict)}
         for chapter in self._canvas_chapters(canvas):
+            if (chapter.get("planning") or {}).get("locked"):
+                continue
             event_id = str(chapter.get("event_pool_id") or "").strip()
             if not event_id:
                 continue

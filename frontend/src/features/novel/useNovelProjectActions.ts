@@ -26,8 +26,7 @@ import {
   canvasChapterForOrder,
   canvasScenesForChapter,
   normalizeStoryCanvas,
-  sceneCardDraftFromCanvas,
-  storyCanvasWithChapterDraft
+  sceneCardDraftFromCanvas
 } from "./canvas";
 import { formatNovelChapterTitle, stripNovelChapterPrefix } from "./chapterTitle";
 import type { CanvasBuildStage, NovelProgressStage } from "./constants";
@@ -512,15 +511,10 @@ export function useNovelProjectActions(options: {
     options.novelProjectBusy.value = true;
     options.error.value = "";
     try {
-      const syncedCanvas = storyCanvasWithChapterDraft(options.storyCanvasDraft.value, options.activeNovelChapter.value, options.chapterDraft.value, {
-        targetLength: options.projectChapterTargetLength.value,
-        fallbackChapter: options.activeCanvasChapter.value
-      });
-      options.storyCanvasDraft.value = syncedCanvas;
       const project = await ownedAwait(ticket, () => saveNovelChapterDraft(options.activeNovelChapter.value!.id, {
         project: {
           ...options.projectDraft.value,
-          story_canvas: syncedCanvas
+          story_canvas: options.storyCanvasDraft.value
         },
         chapter: options.chapterDraftForApi()
       }));
@@ -590,7 +584,12 @@ export function useNovelProjectActions(options: {
       if (!isCurrent(ticket)) return;
       const generatedChapter = project.chapters.find((item) => item.id === (generatingChapterId || options.activeNovelChapterId.value)) || options.activeNovelChapter.value;
       options.applyChapterGenerationProgress(generatedChapter);
-      if (options.chapterUsedLocalFallback(generatedChapter)) {
+      const resultProgress = generatedChapter?.scene_card?.generation_progress as Record<string, unknown> | undefined;
+      if (resultProgress?.stage === "failed") {
+        options.clearNovelProgressTimers();
+        options.error.value = String(resultProgress.detail || "生成未完成，请检查章节规划。");
+        options.setNovelProgress("failed", 100, options.error.value);
+      } else if (options.chapterUsedLocalFallback(generatedChapter)) {
         options.clearNovelProgressTimers();
         options.setNovelProgress("fallback", 100);
       } else if (options.chapterHasBackgroundPostprocess(generatedChapter)) {
@@ -599,7 +598,7 @@ export function useNovelProjectActions(options: {
           String((generatedChapter?.scene_card?.generation_progress as Record<string, unknown> | undefined)?.run_id || ""));
       } else {
         options.clearNovelProgressTimers();
-        options.setNovelProgress("done", 100);
+        options.setNovelProgress("done", 100, String(resultProgress?.detail || "正文已保存"));
       }
     } catch (err) {
       if (!isCurrent(ticket)) return;
@@ -738,7 +737,7 @@ export function useNovelProjectActions(options: {
       }
       return true;
     };
-    for (let attempt = 0; attempt < 24; attempt += 1) {
+    for (let attempt = 0; attempt < 180; attempt += 1) {
       await new Promise((resolve) => window.setTimeout(resolve, 5000));
       if (!canRefresh()) return;
       try {
@@ -760,7 +759,7 @@ export function useNovelProjectActions(options: {
           options.syncProjectDraft(project);
           options.syncChapterDraft(options.activeNovelChapter.value);
           options.clearNovelProgressTimers();
-          options.setNovelProgress("done", 100, "正文、状态和后续画布已更新");
+          options.setNovelProgress("done", 100, String((chapter.scene_card?.generation_progress as Record<string, unknown> | undefined)?.detail || "正文与后台处理已完成"));
           await loadChapterVersions();
           return;
         }

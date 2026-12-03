@@ -1071,6 +1071,11 @@ def bind_story_event_pool_to_chapters(
     except Exception:
         bind_after_order = 0
     selected_event_ids: set[str] = set()
+    only_orders = context.get("bind_only_orders")
+    selected_event_ids.update(
+        str(item.get("event_pool_id")) for item in chapters if item.get("event_pool_id") and
+        ((only_orders is not None and int(item.get("chapter_order") or 0) not in only_orders)
+         or (item.get("planning") or {}).get("locked")))
     if bind_after_order:
         selected_event_ids.update(
             _clean_text(item.get("event_pool_id"), 80)
@@ -1085,7 +1090,9 @@ def bind_story_event_pool_to_chapters(
         if order <= 0:
             continue
         existing_bound = by_id.get(_clean_text(chapter.get("event_pool_id"), 80))
-        if bind_after_order and order <= bind_after_order:
+        if ((bind_after_order and order <= bind_after_order)
+                or (only_orders is not None and order not in only_orders)
+                or (chapter.get("planning") or {}).get("locked")):
             if existing_bound:
                 _record_event_binding(existing_bound, chapter)
             continue

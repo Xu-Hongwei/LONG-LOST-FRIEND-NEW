@@ -5,6 +5,12 @@ from typing import Any
 import httpx
 
 
+class IncompleteCompletionError(RuntimeError):
+    def __init__(self, content: str):
+        super().__init__('Model response ended before completion')
+        self.content = content
+
+
 class LlmChatMixin:
     async def chat_complete(
         self,
@@ -12,6 +18,7 @@ class LlmChatMixin:
         timeout_ms: int | None = None,
         response_format: dict[str, Any] | None = None,
         temperature: float | None = None,
+        require_complete: bool = False,
     ) -> str:
         if not self.provider:
             raise RuntimeError("No remote LLM provider configured")
@@ -32,4 +39,8 @@ class LlmChatMixin:
             response.raise_for_status()
             payload = response.json()
         self.last_chat_error = None
-        return payload["choices"][0]["message"]["content"].strip()
+        choice = payload["choices"][0]
+        content = choice["message"]["content"].strip()
+        if require_complete and choice.get('finish_reason') != 'stop':
+            raise IncompleteCompletionError(content)
+        return content

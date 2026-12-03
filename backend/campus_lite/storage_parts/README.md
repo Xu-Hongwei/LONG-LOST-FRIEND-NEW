@@ -28,6 +28,10 @@
 - `novel_projects.py`：小说项目、Story Bible、Story Canvas 和素材。
 - `novel_chapters.py`：小说章节、草稿保存、active version 创建、scene card 清洗。
 - `novel_versions.py`：章节版本、规划快照、可信 state delta、恢复和删除。
+- `novel_workspace.py`、`novel_workspace_schema.py`：独立 v2 工作区的计划修订、正文工作版本、采用记录与事务，已接入 M2 编辑页面。
+- `novel_workspace_tasks.py`：M3 任务输入、连续前文上下文、结果发布、失败恢复和事实修正；详见 [M3 实施记录](../../../docs/novel-workflow-m3.md)。
+- `novel_migration_preview.py`：旧小说数据只读预览，不修改或自动采用旧内容。实施范围见 [M1 实施记录](../../../docs/novel-workflow-m1.md)。
+- `novel_workspace_import.py`：按明确选择原子迁移旧作品并保存完整归档。实施范围见 [M2 实施记录](../../../docs/novel-workflow-m2.md)。
 
 ## JSON 保存规则
 

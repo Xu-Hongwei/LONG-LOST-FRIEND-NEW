@@ -10,6 +10,9 @@ from .features.novel.canvas_parsing import NovelCanvasParsingMixin
 from .features.novel.canvas_planning import NovelCanvasPlanningMixin
 from .features.novel.canvas_prompting import NovelCanvasPromptMixin
 from .features.novel.canvas_sync import NovelCanvasSyncMixin
+from .features.novel.plan_review import NovelPlanReviewMixin
+from .features.novel.plan_repair import NovelPlanRepairMixin
+from .features.novel.chapter_planning import NovelChapterPlanningMixin
 from .features.novel.audit import NovelAuditMixin
 from .features.novel.generation import NovelGenerationMixin
 from .features.novel.generation_beats import NovelGenerationBeatsMixin
@@ -36,6 +39,9 @@ class NovelService(
     NovelCanvasDefaultMixin,
     NovelCanvasAccessMixin,
     NovelCanvasSyncMixin,
+    NovelPlanReviewMixin,
+    NovelPlanRepairMixin,
+    NovelChapterPlanningMixin,
     NovelProjectDraftMixin,
     NovelProjectMixin,
     NovelGenerationMixin,

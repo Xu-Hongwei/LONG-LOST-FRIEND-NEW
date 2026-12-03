@@ -190,8 +190,11 @@ class NovelCanvasMixin:
             }
         canvas = self._story_canvas_with_materials(canvas, materials)
         self._sync_bound_event_contracts(canvas)
+        if not await self._accept_canvas_plan(llm, project, canvas,
+                                             [int(c["chapter_order"]) for c in self._canvas_chapters(canvas)], guard):
+            return self.project_response(project_id)
         with guard.write():
-            storage.update_novel_project(project_id, {"story_canvas": canvas, "outline": self._canvas_outline(canvas)})
+            storage.update_novel_project(project_id, {"story_canvas": canvas, "outline": self._outline_after_canvas_change(project, canvas)})
             self._prune_empty_chapters_outside_canvas(project_id, canvas)
             self._sync_chapters_from_canvas(project_id, canvas)
             return self.project_response(project_id)
@@ -383,13 +386,16 @@ class NovelCanvasMixin:
             "story_promise": current_canvas.get("story_promise") if isinstance(current_canvas, dict) else {},
             "progression_protocol": current_canvas.get("progression_protocol") if isinstance(current_canvas, dict) else {},
             "bind_after_order": from_order,
+            "replace_through_order": from_order + count,
+            "protected_orders": [int(row["chapter_order"]) for row in db_chapters
+                                 if str(row["body"] or "").strip() or row["status"] == "locked"],
             "prefer_concrete_events": True,
         }
         canvas = self._merge_extended_canvas(current_canvas, extension, from_order, scoring_context)
-        canvas = self._story_canvas_with_materials(canvas, materials)
-        self._sync_bound_event_contracts(canvas)
+        replanned = set(canvas["diagnostics"].get("replanned_orders") or [])
+        if not await self._accept_canvas_plan(llm, project, canvas, sorted(replanned), guard):
+            return self.project_response(project_id)
         with guard.write():
-            storage.update_novel_project(project_id, {"story_canvas": canvas, "outline": self._canvas_outline(canvas)})
-            self._prune_empty_chapters_outside_canvas(project_id, canvas)
-            self._sync_chapters_from_canvas(project_id, canvas, start_order=from_order + 1)
+            storage.update_novel_project(project_id, {"story_canvas": canvas, "outline": self._outline_after_canvas_change(project, canvas)})
+            self._sync_chapters_from_canvas(project_id, canvas, start_order=from_order + 1, only_orders=replanned)
             return self.project_response(project_id)

@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from .common import DB_PATH, StoragePayloadError
+from .novel_workspace_schema import init_novel_workspace_schema
 
 
 class BaseStorageMixin:
@@ -325,6 +326,7 @@ class BaseStorageMixin:
                         BEGIN UPDATE novel_projects SET revision = revision + 1 WHERE id = {row}.project_id; END""")
             self._ensure_column(conn, "novel_versions", "state_delta_json", "TEXT NOT NULL DEFAULT '{}'")
             self._ensure_column(conn, "novel_versions", "planning_snapshot_json", "TEXT NOT NULL DEFAULT '{}'")
+            init_novel_workspace_schema(conn)
             conn.execute(
                 """
                 UPDATE memories

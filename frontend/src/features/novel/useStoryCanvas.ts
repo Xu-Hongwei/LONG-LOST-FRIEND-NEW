@@ -72,9 +72,10 @@ export function useStoryCanvas(
     return "未生成";
   });
   const canvasBuildSummary = computed(() => {
+    if (canvasBuildStage.value === "done" && storyCanvasDraft.value.pending_plan) return "规划请求已结束，新候选尚未采用；当前计划已保留。";
     if (canvasBuildStage.value === "failed") return "画布生成失败，当前编辑内容已保留。";
     if (canvasBuildStage.value === "done") return `画布已生成 ${canvasBuildRunCount.value} 次${canvasBuildLastLabel.value ? ` · ${canvasBuildLastLabel.value}` : ""}`;
-    if (canvasBuildStage.value !== "idle") return `${canvasBuildSteps[activeCanvasBuildStepIndex.value]?.detail || "正在生成画布"} · 已等待 ${canvasBuildWaitingSeconds.value}s`;
+    if (canvasBuildStage.value !== "idle") return `正在生成并检查规划 · 已等待 ${canvasBuildWaitingSeconds.value}s`;
     if (isInitialCanvasRebuildLocked.value) return `前四章仍有 ${initialCanvasVersionedChapterCount.value} 章版本记录，初版画布已锁定；删除这些章节版本后可重建。`;
     if (storyCanvasDraft.value.chapters.length) return "画布会随章节生成自动滚动更新后续两章；这里可手动微调或大改重建。";
     return "还没有画布，先从素材生成章节、场景和线索。";
@@ -82,9 +83,9 @@ export function useStoryCanvas(
   const isCanvasBuilding = computed(() => !["idle", "done", "failed"].includes(canvasBuildStage.value));
   const canvasBuildProgressLabel = computed(() => {
     if (canvasBuildStage.value === "failed") return "生成失败";
-    if (canvasBuildStage.value === "done") return "生成完成";
+    if (canvasBuildStage.value === "done") return storyCanvasDraft.value.pending_plan ? "检查未通过，尚未采用" : "规划已采用";
     if (isCanvasBuilding.value) return canvasBuildWaitingSeconds.value > 20
-      ? "远程模型仍在规划画布，长篇结构通常需要 1-2 分钟"
+      ? "模型正在生成和检查规划，请稍候"
       : "正在生成故事画布";
     return "等待生成";
   });
@@ -216,19 +217,11 @@ export function useStoryCanvas(
   function beginCanvasBuildFlow() {
     clearCanvasBuildTimers();
     storyCanvasView.value = "flow";
-    canvasBuildPercent.value = 8;
+    canvasBuildPercent.value = 0;
     canvasBuildWaitingSeconds.value = 0;
     canvasBuildStage.value = "materials";
-    canvasBuildTimers.push(window.setTimeout(() => { canvasBuildStage.value = "structure"; canvasBuildPercent.value = 22; }, 220));
-    canvasBuildTimers.push(window.setTimeout(() => { canvasBuildStage.value = "chapters"; canvasBuildPercent.value = 42; }, 700));
-    canvasBuildTimers.push(window.setTimeout(() => { canvasBuildStage.value = "scenes"; canvasBuildPercent.value = 62; }, 1500));
-    canvasBuildTimers.push(window.setTimeout(() => { canvasBuildStage.value = "threads"; canvasBuildPercent.value = 78; }, 2600));
     canvasBuildTicker = window.setInterval(() => {
       canvasBuildWaitingSeconds.value += 1;
-      if (canvasBuildPercent.value < 94) {
-        const step = canvasBuildWaitingSeconds.value < 20 ? 1.2 : 0.35;
-        canvasBuildPercent.value = Math.min(94, Math.round((canvasBuildPercent.value + step) * 10) / 10);
-      }
     }, 1000);
   }
 
@@ -236,7 +229,7 @@ export function useStoryCanvas(
     clearCanvasBuildTimers();
     canvasBuildStage.value = "done";
     canvasBuildPercent.value = 100;
-    canvasBuildRunCount.value += 1;
+    if (!storyCanvasDraft.value.pending_plan) canvasBuildRunCount.value += 1;
     canvasBuildLastLabel.value = new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
   }
 

@@ -32,7 +32,9 @@ class NovelGenerationBeatsMixin:
                 {"role": "user", "content": self._beat_source(project, chapter, materials, chapters, instruction, target_length, scene_card)},
             ], timeout_ms=NOVEL_PLANNING_TIMEOUT_MS)
             beats = self._parse_scene_beats(text)
-            return beats or fallback, "remote"
+            if not beats:
+                raise ValueError("Empty scene beats")
+            return beats, "remote"
         except Exception as exc:
             llm.last_chat_error = type(exc).__name__
             return fallback, "mock"
@@ -73,6 +75,7 @@ class NovelGenerationBeatsMixin:
             f"把第{chapter['chapter_order']}章《{chapter['title']}》拆成 5-7 个 Scene Beats，目标约 {target_length} 字。",
             "[作品]",
             f"{project['title']}｜{project['genre']}｜{project['tone']}",
+            self._chapter_author_intent_prompt(project, chapter),
             "[故事画布]",
             self._canvas_prompt(canvas, canvas_chapter),
             "[项目推进协议]",
@@ -98,7 +101,7 @@ class NovelGenerationBeatsMixin:
             "[硬约束]",
             "必须按本章场面推进链生成 beats：触发事件 -> 即时反应 -> 阻碍升级 -> 对方反应 -> 人物选择 -> 场景后果 -> 结尾钩子。"
             "Beats 必须服务项目推进协议和本章事件契约；协议决定推进方式，事件契约决定本章发生什么，场景卡只决定怎么演出来。"
-            "Continuity Ledger 中的必须承接项要优先进入前两拍或中段选择，禁止矛盾和避免重复项不得写成新事件。"
+            "Continuity Ledger 中的承接项只处理前文余波，不得替换作者大纲和本章目标；禁止矛盾和避免重复项不得写成新事件。"
             "第一拍必须自然承接上一章尾段或上一章交接单的未解决点，不要重演上一章已经完成的动作。"
             "保持一个连续大场景，但可以在场景内部新增一到两个符合项目题材的小事件、道具、旁观者、误会、延误或场面压力。"
             "素材只是熟悉感锚点，不要把全部素材塞进 beats；优先让读者看到具体动作、对白、阻碍和选择。"
@@ -132,8 +135,21 @@ class NovelGenerationBeatsMixin:
         previous = self._previous_chapter_row(chapters, chapter)
         if not previous:
             return "无"
-        if state is not None and int(state.get("last_completed_chapter_order") or 0) < int(previous["chapter_order"]):
+        if str(previous["status"] or "") == "affected":
             return "无"
+        if state is not None and int(state.get("last_completed_chapter_order") or 0) < int(previous["chapter_order"]):
+            # An author edit invalidates the old model-produced handoff, not the
+            # author's saved prose. Only accept a matching active manual version.
+            storage = getattr(self, "storage", None)
+            scene = self._json_dict(previous["scene_card_json"]) if "scene_card_json" in previous.keys() else {}
+            version_id = str(scene.get("active_version_id") or "")
+            version = storage.get_novel_version(version_id) if storage and version_id else None
+            if not version and storage and not version_id:
+                versions = storage.list_novel_versions(previous["id"])
+                version = versions[0] if versions else None
+            if (not version or version["chapter_id"] != previous["id"]
+                    or version["source"] != "manual" or version["body"].strip() != str(previous["body"] or "").strip()):
+                return "无"
         body = str(previous["body"] or "")
         return body[-1000:] if body else str(previous["summary"] or previous["goal"] or "无")[:500]
 

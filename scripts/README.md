@@ -14,6 +14,8 @@
 - `test-backend.ps1`：运行隔离的后端离线测试，支持 `-Python` 指定解释器，并透传测试退出码。
 - `check.ps1`：依次运行后端测试、前端回归测试、类型检查和生产构建；任何阶段失败即返回非零退出码。
 - `data_tools.py`：创建一致性备份、校验、恢复到新路径、生成旧会话与小说索引；只依赖 Python 标准库。
+- `evaluate_workspace_review.py`：显式调用真实模型评估固定审稿样例，需 `--run`；输出到新的 `runtime/` 子目录，不写作品、不切换服务配置。支持 `--providers dashscope deepseek ark`、`--split development|holdout` 和 `--protocol current-v2|grounded-v3`，最多同时请求两个模型，每个请求限时 120 秒，不自动补正；渠道请求失败后停止该渠道剩余样例。
+- `workspace_review_grounding.py`：仅供上述评测的上游依据协议原型，尚未接入产品；不能把它的可用性当作当前页面能力。
 
 ## 常用命令
 
@@ -124,6 +126,42 @@ python -B scripts/test_dev_lifecycle.py
 本轮验证环境：Windows PowerShell 5.1、Python 3.12.3、Node 24.14.0、Vite 6.4.2；
 后端已安装 FastAPI 0.136.1、Uvicorn 0.46.0、Pydantic 2.10.6、HTTPX 0.28.1。
 这是本机验证记录，不是新的依赖版本限制；本轮没有升级依赖。
+
+## 事实与章节交接诊断
+
+运行真实模型诊断：
+
+```powershell
+python -B scripts/evaluate_workspace_facts.py --run --provider dashscope --output runtime/fact-diagnostic-new
+```
+
+此命令从项目根目录执行，读取当前进程环境中的模型配置并产生付费请求。每次固定 11 次请求：4 份正文分别用原版和候选协议提取，1 次批量核对 8 条引用支持关系，2 次检查章节停止位置。可将 provider 改为 `deepseek` 或 `ark` 做同样对照；不自动切换提供方、重试或修复输出。
+
+加上 `--split holdout` 则使用新冻结的四篇故事片段，只进行 8 次成对提取，不重复开发集的引用判断和交接检查。每篇有 6 项预先列出的关键检查点，判定规则和检查点保存在测试样例中，但模型只收到正文。原版和候选提示词保持不变；留出结果一旦用于修改提示词，就只能作为后续开发证据，不能再声称是未见测试。
+
+全部样例和请求在首个请求前冻结；结果只写入 `runtime/` 下不存在的新目录。脚本不读取或修改应用数据库，不启动、停止服务，也不改模型配置。`workspace_fact_evaluation.py` 仅供实验使用，多个引用原样保留为独立片段，没有接入正式事实协议。结构解析成功不代表语义正确；提取结果必须人工核对完整性、事实拆分和证据覆盖。请求失败会提前停止并记录，查看 `summary.json` 中的状态，不以进程正常退出判定模型通过。
+
+## 事实补正失败案例回放
+
+```powershell
+python -B scripts/evaluate_workspace_fact_repair.py --run --provider dashscope --output runtime/fact-repair-new
+```
+
+这是已审阅的 M4h 开发回归，不是未见留出测试。使用固定的虚构正文做两项检查：重新提取（失败后最多补正一次），以及对历史超限引用输出做定向补正（不再追加补正）。最多三次付费请求，无网络重试；提供方也可选 `deepseek` 或 `ark`。所有调用均显式传 `response_format={"type":"json_object"}`，与当前生产提取/检查一致；这不是 JSON Schema 模式，仍做字段、引用及补正保护验证。提供方拒绝参数时不静默退回普通文本。请求失败提前停止，结构失败保留原始输出，不以脚本退出码判断模型通过。
+
+脚本在调用前冻结正文、初始请求和代码指纹，响应触发的补正请求在发送前保存；只写入新建的 `runtime/` 目录，不访问应用数据库、不启停服务、不改变模型配置。`summary.json` 只报告结构与补正保护结果，证据是否完整支持表述仍需人工核对。补正合并后事实仍是候选。
+
+## 章节交接与作者要求回归
+
+```powershell
+python -B scripts/evaluate_workspace_handoff.py --run --provider dashscope --output runtime/handoff-new
+```
+
+使用已审阅的虚构故事，检查模糊停止位置、明确未办理与条件式未来表述、作者要求的传递、真实修订及事实提取。最多十次付费请求，每个结构化任务最多补正一次，无网络重试；`review`、`extract_facts` 使用 JSON Object，修订使用文本。可选 `deepseek` 或 `ark`，不改变应用默认模型。
+
+在首个调用前冻结样例、初始请求和代码指纹；新修订正文对应的检查输入及补正请求在发送前保存。仅写新建的 `runtime/` 目录，不访问作品数据库或启停服务。`summary.json` 的 `valid` 仅代表结构合法；新修订检查中的期望 `passed` 表示希望修订成功，不是预先认定生成正文正确。必须人工审阅实际正文、理由与引用，不能只统计判定标签。这是开发回归，不是留出测试或页面全流程验收。
+
+M4m 明确边界的模型比较可增加 `--fixture backend/tests/fixtures/workspace_handoff_comparison.json`，分别指定提供方并使用不同输出目录。该样例已冻结判定标准，并明确允许未来规则说明、禁止开始拿表/读表/填表。每个提供方最多十次调用；六份初始请求相同，生成修订后的复查输入因正文不同而不同，不能把自查判通过比例当成共享输入的比较。该组也是开发案例，不用于推断总体准确率。
 
 ## 修改原则
 

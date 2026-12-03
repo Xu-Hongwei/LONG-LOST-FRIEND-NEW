@@ -11,10 +11,12 @@ export function useNovelProgress(currentMode: Readonly<Ref<string>>) {
   const novelProgressVisible = ref(false);
   const novelProgressWaitingSeconds = ref(0);
   const novelProgressDetail = ref("");
+  const stoppedAt = ref<NovelProgressStage | null>(null);
   let novelProgressTimers: number[] = [];
   let novelProgressTicker: number | null = null;
 
   const activeNovelStepIndex = computed(() => {
+    if (stoppedAt.value) return novelPipelineSteps.findIndex(step => step.id === stoppedAt.value);
     if (novelProgressStage.value === "done") return novelPipelineSteps.length;
     if (novelProgressStage.value === "fallback") {
       return Math.max(0, novelPipelineSteps.findIndex((step) => step.id === "drafting"));
@@ -33,9 +35,9 @@ export function useNovelProgress(currentMode: Readonly<Ref<string>>) {
   );
   const novelProgressLabel = computed(() => {
     if (novelProgressStage.value === "superseded") return novelProgressDetail.value || "旧任务已停止写入，请重新加载后核对";
-    if (novelProgressStage.value === "failed") return "生成失败";
+    if (novelProgressStage.value === "failed") return novelProgressDetail.value || "生成失败";
     if (novelProgressStage.value === "fallback") return "远程正文未返回，已保存本地正文草稿";
-    if (novelProgressStage.value === "done") return "正文、状态和后续画布已更新";
+    if (novelProgressStage.value === "done") return novelProgressDetail.value || "本次处理已结束";
     const detail = novelProgressDetail.value || novelPipelineSteps[activeNovelStepIndex.value]?.detail || "等待开始";
     if (isNovelGenerating.value && novelProgressWaitingSeconds.value >= 8) {
       return `${detail} · 已等待 ${novelProgressWaitingSeconds.value}s`;
@@ -48,7 +50,7 @@ export function useNovelProgress(currentMode: Readonly<Ref<string>>) {
     const activeIndex = activeNovelStepIndex.value;
     return {
       active: step.id === novelProgressStage.value || (novelProgressStage.value === "fallback" && step.id === "drafting"),
-      done: novelProgressStage.value === "done" || (index >= 0 && index < activeIndex),
+      done: (novelProgressStage.value === "done" && !stoppedAt.value) || (index >= 0 && index < activeIndex),
       failed: novelProgressStage.value === "failed" && index === activeIndex
     };
   }
@@ -85,6 +87,7 @@ export function useNovelProgress(currentMode: Readonly<Ref<string>>) {
     if (!stage) return;
     const percent = Number(raw.percent);
     const detail = String(raw.detail || "");
+    stoppedAt.value = asNovelProgressStage(raw.stopped_at);
     setNovelProgress(stage, Number.isFinite(percent) ? Math.max(0, Math.min(100, Math.round(percent))) : novelProgressPercent.value, detail);
   }
 
@@ -95,6 +98,7 @@ export function useNovelProgress(currentMode: Readonly<Ref<string>>) {
       && typeof audit === "object"
       && "global_state_skipped" in audit
       && (audit as Record<string, unknown>).global_state_skipped
+      && (audit as Record<string, unknown>).skip_reason !== "review_not_passed"
     );
   }
 
@@ -113,6 +117,7 @@ export function useNovelProgress(currentMode: Readonly<Ref<string>>) {
     activeNovelWorkflowMode.value = mode;
     novelProgressVisible.value = true;
     novelProgressWaitingSeconds.value = 0;
+    stoppedAt.value = null;
     setNovelProgress("collecting", 12, mode === "project" ? "等待后端返回真实阶段" : "");
     if (mode === "quick") {
       novelProgressTimers.push(window.setTimeout(() => setNovelProgress("state", 22), 180));

@@ -4062,7 +4062,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                         "source_material_ids": [],
                     }, ensure_ascii=False)
                 if self.calls == 3:
-                    return json.dumps({"hard_fail": False, "rewrite_required": False, "checks": {"has_visible_event": True, "has_character_choice": True, "has_dialogue": True, "has_ending_hook": True, "uses_scene_card_terms": False, "has_meta_narration": False, "has_repeated_paragraphs": False, "breaks_confirmed_facts": False, "style_breaks_previous_chapter": False}, "issues": [], "rewrite_brief": ""}, ensure_ascii=False)
+                    return json.dumps({"hard_fail": False, "rewrite_required": False, "checks": {"misses_chapter_goal": False, "breaks_author_outline": False, "has_visible_event": True, "has_character_choice": True, "has_dialogue": True, "has_ending_hook": True, "uses_scene_card_terms": False, "has_meta_narration": False, "has_repeated_paragraphs": False, "breaks_confirmed_facts": False, "style_breaks_previous_chapter": False}, "issues": [], "rewrite_brief": ""}, ensure_ascii=False)
                 return json.dumps({
                     "happened": ["林晚栀和许砚清在走廊正式说话。"],
                     "relationship_delta": ["从陌生到记住名字。"],
@@ -4111,8 +4111,12 @@ class CampusLiteCoreTest(OfflineTestCase):
             )
             self.assertEqual(chapter.chapter_order, 1)
             self.assertEqual(generated.novel_state["last_completed_chapter_order"], 1)
-            self.assertEqual(len(generated.story_canvas["chapters"]), 3)
-            self.assertEqual([item["chapter_order"] for item in generated.story_canvas["chapters"]], [1, 2, 3])
+            self.assertEqual(len(generated.story_canvas["chapters"]), 4)
+            self.assertEqual([item["chapter_order"] for item in generated.story_canvas["chapters"]], [1, 2, 3, 4])
+            retained = generated.story_canvas["chapters"][3]
+            self.assertEqual({k: v for k, v in retained.items() if k != "planning"}, project.story_canvas["chapters"][3])
+            self.assertTrue(retained["planning"]["needs_review"])
+            self.assertEqual(generated.story_canvas["diagnostics"]["replanned_orders"], [2, 3])
             self.assertEqual([item.chapter_order for item in generated.chapters], [1, 2, 3])
             self.assertEqual(generated.story_canvas["diagnostics"]["mode"], "rolling_extend")
             self.assertEqual(llm.calls, 6)
@@ -4145,7 +4149,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                         "source_material_ids": [],
                     }, ensure_ascii=False)
                 if self.calls == 3:
-                    return json.dumps({"hard_fail": False, "rewrite_required": False, "checks": {"has_visible_event": True, "has_character_choice": True, "has_dialogue": True, "has_ending_hook": True, "uses_scene_card_terms": False, "has_meta_narration": False, "has_repeated_paragraphs": False, "breaks_confirmed_facts": False, "style_breaks_previous_chapter": False}, "issues": [], "rewrite_brief": ""}, ensure_ascii=False)
+                    return json.dumps({"hard_fail": False, "rewrite_required": False, "checks": {"misses_chapter_goal": False, "breaks_author_outline": False, "has_visible_event": True, "has_character_choice": True, "has_dialogue": True, "has_ending_hook": True, "uses_scene_card_terms": False, "has_meta_narration": False, "has_repeated_paragraphs": False, "breaks_confirmed_facts": False, "style_breaks_previous_chapter": False}, "issues": [], "rewrite_brief": ""}, ensure_ascii=False)
                 if self.calls == 4:
                     return json.dumps({
                         "happened": ["林晚栀和许砚清在走廊互通姓名。"],
@@ -4310,6 +4314,10 @@ class CampusLiteCoreTest(OfflineTestCase):
 
             async def chat_complete(self, messages, timeout_ms=None, response_format=None):
                 self.calls += 1
+                if '小说章节审稿员' in messages[0]['content']:
+                    return json.dumps({'hard_fail': False, 'rewrite_required': False,
+                        'checks': {'misses_chapter_goal': False, 'breaks_author_outline': False,
+                                   'has_visible_event': True, 'has_character_choice': True}, 'issues': []})
                 if self.calls == 1:
                     return json.dumps({"beats": [
                         {"type": "event", "purpose": "start", "visible_action": "林晚栀抱着书停下。", "dialogue": ["“这个是你的？”", "“谢谢。”"], "inner_turn": "她记住名字。"},
@@ -4331,7 +4339,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                         "source_material_ids": [],
                         "hard_fail": False,
                         "rewrite_required": False,
-                        "checks": {"has_visible_event": True, "has_character_choice": True, "has_dialogue": True, "has_ending_hook": True},
+                        "checks": {"misses_chapter_goal": False, "breaks_author_outline": False, "has_visible_event": True, "has_character_choice": True, "has_dialogue": True, "has_ending_hook": True},
                         "issues": [],
                         "rewrite_brief": "",
                     }, ensure_ascii=False)
@@ -4360,7 +4368,9 @@ class CampusLiteCoreTest(OfflineTestCase):
                 service.generate_chapter(FakeLlm(), project.id, project.chapters[0].id, "write chapter one", 1000)
             )
             self.assertEqual(chapter.chapter_order, 1)
-            self.assertEqual([item["chapter_order"] for item in generated.story_canvas["chapters"]], [1, 2, 3])
+            self.assertEqual([item["chapter_order"] for item in generated.story_canvas["chapters"]], [1, 2, 3, 4])
+            self.assertEqual(generated.story_canvas["diagnostics"]["replanned_orders"], [])
+            self.assertEqual(generated.story_canvas["diagnostics"]["protected_orders"], [2, 3])
             self.assertEqual(generated.story_canvas["diagnostics"]["extended_from_order"], 1)
             self.assertNotIn(5, [item["chapter_order"] for item in generated.story_canvas["chapters"]])
 

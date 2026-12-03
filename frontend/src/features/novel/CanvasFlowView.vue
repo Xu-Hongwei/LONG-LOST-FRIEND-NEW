@@ -329,7 +329,7 @@ function submitEventDraft() {
     >
       <div>
         <span>{{ canvasBuildProgressLabel }}</span>
-        <strong>{{ Math.round(canvasBuildPercent) }}%</strong>
+        <strong>{{ !['done', 'failed', 'idle'].includes(canvasBuildStage) ? "处理中" : "请求结束" }}</strong>
       </div>
       <i aria-hidden="true">
         <b :style="{ width: `${canvasBuildPercent}%` }"></b>

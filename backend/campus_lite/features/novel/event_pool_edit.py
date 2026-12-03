@@ -93,6 +93,7 @@ class NovelEventPoolEditMixin:
         canvas_chapter = next((item for item in self._canvas_chapters(canvas) if int(item.get("chapter_order") or 0) == order), None)
         if not canvas_chapter:
             raise ValueError("Canvas chapter not found")
+        canvas_chapter["planning"] = {"source": "author", "locked": True, "needs_review": False}
         event_id = str(payload.event_id or "").strip()
         if not event_id:
             canvas_chapter["event_pool_id"] = ""
@@ -766,5 +767,6 @@ class NovelEventPoolEditMixin:
     def _save_event_pool(self, project_id: str, canvas: dict[str, Any], pool: dict[str, Any], setting_type: str) -> Any:
         storage = self._require_storage()
         canvas["event_pool"] = sync_story_event_pool_display_bindings(pool, self._canvas_chapters(canvas), setting_type)
-        storage.update_novel_project(project_id, {"story_canvas": canvas, "outline": self._canvas_outline(canvas)})
+        project = storage.get_novel_project(project_id)
+        storage.update_novel_project(project_id, {"story_canvas": canvas, "outline": self._outline_after_canvas_change(project, canvas)})
         return self.project_response(project_id)

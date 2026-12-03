@@ -85,6 +85,8 @@ htmlcov/
 *.log
 .tmp*/
 runtime/
+# Local browser captures and generated writing samples
+/output/
 data/*.db
 data/*.db-*
 data/*.sqlite

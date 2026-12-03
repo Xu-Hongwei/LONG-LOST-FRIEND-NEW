@@ -179,7 +179,7 @@ class NovelStateMixin:
             "deleted_canvas_chapter_ids": [item for item in removed_chapter_ids if item],
             "cleanup": "chapter_deleted",
         }
-        storage.update_novel_project(project_id, {"story_canvas": next_canvas, "outline": self._canvas_outline(next_canvas)})
+        storage.update_novel_project(project_id, {"story_canvas": next_canvas, "outline": self._outline_after_canvas_change(project, next_canvas)})
 
     def _mark_following_chapters_affected(self, project_id: str, chapter_order: int) -> None:
         storage = self._require_storage()
@@ -194,6 +194,16 @@ class NovelStateMixin:
             scene_card["affected_by_chapter_order"] = chapter_order
             scene_card["affected_reason"] = f"第{chapter_order}章已更新，后续章节需要重新确认连续性。"
             storage.update_novel_chapter(row["id"], {"status": "affected", "scene_card": scene_card}, "system")
+
+        storage = self._require_storage()
+        project = storage.get_novel_project(project_id)
+        canvas = self._json_dict(project["story_canvas_json"]) if project else {}
+        for node in self._canvas_chapters(canvas):
+            if int(node.get("chapter_order") or 0) > chapter_order:
+                node["planning"] = {**(node.get("planning") or {}), "needs_review": True,
+                                    "affected_by_chapter_order": chapter_order}
+        if canvas:
+            storage.update_novel_project(project_id, {"story_canvas": canvas})
 
     def _novel_state_until(self, project: Any, cutoff_order: int) -> dict[str, Any]:
         base_state = self._empty_novel_state(project["title"])

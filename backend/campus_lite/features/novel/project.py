@@ -147,6 +147,10 @@ class NovelProjectMixin:
             "worldview": worldview, "relationship_setup": relationship_setup,
         })
         story_canvas = self._compact_story_canvas(story_canvas)
+        story_canvas["authoring"] = {"outline_source": "author" if request.outline.strip() else "derived"}
+        if request.story_canvas and request.story_canvas.get("chapters"):
+            for node in self._canvas_chapters(story_canvas):
+                node["planning"] = {"source": "author", "locked": True, "needs_review": False}
         if not request.outline.strip():
             outline = self._canvas_outline(story_canvas)
         novel_state = self._default_novel_state(title, story_bible, story_canvas)

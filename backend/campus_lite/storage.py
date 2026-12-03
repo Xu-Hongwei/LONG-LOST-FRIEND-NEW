@@ -7,6 +7,8 @@ from .storage_parts.memories import MemoryStorageMixin
 from .storage_parts.novel_chapters import NovelChapterStorageMixin
 from .storage_parts.novel_projects import NovelProjectStorageMixin
 from .storage_parts.novel_versions import NovelVersionStorageMixin
+from .storage_parts.novel_workspace import NovelWorkspaceStorageMixin
+from .storage_parts.novel_workspace_tasks import NovelWorkspaceTaskStorageMixin
 from .storage_parts.sessions import SessionStorageMixin
 from .storage_parts.stories import StoryStorageMixin
 
@@ -19,6 +21,8 @@ class Storage(
     NovelProjectStorageMixin,
     NovelChapterStorageMixin,
     NovelVersionStorageMixin,
+    NovelWorkspaceStorageMixin,
+    NovelWorkspaceTaskStorageMixin,
     MemoryStorageMixin,
 ):
     pass

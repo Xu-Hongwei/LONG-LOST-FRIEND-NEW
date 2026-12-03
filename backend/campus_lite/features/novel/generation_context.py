@@ -44,6 +44,7 @@ class NovelGenerationContextMixin:
             f"主角：{project['protagonist']}",
             f"世界观：{project['worldview']}",
             f"关系设定：{project['relationship_setup']}",
+            self._chapter_author_intent_prompt(project, chapter),
             "[大纲]",
             project["outline"],
             "[故事画布]",
@@ -86,7 +87,7 @@ class NovelGenerationContextMixin:
             "用户写作指令只决定写法、篇幅、节奏和质量补救；不得改写本章剧情概述、画布动作链和已确认事实。"
             "如果当前章节已有正文，必须承接现有正文末尾继续扩写或精修，不要从头重写为另一章。",
             "[输出硬约束]",
-            "必须先遵守 Scene Card 场景卡：正文要写出当前场景、人物欲望、阻碍/张力和结尾落点。"
+            "必须先落实作者大纲和本章剧情目标，再以 Scene Card 场景卡呈现当前场景、人物欲望、阻碍/张力和结尾落点。"
             "但不得照抄 Scene Card 的抽象说明，必须按 Scene Beats 写成可见动作、对白和停顿。"
             "素材和设定只作为锚点，不要把熟悉线索逐条写完；可以自由新增合理的小事件让场面动起来。"
             "正文直接进入小说叙事，不解释创作过程，不复述档案类别，不出现任何编号或字段名。"
@@ -106,6 +107,12 @@ class NovelGenerationContextMixin:
         defaults = self._default_scene_card(project, chapter, materials, chapters, instruction, target_length)
         if not existing:
             return defaults
+        canvas = self._json_dict(project["story_canvas_json"])
+        plan = next((item for item in self._canvas_chapters(canvas)
+                     if int(item.get("chapter_order") or 0) == int(chapter["chapter_order"])), {})
+        if (plan.get("planning") or {}).get("locked"):
+            # Empty author fields are deliberate; do not refill old constraints.
+            return {**defaults, **{key: value for key, value in existing.items() if value is not None}}
         return {
             **defaults,
             **{key: value for key, value in existing.items() if str(value).strip()},
@@ -122,7 +129,8 @@ class NovelGenerationContextMixin:
     ) -> dict[str, Any]:
         facts = [row["content"] for row in materials if row["category"] in {"fact", "relationship"}][:4]
         boundaries = [row["content"] for row in materials if row["category"] == "boundary"][:3]
-        previous = [row for row in chapters if str(row["body"] or row["summary"] or "").strip()]
+        previous = [row for row in self._history_chapters(chapters, chapter)
+                    if str(row["body"] or row["summary"] or "").strip() and str(row["status"] or "") != "affected"]
         previous_summary = str(previous[-1]["summary"] or previous[-1]["goal"] or "")[:220] if previous else ""
         protagonist = project["protagonist"] or project["title"]
         tone = project["tone"] or "温柔、克制、日常"

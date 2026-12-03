@@ -2,9 +2,7 @@ import { computed, ref, watch, getCurrentScope, onScopeDispose, type ComputedRef
 import { chapterDraftKey, createChapterDraftStorage, type StoredChapterDraft } from "./chapterDraftStorage";
 import { DEFAULT_CHAPTER_INSTRUCTION, novelChapterStatusLabels } from "./constants";
 import {
-  derivedSceneCardFromCanvasChapter,
   sceneCardDraftFromCanvas,
-  sceneCardWithPlanningDefaults,
   type ChapterSceneCardDraft
 } from "./canvas";
 import { stripNovelChapterPrefix } from "./chapterTitle";
@@ -88,7 +86,10 @@ export function useNovelProject(activeCharacter: ComputedRef<CharacterCard | nul
   const chapterInstruction = ref(DEFAULT_CHAPTER_INSTRUCTION);
   const chapterInstructionsById = ref<Record<string, string>>({});
   const activeInstructionChapterId = ref("");
-  const projectChapterTargetLength = ref(1800);
+  const projectChapterTargetLength = computed({
+    get: () => Number(chapterDraft.value.scene_card.target_length) || 1800,
+    set: (value: number) => { chapterDraft.value.scene_card.target_length = String(value); }
+  });
   const isOptimizingInstruction = ref(false);
   const instructionOptimizationNote = ref("");
   const continuityReport = ref<NovelContinuityReport | null>(null);
@@ -284,10 +285,7 @@ export function useNovelProject(activeCharacter: ComputedRef<CharacterCard | nul
   }
 
   function currentSceneCardForSave(): ChapterSceneCardDraft {
-    return sceneCardWithPlanningDefaults(
-      chapterDraft.value.scene_card,
-      derivedSceneCardFromCanvasChapter(activeCanvasChapterRef?.value || null)
-    );
+    return { ...chapterDraft.value.scene_card };
   }
 
   function chapterPlotGoal(chapter: NovelChapter | null) {
@@ -335,7 +333,7 @@ export function useNovelProject(activeCharacter: ComputedRef<CharacterCard | nul
     return {
       ...chapterDraft.value,
       title: stripNovelChapterPrefix(chapterDraft.value.title),
-      scene_card: sceneCard
+      scene_card: { ...sceneCard, target_length: projectChapterTargetLength.value }
     };
   }
 
@@ -365,6 +363,8 @@ export function useNovelProject(activeCharacter: ComputedRef<CharacterCard | nul
       status: chapter?.status || "planned",
       scene_card: sceneCardDraftFromCanvas(chapter?.scene_card, activeCanvasChapterRef?.value || null)
     };
+    chapterDraft.value.scene_card.target_length = String(chapter?.scene_card?.target_length
+      || activeCanvasChapterRef?.value?.target_length || 1800);
     syncChapterInstruction(chapter);
     draftOwner.value = nextOwner;
     persistentKey = nextKey;

@@ -37,6 +37,9 @@ class NovelHandoffMixin:
             "你是长篇小说连续性编辑。你的任务是从已生成章节中提取交接单，不写正文。"
             "只记录已发生事实、关系变化、结尾钩子和下一章必须承接的内容。"
             "不要添加正文里没有发生的事件，不要把猜测写成事实。"
+            "作者大纲约束未来目标。结尾钩子记录为 ending_hook，角色的猜测、打算或新支线不得直接升级为 next_must_continue。"
+            "next_must_continue 只列与作者下一章目标相容、必须处理的当前状态；无此事项时返回空数组。不要用钩子替换下一章大纲。"
+            "场景卡的 forbidden_progress 只限制当前章，不是全书禁令，不要复制到长期 forbidden_contradictions。"
             "只输出 JSON 对象。字段：happened, relationship_delta, ending_hook, next_must_continue, avoid_repeating, open_threads, resolved_threads, continuity_ledger。"
             "每个字段都是字符串数组，最多 5 条。"
             "continuity_ledger 是对象，字段固定为 locked_facts, changed_states, open_threads, resolved_threads, next_must_continue, promises_made, promises_paid, avoid_repeating, forbidden_contradictions。"
@@ -57,6 +60,7 @@ class NovelHandoffMixin:
             f"{project['title']}｜{project['genre']}｜{project['tone']}",
             "[章节]",
             f"第{chapter['chapter_order']}章《{parsed.get('title') or chapter['title']}》",
+            self._chapter_author_intent_prompt(project, chapter),
             "[章节摘要]",
             str(parsed.get("summary") or "")[:1200],
             "[当前章节场景卡：只作为本章提示]",
@@ -103,7 +107,8 @@ class NovelHandoffMixin:
                 cleaned = [self._clean_material_text(str(value))[:220]]
             else:
                 cleaned = []
-            result[key] = cleaned[:5] or result.get(key, [])
+            # An explicit empty list is meaningful: do not resurrect a planned hook.
+            result[key] = cleaned[:5] if key in raw else result.get(key, [])
         result["continuity_ledger"] = normalize_continuity_ledger(
             raw.get("continuity_ledger"),
             continuity_ledger_from_handoff(result),
@@ -153,10 +158,12 @@ class NovelHandoffMixin:
             result[key] = self._unique_short_list(filtered, 5)
         result["chapter_order"] = order
         result["chapter_title"] = str(parsed.get("title") or chapter["title"])[:120]
-        result["continuity_ledger"] = continuity_ledger_from_handoff(
-            result,
-            scene_card.get("forbidden_progress") if isinstance(scene_card.get("forbidden_progress"), list) else [],
-        )
+        result["chapter_constraints"] = {"chapter_order": order, "forbidden_progress": scene_card.get("forbidden_progress", [])}
+        ledger = continuity_ledger_from_handoff(result)
+        # Durable facts live in locked_facts. Generated prohibitions often restate
+        # this chapter's pacing boundary; never promote those into a global ban.
+        ledger["forbidden_contradictions"] = []
+        result["continuity_ledger"] = ledger
         return result
 
     def _norm_handoff_text(self, value: Any) -> str:
@@ -177,9 +184,6 @@ class NovelHandoffMixin:
             "open_threads": [ending] if ending else [],
             "resolved_threads": [],
         }
-        handoff["continuity_ledger"] = continuity_ledger_from_handoff(
-            handoff,
-            scene_card.get("forbidden_progress") if isinstance(scene_card.get("forbidden_progress"), list) else [],
-        )
+        handoff["continuity_ledger"] = continuity_ledger_from_handoff(handoff)
         return handoff
 

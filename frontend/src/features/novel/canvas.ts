@@ -1,4 +1,4 @@
-import type { NovelChapter, NovelChapterStatus, ProgressionProtocol, StoryCanvas, StoryCanvasChapter, StoryCanvasEvent, StoryCanvasEventPool, StoryCanvasScene, StoryPromise } from "../../types";
+import type { ProgressionProtocol, StoryCanvas, StoryCanvasChapter, StoryCanvasEvent, StoryCanvasEventPool, StoryCanvasScene, StoryPromise } from "../../types";
 import { sceneCardFields } from "./constants";
 
 export type ChapterSceneCardDraft = Record<string, string>;
@@ -122,6 +122,8 @@ export function normalizeStoryCanvas(canvas: unknown): StoryCanvas {
   const threads = Array.isArray(raw.threads) ? raw.threads : [];
 
   return {
+    authoring: raw.authoring && typeof raw.authoring === "object" ? raw.authoring as StoryCanvas["authoring"] : undefined,
+    pending_plan: raw.pending_plan && typeof raw.pending_plan === "object" ? raw.pending_plan as StoryCanvas["pending_plan"] : undefined,
     version: Number(raw.version || 1),
     mode: String(raw.mode || "story_canvas"),
     story_promise: normalizeStoryPromise(raw.story_promise),
@@ -141,6 +143,7 @@ export function normalizeStoryCanvas(canvas: unknown): StoryCanvas {
       const chapter = item as Record<string, unknown>;
       return {
         id: String(chapter.id || `canvas_ch_${index + 1}`),
+        planning: chapter.planning && typeof chapter.planning === "object" ? chapter.planning as StoryCanvasChapter["planning"] : undefined,
         act_id: String(chapter.act_id || "act_1"),
         chapter_order: Number(chapter.chapter_order || index + 1),
         event_pool_id: String(chapter.event_pool_id || ""),
@@ -239,21 +242,15 @@ export function derivedSceneCardFromCanvasChapter(chapter: StoryCanvasChapter | 
   };
 }
 
-export function sceneCardWithPlanningDefaults(base: ChapterSceneCardDraft, defaults: ChapterSceneCardDraft): ChapterSceneCardDraft {
-  const next = { ...base };
-  for (const [key, value] of Object.entries(defaults)) {
-    if (String(value || "").trim() && !String(next[key] || "").trim()) {
-      next[key] = value;
-    }
-  }
-  return next;
-}
-
 export function sceneCardDraftFromCanvas(
   scene: Record<string, unknown> | null | undefined,
   chapter: StoryCanvasChapter | null | undefined
 ): ChapterSceneCardDraft {
-  return sceneCardWithPlanningDefaults(normalizeSceneCardDraft(scene), derivedSceneCardFromCanvasChapter(chapter));
+  const draft = normalizeSceneCardDraft(scene);
+  for (const [key, value] of Object.entries(derivedSceneCardFromCanvasChapter(chapter))) {
+    draft[key] = Object.prototype.hasOwnProperty.call(scene || {}, key) ? String(scene?.[key] ?? "") : value;
+  }
+  return draft;
 }
 
 export function canvasChapterForOrder(canvas: StoryCanvas, order: number): StoryCanvasChapter | null {
@@ -268,97 +265,4 @@ export function canvasScenesForChapter(canvas: StoryCanvas, chapter: StoryCanvas
 export function canvasFieldText(value: unknown): string {
   if (Array.isArray(value)) return value.map((item) => String(item).trim()).filter(Boolean).join("；") || "未设定";
   return String(value || "").trim() || "未设定";
-}
-
-function splitSceneDraftList(value: string): string[] {
-  return value
-    .split(/[；;\n]/)
-    .map((item) => item.trim())
-    .filter(Boolean);
-}
-
-export function storyCanvasWithChapterDraft(
-  canvas: StoryCanvas,
-  chapter: NovelChapter | null,
-  draft: {
-    title: string;
-    goal: string;
-    status: NovelChapterStatus;
-    scene_card: ChapterSceneCardDraft;
-  },
-  options: { targetLength: number; fallbackChapter?: StoryCanvasChapter | null }
-): StoryCanvas {
-  const nextCanvas = normalizeStoryCanvas(JSON.parse(JSON.stringify(canvas)) as StoryCanvas);
-  const order = chapter?.chapter_order || options.fallbackChapter?.chapter_order || 1;
-  let canvasChapter = canvasChapterForOrder(nextCanvas, order);
-
-  if (!canvasChapter) {
-    canvasChapter = {
-      id: `canvas_ch_${order}`,
-      act_id: nextCanvas.acts[0]?.id || "act_1",
-      chapter_order: order,
-      title: draft.title || `第${order}章`,
-      goal: draft.goal,
-      external_event: "",
-      trigger_event: "",
-      immediate_reaction: "",
-      obstacle_escalation: "",
-      counterpart_reaction: "",
-      character_choice: "",
-      scene_consequence: "",
-      relationship_shift: "",
-      ending_hook: "",
-      target_length: options.targetLength,
-      status: draft.status,
-      emotion_curve: "",
-      scene_ids: [],
-      event_contract: undefined,
-      event_sync: undefined,
-      chapter_drive: "",
-      progression_role: "",
-      promise_targets: []
-    };
-    nextCanvas.chapters.push(canvasChapter);
-  }
-
-  canvasChapter.title = draft.title || canvasChapter.title;
-  canvasChapter.goal = draft.goal || canvasChapter.goal;
-  canvasChapter.target_length = options.targetLength || canvasChapter.target_length;
-  canvasChapter.status = draft.status;
-
-  let scene = canvasScenesForChapter(nextCanvas, canvasChapter)[0];
-  if (!scene) {
-    scene = {
-      id: `scene_${order}`,
-      chapter_id: canvasChapter.id,
-      scene_order: 1,
-      current_scene: "",
-      pov: "",
-      present_characters: "",
-      surface_event: "",
-      character_desire: "",
-      tension: "",
-      required_facts: [],
-      forbidden_progress: [],
-      ending_beat: "",
-      linked_material_ids: []
-    };
-    nextCanvas.scenes.push(scene);
-    canvasChapter.scene_ids = [...new Set([...canvasChapter.scene_ids, scene.id])];
-  }
-
-  scene.current_scene = draft.scene_card.current_scene || scene.current_scene;
-  scene.pov = draft.scene_card.pov || scene.pov;
-  scene.present_characters = draft.scene_card.present_characters || scene.present_characters;
-  scene.surface_event = draft.scene_card.surface_event || canvasChapter.trigger_event || canvasChapter.external_event || draft.goal || scene.surface_event;
-  scene.character_desire = draft.scene_card.character_desire || scene.character_desire;
-  scene.tension = draft.scene_card.tension || canvasChapter.obstacle_escalation || scene.tension;
-
-  const requiredFacts = splitSceneDraftList(draft.scene_card.required_facts || "");
-  const forbiddenProgress = splitSceneDraftList(draft.scene_card.forbidden_progress || "");
-  scene.required_facts = requiredFacts.length ? requiredFacts : scene.required_facts;
-  scene.forbidden_progress = forbiddenProgress.length ? forbiddenProgress : scene.forbidden_progress;
-  scene.ending_beat = draft.scene_card.ending_beat || canvasChapter.ending_hook || scene.ending_beat;
-
-  return nextCanvas;
 }

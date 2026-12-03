@@ -12,6 +12,7 @@ from .characters import CharacterStore
 from .composer import ContextComposer
 from .features.chat.routes import register_chat_routes
 from .features.novel.routes import register_novel_routes
+from .features.novel.workspace_routes import register_workspace_routes
 from .features.relationship.bond import CharacterBondService
 from .features.relationship.memory import MemoryService
 from .features.relationship.state import CharacterStateService
@@ -147,4 +148,5 @@ def create_app(
         llm=llm,
     )
 
+    register_workspace_routes(app, storage, llm)
     return app

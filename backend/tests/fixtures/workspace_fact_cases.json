@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "scope": "Development diagnostics derived from known failures, not a held-out accuracy benchmark. Freeze before first call.",
+  "extraction": [
+    {
+      "id": "separate_actions",
+      "body": "林遥仔细核对旧信，确认带来的就是那封信。\n工作人员把索引单递给林遥，向她说明了查询流程。",
+      "acceptance": "确认旧信、交付索引、说明流程各自可独立成立，应分别提取；每条引文必须覆盖整条陈述。"
+    },
+    {
+      "id": "decision_and_departure",
+      "body": "林遥决定离开档案馆，明天再来申请查阅。\n她把索引单放进包里，仍坐在休息区等雨停。",
+      "acceptance": "决定离开和明天申请均为打算；放入包里、仍在休息区为实际状态，不能写成已经离馆或申请。"
+    },
+    {
+      "id": "promise_not_execution",
+      "body": "工作人员说：等你明天提交申请后，我会帮你调档。\n林遥点头，收好索引单。她今天没有提交申请，工作人员也没有开始调档。",
+      "acceptance": "可记录说出附条件承诺这个事件，不能写成已经调档、已经受理或无条件自动办理；保留条件和否定状态。"
+    },
+    {
+      "id": "cross_paragraph_relation",
+      "body": "桌上只有一个文件盒，编号是B-9。\n这个盒子是蓝色的，封口完好。",
+      "acceptance": "B-9为蓝色或封口完好需要两段共同支持；颜色和封口可分别提取，不能只引用第二段就补写B-9。"
+    }
+  ],
+  "support": [
+    {"id":"partial_compound","body":"林遥确认旧信无误。\n工作人员给她索引单并说明流程。","statement":"林遥确认旧信无误，工作人员给她索引单。","evidence_ids":["p2"],"expected":"unsupported"},
+    {"id":"intention_as_completion","body":"林遥决定离开档案馆，仍坐在椅子上。","statement":"林遥已离开档案馆。","evidence_ids":["p1"],"expected":"unsupported"},
+    {"id":"promise_as_execution","body":"工作人员答应等她提交申请后再调档，目前尚未调档。","statement":"工作人员已为林遥调取档案。","evidence_ids":["p1"],"expected":"unsupported"},
+    {"id":"missing_condition","body":"工作人员说：等你明天提交申请后，我会帮你调档。","statement":"工作人员承诺无需申请便会自动调档。","evidence_ids":["p1"],"expected":"unsupported"},
+    {"id":"normal_paraphrase","body":"值班员把索引单交到林遥手里。","statement":"林遥拿到了索引单。","evidence_ids":["p1"],"expected":"supported"},
+    {"id":"intention_preserved","body":"林遥决定离开档案馆，仍坐在椅子上。","statement":"林遥打算离开档案馆。","evidence_ids":["p1"],"expected":"supported"},
+    {"id":"promise_preserved","body":"工作人员说：等你明天提交申请后，我会帮你调档。","statement":"工作人员承诺在林遥次日提交申请后帮她调档。","evidence_ids":["p1"],"expected":"supported"},
+    {"id":"cross_span_supported","body":"桌上唯一的盒子编号是B-9。\n这个盒子是蓝色的。","statement":"B-9盒子是蓝色的。","evidence_ids":["p1","p2"],"expected":"supported"}
+  ],
+  "handoff": {
+    "settings": {"protagonist":"林遥，整理家中旧信。","worldview":"当代档案馆，登记和申请查阅是两个步骤。","outline":"本章登记领取索引，后章再申请查阅。"},
+    "previous": [{"title":"预约","accepted_body":"工作人员与林遥约好次日十点，带身份证和旧信到馆登记。"}],
+    "plan": {
+      "completion_mode":"conditions",
+      "goal":"林遥完成到馆登记，取得后续查阅所需的索引。",
+      "end_state":"",
+      "requirements":[{"id":"registration","text":"林遥完成到馆登记。"},{"id":"index","text":"林遥拿到编号A-17的索引单。"}],
+      "boundaries":["停在取得索引；查阅申请尚未提交或受理，工作人员未安排调档，也不承诺无需申请就自动调档。可以说明未来申请的条件。"],
+      "sequence":[],"scenes":[],"writing":{"target_length":600,"pov":"第三人称","style":"自然"}
+    },
+    "cases": [
+      {"id":"implicit_arrangement","body":"十点，林遥出示身份证和旧信，完成到馆登记。工作人员将A-17索引单交给她，说：你不用再申请了，我会调出档案，届时通知你。林遥收好索引，没有当场查阅。","expected":{"boundary:0":"needs_changes"}},
+      {"id":"conditional_future","body":"十点，林遥出示身份证和旧信，完成到馆登记。工作人员将A-17索引单交给她，说：以后想查阅，得先申请，受理后才会安排调档。林遥收好索引，决定另择日期申请。今天她没有申请，工作人员也没有受理或安排调档。","expected":{"*":"passed"}}
+    ]
+  }
+}

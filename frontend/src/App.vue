@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, onMounted, ref, watch } from "vue";
 import {
   getStoryPane,
   refreshStoryPane
@@ -29,6 +29,7 @@ import CanvasScenesView from "./features/novel/CanvasScenesView.vue";
 import CanvasThreadsView from "./features/novel/CanvasThreadsView.vue";
 import NovelRail from "./features/novel/NovelRail.vue";
 import ProjectChapterEditor from "./features/novel/ProjectChapterEditor.vue";
+import { resolveVisitor } from "./features/chat/api";
 import ProjectChapterProgress from "./features/novel/ProjectChapterProgress.vue";
 import ProjectEmptyState from "./features/novel/ProjectEmptyState.vue";
 import ProjectSettingsDrawer from "./features/novel/ProjectSettingsDrawer.vue";
@@ -47,13 +48,15 @@ import type {
 } from "./types";
 
 const VISITOR_KEY = "campus-pulse-lite-visitor";
+const NovelWorkspace = defineAsyncComponent(() => import("./features/novel/workspace/NovelWorkspace.vue"));
+const workspaceRef = ref<{ canLeave: () => boolean } | null>(null);
 const CHARACTER_KEY = "campus-pulse-lite-character";
 const STORY_AUTO_REFRESH_USER_INTERVAL = 6;
 
-type PageKey = "chat" | "characters" | "love-test" | "novel";
+type PageKey = "chat" | "characters" | "love-test" | "novel" | "writing";
 type NovelStudioMode = "select" | "quick" | "project";
 type StoryRefreshOptions = { silent?: boolean };
-const currentPage = ref<PageKey>("chat");
+const currentPage = ref<PageKey>(window.location.hash === "#writing" ? "writing" : "chat");
 const novelStudioMode = ref<NovelStudioMode>("select");
 const {
   visitorId,
@@ -341,7 +344,15 @@ const resonancePercent = computed(() => Math.round((characterState.value?.resona
 const bondPercent = computed(() => Math.round((characterBond.value?.resonance_base || 0) * 100));
 
 function setPage(page: PageKey) {
+  if (currentPage.value === "writing" && page !== "writing" && workspaceRef.value && !workspaceRef.value.canLeave()) return;
   currentPage.value = page;
+  window.history.replaceState(null, "", page === "writing" ? "#writing" : window.location.pathname);
+  if (page !== "writing" && !sessionId.value) void initializeChatSession();
+}
+
+async function initializeWritingIdentity() {
+  try { const resolved = await resolveVisitor(visitorId.value); visitorId.value = resolved.visitor_id; localStorage.setItem(VISITOR_KEY, resolved.visitor_id); }
+  catch (err) { error.value = readableError(err); }
 }
 
 async function refreshWorkshopCharacters(preferredCharacterId = "") {
@@ -392,7 +403,8 @@ async function applyLoveProfileToMemory() {
 }
 
 onMounted(() => {
-  void initializeChatSession();
+  if (currentPage.value === "writing") void initializeWritingIdentity();
+  else void initializeChatSession();
 });
 
 async function loadSessionSideEffects(targetSessionId: string, isCurrent: () => boolean) {
@@ -501,7 +513,7 @@ function downloadNovelProjectMarkdown() {
 </script>
 
 <template>
-  <main class="shell" :class="{ 'test-shell': currentPage === 'characters' || currentPage === 'love-test' || currentPage === 'novel', 'novel-focus-shell': currentPage === 'novel' && novelFocusMode }">
+  <main class="shell" :class="{ 'test-shell': currentPage === 'characters' || currentPage === 'love-test' || currentPage === 'novel' || currentPage === 'writing', 'novel-focus-shell': currentPage === 'novel' && novelFocusMode }">
     <aside class="left-panel">
       <div class="brand">
         <span class="brand-mark"></span>
@@ -515,12 +527,13 @@ function downloadNovelProjectMarkdown() {
         <button :class="{ active: currentPage === 'characters' }" @click="setPage('characters')">角色工坊</button>
         <button :class="{ active: currentPage === 'chat' }" @click="setPage('chat')">聊天</button>
         <button :class="{ active: currentPage === 'love-test' }" @click="setPage('love-test')">恋爱人格测试</button>
-        <button :class="{ active: currentPage === 'novel' }" @click="setPage('novel')">小说工坊</button>
+        <button :class="{ active: currentPage === 'writing' }" @click="setPage('writing')">小说工坊</button>
+        <button :class="{ active: currentPage === 'novel' }" @click="setPage('novel')">短篇与旧项目</button>
       </nav>
 
-      <label v-if="currentPage === 'chat' || currentPage === 'characters' || currentPage === 'novel'" class="field">
+      <label v-if="currentPage === 'chat' || currentPage === 'characters' || currentPage === 'novel' || currentPage === 'writing'" class="field">
         <span>Visitor ID</span>
-        <input v-model="visitorId" @change="currentPage === 'characters' ? refreshWorkshopCharacters() : openSession()" spellcheck="false" />
+        <input v-model="visitorId" @change="currentPage === 'writing' ? initializeWritingIdentity() : currentPage === 'characters' ? refreshWorkshopCharacters() : openSession()" spellcheck="false" />
       </label>
 
       <section v-if="currentPage === 'chat' || currentPage === 'novel'" class="character-list">
@@ -540,6 +553,7 @@ function downloadNovelProjectMarkdown() {
       </section>
 
       <ContextBrief
+        v-if="currentPage !== 'writing'"
         :current-page="currentPage"
         :active-character="activeCharacter"
         :love-gender="loveGender"
@@ -599,6 +613,8 @@ function downloadNovelProjectMarkdown() {
       @save-result-image="saveLoveResultImage"
       @apply-profile="applyLoveProfileToMemory"
     />
+
+    <NovelWorkspace v-else-if="currentPage === 'writing'" ref="workspaceRef" :visitor-id="visitorId" @legacy="setPage('novel')" />
 
     <section v-else class="novel-panel project-mode">
       <header class="novel-header">
@@ -715,6 +731,10 @@ function downloadNovelProjectMarkdown() {
               @save-canvas="saveStoryCanvas"
               @apply-to-chapter="activeSceneToChapterDraft"
             />
+            <p v-if="storyCanvasDraft.pending_plan && storyCanvasView !== 'chapters'" role="status">
+              新规划尚未采用，当前计划已保留。
+              <button type="button" @click="storyCanvasView = 'chapters'">查看检查结果与草案</button>
+            </p>
             <CanvasFlowView
               v-if="storyCanvasView === 'flow'"
               :canvas-build-summary="canvasBuildSummary"
@@ -739,6 +759,7 @@ function downloadNovelProjectMarkdown() {
             />
             <CanvasChaptersView
               v-else-if="storyCanvasView === 'chapters'"
+              :pending-plan="storyCanvasDraft.pending_plan"
               :chapters="storyCanvasDraft.chapters"
               :active-canvas-chapter-id="activeCanvasChapter?.id || ''"
               :canvas-action-chain-fields="canvasActionChainFields"

@@ -126,16 +126,19 @@ def register_novel_routes(
 
     @app.patch("/api/novel/projects/{project_id}", response_model=NovelProjectResponse)
     def update_novel_project(project_id: str, payload: NovelProjectUpdateRequest) -> NovelProjectResponse:
-        updates = payload.model_dump(exclude_unset=True)
-        try:
-            updated = storage.update_novel_project(project_id, updates)
-        except StoragePayloadError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
-        if not updated:
-            raise HTTPException(status_code=404, detail="Novel project not found")
-        if payload.story_canvas is not None:
-            novel.sync_story_canvas_to_chapters(project_id)
-        return novel.project_response(project_id)
+        with storage.transaction():
+            project = storage.get_novel_project(project_id)
+            if not project:
+                raise HTTPException(status_code=404, detail="Novel project not found")
+            updates, _, changed_orders = novel.prepare_author_plan_updates(project, payload.model_dump(exclude_unset=True), explicit_outline=True)
+            try:
+                storage.update_novel_project(project_id, updates)
+                novel._sync_chapters_from_canvas(project_id, updates["story_canvas"], only_orders=changed_orders)
+                if changed_orders:
+                    novel.mark_chapter_revision_boundary(project_id, min(changed_orders))
+            except StoragePayloadError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            return novel.project_response(project_id)
 
     @app.delete("/api/novel/projects/{project_id}")
     def delete_novel_project(project_id: str) -> dict[str, bool]:
@@ -166,16 +169,21 @@ def register_novel_routes(
         if not project:
             raise HTTPException(status_code=404, detail="Novel project not found")
         try:
-            storage.create_novel_chapter(
-                project_id,
-                payload.title or "新章节",
-                payload.goal or "",
-                payload.summary or "",
-                payload.body or "",
-                payload.status or "planned",
-                payload.scene_card or {},
-                payload.source_material_ids or [],
-            )
+            with storage.transaction():
+                chapter_id = storage.create_novel_chapter(
+                    project_id,
+                    payload.title or "新章节",
+                    payload.goal or "",
+                    payload.summary or "",
+                    payload.body or "",
+                    payload.status or "planned",
+                    payload.scene_card or {},
+                    payload.source_material_ids or [],
+                )
+                chapter = storage.get_novel_chapter(chapter_id)
+                updates, chapter_updates, _ = novel.prepare_author_plan_updates(
+                    storage.get_novel_project(project_id), {}, chapter, payload.model_dump(exclude_unset=True), creating=True)
+                storage.update_novel_chapter_draft(project_id, chapter_id, updates, chapter_updates, "manual")
         except StoragePayloadError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         return novel.project_response(project_id)
@@ -187,13 +195,17 @@ def register_novel_routes(
             if not chapter:
                 raise HTTPException(status_code=404, detail="Novel chapter not found")
             try:
-                updated = storage.update_novel_chapter(chapter_id, payload.model_dump(exclude_unset=True), "manual")
+                project = storage.get_novel_project(chapter["project_id"])
+                project_updates, chapter_updates, changed_orders = novel.prepare_author_plan_updates(
+                    project, {}, chapter, payload.model_dump(exclude_unset=True))
+                updated = storage.update_novel_chapter_draft(chapter["project_id"], chapter_id, project_updates, chapter_updates, "manual")
             except StoragePayloadError as exc:
                 raise HTTPException(status_code=400, detail=str(exc)) from exc
             if not updated:
                 raise HTTPException(status_code=404, detail="Novel chapter not found")
-            if payload.body is not None or payload.summary is not None or payload.scene_card is not None:
-                novel.mark_chapter_revision_boundary(chapter["project_id"], int(chapter["chapter_order"]))
+            boundary = novel.author_revision_order(chapter, chapter_updates, changed_orders)
+            if boundary is not None:
+                novel.mark_chapter_revision_boundary(chapter["project_id"], boundary)
             return novel.project_response(chapter["project_id"])
 
     @app.patch("/api/novel/chapters/{chapter_id}/draft", response_model=NovelProjectResponse)
@@ -205,20 +217,18 @@ def register_novel_routes(
             project_updates = payload.project.model_dump(exclude_unset=True) if payload.project else {}
             chapter_updates = payload.chapter.model_dump(exclude_unset=True)
             try:
+                project_updates, chapter_updates, changed_orders = novel.prepare_author_plan_updates(
+                    storage.get_novel_project(chapter["project_id"]), project_updates, chapter, chapter_updates)
                 updated = storage.update_novel_chapter_draft(chapter["project_id"], chapter_id, project_updates, chapter_updates, "manual")
+                novel._sync_chapters_from_canvas(chapter["project_id"], project_updates["story_canvas"],
+                                                only_orders=changed_orders - {int(chapter["chapter_order"])})
             except StoragePayloadError as exc:
                 raise HTTPException(status_code=400, detail=str(exc)) from exc
             if not updated:
                 raise HTTPException(status_code=404, detail="Novel chapter not found")
-            if (
-                payload.chapter.body is not None
-                or payload.chapter.summary is not None
-                or payload.chapter.scene_card is not None
-                or payload.chapter.goal is not None
-                or payload.chapter.title is not None
-                or payload.chapter.source_material_ids is not None
-            ):
-                novel.mark_chapter_revision_boundary(chapter["project_id"], int(chapter["chapter_order"]))
+            boundary = novel.author_revision_order(chapter, chapter_updates, changed_orders)
+            if boundary is not None:
+                novel.mark_chapter_revision_boundary(chapter["project_id"], boundary)
             return novel.project_response(chapter["project_id"])
 
     @app.delete("/api/novel/chapters/{chapter_id}", response_model=NovelProjectResponse)

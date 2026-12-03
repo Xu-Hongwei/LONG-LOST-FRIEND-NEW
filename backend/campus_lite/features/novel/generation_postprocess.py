@@ -121,7 +121,9 @@ class NovelGenerationPostprocessMixin:
                         "run_id": guard.run_id,
                         "stage": "done",
                         "percent": 100,
-                        "detail": "正文、状态和后续画布已更新",
+                        "detail": ("正文与状态已保存；后续新规划未通过检查，请到章节规划查看草案。"
+                                   if self._json_dict(storage.get_novel_project(project_id)["story_canvas_json"]).get("pending_plan")
+                                   else "正文、状态和后续画布已更新"),
                         "source": "backend",
                         "updated_at": datetime.now(timezone.utc).isoformat(),
                     }

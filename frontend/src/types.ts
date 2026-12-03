@@ -253,6 +253,7 @@ export interface StoryCanvasAct {
 }
 
 export interface StoryCanvasChapter {
+  planning?: { source?: string; locked?: boolean; needs_review?: boolean; affected_by_chapter_order?: number };
   id: string;
   act_id: string;
   chapter_order: number;
@@ -372,6 +373,8 @@ export interface StoryCanvasEventPool {
 }
 
 export interface StoryCanvas {
+  pending_plan?: { report: { status: string; issues?: string[]; repair?: { attempts: number; status: string } }; proposal: { chapters?: StoryCanvasChapter[] }; based_on_revision?: number; storage_note?: string };
+  authoring?: { outline_source?: "author" | "derived" };
   version: number;
   mode: string;
   story_promise?: StoryPromise;

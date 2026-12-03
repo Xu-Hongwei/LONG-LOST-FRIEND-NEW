@@ -54,6 +54,20 @@ test("empty body and instruction are deliberately restored", () => {
   assert.equal(next.state.chapterDraft.value.body, ""); assert.equal(next.state.chapterInstruction.value, "");
 });
 
+test("chapter target follows saved planning and survives draft recovery independently", () => {
+  const first = page();
+  first.state.activeNovelChapter.value!.scene_card.target_length = 1000;
+  first.state.syncChapterDraft(first.state.activeNovelChapter.value);
+  assert.equal(first.state.projectChapterTargetLength.value, 1000);
+  first.state.projectChapterTargetLength.value = 1400;
+  assert.equal(first.state.chapterDraftDirty.value, true);
+  first.select("b"); assert.equal(first.state.projectChapterTargetLength.value, 1800);
+  first.close();
+  const next = page();
+  assert.equal(next.state.projectChapterTargetLength.value, 1400);
+  assert.equal(next.state.chapterDraftForApi().scene_card.target_length, 1400);
+});
+
 test("multiple chapters survive a page restart independently", () => {
   const first = page(); first.state.chapterDraft.value.body = "draft A";
   first.select("b"); first.state.chapterDraft.value.body = "draft B"; first.close();

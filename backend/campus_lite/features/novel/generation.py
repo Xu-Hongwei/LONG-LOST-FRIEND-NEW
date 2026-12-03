@@ -53,6 +53,7 @@ class NovelGenerationMixin:
 
         def mark_progress(stage: str, percent: int, detail: str, source: str = "backend") -> None:
             nonlocal progress_payload, scene_card
+            stopped_at = progress_payload.get("stage") if stage == "failed" else None
             progress_payload = {
                 "run_id": guard.run_id,
                 "stage": stage,
@@ -60,6 +61,7 @@ class NovelGenerationMixin:
                 "detail": detail,
                 "source": source,
                 "updated_at": datetime.now(timezone.utc).isoformat(),
+                **({"stopped_at": stopped_at} if stopped_at else {}),
             }
             if isinstance(scene_card, dict):
                 scene_card["generation_progress"] = progress_payload
@@ -68,6 +70,13 @@ class NovelGenerationMixin:
 
         try:
             mark_progress("collecting", 10, "读取章节、画布、素材和上一章尾段")
+            mark_progress("collecting", 14, "检查并补全本章动作链和场景卡；通过规划检查后才开始正文")
+            ready, planning_detail = await self._complete_chapter_plan(llm, project, chapter, target_length, guard)
+            if not ready:
+                mark_progress("failed", 100, planning_detail, "backend")
+                return self.project_response(project_id), self._chapter_from_row(storage.get_novel_chapter(chapter["id"]), include_versions=True)
+            project = storage.get_novel_project(project_id)
+            chapter = storage.get_novel_chapter(chapter["id"])
             materials = storage.list_novel_materials(project_id)
             previous = storage.list_novel_chapters(project_id)
             mark_progress("state", 22, "本地重建截至上一章的 Novel State", "local")
@@ -128,8 +137,12 @@ class NovelGenerationMixin:
                     local_check = self._chapter_local_check(parsed.get("body", ""), target_length)
                     if local_check["blockers"]:
                         raise ValueError("Chapter rewrite still failed local blockers: " + "; ".join(local_check["blockers"][:4]))
+                    initial_audit = audit
+                    mark_progress("reviewing", 86, "重写已返回，复核本章目标与主线", "remote")
+                    audit = await self._audit_chapter(llm, project, chapter, scene_card, scene_beats, parsed, target_length, local_check)
+                    audit["initial_issues"] = initial_audit.get("issues", [])
                 else:
-                    mark_progress("rewriting", 82, "审稿通过，无需重写", "remote")
+                    mark_progress("rewriting", 82, "审稿未完成，保留正文草稿" if audit.get("review_status") == "unavailable" else "审稿通过，无需重写", "remote")
                 audit = {**audit, "rewrite_applied": rewrite_applied}
             except NovelConflictError:
                 raise
@@ -139,7 +152,8 @@ class NovelGenerationMixin:
                 mark_progress("fallback", 100, f"远程正文失败，已返回本地正文草稿：{type(exc).__name__}", "local")
                 parsed = self._mock_chapter(project, chapter, materials, target_length, scene_card, scene_beats)
                 audit = {"pass": False, "source": "fallback", "issues": [type(exc).__name__], "rewrite_applied": False}
-            should_update_global_state = source_name != "mock"
+            review_accepted = audit.get("review_status") != "unavailable" and not self._audit_requires_rewrite(audit, target_length)
+            should_update_global_state = source_name != "mock" and review_accepted
             if should_update_global_state and not defer_postprocess:
                 mark_progress("handoff", 88, "生成章节交接单并更新全局状态", "remote")
                 handoff, handoff_source = await self._build_chapter_handoff(llm, project, chapter, scene_card, scene_beats, parsed)
@@ -154,12 +168,16 @@ class NovelGenerationMixin:
                 }
                 mark_progress("handoff", 88, "正文已返回，后台交接排队中", "backend")
             else:
-                handoff, handoff_source = {}, "skipped_mock"
-                postprocess = {"status": "skipped", "reason": "mock_fallback", "updated_at": datetime.now(timezone.utc).isoformat()}
+                reason = "mock_fallback" if source_name == "mock" else "review_not_passed"
+                handoff, handoff_source = {}, "skipped_mock" if source_name == "mock" else "skipped_review"
+                postprocess = {"status": "skipped", "reason": reason, "updated_at": datetime.now(timezone.utc).isoformat()}
+                if source_name != "mock":
+                    mark_progress("done", 100, "正文草稿已保存；审稿未通过或未完成，交接和后续规划已暂停。", "backend")
+                    progress_payload["stopped_at"] = "reviewing"
                 audit = {
                     **audit,
                     "global_state_skipped": True,
-                    "skip_reason": "mock fallback is not trusted for Novel State, handoff, or rolling canvas",
+                    "skip_reason": reason,
                 }
             next_scene_card = {
                 **scene_card,

@@ -16,7 +16,7 @@ function httpMessage(status: number) {
   return `服务暂时无法完成请求（HTTP ${status}），请查看运行日志。`;
 }
 
-export async function request<T>(path: string, init: RequestInit = {}, options: { timeoutMs?: number } = {}): Promise<T> {
+export async function request<T>(path: string, init: RequestInit = {}, options: { timeoutMs?: number; showServerDetail?: boolean } = {}): Promise<T> {
   const timeoutMs = options.timeoutMs ?? (init.method && init.method !== "GET" ? 120_000 : 30_000);
   const controller = new AbortController();
   let timedOut = false;
@@ -28,7 +28,13 @@ export async function request<T>(path: string, init: RequestInit = {}, options: 
     const headers = new Headers(init.headers);
     if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
     const response = await fetch(`${API_BASE}${path}`, { ...init, headers, signal: controller.signal });
-    if (!response.ok) throw new ApiError(httpMessage(response.status), "http", response.status);
+    if (!response.ok) {
+      let message = httpMessage(response.status);
+      if (options.showServerDetail && [400, 404, 409, 422].includes(response.status)) {
+        try { const payload = await response.json(); if (typeof payload.detail === "string") message = payload.detail.slice(0, 600); } catch { /* Keep the readable status message. */ }
+      }
+      throw new ApiError(message, "http", response.status);
+    }
     if (response.status === 204) return undefined as T;
     try {
       return await response.json() as T;
