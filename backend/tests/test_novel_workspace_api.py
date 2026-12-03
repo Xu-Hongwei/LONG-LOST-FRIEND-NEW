@@ -100,6 +100,29 @@ class WorkspaceApiTest(OfflineTestCase):
         with self.store.connect() as conn:
             self.assertEqual(conn.execute('SELECT count(*) FROM novel_v2_acceptances').fetchone()[0], 0)
 
+    def test_model_task_launch_sees_committed_input_and_foreign_replay_is_rejected(self):
+        self.action('plans', content={'goal': '目标', 'end_state': '完成'})
+        self.action('plan-selection', plan_id=self.project['chapters'][0]['candidate_plan_id'])
+        launched = []
+
+        def launch(owner, task_id):
+            self.assertIsNone(self.store._transaction_connection.get())
+            with closing(sqlite3.connect(self.store.db_path)) as conn:
+                row = conn.execute('SELECT input_json, status FROM novel_v2_tasks WHERE id=?', (task_id,)).fetchone()
+                self.assertEqual(json.loads(row[0])['context_policy'], 'accepted_body_v1')
+                self.assertEqual(row[1], 'queued')
+            launched.append((owner, task_id))
+
+        path = f'/projects/{self.pid}/chapters/{self.cid}/model-tasks/generate'
+        payload = {'expected_revision': self.project['revision'], 'request_key': 'http-task'}
+        with patch.object(self.client.app.state.workspace_executor, 'launch', side_effect=launch):
+            response = self.request('POST', path, payload)
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(self.request('POST', path, payload, owner=self.other).status_code, 404)
+        self.assertEqual(launched, [(self.owner, response.json()['id'])])
+        self.assertIn('input', response.json())
+        self.assertEqual(response.json()['kind'], 'generate')
+
     def test_ownership_missing_objects_stale_edits_and_strict_validation(self):
         path = f"/projects/{self.pid}"
         self.assertEqual(self.request("GET", path, owner=self.other).status_code, 404)

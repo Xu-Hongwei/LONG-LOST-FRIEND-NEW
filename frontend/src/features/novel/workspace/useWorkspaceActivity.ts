@@ -43,14 +43,21 @@ export function useWorkspaceActivity(owner: Ref<string>, project: Ref<Workspace 
     const p = project.value, c = chapter.value;
     if (!p || !c || submitting.value || blocked()) return;
     if (kind !== "facts" && active.value) return;
-    if (kind === "revise" && !currentReview.value) { taskError.value = "请先检查当前已保存正文。"; return; }
+    const review = currentReview.value;
+    if (kind === "revise" && !review) { taskError.value = "请先检查当前已保存正文。"; return; }
     const id = identity(), view = generation;
     submitting.value = true; taskError.value = "";
     try {
-      await makeApi(owner.value).task(p.id, c.id, kind === "facts" ? "fact-tasks" : `model-tasks/${kind}`,
-        kind === "facts" ? { expected_revision: p.revision } : { expected_revision: p.revision,
-          request_key: crypto.randomUUID(), instruction: kind === "revise" ? instruction.value : "",
-          review_id: kind === "revise" ? currentReview.value?.id : null });
+      const api = makeApi(owner.value);
+      if (kind === 'facts') {
+        await api.task(p.id, c.id, 'fact-tasks', { expected_revision: p.revision });
+      } else if (kind === 'revise' && review) {
+        await api.task(p.id, c.id, 'model-tasks/revise', { expected_revision: p.revision,
+          request_key: crypto.randomUUID(), instruction: instruction.value, review_id: review.id });
+      } else if (kind === 'generate' || kind === 'review') {
+        await api.task(p.id, c.id, `model-tasks/${kind}`, { expected_revision: p.revision,
+          request_key: crypto.randomUUID(), instruction: '', review_id: null });
+      }
       if (view === generation && id === identity()) await refreshActivity();
     } catch (e) { if (view === generation && id === identity()) taskError.value = message(e); }
     finally { submitting.value = false; }

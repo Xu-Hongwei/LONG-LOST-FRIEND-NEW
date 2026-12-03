@@ -1,6 +1,6 @@
 import { request } from "../../../lib/apiClient";
 import type { Workspace, ProjectListItem, History, MigrationPreview, Activity, ModelTask } from "./types";
-import type { ChapterAction, ChapterRequest, CreateChapterRequest, MigrationRequest, UpdateWorkspaceRequest } from './commands';
+import type { ChapterAction, ChapterRequest, CreateChapterRequest, MigrationRequest, UpdateWorkspaceRequest, TaskAction, TaskRequests } from './commands';
 
 export function workspaceApi(owner: string) {
   const call = <T>(path: string, method = "GET", payload?: unknown) => request<T>(
@@ -19,7 +19,7 @@ export function workspaceApi(owner: string) {
     migrate: (id: string, payload: MigrationRequest) => call<Workspace>(`/legacy-projects/${id}/import`, "POST", payload),
     archive: (id: string) => call<unknown>(`/projects/${id}/source-archive`),
     activity: (project: string, chapter: string) => call<Activity>(`/projects/${project}/chapters/${chapter}/activity`),
-    task: (project: string, chapter: string, action: string, payload: unknown) => call<ModelTask>(`/projects/${project}/chapters/${chapter}/${action}`, "POST", payload),
+    task: <A extends TaskAction>(project: string, chapter: string, action: A, payload: TaskRequests[A]) => call<ModelTask>(`/projects/${project}/chapters/${chapter}/${action}`, "POST", payload),
     cancel: (id: string) => call<ModelTask>(`/tasks/${id}/cancel`, "POST", {}),
   };
 }

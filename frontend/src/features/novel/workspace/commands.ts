@@ -17,3 +17,12 @@ export type ChapterAction = keyof ChapterActionPayloads;
 export type ChapterRequest<A extends ChapterAction> = ChapterActionPayloads[A] & RevisionRequest;
 export type MigrationChoice = { plan_source: 'editor' | 'canvas'; adopt_current: boolean };
 export type MigrationRequest = { fingerprint: string; choices: (MigrationChoice & { chapter_id: string })[] };
+
+type StartModelTask = RevisionRequest & { request_key: string };
+export type TaskRequests = {
+  'fact-tasks': RevisionRequest;
+  'model-tasks/generate': StartModelTask & { instruction?: ''; review_id?: null };
+  'model-tasks/review': StartModelTask & { instruction?: ''; review_id?: null };
+  'model-tasks/revise': StartModelTask & { instruction: string; review_id: string };
+};
+export type TaskAction = keyof TaskRequests;

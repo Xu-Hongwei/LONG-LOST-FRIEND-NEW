@@ -321,7 +321,7 @@ class WorkspaceExecutionTest(OfflineTestCase, unittest.IsolatedAsyncioTestCase):
             {'facts': candidate['content']['facts']}, expected_revision=self.project()['revision'], expected_fact_id=candidate['id'])
         self.cid = self.s.create_novel_workspace_chapter(self.owner, self.pid, '第二章', expected_revision=self.project()['revision'])['chapter_id']
         self.plan()
-        with patch('campus_lite.storage_parts.novel_workspace_tasks.CONTEXT_LIMIT', 2500):
+        with patch('campus_lite.features.novel.workspace_context.CONTEXT_LIMIT', 2500):
             task = self.task()
         entry = task['input']['previous'][0]
         self.assertEqual(entry['accepted_body'], BODY)
@@ -330,7 +330,7 @@ class WorkspaceExecutionTest(OfflineTestCase, unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self.activity()['tasks'][0]['context_sources'][0]['has_facts'])
         self.s.stop_workspace_task(self.owner, task['id'])
         before = len(self.activity()['tasks'])
-        with patch('campus_lite.storage_parts.novel_workspace_tasks.CONTEXT_LIMIT', 10):
+        with patch('campus_lite.features.novel.workspace_context.CONTEXT_LIMIT', 10):
             with self.assertRaisesRegex(StoragePayloadError, '完整正文不能由摘要替代'):
                 self.task()
         self.assertEqual(len(self.activity()['tasks']), before)
@@ -383,7 +383,7 @@ class WorkspaceExecutionTest(OfflineTestCase, unittest.IsolatedAsyncioTestCase):
 
     async def test_context_limit_rejects_without_creating_task(self):
         from unittest.mock import patch
-        with patch('campus_lite.storage_parts.novel_workspace_tasks.CONTEXT_LIMIT', 10):
+        with patch('campus_lite.features.novel.workspace_context.CONTEXT_LIMIT', 10):
             with self.assertRaisesRegex(StoragePayloadError, '容量'):
                 self.task()
         self.assertEqual(self.activity()['tasks'], [])

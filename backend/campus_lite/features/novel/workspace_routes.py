@@ -12,6 +12,8 @@ from ...storage_parts.novel_workspace import NovelWorkspaceConflictError, NovelW
 from ...storage_parts.novel_workspace_import import import_workspace
 from ...storage_parts.workspace_acceptance import SqliteAcceptanceRepository
 from .workspace_acceptance import AcceptTextCommand, AcceptWorkspaceText
+from ...storage_parts.workspace_task_creation import SqliteTaskCreationRepository
+from .workspace_task_creation import CreateTaskCommand, CreateWorkspaceTask
 from .workspace_execution import WorkspaceExecutor, FactResult
 
 
@@ -87,6 +89,7 @@ def register_workspace_routes(app: FastAPI, storage: Storage, llm):
     prefix = "/api/novel/v2"
     executor = WorkspaceExecutor(storage, llm)
     acceptance = AcceptWorkspaceText(SqliteAcceptanceRepository(storage))
+    task_creation = CreateWorkspaceTask(SqliteTaskCreationRepository(storage))
     executor.install_lifespan(app)
     app.state.workspace_executor = executor
 
@@ -173,7 +176,8 @@ def register_workspace_routes(app: FastAPI, storage: Storage, llm):
 
     @app.post(chapter_prefix + '/model-tasks/{kind}')
     async def model_task(project_id: str, chapter_id: str, kind: str, payload: ModelTaskRequest, visitor_id: str = Query(min_length=1)):
-        task = call(lambda: storage.create_workspace_task(visitor_id, project_id, chapter_id, kind, **payload.model_dump()))
+        command = CreateTaskCommand(visitor_id, project_id, chapter_id, kind, **payload.model_dump())
+        task = call(lambda: task_creation.execute(command))
         if task['status'] == 'queued':
             executor.launch(visitor_id, task['id'])
         return task
