@@ -50,7 +50,8 @@ async def run(args):
     dump(out / 'fixture.json', fixture)
     fingerprints = {}
     for path in [fixture_path, Path(__file__), ROOT / 'scripts/workspace_fact_evaluation.py',
-                 ROOT / 'backend/campus_lite/features/novel/workspace_execution.py']:
+                 ROOT / 'backend/campus_lite/features/novel/workspace_execution.py',
+                 ROOT / 'backend/campus_lite/features/novel/workspace_results.py']:
         fingerprints[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
     dump(out / 'manifest.json', {'provider': args.provider, 'model': config['model'],
          'temperature': 0.25, 'automatic_repairs': 0, 'calls_planned': len(work),

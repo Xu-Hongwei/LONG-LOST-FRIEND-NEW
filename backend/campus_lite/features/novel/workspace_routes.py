@@ -14,7 +14,8 @@ from ...storage_parts.workspace_acceptance import SqliteAcceptanceRepository
 from .workspace_acceptance import AcceptTextCommand, AcceptWorkspaceText
 from ...storage_parts.workspace_task_creation import SqliteTaskCreationRepository
 from .workspace_task_creation import CreateTaskCommand, CreateWorkspaceTask
-from .workspace_execution import WorkspaceExecutor, FactResult
+from .workspace_execution import WorkspaceExecutor
+from .workspace_results import FactResult
 from . import workspace_responses as responses
 
 

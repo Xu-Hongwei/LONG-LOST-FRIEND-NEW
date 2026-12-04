@@ -141,7 +141,7 @@ class NovelWorkspaceTaskStorageMixin:
                 self._nwt_event(conn, row, '服务重启，请明确重试', 'interrupted', {'code': 'interrupted', 'message': '服务已重启，任务未自动重发'})
 
     def correct_workspace_facts(self, owner, project_id, chapter_id, acceptance_id, content, *, expected_revision, expected_fact_id=_UNSPECIFIED_FACT):
-        from ..features.novel.workspace_execution import parse_result
+        from ..features.novel.workspace_results import parse_result
         with self._nw_write(owner, project_id, expected_revision) as conn:
             chapter = self._nw_chapter(conn, owner, project_id, chapter_id)
             if chapter['acceptance_id'] != acceptance_id:

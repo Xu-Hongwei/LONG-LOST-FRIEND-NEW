@@ -38,7 +38,8 @@ async def run(args):
         'response_format': {'type': 'json_object'},
         'network_retries': 0, 'fresh_extraction_repair_limit': 1, 'replay_repair_limit': 0,
         'fingerprints': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                         for p in (fixture, Path(__file__), ROOT/'backend/campus_lite/features/novel/workspace_execution.py')},
+                         for p in (fixture, Path(__file__), ROOT/'backend/campus_lite/features/novel/workspace_execution.py',
+                                   ROOT/'backend/campus_lite/features/novel/workspace_results.py')},
     })
     jobs = [('fresh-extraction', messages), ('repair-replay', repair)]
     for name, request in jobs:

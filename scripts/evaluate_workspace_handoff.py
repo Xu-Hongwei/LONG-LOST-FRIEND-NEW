@@ -25,7 +25,8 @@ async def run(args):
     dump(out/'manifest.json',{'scope':fixture['scope'],'model':config['model'],'provider':args.provider,
          'maximum_calls':10,'repair_limit_per_task':1,'network_retries':0,'structured_response_format':{'type':'json_object'},
          'fingerprints':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
-             (fixture_path,Path(__file__),ROOT/'backend/campus_lite/features/novel/workspace_execution.py')}})
+             (fixture_path,Path(__file__),ROOT/'backend/campus_lite/features/novel/workspace_execution.py',
+              ROOT/'backend/campus_lite/features/novel/workspace_results.py')}})
     jobs=list(fixture['cases'])
     for job in jobs:
         dump(out/(job['id']+'.request.json'),messages_for(job['kind'],job['data']))
