@@ -13,7 +13,7 @@
 | 顺位 | 候选业务链 | 已核对的结构问题 | 决定 |
 | --- | --- | --- | --- |
 | 1 | 聊天发送、回复提交与后处理交接 | 复盘时 `features/chat/service.py` 的发送链同时使用 HTTPException、BackgroundTasks、模型编排、事务和响应组装；routes 依赖 dict 与 ChatResponse 区分状态；后处理通过位置参数交接 | R1 发送用例边界收敛已完成 |
-| 2 | 角色草稿生成 | `api.py` 调用 LlmClient，`llm_parts/analysis.py` 将角色双请求生成、回退补全与记忆／状态／关系分析混在同一 mixin；解析另依赖 parsing mixin。前端工坊也同时负责草稿转换和异步状态 | 发送用例验收后再评估；不同时重写前后端和提示词 |
+| 2 | 角色草稿生成 | 复盘时 `api.py` 调用 LlmClient，`llm_parts/analysis.py` 将角色双请求生成、回退补全与记忆／状态／关系分析混在同一 mixin；解析另依赖 parsing mixin。前端工坊也同时负责草稿转换和异步状态 | R2 后端生成、解析与补全边界已完成；前端和提示词不变 |
 | 3 | 关系后处理 | `relationship/postprocess.py` 已有会话锁和阶段隔离，但仍集中编排记忆、状态、关系写入及诊断；依赖顺序和冻结检查是行为约束 | 本轮保持算法、串行规则与重启行为，仅明确与聊天的交接 |
 | 4 | 旧小说事件池与编辑 | event_pool、useNovelProjectActions 等模块较大，仍承担旧入口能力；v2 尚未覆盖事件池、画布交互等行为 | 先满足迁移退出条件，再收缩；不因大文件优先重写或删除 |
 
@@ -48,6 +48,14 @@
 完成标准是修改 HTTP 适配或后台任务登记时不必改动发送规则、同一规则只有一个实现，并有失败窗口验证。文件数量增加、文件行数下降或测试数量增加都不能单独作为完成依据。R1 完成后复盘收益，再决定是否启动角色生成边界改造。
 
 R1 验收结果：新增 `send.py`、`send_contracts.py`、`send_http.py`，原 service 发送逻辑移除并薄委托；用例返回有类型的响应与可选任务，事务退出成功后才交出任务。登记失败单独记录，不改变成功回复或触发重试；若失败诊断也不能写入则显式报错，保留已提交结果供恢复。任务上下文使用副本并以具名参数传给原关系处理器。聊天专项 17 项和后端全量 433 项通过，提交前生成逻辑与原版对比一致；HTTP 契约、SQL/schema、模型设置和前端保持兼容。边界仍限于单进程与现有 BackgroundTasks，不宣称持久化任务队列或自动恢复已经实现。下一候选为角色草稿生成的职责边界，P4 继续暂停追加实验。
+
+### R2：角色草稿生成边界
+
+R2 后端角色草稿边界已实现：`features/characters/draft.py` 负责双请求编排，显式依赖仅含 provider、provider_name、chat_complete 的 DraftModel；`draft_parsing.py` 和 `draft_policy.py` 分别负责纯解析规范化与纯回退补全。用例不继承 LlmClient，也不依赖分析／解析 mixin、HTTP 或存储。LlmClient 保留原值接口和结果接口做薄委托，HTTP 与自定义注入模型的兼容入口继续使用现有 model_result 规则。
+
+此次保留有效提示词、请求参数、并行、partial/fallback、重写锚点、取消及独立诊断语义，旧 mixin 中不保留角色规则副本；删除没有调用方的旧单请求提示词常量。已有测试改为直接验证纯函数或从 chat_complete 注入模型替身，避免依赖移除的私有 mixin helper。前端工坊、角色保存与关系分析不在 R2 修改范围。验证结果记录于[执行清单](project-improvement-tasks.md)，模块职责见[角色生成说明](../backend/campus_lite/features/characters/README.md)。
+
+R2 验收：角色／独立诊断专项 17 项、最终后端全量 438 项通过；17 个迁移函数、有效提示词、超时和保留的分析／解析方法经 AST 对比验证。用例可直接使用不继承 LlmClient 的模型替身，无 HTTP、存储或隐式 mixin 方法依赖。没有真实模型调用、前端、数据库或配置变更。本轮不扩大到生成质量研究；后续候选仍按实际维护收益另行收敛范围。
 
 ## 当前基础与约束
 

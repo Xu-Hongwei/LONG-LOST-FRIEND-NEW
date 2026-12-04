@@ -61,13 +61,14 @@ class ModelResultsTest(OfflineTestCase):
             client = self.client()
             barrier = asyncio.Event()
             calls = []
-            async def part(kind, system, source, keys):
+            async def complete(messages, **kwargs):
                 calls.append(1)
                 if len(calls) == 4: barrier.set()
                 await asyncio.wait_for(barrier.wait(), 2)
-                failing = 'bad-draft' in source and kind == 'pack'
-                return {'source': 'fallback' if failing else 'remote', 'error': 'TimeoutError' if failing else '', 'character': {}}
-            with patch.object(client, '_generate_character_draft_part', part):
+                if 'bad-draft' in messages[1]['content'] and 'STYLE AND SEED PACK' in messages[0]['content']:
+                    raise TimeoutError('pack unavailable')
+                return '{"character": {"name": "generated name"}}'
+            with patch.object(client, 'chat_complete', complete):
                 bad, good = await asyncio.gather(client.generate_character_draft_result('bad-draft'), client.generate_character_draft_result('good-draft'))
             self.assertEqual(bad.diagnostics['source'], 'partial')
             self.assertEqual(bad.diagnostics['pack_error'], 'TimeoutError')

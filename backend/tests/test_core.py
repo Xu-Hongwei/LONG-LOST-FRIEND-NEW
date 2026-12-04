@@ -20,6 +20,10 @@ from campus_lite.features.chat.time_awareness import build_time_awareness
 from campus_lite.features.novel.event_pool import apply_story_event_pool_delta, bind_story_event_pool_to_chapters, event_pool_replacement_stats, normalize_story_event_pool, score_story_event, story_event_for_chapter
 from campus_lite.features.novel.progression import normalize_story_progression
 from campus_lite.llm import LlmClient
+from campus_lite.features.characters.draft_parsing import clean_character_draft
+from campus_lite.features.characters.draft_policy import (
+    fallback_character_draft, complete_character_draft_fields, complete_story_seed_pool, rewrite_anchor_template,
+)
 from campus_lite.memory import MemoryService
 from campus_lite.novel import NovelService
 from campus_lite.schemas import CharacterCard, NovelChapterGenerateRequest, NovelGenerateRequest, NovelInstructionOptimizeRequest, NovelProjectCreateRequest, SendMessageRequest
@@ -282,7 +286,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 setting_notes="",
                 draft_mode="complete",
             ):
-                return self._clean_character_draft({
+                return clean_character_draft({
                     "name": "Nia",
                     "archetype": "calm maker",
                     "tagline": "builds quiet little rituals",
@@ -436,7 +440,7 @@ class CampusLiteCoreTest(OfflineTestCase):
         self.assertTrue(draft["voice"]["sample_lines"])
 
     def test_character_draft_fallback_respects_non_campus_setting(self) -> None:
-        draft = LlmClient()._fallback_character_draft("赛博侦探，冷静可靠", None, "sci_fi", "近未来雨城")
+        draft = fallback_character_draft("赛博侦探，冷静可靠", None, "sci_fi", "近未来雨城")
         combined = json.dumps(draft, ensure_ascii=False)
 
         self.assertEqual(draft["setting_type"], "sci_fi")
@@ -446,7 +450,7 @@ class CampusLiteCoreTest(OfflineTestCase):
         for forbidden in ["校园", "社团", "图书馆", "学姐"]:
             self.assertNotIn(forbidden, combined)
 
-        xianxia = LlmClient()._fallback_character_draft("冷淡医修，关系推进慢", None, "xianxia_wuxia", "")
+        xianxia = fallback_character_draft("冷淡医修，关系推进慢", None, "xianxia_wuxia", "")
         xianxia_text = json.dumps(xianxia, ensure_ascii=False)
         self.assertEqual(xianxia["setting_type"], "xianxia_wuxia")
         self.assertTrue(xianxia["setting_notes"])
@@ -457,14 +461,14 @@ class CampusLiteCoreTest(OfflineTestCase):
         self.assertIn("动作保持克制", xianxia["interaction_policy"]["action_density"])
         self.assertNotIn(xianxia["interaction_policy"]["action_density"], {"low", "medium", "high"})
 
-        heroine = LlmClient()._fallback_character_draft("行侠仗义的女侠，关系推进慢", None, "xianxia_wuxia", "")
+        heroine = fallback_character_draft("行侠仗义的女侠，关系推进慢", None, "xianxia_wuxia", "")
         self.assertEqual(heroine["gender"], "女")
         self.assertEqual(heroine["visual"]["accent"], "#9bbb8f")
         self.assertIn("慢热克制", heroine["relationship_pace"])
 
     def test_character_story_seed_pool_filters_misplaced_bio_text(self) -> None:
         client = LlmClient()
-        parsed = client._clean_character_draft({
+        parsed = clean_character_draft({
             "name": "Nia",
             "story_seed_pool": {
                 "locations": [
@@ -482,13 +486,13 @@ class CampusLiteCoreTest(OfflineTestCase):
         self.assertEqual(seed_pool["motifs"], ["雨后路灯"])
         self.assertEqual(seed_pool["event_seeds"], ["临时活动名单被改动，两人被安排一起善后。"])
 
-        completed = client._complete_story_seed_pool(seed_pool, "modern_daily", "温柔可靠的都市角色")
+        completed = complete_story_seed_pool(seed_pool, "modern_daily", "温柔可靠的都市角色")
         self.assertTrue(completed["forbidden_defaults"])
         self.assertEqual(completed["places"], ["雨后公交站"])
 
     def test_character_draft_completion_fills_empty_remote_fields(self) -> None:
         client = LlmClient()
-        remote = client._clean_character_draft({
+        remote = clean_character_draft({
             "name": "柳依云",
             "archetype": "侠女",
             "setting_type": "xianxia_wuxia",
@@ -507,7 +511,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             "story_seed_pool": {},
         })
 
-        completed = client._complete_character_draft_fields(
+        completed = complete_character_draft_fields(
             remote,
             "江湖女侠，冷静可靠，关系推进慢",
             None,
@@ -529,7 +533,7 @@ class CampusLiteCoreTest(OfflineTestCase):
 
     def test_character_rewrite_mode_keeps_only_anchor_template_fields(self) -> None:
         client = LlmClient()
-        anchor = client._rewrite_anchor_template({
+        anchor = rewrite_anchor_template({
             "name": "柳依云",
             "setting_type": "xianxia_wuxia",
             "setting_notes": "低魔江湖",
@@ -2431,7 +2435,7 @@ class CampusLiteCoreTest(OfflineTestCase):
     def test_character_draft_parser_accepts_textual_initiative_and_rich_examples(self) -> None:
         client = LlmClient()
 
-        parsed = client._clean_character_draft({
+        parsed = clean_character_draft({
             "name": "Nia",
             "archetype": "calm maker",
             "interaction_policy": {"initiative_level": "偏低，慢热", "action_density": "low"},
