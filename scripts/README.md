@@ -13,6 +13,7 @@
 - `test_dev_lifecycle.py`：使用临时库、临时日志与临时端口验证 Windows 启停流程，需已安装前端依赖并完成构建。
 - `test-backend.ps1`：运行隔离的后端离线测试，支持 `-Python` 指定解释器，并透传测试退出码。
 - `check.ps1`：依次运行后端测试、前端回归测试、类型检查和生产构建；任何阶段失败即返回非零退出码。
+- `check-clean-checkout.py`：从指定提交建立独立检出，创建全新 Python 虚拟环境与 npm 缓存，按锁安装依赖并复现 Windows CI 检查；不推送或触发远端工作流。
 - `data_tools.py`：创建一致性备份、校验、恢复到新路径、生成旧会话与小说索引；只依赖 Python 标准库。
 - `evaluate_workspace_review.py`：显式调用真实模型评估固定审稿样例，需 `--run`；输出到新的 `runtime/` 子目录，不写作品、不切换服务配置。支持 `--providers dashscope deepseek ark`、`--split development|holdout` 和 `--protocol current-v2|grounded-v3`，最多同时请求两个模型，每个请求限时 120 秒，不自动补正；渠道请求失败后停止该渠道剩余样例。
 - `workspace_review_grounding.py`：仅供上述评测的上游依据协议原型，尚未接入产品；不能把它的可用性当作当前页面能力。
@@ -66,6 +67,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\check.ps1 -Python "D
 
 统一检查不启动或停止服务，不调用真实模型接口。后端测试只在临时目录创建数据库，
 结束后清理；前端构建会更新被 Git 忽略的 `frontend/dist/`。请先安装项目依赖。
+
+验证提交能否从零安装并通过检查（Windows、Python 3.12、Node 24、npm 11）：
+
+```powershell
+python -B scripts/check-clean-checkout.py --revision HEAD
+```
+
+只检出已提交内容，不复制 `config.local.ps1`、数据、原有虚拟环境或 `node_modules`。
+使用公共 PyPI/npm 源，pip 禁用缓存与隐式依赖解析，由锁文件安装全部列出的包并用
+`pip check` 核对依赖完整性；npm 使用新缓存和 `npm ci`。随后执行统一检查、临时服务
+生命周期检查，并核对检出目录没有版本控制文件变化或意外未跟踪文件。
+过程会访问包源，但不调用模型。每次运行保留 `runtime/clean-checks/` 下的独立检出、
+安装环境、日志与 `report.json`，失败也保留便于排查；该目录被 Git 忽略。
+本机复现不等于远端 GitHub Actions 已成功运行，报告须分别说明两者。
 
 启动本地开发环境：
 
