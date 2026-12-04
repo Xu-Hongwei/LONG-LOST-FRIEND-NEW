@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import BackgroundTasks, FastAPI
 from fastapi.responses import JSONResponse
 
+from ...api_responses import SessionExportResponse
 from ...characters import CharacterStore
 from ...composer import ContextComposer
 from ...llm import LlmClient
@@ -85,7 +86,7 @@ def register_chat_routes(
     async def wait_memory(session_id: str, user_message_id: str = "", timeout_seconds: float = 45.0) -> MemoryPaneResponse:
         return await relationship.wait_memory(session_id, user_message_id, timeout_seconds)
 
-    @app.get("/api/sessions/{session_id}/export")
+    @app.get("/api/sessions/{session_id}/export", response_model=SessionExportResponse, response_model_exclude_unset=True)
     def export_session(session_id: str) -> dict[str, object]:
         return service.export_session(session_id)
 

@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from .features.novel.concurrency import NovelConflictError
 
+from .api_responses import CharacterResponse, DeletedResponse, HealthResponse
 from .characters import CharacterStore
 from .composer import ContextComposer
 from .features.chat.routes import register_chat_routes
@@ -62,7 +63,7 @@ def create_app(
     for card in characters.list_cards():
         storage.upsert_character(card.model_dump(), origin="builtin")
 
-    @app.get("/api/health")
+    @app.get("/api/health", response_model=HealthResponse, response_model_exclude_unset=True)
     def health() -> dict[str, object]:
         return {
             "ok": True,
@@ -78,7 +79,7 @@ def create_app(
         visitor_id, created = storage.resolve_visitor(payload.visitor_id)
         return VisitorResponse(visitor_id=visitor_id, created=created)
 
-    @app.get("/api/characters")
+    @app.get("/api/characters", response_model=list[CharacterResponse], response_model_exclude_unset=True)
     def list_characters(visitor_id: str = "") -> list[dict[str, object]]:
         resolved_visitor_id = visitor_id
         if visitor_id:
@@ -105,12 +106,12 @@ def create_app(
             diagnostics=diagnostics,
         )
 
-    @app.post("/api/characters")
+    @app.post("/api/characters", response_model=CharacterResponse, response_model_exclude_unset=True)
     def create_character(payload: CharacterWriteRequest) -> dict[str, object]:
         visitor_id, _ = storage.resolve_visitor(payload.visitor_id)
         return storage.create_custom_character(visitor_id, payload.model_dump(exclude={"visitor_id"}))
 
-    @app.put("/api/characters/{character_id}")
+    @app.put("/api/characters/{character_id}", response_model=CharacterResponse, response_model_exclude_unset=True)
     def update_character(character_id: str, payload: CharacterWriteRequest) -> dict[str, object]:
         visitor_id, _ = storage.resolve_visitor(payload.visitor_id)
         updated = storage.update_custom_character(visitor_id, character_id, payload.model_dump(exclude={"visitor_id"}))
@@ -118,7 +119,7 @@ def create_app(
             raise HTTPException(status_code=404, detail="Custom character not found")
         return updated
 
-    @app.delete("/api/characters/{character_id}")
+    @app.delete("/api/characters/{character_id}", response_model=DeletedResponse, response_model_exclude_unset=True)
     def delete_character(character_id: str, visitor_id: str) -> dict[str, bool]:
         resolved_visitor_id, _ = storage.resolve_visitor(visitor_id)
         deleted = storage.delete_custom_character(resolved_visitor_id, character_id)
