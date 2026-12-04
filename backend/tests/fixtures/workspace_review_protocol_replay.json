@@ -1,0 +1,8 @@
+{
+  "scope": "Recorded synthetic real-model protocol failure, replayed once as development diagnostic",
+  "source_run": "p4-context-baseline-01",
+  "model": "deepseek-flash",
+  "request_sha256": "0460a2afccc3bf5bc838b40ec51f1a6c882e193d2631e410c0db839616f825d8",
+  "raw_sha256": "639794dd5cd305b740a151fc754e2356080997ab17c602a6091a797a924dd7dc",
+  "raw": "{\"checks\":[{\"id\":\"requirement:record\",\"verdict\":\"已通过\",\"explanation\":\"正文写明许澄在核对本上记下木匣编号K-731和当前保管人周岚，并画勾确认，完成记录动作。\",\"evidence_ids\":[\"p1\"],\"suggestion\":\"\"},{\"id\":\"continuity\",\"verdict\":\"已通过\",\"explanation\":\"编号K-731、保管人周岚与前文一致，且木匣未交给陈宁、未发生交接；未新增人物关系、身份或核心事件，也未把猜测写成事实。\",\"evidence_ids\":[\"p1\"],\"suggestion\":\"\"},{\"id\":\"clue_consistency\",\"verdict\":\"已通过\",\"explanation\":\"本章仅复述前文已有的编号与保管人，没有为文件、档案或物证新增事件名称、内容、身份或因果关系。\",\"evidence_ids\":[],\"suggestion\":\"\"},{\"id\":\"boundary:0\",\"verdict\":\"已通过\",\"explanation\":\"正文明确写到当天没有办理任何物件交接、木匣仍由原保管人收存，停止在核对与记录完成之后，未推进实际转交。\",\"evidence_ids\":[\"p1\"],\"suggestion\":\"\"}]}"
+}

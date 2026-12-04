@@ -4,6 +4,12 @@ import os
 from typing import Any
 
 
+def chat_request_options(provider: dict[str, Any]) -> dict[str, Any]:
+    if provider.get('name') == 'deepseek' or str(provider.get('model', '')).lower().startswith('deepseek'):
+        return {'thinking': {'type': 'disabled'}}
+    return {}
+
+
 class LlmProviderMixin:
     def configured(self) -> bool:
         return self.provider is not None
@@ -26,7 +32,7 @@ class LlmProviderMixin:
                 "name": "dashscope",
                 "api_key": os.getenv("DASHSCOPE_API_KEY"),
                 "base_url": os.getenv("DASHSCOPE_BASE_URL") or os.getenv("DASHSCOPE_BASE") or "https://dashscope.aliyuncs.com/compatible-mode/v1",
-                "model": os.getenv("DASHSCOPE_MODEL") or "qwen-plus-character",
+                "model": os.getenv("DASHSCOPE_MODEL") or "qwen4-35b-a3b",
                 "timeout_ms": int(os.getenv("DASHSCOPE_TIMEOUT_MS") or "12000"),
             },
             {

@@ -16,7 +16,7 @@ from campus_lite.features.novel.workspace_execution import messages_for, parse_m
 
 def provider(name):
     prefix = name.upper()
-    defaults = {'dashscope': ('https://dashscope.aliyuncs.com/compatible-mode/v1', 'qwen-plus-character'),
+    defaults = {'dashscope': ('https://dashscope.aliyuncs.com/compatible-mode/v1', 'qwen4-35b-a3b'),
                 'deepseek': ('https://api.deepseek.com', 'deepseek-chat'),
                 'ark': ('https://ark.cn-beijing.volces.com/api/v3', '')}
     base, model = defaults[name]

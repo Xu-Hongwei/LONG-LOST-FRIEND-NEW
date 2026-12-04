@@ -4,6 +4,9 @@ from typing import Any
 
 import httpx
 
+from .errors import input_capacity_error
+from .providers import chat_request_options
+
 
 class IncompleteCompletionError(RuntimeError):
     def __init__(self, content: str):
@@ -27,6 +30,7 @@ class LlmChatMixin:
             "temperature": 0.82 if temperature is None else temperature,
             "messages": messages,
         }
+        body.update(chat_request_options(self.provider))
         if response_format:
             body["response_format"] = response_format
         headers = {
@@ -36,6 +40,9 @@ class LlmChatMixin:
         timeout = (timeout_ms or self.provider["timeout_ms"]) / 1000
         async with httpx.AsyncClient(timeout=timeout) as client:
             response = await client.post(f"{self.provider['base_url'].rstrip('/')}/chat/completions", headers=headers, json=body)
+            capacity_error = input_capacity_error(response)
+            if capacity_error is not None:
+                raise capacity_error from None
             response.raise_for_status()
             payload = response.json()
         choice = payload["choices"][0]

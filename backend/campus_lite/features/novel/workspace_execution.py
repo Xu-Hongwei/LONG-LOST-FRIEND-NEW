@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from pydantic import ValidationError
 
 from ...llm_parts.chat import IncompleteCompletionError
+from ...llm_parts.errors import ModelInputCapacityError
 from ...novel_workspace_errors import StoragePayloadError
 from .config import NOVEL_GENERATION_TIMEOUT_MS
 from .workspace_execution_ports import WorkspaceTaskStore, WorkspaceModel
@@ -171,6 +172,9 @@ class WorkspaceExecutor:
         except Exception as exc:
             if isinstance(exc, IncompleteCompletionError):
                 message, code = '模型输出未完整结束；保留不完整候选，原稿未覆盖', 'incomplete'
+            elif isinstance(exc, ModelInputCapacityError):
+                message, code = ('当前模型输入容量不足，未截断正文或覆盖原稿；请改用支持更长输入的模型，'
+                                 '或减少不必要的作品资料后再试', 'model_capacity')
             elif isinstance(exc, StoragePayloadError):
                 message, code = str(exc), 'input'
             elif isinstance(exc, FactRepairRegressionError):

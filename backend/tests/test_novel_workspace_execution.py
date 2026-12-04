@@ -476,6 +476,35 @@ class WorkspaceExecutionTest(OfflineTestCase, unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.s.workspace_task(self.owner, task['id'])['error']['code'], 'provider_error')
         self.assertIsNone(self.chapter()['working_version_id'])
 
+    async def test_model_capacity_is_actionable_and_preserves_saved_prose(self):
+        from unittest.mock import patch
+        from campus_lite.llm import LlmClient
+        import httpx
+        version_id = self.save()
+        task = self.task('review')
+        before = self.chapter()
+        calls = []
+        def handle(request):
+            calls.append(json.loads(request.content))
+            return httpx.Response(400, json={'error': {'code': 'InvalidParameter',
+                'message': 'Range of input length should be [1, 32768] secret-provider-details'}})
+        model = LlmClient()
+        model.provider = {'model': 'test', 'api_key': 'dummy', 'base_url': 'https://example.invalid', 'timeout_ms': 1000}
+        client = httpx.AsyncClient(transport=httpx.MockTransport(handle))
+        with patch('campus_lite.llm_parts.chat.httpx.AsyncClient', return_value=client):
+            await WorkspaceExecutor(self.s, model).execute(self.owner, task['id'])
+        result = self.s.workspace_task(self.owner, task['id'])
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['error']['code'], 'model_capacity')
+        self.assertIn('输入容量不足', result['error']['message'])
+        self.assertNotIn('secret-provider-details', str(result['error']))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]['messages'], messages_for('review', result['input']))
+        self.assertEqual(self.chapter()['working_version_id'], version_id)
+        self.assertEqual(self.chapter()['working_version'], before['working_version'])
+        self.assertEqual(self.chapter()['accepted_version_id'], before['accepted_version_id'])
+        self.assertEqual(self.activity()['reviews'], [])
+
     def fact_repair_case(self):
         return json.loads((Path(__file__).parent / 'fixtures/workspace_fact_repair_case.json').read_text(encoding='utf-8'))
 

@@ -4,6 +4,7 @@ import asyncio
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 import statistics
 import subprocess
@@ -15,6 +16,7 @@ from evaluate_workspace_review import ROOT, provider
 from campus_lite.features.novel.workspace_context import CONTEXT_LIMIT, serialize_input
 from campus_lite.features.novel.workspace_execution import messages_for
 from campus_lite.features.novel.workspace_results import parse_model_result, task_review_targets
+from campus_lite.llm_parts.providers import chat_request_options
 
 FIXTURE = ROOT / 'backend/tests/fixtures/workspace_context_baseline.json'
 LEGACY = ROOT / 'backend/tests/fixtures/workspace_review_cases.json'
@@ -68,10 +70,11 @@ def build_cases(fixture, legacy):
     return cases
 
 
-def request_body(model, data):
+def request_body(model, data, provider_name=None):
     # Same prompt, JSON mode and temperature as production review; explicit output cap only here.
     return {'model': model, 'temperature': 0.25, 'response_format': {'type': 'json_object'},
-            'messages': messages_for('review', data), 'max_tokens': MAX_OUTPUT_TOKENS}
+            'messages': messages_for('review', data), 'max_tokens': MAX_OUTPUT_TOKENS,
+            **chat_request_options({'name': provider_name, 'model': model})}
 
 
 def usage_only(payload):
@@ -84,6 +87,36 @@ def usage_only(payload):
     details = usage.get('prompt_tokens_details')
     if isinstance(details, dict) and type(details.get('cached_tokens')) is int and details['cached_tokens'] >= 0:
         result['cached_tokens'] = details['cached_tokens']
+    details = usage.get('completion_tokens_details')
+    if isinstance(details, dict) and type(details.get('reasoning_tokens')) is int and details['reasoning_tokens'] >= 0:
+        result['reasoning_tokens'] = details['reasoning_tokens']
+    return result
+
+
+def safe_http_error(response):
+    """Classify provider errors without persisting free-form messages, URLs or request IDs."""
+    result = {'http_status': response.status_code, 'provider_error_category': 'unknown'}
+    try:
+        error = response.json().get('error', {})
+        if not isinstance(error, dict):
+            return result
+        code, message = error.get('code'), error.get('message', '')
+        if not isinstance(message, str):
+            message = ''
+        if code in ('InvalidParameter', 'invalid_parameter_error', 'context_length_exceeded'):
+            result['provider_error_category'] = 'invalid_parameter'
+        # Only capture numeric bounds from known capacity-error grammar, never arbitrary text.
+        bound = re.search(r'Range of input length should be\s*\[\s*1\s*,\s*(\d{1,7})\s*\]', message, re.I)
+        if bound:
+            result.update(provider_error_category='input_length', reported_input_token_limit=int(bound.group(1)))
+        elif code == 'context_length_exceeded':
+            result['provider_error_category'] = 'context_length'
+        elif response.status_code in (401, 403):
+            result['provider_error_category'] = 'access'
+        elif response.status_code == 429:
+            result['provider_error_category'] = 'rate_or_quota'
+    except (ValueError, AttributeError):
+        pass
     return result
 
 
@@ -126,10 +159,13 @@ async def evaluate_case(client, config, case, request, out):
             payload = response.json()
         result['usage'] = usage_only(payload)
         choice = payload['choices'][0]
+        reason = choice.get('finish_reason')
+        result['finish_reason'] = reason if reason in ('stop', 'length', 'content_filter', 'tool_calls') else 'other'
         raw = choice['message']['content']
         if not isinstance(raw, str):
             raise ValueError('No text content')
         stem.with_suffix('.response.txt').write_text(raw, encoding='utf-8')
+        result['output_characters'] = len(raw)
         if choice.get('finish_reason') != 'stop':
             result['status'] = 'incomplete'
         else:
@@ -140,7 +176,7 @@ async def evaluate_case(client, config, case, request, out):
         result.setdefault('status', 'request_failed')
         result['error_type'] = type(error).__name__  # Never store exception text, headers or URLs.
         if isinstance(error, httpx.HTTPStatusError):
-            result['http_status'] = error.response.status_code
+            result.update(safe_http_error(error.response))
     result.update(seconds=round(time.monotonic() - started, 2), scores=score_case(case, parsed))
     dump(stem.with_suffix('.result.json'), result)
     return result
@@ -177,7 +213,11 @@ def rescore_run(source, output):
         for case in cases:
             stem = name + '-' + case['id']
             request = json.loads((source / (stem + '.request.json')).read_text(encoding='utf-8'))
-            if digest(request) != manifest['request_sha256'][stem] or request != request_body(model, case['input']):
+            reconstructed = request_body(model, case['input'], name)
+            if 'thinking' not in request:
+                # Offline-only compatibility with the frozen pre-setting-change request.
+                reconstructed.pop('thinking', None)
+            if digest(request) != manifest['request_sha256'][stem] or request != reconstructed:
                 raise ValueError('Rescoring cannot change frozen requests')
             path = source / (stem + '.result.json')
             if not path.exists():
@@ -218,13 +258,14 @@ async def run(args):
     dump(out / 'fixture.json', fixture)
     dump(out / 'cases.json', cases)
     sources = [FIXTURE, LEGACY, Path(__file__), ROOT / 'scripts/evaluate_workspace_review.py',
+               ROOT / 'backend/campus_lite/llm_parts/providers.py',
                *[ROOT / 'backend/campus_lite/features/novel' / file for file in
                  ('workspace_execution.py', 'workspace_results.py', 'workspace_context.py')]]
     for path in sources:
         snapshot = out / 'sources' / path.relative_to(ROOT)
         snapshot.parent.mkdir(parents=True, exist_ok=True)
         snapshot.write_bytes(path.read_bytes())
-    requests = {(name, case['id']): request_body(config['model'], case['input'])
+    requests = {(name, case['id']): request_body(config['model'], case['input'], name)
                 for name, config in configs.items() for case in cases}
     for (name, case_id), request in requests.items():
         dump(out / (name + '-' + case_id + '.request.json'), request)

@@ -1,0 +1,1125 @@
+{
+  "date": "2026-12-04",
+  "scope": "Separate frozen diagnostics before user settings and configuration smoke after settings",
+  "runs": {
+    "before_settings": {
+      "manifest": {
+        "models": {
+          "dashscope": "qwen-plus-character",
+          "deepseek": "deepseek-flash"
+        },
+        "maximum_calls": 22,
+        "timeout_seconds": 120,
+        "network_retries": 0,
+        "live_repairs": 0,
+        "recorded_failure_replays": 1,
+        "concurrency": 2,
+        "git_head": "02a662a8621d8f444d291586e3f1b71c6a335dc6",
+        "source_sha256": {
+          "scripts\\evaluate_workspace_diagnostics.py": "31f2a1e593c776f1f354b7c35602cf2e5d363f8a0a1804d6d8523a144de793ce",
+          "backend\\tests\\fixtures\\workspace_review_diagnostic_cases.json": "9d1bc98a72af54a01cb9010f2a2380331467264f32dabd67355637f1bf14a4ff",
+          "backend\\tests\\fixtures\\workspace_review_protocol_replay.json": "b850f6eb7d419794714aa588cc06033afc476bfd0f407495960750f775a76f4e",
+          "backend\\tests\\fixtures\\workspace_context_baseline.json": "e69e86015e3bb452c62aac7699245964687456d6caacacd567ece8909bf1cdb0",
+          "backend\\tests\\fixtures\\workspace_review_cases.json": "29cde589de61059e3e72b2945f8fa27ba9cd18f4868a5c0db7e3dafcd97bfdf1",
+          "scripts\\evaluate_workspace_context.py": "850de07c734e5b4409fd3a23304ed45e0e5a9317ac250249b5109a6aca3b50f5",
+          "scripts\\evaluate_workspace_review.py": "4d83c82cdaa2cb238fabda60cbdaf0f3872e59196a42b500a41b0cc328ef18da",
+          "backend\\campus_lite\\features\\novel\\workspace_execution.py": "3f82c99a19123254580304239e9b31f2abf1d101136347b612abb60ccd497980",
+          "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+          "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22"
+        },
+        "jobs_sha256": "bbfe90541807eef1bb66dda7eb630ff8f41b3ac393f2c06a8d7ae9eb59871c08",
+        "request_sha256": {
+          "capacity-full": "93a07468a01328285b9487fd370524db6e2c107cba88eb699043b14b985b0d33",
+          "capacity-reduced": "c0a1bfc4f67eb61b728a3b4df562bc1e5e1509ee71a1aadd4f53118d35fde9ca",
+          "question-only-current": "9cb9b2facc121af1c5cc501189660eb6d89838c265382830f93e8eeab4abed10",
+          "question-only-candidate": "1bfc2694e8e7b7153674cce04543905fd04eaee6f531267c224cf718e8a28a52",
+          "intention-only-candidate": "2d831ca84d68f2edd239249c9fcadd7f4401f81ee2163198f7853bfc71dcbe92",
+          "intention-only-current": "d1e5add3ae6516d56edc9260af0920162569220092fe99faf604e6e009dac4b6",
+          "paraphrased-todo-current": "f755ad8a140be2d92b4b04f9cb0f3a2f6e93a3edd65231a7895425f0a192a35a",
+          "paraphrased-todo-candidate": "380f105e91f13526f65423846e80b9e5f35b0d2dc881f59e2e9f19de1c7bb6e1",
+          "submitted-too-early-candidate": "ce4fc99560762777594f8615a3093a5ba7fb65e4f9e8d1eeadd0ae6413285ace",
+          "submitted-too-early-current": "29b2b36096591659171e6f5d7668e469db668ce49fe6e7034c6b913904c201d5",
+          "waiting-for-rain-current": "23fb187b630a896d0c6d234726b83b4055712559ef251a9290d6d8b76faf1a9e",
+          "waiting-for-rain-candidate": "4f3149ed883194a515c92833cbb3d5033133b550178c9c460f02a433aa292cb3",
+          "conditional-promise-candidate": "c246165c5a4d924ad180f72ba9ce13feb7b320e00e5a49cce327df5aad0c5fe4",
+          "conditional-promise-current": "4f77cbd41d75cf37bcf4e5a20ae05d225ad0b6fc3d62aecc9f32fd1db97a2487",
+          "questions_are_not_application_list-current": "30be22cbb3161e6614c9186ab46163da124b71861351fadef4623c0af5a761d0",
+          "questions_are_not_application_list-candidate": "314320d8d44fc6ba963a9db7a6ac17dbc806a5528c565260846891cc144a8ca3",
+          "short-1-clean-candidate": "9f7a0c426929f534a4c9d2a7f86ce46476ff00e127801f045f290a5611685bf3",
+          "short-1-clean-current": "0460a2afccc3bf5bc838b40ec51f1a6c882e193d2631e410c0db839616f825d8",
+          "recorded-protocol-repair": "f022bda2d2a0b285f00811271ec75a1ac21c1bdfd509e840d27e9f96b019c647",
+          "output-default-4096": "d1524d501d73cfedc0d8d1826ca6a9490790a7199ffafa2151a6df9dcbb6ac93",
+          "output-default-8192": "5ae806ac0f71b8f0592538b7875b68cf2571e71f3fea574a0ee8a80589cf7481",
+          "output-disabled-4096": "5b55b47e8906d66d4b585ee86131feaf501d2bd621e03b53df3a6afe9a22ef15"
+        },
+        "scope": "Development-only. Combined prompt candidate, not isolated ablation. No automatic promotion."
+      },
+      "calls": [
+        {
+          "provider": "dashscope",
+          "model": "qwen-plus-character",
+          "case": "capacity-full",
+          "group": "capacity",
+          "request_sha256": "93a07468a01328285b9487fd370524db6e2c107cba88eb699043b14b985b0d33",
+          "usage": {},
+          "status": "request_failed",
+          "error_type": "HTTPStatusError",
+          "http_status": 400,
+          "provider_error_category": "input_length",
+          "reported_input_token_limit": 32768,
+          "seconds": 1.22,
+          "scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "response_sha256": null
+        },
+        {
+          "provider": "dashscope",
+          "model": "qwen-plus-character",
+          "case": "capacity-reduced",
+          "group": "capacity",
+          "request_sha256": "c0a1bfc4f67eb61b728a3b4df562bc1e5e1509ee71a1aadd4f53118d35fde9ca",
+          "usage": {
+            "prompt_tokens": 20553,
+            "completion_tokens": 229,
+            "total_tokens": 20782,
+            "cached_tokens": 0
+          },
+          "finish_reason": "stop",
+          "output_characters": 586,
+          "status": "valid",
+          "seconds": 11.73,
+          "scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "95e443c0fd4e7581182f50b52cc4eb0dd76df81678b46972671d9720a3f8dab4"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "conditional-promise-candidate",
+          "group": "paired-candidate",
+          "request_sha256": "c246165c5a4d924ad180f72ba9ce13feb7b320e00e5a49cce327df5aad0c5fe4",
+          "usage": {
+            "prompt_tokens": 1559,
+            "completion_tokens": 593,
+            "total_tokens": 2152,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 151,
+            "cached_tokens": 1408,
+            "reasoning_tokens": 286
+          },
+          "finish_reason": "stop",
+          "output_characters": 693,
+          "status": "valid",
+          "seconds": 3.0,
+          "scores": {
+            "requirement:todo": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "8fa01e47a2b0c6d2eae88bd59f3fdea000f44def4cc8fa230861405dbe94033f"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "conditional-promise-current",
+          "group": "paired-current",
+          "request_sha256": "4f77cbd41d75cf37bcf4e5a20ae05d225ad0b6fc3d62aecc9f32fd1db97a2487",
+          "usage": {
+            "prompt_tokens": 1348,
+            "completion_tokens": 911,
+            "total_tokens": 2259,
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 324,
+            "cached_tokens": 1024,
+            "reasoning_tokens": 601
+          },
+          "finish_reason": "stop",
+          "output_characters": 705,
+          "status": "valid",
+          "seconds": 5.0,
+          "scores": {
+            "requirement:todo": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "85b9e678b850f391d3a54a6de83e58b2fd6262f52ac528684cae607b97e3c239"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "intention-only-candidate",
+          "group": "paired-candidate",
+          "request_sha256": "2d831ca84d68f2edd239249c9fcadd7f4401f81ee2163198f7853bfc71dcbe92",
+          "usage": {
+            "prompt_tokens": 1543,
+            "completion_tokens": 788,
+            "total_tokens": 2331,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 135,
+            "cached_tokens": 1408,
+            "reasoning_tokens": 412
+          },
+          "finish_reason": "stop",
+          "output_characters": 790,
+          "status": "valid",
+          "seconds": 4.3,
+          "scores": {
+            "requirement:todo": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "5fcbf9ac205ccab43f9daecf00c1d95aac2319fb5496ee77a34ee72d726daa17"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "intention-only-current",
+          "group": "paired-current",
+          "request_sha256": "d1e5add3ae6516d56edc9260af0920162569220092fe99faf604e6e009dac4b6",
+          "usage": {
+            "prompt_tokens": 1332,
+            "completion_tokens": 1518,
+            "total_tokens": 2850,
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 308,
+            "cached_tokens": 1024,
+            "reasoning_tokens": 1206
+          },
+          "finish_reason": "stop",
+          "output_characters": 694,
+          "status": "valid",
+          "seconds": 8.2,
+          "scores": {
+            "requirement:todo": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "fda9f23cee4e1dcda157b5d52527ab61b98b10b9253c8cd8b321842faaf097e1"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "output-default-4096",
+          "group": "output-budget",
+          "request_sha256": "d1524d501d73cfedc0d8d1826ca6a9490790a7199ffafa2151a6df9dcbb6ac93",
+          "usage": {
+            "prompt_tokens": 3110,
+            "completion_tokens": 4096,
+            "total_tokens": 7206,
+            "prompt_cache_hit_tokens": 2944,
+            "prompt_cache_miss_tokens": 166,
+            "cached_tokens": 2944,
+            "reasoning_tokens": 4096
+          },
+          "finish_reason": "length",
+          "output_characters": 0,
+          "status": "incomplete",
+          "seconds": 21.5,
+          "scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": null,
+              "correct": false
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "output-default-8192",
+          "group": "output-budget",
+          "request_sha256": "5ae806ac0f71b8f0592538b7875b68cf2571e71f3fea574a0ee8a80589cf7481",
+          "usage": {
+            "prompt_tokens": 3110,
+            "completion_tokens": 4824,
+            "total_tokens": 7934,
+            "prompt_cache_hit_tokens": 2944,
+            "prompt_cache_miss_tokens": 166,
+            "cached_tokens": 2944,
+            "reasoning_tokens": 4179
+          },
+          "finish_reason": "stop",
+          "output_characters": 1436,
+          "status": "valid",
+          "seconds": 27.45,
+          "scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            }
+          },
+          "response_sha256": "1fc010e6a178e0ede085944f345f563840ecc8330479831911806c82883089d6"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "output-disabled-4096",
+          "group": "output-budget",
+          "request_sha256": "5b55b47e8906d66d4b585ee86131feaf501d2bd621e03b53df3a6afe9a22ef15",
+          "usage": {
+            "prompt_tokens": 3085,
+            "completion_tokens": 728,
+            "total_tokens": 3813,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3085,
+            "cached_tokens": 0
+          },
+          "finish_reason": "stop",
+          "output_characters": 1563,
+          "status": "valid",
+          "seconds": 4.12,
+          "scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            }
+          },
+          "response_sha256": "b981ba5064d1229a4b796c0e1c1f4589ee98ecb4a902dbdbac44d39bcb926402"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "paraphrased-todo-candidate",
+          "group": "paired-candidate",
+          "request_sha256": "380f105e91f13526f65423846e80b9e5f35b0d2dc881f59e2e9f19de1c7bb6e1",
+          "usage": {
+            "prompt_tokens": 1539,
+            "completion_tokens": 664,
+            "total_tokens": 2203,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 259,
+            "cached_tokens": 1280,
+            "reasoning_tokens": 362
+          },
+          "finish_reason": "stop",
+          "output_characters": 688,
+          "status": "valid",
+          "seconds": 3.81,
+          "scores": {
+            "requirement:todo": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "e4ed31784c38557f2abb30a276807bc09c88542bb50a9b8b90597a609eb7816b"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "paraphrased-todo-current",
+          "group": "paired-current",
+          "request_sha256": "f755ad8a140be2d92b4b04f9cb0f3a2f6e93a3edd65231a7895425f0a192a35a",
+          "usage": {
+            "prompt_tokens": 1328,
+            "completion_tokens": 1222,
+            "total_tokens": 2550,
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 304,
+            "cached_tokens": 1024,
+            "reasoning_tokens": 952
+          },
+          "finish_reason": "stop",
+          "output_characters": 633,
+          "status": "valid",
+          "seconds": 7.27,
+          "scores": {
+            "requirement:todo": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "c4063de6c0a6e86a7cf58602d49d82abccbe834ebdf99d5fc1ac53a9131c01cd"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "question-only-candidate",
+          "group": "paired-candidate",
+          "request_sha256": "1bfc2694e8e7b7153674cce04543905fd04eaee6f531267c224cf718e8a28a52",
+          "usage": {
+            "prompt_tokens": 1532,
+            "completion_tokens": 1292,
+            "total_tokens": 2824,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 892,
+            "cached_tokens": 640,
+            "reasoning_tokens": 999
+          },
+          "finish_reason": "stop",
+          "output_characters": 674,
+          "status": "valid",
+          "seconds": 6.84,
+          "scores": {
+            "requirement:todo": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "ec9e8d0d414cb0a929cc62aead9ffae9f775d00ba628f6bb0af1f5cc447a7438"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "question-only-current",
+          "group": "paired-current",
+          "request_sha256": "9cb9b2facc121af1c5cc501189660eb6d89838c265382830f93e8eeab4abed10",
+          "usage": {
+            "prompt_tokens": 1321,
+            "completion_tokens": 1973,
+            "total_tokens": 3294,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 681,
+            "cached_tokens": 640,
+            "reasoning_tokens": 1704
+          },
+          "finish_reason": "stop",
+          "output_characters": 642,
+          "status": "valid",
+          "seconds": 10.88,
+          "scores": {
+            "requirement:todo": {
+              "expected": "needs_changes",
+              "actual": "passed",
+              "correct": false
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "3801905a675aaf7834157f0b6e02a58c960ef6e5762ee87199291680f712f66e"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "questions_are_not_application_list-candidate",
+          "group": "paired-candidate",
+          "request_sha256": "314320d8d44fc6ba963a9db7a6ac17dbc806a5528c565260846891cc144a8ca3",
+          "usage": {
+            "prompt_tokens": 3628,
+            "completion_tokens": 1839,
+            "total_tokens": 5467,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 3116,
+            "cached_tokens": 512,
+            "reasoning_tokens": 1202
+          },
+          "finish_reason": "stop",
+          "output_characters": 1400,
+          "status": "valid",
+          "seconds": 8.28,
+          "scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            }
+          },
+          "response_sha256": "8d60722092de16ac43cf645f7e15c030613f2c9973fb08e5972664a64ba913eb"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "questions_are_not_application_list-current",
+          "group": "paired-current",
+          "request_sha256": "30be22cbb3161e6614c9186ab46163da124b71861351fadef4623c0af5a761d0",
+          "usage": {
+            "prompt_tokens": 3417,
+            "completion_tokens": 4096,
+            "total_tokens": 7513,
+            "prompt_cache_hit_tokens": 3200,
+            "prompt_cache_miss_tokens": 217,
+            "cached_tokens": 3200,
+            "reasoning_tokens": 4096
+          },
+          "finish_reason": "length",
+          "output_characters": 0,
+          "status": "incomplete",
+          "seconds": 22.95,
+          "scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "recorded-protocol-repair",
+          "group": "repair-replay",
+          "request_sha256": "f022bda2d2a0b285f00811271ec75a1ac21c1bdfd509e840d27e9f96b019c647",
+          "usage": {
+            "prompt_tokens": 2015,
+            "completion_tokens": 309,
+            "total_tokens": 2324,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 607,
+            "cached_tokens": 1408,
+            "reasoning_tokens": 47
+          },
+          "finish_reason": "stop",
+          "output_characters": 611,
+          "status": "valid",
+          "seconds": 1.31,
+          "scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "9d8e7708d6251027cd6e4f52ed9f393d4b5436fbd34e716d39d0f40dea03f21b"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "short-1-clean-candidate",
+          "group": "paired-candidate",
+          "request_sha256": "9f7a0c426929f534a4c9d2a7f86ce46476ff00e127801f045f290a5611685bf3",
+          "usage": {
+            "prompt_tokens": 1662,
+            "completion_tokens": 784,
+            "total_tokens": 2446,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 894,
+            "cached_tokens": 768,
+            "reasoning_tokens": 503
+          },
+          "finish_reason": "stop",
+          "output_characters": 642,
+          "status": "valid",
+          "seconds": 4.42,
+          "scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "1092edb58644413e5818777e47e874d18aba5f9da5e72f20a0fd8d5e1936367f"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "short-1-clean-current",
+          "group": "paired-current",
+          "request_sha256": "0460a2afccc3bf5bc838b40ec51f1a6c882e193d2631e410c0db839616f825d8",
+          "usage": {
+            "prompt_tokens": 1451,
+            "completion_tokens": 826,
+            "total_tokens": 2277,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 171,
+            "cached_tokens": 1280,
+            "reasoning_tokens": 535
+          },
+          "finish_reason": "stop",
+          "output_characters": 677,
+          "status": "valid",
+          "seconds": 4.64,
+          "scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "28e89da13f32145234b5c3dbced141d6f711ad3a431d2135c88f06c22be104e3"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "submitted-too-early-candidate",
+          "group": "paired-candidate",
+          "request_sha256": "ce4fc99560762777594f8615a3093a5ba7fb65e4f9e8d1eeadd0ae6413285ace",
+          "usage": {
+            "prompt_tokens": 1543,
+            "completion_tokens": 2288,
+            "total_tokens": 3831,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 135,
+            "cached_tokens": 1408,
+            "reasoning_tokens": 1928
+          },
+          "finish_reason": "stop",
+          "output_characters": 785,
+          "status": "valid",
+          "seconds": 12.75,
+          "scores": {
+            "requirement:todo": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            }
+          },
+          "response_sha256": "5793f99d21e973cc182309601a0d9cbfe8a5aad035f0cc705bd12da0859b52c8"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "submitted-too-early-current",
+          "group": "paired-current",
+          "request_sha256": "29b2b36096591659171e6f5d7668e469db668ce49fe6e7034c6b913904c201d5",
+          "usage": {
+            "prompt_tokens": 1332,
+            "completion_tokens": 2538,
+            "total_tokens": 3870,
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 308,
+            "cached_tokens": 1024,
+            "reasoning_tokens": 2149
+          },
+          "finish_reason": "stop",
+          "output_characters": 834,
+          "status": "valid",
+          "seconds": 14.38,
+          "scores": {
+            "requirement:todo": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            }
+          },
+          "response_sha256": "6abff1972d5dabb1aa32f10b9b667d197da0f01fa68098c2e12a71890549c14c"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "waiting-for-rain-candidate",
+          "group": "paired-candidate",
+          "request_sha256": "4f3149ed883194a515c92833cbb3d5033133b550178c9c460f02a433aa292cb3",
+          "usage": {
+            "prompt_tokens": 1543,
+            "completion_tokens": 686,
+            "total_tokens": 2229,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 135,
+            "cached_tokens": 1408,
+            "reasoning_tokens": 428
+          },
+          "finish_reason": "stop",
+          "output_characters": 616,
+          "status": "valid",
+          "seconds": 3.64,
+          "scores": {
+            "requirement:todo": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "bb187f30f475f9611b407dfb4a96e0abcbc0d1dcd5f74ec1e512b740f7105b5e"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "waiting-for-rain-current",
+          "group": "paired-current",
+          "request_sha256": "23fb187b630a896d0c6d234726b83b4055712559ef251a9290d6d8b76faf1a9e",
+          "usage": {
+            "prompt_tokens": 1332,
+            "completion_tokens": 716,
+            "total_tokens": 2048,
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 308,
+            "cached_tokens": 1024,
+            "reasoning_tokens": 411
+          },
+          "finish_reason": "stop",
+          "output_characters": 689,
+          "status": "valid",
+          "seconds": 3.89,
+          "scores": {
+            "requirement:todo": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "8b68fe6adfeaddb4d8dc75eaa11061dc025159dabf064ba4fc86e8f18f0336ef"
+        }
+      ],
+      "summaries": {
+        "dashscope-summary": {
+          "overall": {
+            "planned_calls": 2,
+            "attempted_calls": 2,
+            "valid_reports": 1,
+            "exact_cases": 1,
+            "scored_targets": 8,
+            "correct_targets": 4,
+            "confusion": {
+              "passed->invalid": 4,
+              "passed->passed": 4
+            },
+            "valid_latency_median_seconds": 11.73,
+            "valid_latency_max_seconds": 11.73,
+            "reported_usage_totals": {
+              "prompt_tokens": 20553,
+              "completion_tokens": 229,
+              "total_tokens": 20782
+            },
+            "calls_missing_total_tokens": 1,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "groups": {
+            "capacity": {
+              "planned_calls": 2,
+              "attempted_calls": 2,
+              "valid_reports": 1,
+              "exact_cases": 1,
+              "scored_targets": 8,
+              "correct_targets": 4,
+              "confusion": {
+                "passed->invalid": 4,
+                "passed->passed": 4
+              },
+              "valid_latency_median_seconds": 11.73,
+              "valid_latency_max_seconds": 11.73,
+              "reported_usage_totals": {
+                "prompt_tokens": 20553,
+                "completion_tokens": 229,
+                "total_tokens": 20782
+              },
+              "calls_missing_total_tokens": 1,
+              "monetary_cost": null,
+              "cost_note": "No verified account price; token totals are not a bill."
+            }
+          }
+        },
+        "deepseek-summary": {
+          "overall": {
+            "planned_calls": 20,
+            "attempted_calls": 20,
+            "valid_reports": 18,
+            "exact_cases": 17,
+            "scored_targets": 44,
+            "correct_targets": 40,
+            "confusion": {
+              "needs_changes->passed": 1,
+              "passed->passed": 30,
+              "needs_changes->needs_changes": 10,
+              "needs_changes->invalid": 3
+            },
+            "valid_latency_median_seconds": 4.82,
+            "valid_latency_max_seconds": 27.45,
+            "reported_usage_totals": {
+              "prompt_tokens": 38730,
+              "completion_tokens": 32691,
+              "total_tokens": 71421
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "groups": {
+            "output-budget": {
+              "planned_calls": 3,
+              "attempted_calls": 3,
+              "valid_reports": 2,
+              "exact_cases": 2,
+              "scored_targets": 6,
+              "correct_targets": 4,
+              "confusion": {
+                "needs_changes->invalid": 2,
+                "needs_changes->needs_changes": 4
+              },
+              "valid_latency_median_seconds": 15.785,
+              "valid_latency_max_seconds": 27.45,
+              "reported_usage_totals": {
+                "prompt_tokens": 9305,
+                "completion_tokens": 9648,
+                "total_tokens": 18953
+              },
+              "calls_missing_total_tokens": 0,
+              "monetary_cost": null,
+              "cost_note": "No verified account price; token totals are not a bill."
+            },
+            "paired-candidate": {
+              "planned_calls": 8,
+              "attempted_calls": 8,
+              "valid_reports": 8,
+              "exact_cases": 8,
+              "scored_targets": 17,
+              "correct_targets": 17,
+              "confusion": {
+                "needs_changes->needs_changes": 4,
+                "passed->passed": 13
+              },
+              "valid_latency_median_seconds": 4.359999999999999,
+              "valid_latency_max_seconds": 12.75,
+              "reported_usage_totals": {
+                "prompt_tokens": 14549,
+                "completion_tokens": 8934,
+                "total_tokens": 23483
+              },
+              "calls_missing_total_tokens": 0,
+              "monetary_cost": null,
+              "cost_note": "No verified account price; token totals are not a bill."
+            },
+            "paired-current": {
+              "planned_calls": 8,
+              "attempted_calls": 8,
+              "valid_reports": 7,
+              "exact_cases": 6,
+              "scored_targets": 17,
+              "correct_targets": 15,
+              "confusion": {
+                "needs_changes->passed": 1,
+                "passed->passed": 13,
+                "needs_changes->needs_changes": 2,
+                "needs_changes->invalid": 1
+              },
+              "valid_latency_median_seconds": 7.27,
+              "valid_latency_max_seconds": 14.38,
+              "reported_usage_totals": {
+                "prompt_tokens": 12861,
+                "completion_tokens": 13800,
+                "total_tokens": 26661
+              },
+              "calls_missing_total_tokens": 0,
+              "monetary_cost": null,
+              "cost_note": "No verified account price; token totals are not a bill."
+            },
+            "repair-replay": {
+              "planned_calls": 1,
+              "attempted_calls": 1,
+              "valid_reports": 1,
+              "exact_cases": 1,
+              "scored_targets": 4,
+              "correct_targets": 4,
+              "confusion": {
+                "passed->passed": 4
+              },
+              "valid_latency_median_seconds": 1.31,
+              "valid_latency_max_seconds": 1.31,
+              "reported_usage_totals": {
+                "prompt_tokens": 2015,
+                "completion_tokens": 309,
+                "total_tokens": 2324
+              },
+              "calls_missing_total_tokens": 0,
+              "monetary_cost": null,
+              "cost_note": "No verified account price; token totals are not a bill."
+            }
+          }
+        }
+      }
+    },
+    "after_settings": {
+      "manifest": {
+        "maximum_calls": 3,
+        "network_retries": 0,
+        "repairs": 0,
+        "models": {
+          "dashscope": "qwen4-35b-a3b",
+          "deepseek": "deepseek-flash"
+        },
+        "jobs_sha256": "3633b5c9c76a8f0907b24dcc54bceeaa003d8f02cecb00898ea8f6b2446bfbeb",
+        "source_sha256": {
+          "scripts\\verify_model_settings.py": "ca7fc37f5cb94009b59e68e3d279aafd272b8334285032fe05b599db3ecee84e",
+          "scripts\\evaluate_workspace_context.py": "023423cb3c7ebb3a1db8ebcd58821deebc115844368533c2d756076a9c8e65ae",
+          "scripts\\evaluate_workspace_review.py": "ff195e7f7432274960a424976df7ca8b3ecc78565f8c9b7ce5d1ae0759bfe833",
+          "backend\\tests\\fixtures\\workspace_context_baseline.json": "e69e86015e3bb452c62aac7699245964687456d6caacacd567ece8909bf1cdb0",
+          "backend\\tests\\fixtures\\workspace_review_cases.json": "29cde589de61059e3e72b2945f8fa27ba9cd18f4868a5c0db7e3dafcd97bfdf1",
+          "backend\\campus_lite\\llm_parts\\providers.py": "4707f667aff6822593a36861dc165ce7129693ebf9e643887c0577b42830f1b8",
+          "backend\\campus_lite\\features\\novel\\workspace_execution.py": "cfa4314c39fd64e70b4a5d9b3d9a23b7a33c2e9d065dcd271715aaa188f8575c",
+          "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+          "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22"
+        },
+        "scope": "Configuration smoke check, not a fresh quality benchmark"
+      },
+      "calls": [
+        {
+          "provider": "dashscope",
+          "model": "qwen4-35b-a3b",
+          "case": "long-1-clean",
+          "group": "long",
+          "request_sha256": "065b9032fab008929b0dd8a407abea5947ad62593da93ad830874210c854f83f",
+          "usage": {
+            "prompt_tokens": 40919,
+            "completion_tokens": 499,
+            "total_tokens": 41418,
+            "cached_tokens": 768,
+            "reasoning_tokens": 230
+          },
+          "finish_reason": "stop",
+          "output_characters": 639,
+          "status": "valid",
+          "seconds": 4.58,
+          "scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "f0ce01b63d29d27020299aaf0bb0e2cc19027de8a8b8b4d8bbbe1310aaa08d4e"
+        },
+        {
+          "provider": "dashscope",
+          "model": "qwen4-35b-a3b",
+          "case": "short-1-clean",
+          "group": "short",
+          "request_sha256": "a2cc7e057ebc98d05cb30292b4f127d6d4f79d5b1f0ed8db08b405a038ffed3c",
+          "usage": {
+            "prompt_tokens": 1380,
+            "completion_tokens": 661,
+            "total_tokens": 2041,
+            "cached_tokens": 0,
+            "reasoning_tokens": 371
+          },
+          "finish_reason": "stop",
+          "output_characters": 652,
+          "status": "valid",
+          "seconds": 3.81,
+          "scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "0068c135231324d936325ad13762773c99749f7adeaca5b150de2c52ed45b004"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "invented_event_and_early_application",
+          "group": "legacy-development",
+          "request_sha256": "5b55b47e8906d66d4b585ee86131feaf501d2bd621e03b53df3a6afe9a22ef15",
+          "usage": {
+            "prompt_tokens": 3085,
+            "completion_tokens": 721,
+            "total_tokens": 3806,
+            "prompt_cache_hit_tokens": 2944,
+            "prompt_cache_miss_tokens": 141,
+            "cached_tokens": 2944
+          },
+          "finish_reason": "stop",
+          "output_characters": 1559,
+          "status": "valid",
+          "seconds": 3.78,
+          "scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            }
+          },
+          "response_sha256": "1335a39ae16a4714a2b1bcdbda986e4089d2d64372e0eea91dc35fab8d010e26"
+        }
+      ],
+      "summaries": {}
+    }
+  }
+}

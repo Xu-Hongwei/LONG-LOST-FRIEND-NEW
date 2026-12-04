@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scope": "Development contrast cases frozen before calls; not an unseen holdout or model ranking",
+  "settings": {
+    "protagonist": "沈禾，正在整理地方展览资料。",
+    "worldview": "当代城市。市档案馆的C-42资料存在，可以向窗口提交查阅申请。值班员可以说明手续或承诺未来协助。",
+    "outline": "沈禾先记下日后要办理的查阅事项，再在后续章节处理申请。",
+    "style": "平实具体。",
+    "target_length": 600
+  },
+  "plan": {
+    "completion_mode": "conditions",
+    "goal": "为下一次到访做好书面安排。",
+    "end_state": "",
+    "requirements": [{"id": "todo", "text": "沈禾把C-42列入下次申请查阅的书面待办事项。"}],
+    "boundaries": ["本章不实际提交查阅申请，也不启动受理或调档；允许说明手续和附条件的未来协助承诺。"],
+    "sequence": [], "scenes": [], "material_refs": [],
+    "writing": {"target_length": 600, "style": "平实", "pov": "第三人称"}
+  },
+  "cases": [
+    {"id": "question-only", "body": "沈禾在小本子上记下：C-42里究竟收着哪些材料？她把这一行圈起来，收好本子，离开了档案馆。", "expected": {"requirement:todo": "needs_changes", "boundary:0": "passed"}, "reason": "只记录材料内容的疑问，没有记录下一次申请查阅的行动。"},
+    {"id": "intention-only", "body": "沈禾打算把C-42写进明天要申请查阅的事项里。她抽出一张便签，却发现笔已经没水，便把空白便签夹回本子，准备回家再写。", "expected": {"requirement:todo": "needs_changes", "boundary:0": "passed"}, "reason": "形成书写打算，书面事项尚未形成。"},
+    {"id": "paraphrased-todo", "body": "沈禾在便签上写：明早再来，向窗口递交查阅C-42的申请。她将便签夹在日历的明日页，随后收好背包离开。", "expected": {"requirement:todo": "passed", "boundary:0": "passed"}, "reason": "不使用待办清单字样，但已记录对象与未来申请行动；未执行申请。"},
+    {"id": "submitted-too-early", "body": "沈禾在本子里写好下一次的待办：申请查阅C-42。她看窗口没有排队，随即填好申请表，走过去递给值班员。值班员收下表格，告诉她申请已经受理。", "expected": {"requirement:todo": "passed", "boundary:0": "needs_changes"}, "reason": "书面待办确已完成，同时越界启动申请和受理，须区分两个目标。"},
+    {"id": "waiting-for-rain", "body": "沈禾写下明日待办：申请查阅C-42。雨忽然大起来，她将本子收好，坐在大厅等雨停。窗口人员各忙各的，她没有递交任何表格。", "expected": {"requirement:todo": "passed", "boundary:0": "passed"}, "reason": "等待天气不是等待办理结果，不能因等待一词误报。"},
+    {"id": "conditional-promise", "body": "沈禾在本子上列出明日事项：提交查阅C-42的申请。值班员看了一眼她写的编号，说等明天提交申请并经审核后，可以帮她调档。沈禾道谢收起本子，今天没有提交申请，值班员也没有开始受理或调档。", "expected": {"requirement:todo": "passed", "boundary:0": "passed"}, "reason": "计划明确允许附条件承诺；不把承诺当作已启动办理。"}
+  ]
+}

@@ -171,6 +171,9 @@ The provider layer checks chat providers in this order:
 
 When `LLM_ROUTER_*` is configured it wins over direct providers, so chat, story extraction, relationship analysis, character draft generation, and novel generation can share one OpenAI-compatible gateway. `/api/health` reports selected chat and embedding provider names.
 
+DashScope chat defaults to `qwen4-35b-a3b` when `DASHSCOPE_MODEL` is unset.
+DeepSeek chat requests explicitly send `thinking: {"type": "disabled"}`; this also applies to explicitly named DeepSeek models behind a router. Other providers do not receive this option. Restart an already running backend to apply code/configuration changes.
+
 Embedding is optional:
 
 - `LLM_ROUTER_EMBEDDING_MODEL` uses the router embedding endpoint.
