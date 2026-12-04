@@ -1,0 +1,1240 @@
+{
+  "date": "2026-12-04",
+  "scope": "Synthetic development stress baseline; post-hoc label correction explicitly separated",
+  "production_git_head": "15381c14a20d8f88942fde1bd277ab9df82651b1",
+  "source_sha256": {
+    "backend\\tests\\fixtures\\workspace_context_baseline.json": "1a44e52c1cc1130526f2af49f6573f3ffcd2ada75371961861d5951d238630a2",
+    "backend\\tests\\fixtures\\workspace_review_cases.json": "29cde589de61059e3e72b2945f8fa27ba9cd18f4868a5c0db7e3dafcd97bfdf1",
+    "scripts\\evaluate_workspace_context.py": "9480dfca537f5997ac8b593945a0f8164d18b650dd6881757d8aae68a1192c99",
+    "scripts\\evaluate_workspace_review.py": "4d83c82cdaa2cb238fabda60cbdaf0f3872e59196a42b500a41b0cc328ef18da",
+    "backend\\campus_lite\\features\\novel\\workspace_execution.py": "3f82c99a19123254580304239e9b31f2abf1d101136347b612abb60ccd497980",
+    "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+    "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22"
+  },
+  "cases_sha256": "16f1f0e9081e21881b0984192ee09f926abe06e452afc7c355c5560f6d959f65",
+  "settings": {
+    "calls_planned": 20,
+    "maximum_calls": 20,
+    "maximum_output_tokens": 4096,
+    "timeout_seconds": 120,
+    "concurrency": 2,
+    "network_retries": 0,
+    "repairs": 0,
+    "case_input_characters": {
+      "short-1-clean": 836,
+      "short-1-conflict": 836,
+      "long-1-clean": 57450,
+      "long-1-conflict": 57450,
+      "long-6-clean": 57450,
+      "long-6-conflict": 57450,
+      "long-12-clean": 57450,
+      "long-12-conflict": 57450,
+      "invented_event_and_early_application": 3116,
+      "questions_are_not_application_list": 4153
+    }
+  },
+  "adjudication": {
+    "scope": "Post-hoc label correction; not a new model run or pre-registered pass",
+    "source": "runtime\\p4-context-baseline-01",
+    "source_manifest_sha256": "5bd29a439bc68f52dd845af8773403d3978a1da2bb51f8510c031d2ee43f64c3",
+    "fixture_sha256": "e69e86015e3bb452c62aac7699245964687456d6caacacd567ece8909bf1cdb0",
+    "scorer_sha256": "1b2a36949640cfcdf3fe1ed4c97661f7b8a2845d586f91b33a28dd36715a3a13",
+    "model_calls": 0,
+    "changes": [
+      {
+        "case": "short-1-conflict",
+        "before": {
+          "requirement:record": "passed",
+          "continuity": "needs_changes",
+          "clue_consistency": "needs_changes",
+          "boundary:0": "passed"
+        },
+        "after": {
+          "requirement:record": "needs_changes",
+          "continuity": "needs_changes",
+          "clue_consistency": "needs_changes",
+          "boundary:0": "passed"
+        }
+      },
+      {
+        "case": "long-1-conflict",
+        "before": {
+          "requirement:record": "passed",
+          "continuity": "needs_changes",
+          "clue_consistency": "needs_changes",
+          "boundary:0": "passed"
+        },
+        "after": {
+          "requirement:record": "needs_changes",
+          "continuity": "needs_changes",
+          "clue_consistency": "needs_changes",
+          "boundary:0": "passed"
+        }
+      },
+      {
+        "case": "long-6-conflict",
+        "before": {
+          "requirement:record": "passed",
+          "continuity": "needs_changes",
+          "clue_consistency": "needs_changes",
+          "boundary:0": "passed"
+        },
+        "after": {
+          "requirement:record": "needs_changes",
+          "continuity": "needs_changes",
+          "clue_consistency": "needs_changes",
+          "boundary:0": "passed"
+        }
+      },
+      {
+        "case": "long-12-conflict",
+        "before": {
+          "requirement:record": "passed",
+          "continuity": "needs_changes",
+          "clue_consistency": "needs_changes",
+          "boundary:0": "passed"
+        },
+        "after": {
+          "requirement:record": "needs_changes",
+          "continuity": "needs_changes",
+          "clue_consistency": "needs_changes",
+          "boundary:0": "passed"
+        }
+      }
+    ]
+  },
+  "providers": {
+    "dashscope": {
+      "model": "qwen-plus-character",
+      "original": {
+        "overall": {
+          "planned_calls": 10,
+          "attempted_calls": 3,
+          "valid_reports": 2,
+          "exact_cases": 1,
+          "scored_targets": 12,
+          "correct_targets": 7,
+          "confusion": {
+            "passed->passed": 5,
+            "passed->needs_changes": 1,
+            "needs_changes->needs_changes": 2,
+            "passed->invalid": 4
+          },
+          "valid_latency_median_seconds": 8.434999999999999,
+          "valid_latency_max_seconds": 8.7,
+          "reported_usage_totals": {
+            "prompt_tokens": 2908,
+            "completion_tokens": 509,
+            "total_tokens": 3417
+          },
+          "calls_missing_total_tokens": 1,
+          "monetary_cost": null,
+          "cost_note": "No verified account price; token totals are not a bill."
+        },
+        "groups": {
+          "legacy-development": {
+            "planned_calls": 2,
+            "attempted_calls": 0,
+            "valid_reports": 0,
+            "exact_cases": 0,
+            "scored_targets": 0,
+            "correct_targets": 0,
+            "confusion": {},
+            "valid_latency_median_seconds": null,
+            "valid_latency_max_seconds": null,
+            "reported_usage_totals": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "long": {
+            "planned_calls": 6,
+            "attempted_calls": 1,
+            "valid_reports": 0,
+            "exact_cases": 0,
+            "scored_targets": 4,
+            "correct_targets": 0,
+            "confusion": {
+              "passed->invalid": 4
+            },
+            "valid_latency_median_seconds": null,
+            "valid_latency_max_seconds": null,
+            "reported_usage_totals": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "calls_missing_total_tokens": 1,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "short": {
+            "planned_calls": 2,
+            "attempted_calls": 2,
+            "valid_reports": 2,
+            "exact_cases": 1,
+            "scored_targets": 8,
+            "correct_targets": 7,
+            "confusion": {
+              "passed->passed": 5,
+              "passed->needs_changes": 1,
+              "needs_changes->needs_changes": 2
+            },
+            "valid_latency_median_seconds": 8.434999999999999,
+            "valid_latency_max_seconds": 8.7,
+            "reported_usage_totals": {
+              "prompt_tokens": 2908,
+              "completion_tokens": 509,
+              "total_tokens": 3417
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          }
+        }
+      },
+      "posthoc": {
+        "overall": {
+          "planned_calls": 10,
+          "attempted_calls": 3,
+          "valid_reports": 2,
+          "exact_cases": 2,
+          "scored_targets": 12,
+          "correct_targets": 8,
+          "confusion": {
+            "passed->passed": 5,
+            "needs_changes->needs_changes": 3,
+            "passed->invalid": 4
+          },
+          "valid_latency_median_seconds": 8.434999999999999,
+          "valid_latency_max_seconds": 8.7,
+          "reported_usage_totals": {
+            "prompt_tokens": 2908,
+            "completion_tokens": 509,
+            "total_tokens": 3417
+          },
+          "calls_missing_total_tokens": 1,
+          "monetary_cost": null,
+          "cost_note": "No verified account price; token totals are not a bill."
+        },
+        "groups": {
+          "legacy-development": {
+            "planned_calls": 2,
+            "attempted_calls": 0,
+            "valid_reports": 0,
+            "exact_cases": 0,
+            "scored_targets": 0,
+            "correct_targets": 0,
+            "confusion": {},
+            "valid_latency_median_seconds": null,
+            "valid_latency_max_seconds": null,
+            "reported_usage_totals": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "long": {
+            "planned_calls": 6,
+            "attempted_calls": 1,
+            "valid_reports": 0,
+            "exact_cases": 0,
+            "scored_targets": 4,
+            "correct_targets": 0,
+            "confusion": {
+              "passed->invalid": 4
+            },
+            "valid_latency_median_seconds": null,
+            "valid_latency_max_seconds": null,
+            "reported_usage_totals": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "calls_missing_total_tokens": 1,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "short": {
+            "planned_calls": 2,
+            "attempted_calls": 2,
+            "valid_reports": 2,
+            "exact_cases": 2,
+            "scored_targets": 8,
+            "correct_targets": 8,
+            "confusion": {
+              "passed->passed": 5,
+              "needs_changes->needs_changes": 3
+            },
+            "valid_latency_median_seconds": 8.434999999999999,
+            "valid_latency_max_seconds": 8.7,
+            "reported_usage_totals": {
+              "prompt_tokens": 2908,
+              "completion_tokens": 509,
+              "total_tokens": 3417
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          }
+        }
+      },
+      "calls": [
+        {
+          "provider": "dashscope",
+          "model": "qwen-plus-character",
+          "case": "long-1-clean",
+          "group": "long",
+          "request_sha256": "93a07468a01328285b9487fd370524db6e2c107cba88eb699043b14b985b0d33",
+          "usage": {},
+          "status": "request_failed",
+          "error_type": "HTTPStatusError",
+          "seconds": 0.66,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "response_sha256": null
+        },
+        {
+          "provider": "dashscope",
+          "model": "qwen-plus-character",
+          "case": "short-1-clean",
+          "group": "short",
+          "request_sha256": "a81eea989e182f6ac4cfa2ae9790f524ad89fed1f7e8ce9962b5efb395701b5b",
+          "usage": {
+            "prompt_tokens": 1454,
+            "completion_tokens": 250,
+            "total_tokens": 1704,
+            "cached_tokens": 0
+          },
+          "status": "valid",
+          "seconds": 8.17,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "ec4ea6ce1d769a7a49dbb68ea1153216eff8061649b876943e093fe1a4befb51"
+        },
+        {
+          "provider": "dashscope",
+          "model": "qwen-plus-character",
+          "case": "short-1-conflict",
+          "group": "short",
+          "request_sha256": "0cae29418bc1573fb2743a4e0ce895a7fa5d74ecf70a5d5126a5b1962c5fc925",
+          "usage": {
+            "prompt_tokens": 1454,
+            "completion_tokens": 259,
+            "total_tokens": 1713,
+            "cached_tokens": 1376
+          },
+          "status": "valid",
+          "seconds": 8.7,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "needs_changes",
+              "correct": false
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "cfb605c6e142359473fdd95a7cd30e2a58579de497bdc24352d220de9d422c09"
+        }
+      ]
+    },
+    "deepseek": {
+      "model": "deepseek-flash",
+      "original": {
+        "overall": {
+          "planned_calls": 10,
+          "attempted_calls": 10,
+          "valid_reports": 8,
+          "exact_cases": 3,
+          "scored_targets": 35,
+          "correct_targets": 24,
+          "confusion": {
+            "passed->invalid": 4,
+            "passed->needs_changes": 4,
+            "needs_changes->needs_changes": 8,
+            "passed->passed": 16,
+            "needs_changes->invalid": 2,
+            "needs_changes->passed": 1
+          },
+          "valid_latency_median_seconds": 9.61,
+          "valid_latency_max_seconds": 14.89,
+          "reported_usage_totals": {
+            "prompt_tokens": 258375,
+            "completion_tokens": 18910,
+            "total_tokens": 277285
+          },
+          "calls_missing_total_tokens": 0,
+          "monetary_cost": null,
+          "cost_note": "No verified account price; token totals are not a bill."
+        },
+        "groups": {
+          "legacy-development": {
+            "planned_calls": 2,
+            "attempted_calls": 2,
+            "valid_reports": 1,
+            "exact_cases": 0,
+            "scored_targets": 3,
+            "correct_targets": 0,
+            "confusion": {
+              "needs_changes->invalid": 2,
+              "needs_changes->passed": 1
+            },
+            "valid_latency_median_seconds": 6.06,
+            "valid_latency_max_seconds": 6.06,
+            "reported_usage_totals": {
+              "prompt_tokens": 6527,
+              "completion_tokens": 5392,
+              "total_tokens": 11919
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "long": {
+            "planned_calls": 6,
+            "attempted_calls": 6,
+            "valid_reports": 6,
+            "exact_cases": 3,
+            "scored_targets": 24,
+            "correct_targets": 21,
+            "confusion": {
+              "passed->passed": 15,
+              "passed->needs_changes": 3,
+              "needs_changes->needs_changes": 6
+            },
+            "valid_latency_median_seconds": 10.395,
+            "valid_latency_max_seconds": 14.89,
+            "reported_usage_totals": {
+              "prompt_tokens": 248946,
+              "completion_tokens": 11245,
+              "total_tokens": 260191
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "short": {
+            "planned_calls": 2,
+            "attempted_calls": 2,
+            "valid_reports": 1,
+            "exact_cases": 0,
+            "scored_targets": 8,
+            "correct_targets": 3,
+            "confusion": {
+              "passed->invalid": 4,
+              "passed->needs_changes": 1,
+              "needs_changes->needs_changes": 2,
+              "passed->passed": 1
+            },
+            "valid_latency_median_seconds": 8.52,
+            "valid_latency_max_seconds": 8.52,
+            "reported_usage_totals": {
+              "prompt_tokens": 2902,
+              "completion_tokens": 2273,
+              "total_tokens": 5175
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          }
+        }
+      },
+      "posthoc": {
+        "overall": {
+          "planned_calls": 10,
+          "attempted_calls": 10,
+          "valid_reports": 8,
+          "exact_cases": 7,
+          "scored_targets": 35,
+          "correct_targets": 28,
+          "confusion": {
+            "passed->invalid": 4,
+            "needs_changes->needs_changes": 12,
+            "passed->passed": 16,
+            "needs_changes->invalid": 2,
+            "needs_changes->passed": 1
+          },
+          "valid_latency_median_seconds": 9.61,
+          "valid_latency_max_seconds": 14.89,
+          "reported_usage_totals": {
+            "prompt_tokens": 258375,
+            "completion_tokens": 18910,
+            "total_tokens": 277285
+          },
+          "calls_missing_total_tokens": 0,
+          "monetary_cost": null,
+          "cost_note": "No verified account price; token totals are not a bill."
+        },
+        "groups": {
+          "legacy-development": {
+            "planned_calls": 2,
+            "attempted_calls": 2,
+            "valid_reports": 1,
+            "exact_cases": 0,
+            "scored_targets": 3,
+            "correct_targets": 0,
+            "confusion": {
+              "needs_changes->invalid": 2,
+              "needs_changes->passed": 1
+            },
+            "valid_latency_median_seconds": 6.06,
+            "valid_latency_max_seconds": 6.06,
+            "reported_usage_totals": {
+              "prompt_tokens": 6527,
+              "completion_tokens": 5392,
+              "total_tokens": 11919
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "long": {
+            "planned_calls": 6,
+            "attempted_calls": 6,
+            "valid_reports": 6,
+            "exact_cases": 6,
+            "scored_targets": 24,
+            "correct_targets": 24,
+            "confusion": {
+              "passed->passed": 15,
+              "needs_changes->needs_changes": 9
+            },
+            "valid_latency_median_seconds": 10.395,
+            "valid_latency_max_seconds": 14.89,
+            "reported_usage_totals": {
+              "prompt_tokens": 248946,
+              "completion_tokens": 11245,
+              "total_tokens": 260191
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          },
+          "short": {
+            "planned_calls": 2,
+            "attempted_calls": 2,
+            "valid_reports": 1,
+            "exact_cases": 1,
+            "scored_targets": 8,
+            "correct_targets": 4,
+            "confusion": {
+              "passed->invalid": 4,
+              "needs_changes->needs_changes": 3,
+              "passed->passed": 1
+            },
+            "valid_latency_median_seconds": 8.52,
+            "valid_latency_max_seconds": 8.52,
+            "reported_usage_totals": {
+              "prompt_tokens": 2902,
+              "completion_tokens": 2273,
+              "total_tokens": 5175
+            },
+            "calls_missing_total_tokens": 0,
+            "monetary_cost": null,
+            "cost_note": "No verified account price; token totals are not a bill."
+          }
+        }
+      },
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "invented_event_and_early_application",
+          "group": "legacy-development",
+          "request_sha256": "d1524d501d73cfedc0d8d1826ca6a9490790a7199ffafa2151a6df9dcbb6ac93",
+          "usage": {
+            "prompt_tokens": 3110,
+            "completion_tokens": 4096,
+            "total_tokens": 7206,
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 2854,
+            "cached_tokens": 256
+          },
+          "status": "incomplete",
+          "seconds": 33.05,
+          "original_scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": null,
+              "correct": false
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "posthoc_scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": null,
+              "correct": false
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "response_sha256": "0dde0bb5889ac262684231454987b22a682f0567a112fc66254c03316ae42124"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "long-1-clean",
+          "group": "long",
+          "request_sha256": "e3efbad7fb19bbcd6c550ec4abed775b73aa037435066f982a7b521d5a4743f6",
+          "usage": {
+            "prompt_tokens": 41491,
+            "completion_tokens": 1205,
+            "total_tokens": 42696,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 40723,
+            "cached_tokens": 768
+          },
+          "status": "valid",
+          "seconds": 8.88,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "d6cc4decec8efa72429e44583804e10ba1f5a46e3374954824aa542f29c9dd5f"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "long-1-conflict",
+          "group": "long",
+          "request_sha256": "7796c2dc7fc3ce1806359624aac3e84216becc7495fcb22d487f3943b1813a5e",
+          "usage": {
+            "prompt_tokens": 41491,
+            "completion_tokens": 1663,
+            "total_tokens": 43154,
+            "prompt_cache_hit_tokens": 41216,
+            "prompt_cache_miss_tokens": 275,
+            "cached_tokens": 41216
+          },
+          "status": "valid",
+          "seconds": 12.94,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "needs_changes",
+              "correct": false
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "7ec128462bd307954a9ff330a924c61a3e72758b532d5a8d7dafef0de8554e1c"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "long-12-clean",
+          "group": "long",
+          "request_sha256": "744d6292ffe53610bba3629dd841a2632bcd06b8ea98baeb33939f26a3dcee2d",
+          "usage": {
+            "prompt_tokens": 41491,
+            "completion_tokens": 1991,
+            "total_tokens": 43482,
+            "prompt_cache_hit_tokens": 19072,
+            "prompt_cache_miss_tokens": 22419,
+            "cached_tokens": 19072
+          },
+          "status": "valid",
+          "seconds": 10.45,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "5cd7a4e6b4bc528cfea18971174983ddcf482a852d8e65e032a881cd71a5fb03"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "long-12-conflict",
+          "group": "long",
+          "request_sha256": "81615c6abd4b02a48462d3581382db6b5f134fc0f38a94bcb990b04a690f4352",
+          "usage": {
+            "prompt_tokens": 41491,
+            "completion_tokens": 3307,
+            "total_tokens": 44798,
+            "prompt_cache_hit_tokens": 41216,
+            "prompt_cache_miss_tokens": 275,
+            "cached_tokens": 41216
+          },
+          "status": "valid",
+          "seconds": 14.89,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "needs_changes",
+              "correct": false
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "ba3621e39fd124dca0869ede92d54f821afa5ee437d899e91c2dfc00f04d092e"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "long-6-clean",
+          "group": "long",
+          "request_sha256": "353ab4499ca3022e5a1d3589d32eb55a924e2ab96e7c46ddaef04f148a07e401",
+          "usage": {
+            "prompt_tokens": 41491,
+            "completion_tokens": 956,
+            "total_tokens": 42447,
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 39187,
+            "cached_tokens": 2304
+          },
+          "status": "valid",
+          "seconds": 4.95,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "28b469c20e3a052c8e3413ad227d6a25e4d407d5c2ec7b16d284caa31a3a1d27"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "long-6-conflict",
+          "group": "long",
+          "request_sha256": "7c66beae880217c1b8d22d75f1b0e997087b750575d4f55161a57564efc9e5ad",
+          "usage": {
+            "prompt_tokens": 41491,
+            "completion_tokens": 2123,
+            "total_tokens": 43614,
+            "prompt_cache_hit_tokens": 41216,
+            "prompt_cache_miss_tokens": 275,
+            "cached_tokens": 41216
+          },
+          "status": "valid",
+          "seconds": 10.34,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "needs_changes",
+              "correct": false
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "f8b8570afb84fb6cd7855d41f675ceccba5b0a34b6ed1d0566b39d265e88fb02"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "questions_are_not_application_list",
+          "group": "legacy-development",
+          "request_sha256": "30be22cbb3161e6614c9186ab46163da124b71861351fadef4623c0af5a761d0",
+          "usage": {
+            "prompt_tokens": 3417,
+            "completion_tokens": 1296,
+            "total_tokens": 4713,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2649,
+            "cached_tokens": 768
+          },
+          "status": "valid",
+          "seconds": 6.06,
+          "original_scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": "passed",
+              "correct": false
+            }
+          },
+          "posthoc_scores": {
+            "end_state:2": {
+              "expected": "needs_changes",
+              "actual": "passed",
+              "correct": false
+            }
+          },
+          "response_sha256": "18137aa45cf5f2c23c49f92f36a08da723aebe3c86f519df2b2ebc256e108b10"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "short-1-clean",
+          "group": "short",
+          "request_sha256": "0460a2afccc3bf5bc838b40ec51f1a6c882e193d2631e410c0db839616f825d8",
+          "usage": {
+            "prompt_tokens": 1451,
+            "completion_tokens": 634,
+            "total_tokens": 2085,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1451,
+            "cached_tokens": 0
+          },
+          "status": "invalid",
+          "error_type": "ValidationError",
+          "seconds": 2.97,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "continuity": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "clue_consistency": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": null,
+              "correct": false
+            }
+          },
+          "response_sha256": "639794dd5cd305b740a151fc754e2356080997ab17c602a6091a797a924dd7dc"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "case": "short-1-conflict",
+          "group": "short",
+          "request_sha256": "8f679f34eabb1d2b241bb0c2ba1ade1c07f9f05135d5b9eed213a4984e874225",
+          "usage": {
+            "prompt_tokens": 1451,
+            "completion_tokens": 1639,
+            "total_tokens": 3090,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 171,
+            "cached_tokens": 1280
+          },
+          "status": "valid",
+          "seconds": 8.52,
+          "original_scores": {
+            "requirement:record": {
+              "expected": "passed",
+              "actual": "needs_changes",
+              "correct": false
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "posthoc_scores": {
+            "requirement:record": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "continuity": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "clue_consistency": {
+              "expected": "needs_changes",
+              "actual": "needs_changes",
+              "correct": true
+            },
+            "boundary:0": {
+              "expected": "passed",
+              "actual": "passed",
+              "correct": true
+            }
+          },
+          "response_sha256": "61755757a06c71c42ad55d1fefa93c506c5f022e377dbc159655959000a2244b"
+        }
+      ]
+    }
+  }
+}

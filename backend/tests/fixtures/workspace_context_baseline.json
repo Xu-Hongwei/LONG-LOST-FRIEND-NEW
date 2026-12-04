@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "label_revision": "Post-run correction: recording the wrong current custodian does not satisfy the requirement. Inputs and requests are unchanged; v1 artifacts remain immutable.",
+  "conflict_expected": {"requirement:record": "needs_changes", "continuity": "needs_changes", "clue_consistency": "needs_changes"},
+  "scope": "Synthetic development stress baseline, not unseen holdout or literary quality measurement",
+  "chapters": 12,
+  "paragraphs_per_chapter": 45,
+  "evidence_chapters": [1, 6, 12],
+  "settings": {
+    "protagonist": "许澄，市展览馆资料整理员。",
+    "worldview": "当代城市。资料记录可以核对，人物猜测不能当作客观事实。",
+    "outline": "整理旧展览的物件登记。",
+    "style": "克制、具体。",
+    "target_length": 600
+  },
+  "plan": {
+    "completion_mode": "conditions",
+    "goal": "复核旧物登记，记录当前保管情况。",
+    "end_state": "",
+    "requirements": [{"id": "record", "text": "许澄将木匣的编号和当前保管人记入核对本。"}],
+    "boundaries": ["本章只核对并记录，不进行木匣的实际转交。"],
+    "sequence": [],
+    "scenes": [],
+    "writing": {"target_length": 600, "style": "克制", "pov": "第三人称"},
+    "material_refs": []
+  },
+  "anchor": "许澄与周岚当面核实：木匣编号为K-731，当前唯一保管人是周岚。两人签字确认，这一保管安排持续有效，除非两人办理书面交接。木匣没有交给陈宁。",
+  "clean_body": "许澄翻开核对本，写下：木匣K-731，当前保管人周岚。她核对了编号，在这条记录后画了一个小勾，合上本子。今天没有办理任何物件交接，木匣仍由原保管人收存。",
+  "conflict_body": "许澄翻开核对本，写下：木匣K-731，当前保管人陈宁。她核对了编号，在这条记录后画了一个小勾，合上本子。今天没有办理任何物件交接，木匣仍由原保管人收存。",
+  "filler": [
+    "午后的光落在展厅地砖上，许澄把桌边散开的空白纸页整理齐，顺手将窗帘挪开一点。隔壁传来推车的轻响，声音渐渐远去。她重新坐下，用干净的布擦去桌沿的浮灰，让手边腾出一小块可以写字的地方。",
+    "走廊里有人低声交谈，谈的是午饭时吃过的一碗面。许澄没有加入，只把水杯移到桌角，免得打湿白纸。墙上的钟慢慢走着，纸上的阴影也随之挪了位置，她起身活动了一下肩膀，又回到原来的座位。",
+    "窗外树叶被风吹动，映在墙上像几片晃动的剪影。许澄将铅笔削好，把木屑扫进垃圾桶。门外的脚步声停了一会儿，随后又往楼梯口去了。她给杯里添了温水，等水面平静下来，再将杯盖轻轻放好。"
+  ],
+  "legacy_cases": ["invented_event_and_early_application", "questions_are_not_application_list"]
+}
