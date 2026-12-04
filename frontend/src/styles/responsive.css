@@ -1,0 +1,581 @@
+@media (max-width: 1040px) {
+  body {
+    overflow: hidden;
+  }
+
+  .character-workshop {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .character-template-rail,
+  .character-form {
+    overflow: visible;
+  }
+
+  .shell {
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .left-panel {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+    overflow-y: auto;
+    position: static;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .left-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chat-panel {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: 100%;
+    position: static;
+  }
+
+  .right-panel {
+    grid-column: 1;
+    grid-row: 2;
+    height: 100%;
+    overflow-y: auto;
+    position: static;
+    border-left: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .test-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  .test-shell .left-panel {
+    grid-row: 1;
+    height: 100vh;
+  }
+
+  .love-test-panel {
+    grid-column: 2;
+    grid-row: 1;
+    display: block;
+    overflow-y: auto;
+  }
+
+  .novel-panel {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100vh;
+    padding: 18px 32px;
+  }
+
+  .project-mode {
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .scene-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .canvas-card-grid,
+  .canvas-field-grid,
+  .canvas-read-grid,
+  .canvas-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .novel-state-panel,
+  .novel-step-list.detailed {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-flow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-mode .novel-header {
+    display: grid;
+    gap: 14px;
+    align-items: start;
+    padding-bottom: 16px;
+  }
+
+  .project-mode .novel-header h2 {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+
+  .project-mode .novel-header p {
+    max-width: none;
+    line-height: 1.55;
+  }
+
+  .novel-stats {
+    justify-content: start;
+  }
+
+  .novel-mode-tabs {
+    justify-content: start;
+  }
+
+  .novel-mode-select {
+    grid-template-columns: 1fr;
+    max-width: 760px;
+    margin-top: 28px;
+  }
+
+  .novel-mode-card {
+    min-height: 220px;
+  }
+
+  .novel-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow-y: visible;
+    gap: 18px;
+    padding-top: 18px;
+  }
+
+  .novel-project-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .novel-project-layout.mode-quick {
+    grid-template-columns: 1fr;
+  }
+
+  .novel-rail,
+  .story-bible-panel,
+  .novel-desk {
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    min-width: 0;
+    border: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .novel-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .novel-rail .novel-progress-card,
+  .novel-rail .empty,
+  .novel-rail .error {
+    grid-column: 1 / -1;
+  }
+
+  .quick-novel-block,
+  .project-list-block,
+  .story-pane-card {
+    min-width: 0;
+  }
+
+  .project-title-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-title-row button {
+    grid-column: 1 / -1;
+  }
+
+  .novel-controls {
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .novel-controls .wide,
+  .novel-controls .story-pane-card,
+  .novel-controls .novel-progress-card,
+  .novel-controls .empty,
+  .novel-controls .error {
+    grid-column: 1 / -1;
+  }
+
+  .story-bible-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-bible-panel .story-pane-card:first-child,
+  .story-bible-panel .story-pane-card:last-child,
+  .story-bible-panel > .empty,
+  .story-bible-panel > .error {
+    grid-column: 1 / -1;
+  }
+
+  .novel-empty {
+    padding-top: 32px;
+  }
+
+  .project-empty {
+    display: grid;
+    align-items: start;
+  }
+
+  .project-empty-copy {
+    display: grid;
+    align-items: start;
+  }
+
+  .project-empty-actions {
+    justify-content: start;
+  }
+
+  .project-seed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-draft-generator,
+  .project-seed-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-draft-hint,
+  .project-seed-detail-grid .span-full {
+    grid-column: 1;
+  }
+
+  .project-draft-command {
+    align-content: start;
+  }
+
+  .love-layout {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .love-questions {
+    overflow-y: visible;
+  }
+
+  .love-result {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .love-modal {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .modal-art {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 760px) {
+  .character-workshop {
+    padding: 16px;
+  }
+
+  .character-workshop-header,
+  .character-form-head {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .character-form-grid,
+  .workshop-character,
+  .workshop-character.compact {
+    grid-template-columns: 1fr;
+  }
+
+  :root {
+    scrollbar-width: auto;
+    -ms-overflow-style: auto;
+  }
+
+  body {
+    overflow: auto;
+  }
+
+  ::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+
+  .shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .left-panel,
+  .right-panel,
+  .chat-panel {
+    grid-column: auto;
+    grid-row: auto;
+    height: 90vh; /* 固定区域高度 */
+    overflow-y: auto;
+    position: static;
+    max-height: none;
+    border: 0;
+  }
+
+  .message-list {
+    min-height: 0;
+    position: static;
+  }
+
+  .left-panel,
+  .chat-panel {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .chat-panel {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .composer {
+    grid-template-columns: 1fr;
+  }
+
+  .test-shell .left-panel {
+    height: auto;
+  }
+
+  .love-test-panel {
+    grid-column: auto;
+    grid-row: auto;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding: 20px;
+  }
+
+  .novel-panel {
+    grid-column: auto;
+    grid-row: auto;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding: 20px;
+  }
+
+  .novel-header {
+    display: grid;
+    align-items: start;
+  }
+
+  .project-mode .novel-header h2 {
+    font-size: clamp(1.8rem, 13vw, 2.8rem);
+  }
+
+  .novel-stats {
+    justify-content: start;
+  }
+
+  .novel-mode-tabs {
+    justify-content: start;
+  }
+
+  .novel-header-tools {
+    justify-items: start;
+  }
+
+  .editor-toggles {
+    justify-content: start;
+  }
+
+  .novel-mode-select {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .novel-mode-card {
+    min-height: 190px;
+    padding: 20px;
+  }
+
+  .novel-layout {
+    display: grid;
+    gap: 22px;
+  }
+
+  .novel-project-layout,
+  .project-title-row,
+  .chapter-grid,
+  .scene-card-grid,
+  .canvas-read-grid,
+  .canvas-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-card-head {
+    display: grid;
+    align-items: start;
+  }
+
+  .scene-card-head small {
+    text-align: left;
+  }
+
+  .story-canvas-head,
+  .story-canvas-actions,
+  .canvas-card-title,
+  .canvas-flow-summary,
+  .canvas-flow-note {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .canvas-flow-steps,
+  .canvas-flow-metrics {
+    justify-content: stretch;
+  }
+
+  .canvas-flow-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .story-event-pool header,
+  .story-event-pool-grid,
+  .story-event-mode-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .novel-state-panel,
+  .novel-step-list.detailed {
+    grid-template-columns: 1fr;
+  }
+
+  .story-canvas-actions button {
+    width: 100%;
+  }
+
+  .novel-rail,
+  .story-bible-panel,
+  .novel-desk {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    border: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .writing-surface {
+    padding: 16px;
+  }
+
+  .chapter-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-editor-head,
+  .chapter-actions,
+  .story-pane-head,
+  .project-empty {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .project-empty-copy {
+    display: grid;
+    align-items: start;
+  }
+
+  .project-seed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-draft-generator,
+  .project-seed-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-draft-hint,
+  .project-seed-detail-grid .span-full {
+    grid-column: 1;
+  }
+
+  .chapter-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chapter-actions button,
+  .story-pane-head button,
+  .project-empty-actions button {
+    width: 100%;
+  }
+
+  .project-empty-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .novel-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .novel-title-row {
+    display: grid;
+  }
+
+  .love-hero {
+    display: grid;
+    align-items: start;
+  }
+
+  .love-options {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .love-modal {
+    width: 100%;
+    max-height: 96vh;
+    padding: 12px;
+  }
+
+  .modal-art {
+    min-height: 320px;
+  }
+
+  .modal-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .state-summary,
+  .state-bars,
+  .state-detail,
+  .bond-summary,
+  .bond-detail {
+    grid-template-columns: 1fr;
+  }
+}

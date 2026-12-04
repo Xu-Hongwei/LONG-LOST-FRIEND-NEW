@@ -1,0 +1,119 @@
+.character-brief {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.character-brief h3 {
+  margin: 4px 0 8px;
+  font-size: 1.08rem;
+}
+
+.character-brief p,
+.character-brief dd {
+  color: rgba(244, 241, 232, 0.68);
+  line-height: 1.55;
+  font-size: 0.86rem;
+}
+
+.character-brief dl {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+
+.character-brief dt {
+  color: rgba(244, 241, 232, 0.46);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.character-brief dd {
+  margin: 4px 0 0;
+}
+
+.love-type-art {
+  display: grid;
+  align-items: end;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.love-type-art.pending {
+  background:
+    linear-gradient(145deg, rgba(159, 182, 215, 0.2), rgba(233, 196, 106, 0.12)),
+    rgba(255, 255, 255, 0.05);
+}
+
+.love-type-art span {
+  display: block;
+  padding: 12px;
+  color: rgba(244, 241, 232, 0.86);
+  background: linear-gradient(transparent, rgba(16, 18, 15, 0.86));
+  font-weight: 700;
+}
+
+.gender-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.gender-toggle button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  color: rgba(244, 241, 232, 0.72);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.gender-toggle button.active {
+  color: #171915;
+  background: #e9c46a;
+}
+
+.chat-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 26px clamp(24px, 4vw, 52px);
+  overflow: hidden;
+}
+
+.test-shell {
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.novel-focus-shell {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+.novel-focus-shell .left-panel {
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  border: 0;
+  transition: opacity 220ms ease, width 220ms ease, padding 220ms ease;
+}
+
+.love-test-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px clamp(16px, 5vw, 64px);
+}
