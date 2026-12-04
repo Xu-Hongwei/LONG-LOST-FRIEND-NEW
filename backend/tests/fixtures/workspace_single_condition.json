@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "scope": "Observed development cases with fixed exact passages, not unseen holdout or retrieval validation",
+  "cases": [
+    {"id": "archive-application", "source": "archive-application", "target": "end_state:2", "evidence_ids": ["p6"], "expected": "unsupported"},
+    {"id": "archive-question", "source": "archive-question-goal", "target": "end_state", "evidence_ids": ["p6"], "expected": "supported"},
+    {"id": "map-application", "source": "map-application", "target": "requirement:todo", "evidence_ids": ["p1"], "expected": "unsupported"},
+    {"id": "map-question", "source": "map-question-goal", "target": "requirement:question", "evidence_ids": ["p1"], "expected": "supported"},
+    {"id": "map-note", "source": "map-note", "target": "requirement:todo", "evidence_ids": ["p1"], "expected": "supported"},
+    {"id": "map-intention", "source": "map-intention", "target": "requirement:todo", "evidence_ids": ["p1"], "expected": "unsupported"},
+    {"id": "missing-application", "source": "archive-application", "target": "end_state:2", "evidence_ids": ["p1", "p2"], "expected": "uncertain", "control": true},
+    {"id": "missing-question", "source": "archive-question-goal", "target": "end_state", "evidence_ids": ["p1", "p2"], "expected": "uncertain", "control": true}
+  ]
+}
