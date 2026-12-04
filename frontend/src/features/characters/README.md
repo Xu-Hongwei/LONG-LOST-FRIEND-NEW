@@ -5,11 +5,20 @@
 ## 文件
 
 - `api.ts`：自建角色创建、更新、删除和 AI 草稿生成。
-- `useCharacterWorkshop.ts`：表单草稿、模板复制、AI 扩写、保存和删除状态。
+- `draft.ts`：无 Vue 或网络运行时依赖的角色卡→表单、保存请求、补全模板、重写锚点和生成结果规范化；题材标签及分组也在此维护。
+- `useCharacterWorkshop.ts`：持有唯一的响应式草稿与请求代次，协调模板选择、AI 扩写、保存和删除，不再内嵌字段转换规则。
 - `CharacterWorkshopPanel.vue`：角色工坊页面编排、模板列表和 AI Draft 面板。
 - `CharacterForm.vue`：标准角色卡表单。
 
 内置角色只作为模板展示，不在前端直接编辑或删除。
+
+## 数据转换与异步所有权（R3）
+
+`cardToDraft` 返回新的表单值，由协调层通过 Object.assign 更新既有 reactive 对象，组件绑定不变。`draftToWritePayload` 保留保存时的空字段与完整默认值；`currentDraftTemplate` 省略无信息的占位值；`rewriteDraftTemplate` 只保留名字与题材锚点。三者语义不同，不合并为一个通用映射。`prepareGeneratedCard` 以新对象补齐题材，避免修改 API 返回对象。
+
+生成、保存、删除仍共用一个 requestId 和 busy 状态，不拆成相互独立的请求状态。身份／选择变化和 scope 销毁会使旧请求失效；旧结果不能安装到新草稿，也不能解除新请求的 busy。生成过程中表单内容发生变化时保留作者输入，不载入生成结果。保存失败保留当前草稿；保存成功只更新 ID，不用返回卡覆盖等待期间继续输入的字段。
+
+组件的草稿类型和题材标签直接从 draft.ts 导入。模板、页面布局、API URL、请求和响应字段均保持兼容。本轮不改写浏览器未保存草稿的持久化策略，也不新增自动保存或请求重试。
 
 ## AI 扩写模式
 

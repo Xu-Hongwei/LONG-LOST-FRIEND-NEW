@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CharacterDraft } from "./useCharacterWorkshop";
-import { settingLabel } from "./useCharacterWorkshop";
+import type { CharacterDraft } from "./draft";
+import { settingLabel } from "./draft";
 
 const props = defineProps<{
   busy: boolean;

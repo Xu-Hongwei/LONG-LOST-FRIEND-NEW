@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { CharacterCard } from "../../types";
 import CharacterForm from "./CharacterForm.vue";
-import { settingLabel, useCharacterWorkshop } from "./useCharacterWorkshop";
+import { useCharacterWorkshop } from "./useCharacterWorkshop";
+import { settingLabel } from "./draft";
 
 const props = defineProps<{
   visitorId: string;
