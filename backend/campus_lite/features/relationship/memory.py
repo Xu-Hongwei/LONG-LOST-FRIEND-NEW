@@ -26,7 +26,7 @@ class MemoryService:
             memory_scope=row["memory_scope"] or "session",
             content=row["content"],
             confidence=float(row["confidence"] or 0),
-            importance=float(row["importance"] or 0.5),
+            importance=float(0.5 if row["importance"] is None else row["importance"]),
             source_message_id=row["source_message_id"],
             source_created_at=row["source_created_at"] if "source_created_at" in keys else row["created_at"],
             created_at=row["created_at"],
@@ -112,8 +112,8 @@ class MemoryService:
             memory_type = str(item.get("memory_type") or "").strip()
             if not content or not memory_type:
                 continue
-            confidence = float(item.get("confidence") or 0.6)
-            importance = float(item.get("importance") or 0.5)
+            confidence = float(0.6 if item.get("confidence") is None else item["confidence"])
+            importance = float(0.5 if item.get("importance") is None else item["importance"])
             memory_id = self.storage.add_memory(
                 visitor_id,
                 session_id,
@@ -131,8 +131,8 @@ class MemoryService:
     def store_embeddings(self, memory_records: list[tuple[str, str]], vectors: list[list[float]], provider: str | None) -> None:
         if not provider:
             return
-        for (memory_id, _), vector in zip(memory_records, vectors):
-            self.storage.upsert_embedding("memory", memory_id, provider, vector)
+        for (memory_id, content), vector in zip(memory_records, vectors):
+            self.storage.upsert_embedding("memory", memory_id, provider, vector, expected_content=content)
 
     def merge_for_prompt(self, profile_memories: list[MemoryItem], recall_memories: list[MemoryItem]) -> list[MemoryItem]:
         return self._dedupe([*profile_memories, *recall_memories])

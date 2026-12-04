@@ -47,7 +47,7 @@ class MemoryStorageMixin:
         memory_id = f"mem_{uuid.uuid4().hex[:12]}"
         memory_scope = self._memory_scope(memory_type)
         normalized_key = self._normalize_memory_key(content)
-        with self.connect() as conn:
+        with self.transaction() as conn:
             existing = self._find_existing_memory(
                 conn,
                 visitor_id,
@@ -59,6 +59,8 @@ class MemoryStorageMixin:
                 content,
             )
             if existing:
+                if existing["content"] != content:
+                    conn.execute("DELETE FROM embeddings WHERE owner_type = 'memory' AND owner_id = ?", (existing["id"],))
                 conn.execute(
                     """
                     UPDATE memories SET
@@ -105,10 +107,14 @@ class MemoryStorageMixin:
                 return str(row["id"])
         return None
 
-    def upsert_embedding(self, owner_type: str, owner_id: str, provider: str, vector: list[float]) -> None:
+    def upsert_embedding(self, owner_type: str, owner_id: str, provider: str, vector: list[float], *, expected_content: str | None = None) -> None:
         if not vector:
             return
-        with self.connect() as conn:
+        with self.transaction() as conn:
+            if owner_type == "memory" and expected_content is not None:
+                row = conn.execute("SELECT content FROM memories WHERE id = ?", (owner_id,)).fetchone()
+                if row is None or row["content"] != expected_content:
+                    return
             conn.execute(
                 """
                 INSERT INTO embeddings (id, owner_type, owner_id, provider, vector_json, created_at)
@@ -164,45 +170,48 @@ class MemoryStorageMixin:
         confidence: float | None = None,
         importance: float | None = None,
     ) -> bool:
-        existing = self.memory_visible_in_session(memory_id, visitor_id, character_id, session_id)
-        if not existing:
-            return False
-        next_content = (content if content is not None else existing["content"]).strip()
-        next_type = memory_type or existing["memory_type"]
-        next_scope = memory_scope or existing["memory_scope"] or self._memory_scope(next_type)
-        next_confidence = max(0.0, min(1.0, float(confidence if confidence is not None else existing["confidence"] or 0)))
-        next_importance = max(0.0, min(1.0, float(importance if importance is not None else existing["importance"] or 0.5)))
-        if not next_content:
-            return False
-        with self.connect() as conn:
-            conn.execute(
-                """
-                UPDATE memories SET
-                    memory_type = ?,
-                    memory_scope = ?,
-                    content = ?,
-                    confidence = ?,
-                    importance = ?,
-                    normalized_key = ?,
-                    updated_at = datetime('now')
-                WHERE id = ?
-                """,
-                (
-                    next_type,
-                    next_scope,
-                    next_content[:280],
-                    next_confidence,
-                    next_importance,
-                    self._normalize_memory_key(next_content),
-                    memory_id,
-                ),
-            )
-            conn.execute("DELETE FROM memory_fts WHERE memory_id = ?", (memory_id,))
-            conn.execute(
-                "INSERT INTO memory_fts (content, memory_id, session_id, visitor_id) VALUES (?, ?, ?, ?)",
-                (next_content[:280], memory_id, session_id, visitor_id),
-            )
-        return True
+        with self.transaction():
+            existing = self.memory_visible_in_session(memory_id, visitor_id, character_id, session_id)
+            if not existing:
+                return False
+            next_content = (content if content is not None else existing["content"]).strip()
+            next_type = memory_type or existing["memory_type"]
+            next_scope = memory_scope or existing["memory_scope"] or self._memory_scope(next_type)
+            next_confidence = max(0.0, min(1.0, float(confidence if confidence is not None else existing["confidence"] or 0)))
+            next_importance = max(0.0, min(1.0, float(importance if importance is not None else (0.5 if existing["importance"] is None else existing["importance"]))))
+            if not next_content:
+                return False
+            with self.connect() as conn:
+                if next_content[:280] != existing["content"]:
+                    conn.execute("DELETE FROM embeddings WHERE owner_type = 'memory' AND owner_id = ?", (memory_id,))
+                conn.execute(
+                    """
+                    UPDATE memories SET
+                        memory_type = ?,
+                        memory_scope = ?,
+                        content = ?,
+                        confidence = ?,
+                        importance = ?,
+                        normalized_key = ?,
+                        updated_at = datetime('now')
+                    WHERE id = ?
+                    """,
+                    (
+                        next_type,
+                        next_scope,
+                        next_content[:280],
+                        next_confidence,
+                        next_importance,
+                        self._normalize_memory_key(next_content),
+                        memory_id,
+                    ),
+                )
+                conn.execute("DELETE FROM memory_fts WHERE memory_id = ?", (memory_id,))
+                conn.execute(
+                    "INSERT INTO memory_fts (content, memory_id, session_id, visitor_id) VALUES (?, ?, ?, ?)",
+                    (next_content[:280], memory_id, session_id, visitor_id),
+                )
+            return True
 
     def delete_memory_item(self, memory_id: str, visitor_id: str, character_id: str, session_id: str) -> bool:
         existing = self.memory_visible_in_session(memory_id, visitor_id, character_id, session_id)
@@ -228,7 +237,7 @@ class MemoryStorageMixin:
         if memory_scope == "global":
             return conn.execute(
                 """
-                SELECT id FROM memories
+                SELECT id, content FROM memories
                 WHERE visitor_id = ? AND memory_scope = 'global'
                   AND memory_type = ? AND normalized_key = ?
                 LIMIT 1
@@ -238,7 +247,7 @@ class MemoryStorageMixin:
         if memory_scope == "character":
             return conn.execute(
                 """
-                SELECT id FROM memories
+                SELECT id, content FROM memories
                 WHERE visitor_id = ? AND character_id = ? AND memory_scope = 'character'
                   AND memory_type = ? AND normalized_key = ?
                 LIMIT 1
@@ -247,7 +256,7 @@ class MemoryStorageMixin:
             ).fetchone()
         return conn.execute(
             """
-            SELECT id FROM memories
+            SELECT id, content FROM memories
             WHERE session_id = ? AND memory_type = ?
               AND (normalized_key = ? OR content = ?)
             LIMIT 1

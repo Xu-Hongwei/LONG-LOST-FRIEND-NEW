@@ -9,7 +9,7 @@ from typing import Any
 class SessionStorageMixin:
     def resolve_visitor(self, visitor_id: str | None) -> tuple[str, bool]:
         normalized = (visitor_id or "").strip() or f"visitor_{uuid.uuid4().hex[:12]}"
-        with self.connect() as conn:
+        with self.transaction() as conn:
             row = conn.execute("SELECT id FROM visitors WHERE id = ?", (normalized,)).fetchone()
             created = row is None
             if created:
@@ -19,12 +19,12 @@ class SessionStorageMixin:
         return normalized, created
 
     def create_or_get_session(self, visitor_id: str, character_id: str) -> str:
-        with self.connect() as conn:
+        with self.transaction() as conn:
             row = conn.execute(
                 """
                 SELECT id FROM sessions
                 WHERE visitor_id = ? AND character_id = ?
-                ORDER BY updated_at DESC LIMIT 1
+                ORDER BY updated_at DESC, rowid DESC LIMIT 1
                 """,
                 (visitor_id, character_id),
             ).fetchone()

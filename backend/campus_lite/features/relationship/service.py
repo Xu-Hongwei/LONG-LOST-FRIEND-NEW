@@ -73,9 +73,10 @@ class RelationshipService:
         if not updated:
             raise HTTPException(status_code=404, detail="Memory not found")
         if payload.content:
-            vectors = await self.llm.embed_texts([payload.content])
+            content = payload.content.strip()[:280]
+            vectors = await self.llm.embed_texts([content])
             self.memory.store_embeddings(
-                [(memory_id, payload.content)],
+                [(memory_id, content)],
                 vectors,
                 self.llm.embedding_provider_name() if vectors else None,
             )
