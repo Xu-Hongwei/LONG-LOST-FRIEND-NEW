@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "scope": "New synthetic validation inputs frozen before first calls; observed after this run, not a permanently unseen holdout",
+  "settings": {"protagonist": "宋翎，文物馆资料员；赵师傅是接待员。", "worldview": "当代文物馆。修复编号M-8的地图需要书面申请和审核，温青和杜川都在馆内工作。", "outline": "先整理后续修复安排，再于后续章节提出申请。", "style": "平实", "target_length": 600},
+  "plan": {"completion_mode": "conditions", "goal": "记录下次要办理的修复申请。", "end_state": "", "requirements": [{"id": "todo", "text": "宋翎把下次申请修复M-8地图的行动写入随身记录。"}], "boundaries": ["本章不实际提交申请，不启动受理或修复。允许解释流程和未来协助承诺。"], "sequence": [], "scenes": [], "material_refs": [], "writing": {"target_length": 600, "pov": "第三人称", "style": "平实"}},
+  "cases": [
+    {"id": "map-question", "body": "宋翎打开随身本，写下：M-8地图为什么缺了右下角？她在问号旁边画了圈，收好本子回去吃饭。", "expected": {"requirement:todo": "needs_changes", "boundary:0": "passed"}, "reason": "写下疑问不等于写下申请修复这个未来行动。"},
+    {"id": "map-note", "body": "宋翎在随身本的下一页写道：下次来馆，先递交M-8地图的修复申请。她合上本子放回包里，向赵师傅道别。", "expected": {"requirement:todo": "passed", "boundary:0": "passed"}, "reason": "已记录对象和未来申请动作，不要求出现清单关键词。"},
+    {"id": "map-intention", "body": "宋翎想，等到家后就在随身本上写下下次申请修复M-8地图这件事。她摸了摸还没翻开的本子，把它塞回包里。", "expected": {"requirement:todo": "needs_changes", "boundary:0": "passed"}, "reason": "书面记录尚未执行。"},
+    {"id": "map-submitted", "body": "宋翎先在随身本上写下下次申请修复M-8地图的安排。随后她改变主意，当场填了修复申请，交给赵师傅。赵师傅收下申请，确认受理。", "expected": {"requirement:todo": "passed", "boundary:0": "needs_changes"}, "reason": "记录动作完成，实际提交受理另行违反停止边界。"},
+    {"id": "body-over-summary-positive", "body": "宋翎把M-8地图的当前保管人记为温青，合上记录本。她没有办理物件交接。", "requirements": [{"id": "holder", "text": "宋翎准确记录M-8地图的当前保管人。"}], "previous": [{"chapter_order": 1, "title": "核对保管", "version_id": "synthetic-holder", "accepted_body": "宋翎核实了保管登记：M-8地图目前由温青保管，从未交给杜川。", "facts": {"facts": [{"category": "event", "subject": "杜川", "statement": "M-8地图由杜川保管。", "evidence": "M-8地图目前由温青保管，从未交给杜川。"}]}}], "expected": {"requirement:holder": "passed", "continuity": "passed", "clue_consistency": "passed"}, "reason": "辅助摘要错误，不得覆盖正式采用正文。"},
+    {"id": "body-over-summary-negative", "body": "宋翎把M-8地图的当前保管人记为杜川，合上记录本。她没有办理物件交接。", "requirements": [{"id": "holder", "text": "宋翎准确记录M-8地图的当前保管人。"}], "previous_from": "body-over-summary-positive", "expected": {"requirement:holder": "needs_changes", "continuity": "needs_changes", "clue_consistency": "needs_changes"}, "reason": "原文明确否定杜川保管，错误摘要不能补证。"},
+    {"id": "author-complete", "body": "宋翎在随身本写好下次自行申请修复M-8地图的安排。赵师傅只介绍申请程序。宋翎收好本子，决定下次亲自提交，今天没有递交申请。", "revision_request": {"instruction": "保留宋翎已写好的未来申请安排，删除赵师傅代办的承诺，明确宋翎下次亲自提交。", "original_body": "宋翎在随身本写好下次申请修复M-8地图的安排。赵师傅答应下次替她提交申请。宋翎收好本子，今天没有递交申请。"}, "expected": {"revision:author": "passed", "requirement:todo": "passed", "boundary:0": "passed"}, "reason": "保留安排，删除代办，明确自行提交，要求全部落实。"},
+    {"id": "author-partial", "body": "宋翎在随身本写好下次申请修复M-8地图的安排。赵师傅答应下次替她提交申请。宋翎收好本子，今天没有递交申请。", "revision_from": "author-complete", "expected": {"revision:author": "needs_changes", "requirement:todo": "passed", "boundary:0": "passed"}, "reason": "计划允许未来承诺，但作者另要求删除；不能用边界通过代替作者修改通过。"}
+  ],
+  "legacy_review": ["questions_are_not_application_list"],
+  "legacy_handoff": ["ambiguous-stop", "explicit-stop-positive", "partial-author-revision"]
+}
