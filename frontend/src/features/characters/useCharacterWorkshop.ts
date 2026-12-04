@@ -17,6 +17,19 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
   const busy = ref(false);
   const error = ref("");
   const savedCharacterId = ref("");
+  const savedDraft = ref(JSON.stringify(draft));
+  const isDirty = computed(() => JSON.stringify(draft) !== savedDraft.value);
+  function canLeave(confirmLeave = (message: string) => window.confirm(message)) {
+    return !(isDirty.value || busy.value) || confirmLeave("角色草稿尚未保存或请求仍在进行，离开将丢弃当前草稿。确定离开？");
+  }
+  function beforeUnload(event: BeforeUnloadEvent) {
+    if (!isDirty.value && !busy.value) return;
+    event.preventDefault(); event.returnValue = "";
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("beforeunload", beforeUnload);
+    if (getCurrentScope()) onScopeDispose(() => window.removeEventListener("beforeunload", beforeUnload));
+  }
   let requestId = 0;
   function invalidateRequest() {
     requestId++;
@@ -38,6 +51,7 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
     savedCharacterId.value = "";
     error.value = "";
     Object.assign(draft, cardToDraft());
+    savedDraft.value = JSON.stringify(draft);
   }
 
   function useTemplate(card: CharacterCard) {
@@ -46,6 +60,7 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
     savedCharacterId.value = "";
     error.value = "";
     Object.assign(draft, cardToDraft(card));
+    savedDraft.value = JSON.stringify(cardToDraft());
   }
 
   function editCharacter(card: CharacterCard) {
@@ -54,11 +69,13 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
     savedCharacterId.value = "";
     error.value = "";
     Object.assign(draft, cardToDraft(card));
+    savedDraft.value = JSON.stringify(draft);
   }
 
   async function save() {
     if (!canSave.value || busy.value) return null;
     const ticket = ++requestId;
+    const submittedDraft = JSON.stringify(draft);
     busy.value = true;
     error.value = "";
     try {
@@ -68,6 +85,7 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
       if (ticket !== requestId) return null;
       editingCharacterId.value = result.id;
       savedCharacterId.value = result.id;
+      savedDraft.value = submittedDraft;
       return result;
     } catch (err) {
       if (ticket !== requestId) return null;
@@ -144,6 +162,8 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
   startBlank();
 
   return {
+    isDirty,
+    canLeave,
     draft,
     editingCharacterId,
     generationPrompt,

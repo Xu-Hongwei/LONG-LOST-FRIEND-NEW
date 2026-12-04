@@ -14,7 +14,6 @@ import CharacterWorkshopPanel from "./features/characters/CharacterWorkshopPanel
 import LoveTestPanel from "./features/relationship/personalityTest/LoveTestPanel.vue";
 import { useLoveTest } from "./features/relationship/personalityTest/useLoveTest";
 import { useRelationshipMemory } from "./features/relationship/useRelationshipMemory";
-import { patchMemory } from "./features/relationship/api";
 import type { StoryPane } from "./types";
 
 const VISITOR_KEY = "campus-pulse-lite-visitor";
@@ -23,6 +22,7 @@ const LegacyNovelPage = defineAsyncComponent(() => import("./features/novel/Lega
 const legacyNovelVisited = ref(false);
 const legacyNovelFocus = ref(false);
 const workspaceRef = ref<{ canLeave: () => boolean } | null>(null);
+const workshopRef = ref<{ canLeave: () => boolean } | null>(null);
 const CHARACTER_KEY = "campus-pulse-lite-character";
 const STORY_AUTO_REFRESH_USER_INTERVAL = 6;
 
@@ -47,6 +47,7 @@ const {
   characterState,
   characterBond,
   initializeChatSession,
+  switchVisitor,
   openSession,
   selectCharacter,
   refreshCharacters,
@@ -79,6 +80,8 @@ const {
 } = useLoveTest(visitorId.value);
 const {
   manualNoteDraft,
+  memorySaving,
+  applyProfileNote,
   memoryFilter,
   editingMemoryId,
   memoryDraft,
@@ -113,6 +116,7 @@ const resonancePercent = computed(() => Math.round((characterState.value?.resona
 const bondPercent = computed(() => Math.round((characterBond.value?.resonance_base || 0) * 100));
 
 function setPage(page: PageKey) {
+  if (currentPage.value === "characters" && page !== "characters" && workshopRef.value && !workshopRef.value.canLeave()) return;
   if (currentPage.value === "writing" && page !== "writing" && workspaceRef.value && !workspaceRef.value.canLeave()) return;
   if (page === 'novel') legacyNovelVisited.value = true;
   currentPage.value = page;
@@ -130,6 +134,7 @@ async function refreshWorkshopCharacters(preferredCharacterId = "") {
 }
 
 async function startChatWithCharacter(characterId: string) {
+  if (workshopRef.value && !workshopRef.value.canLeave()) return;
   selectedCharacterId.value = characterId;
   currentPage.value = "chat";
   await openSession();
@@ -148,28 +153,26 @@ watch(sessionId, () => {
 }, { flush: "sync" });
 
 async function applyLoveProfileToMemory() {
-  if (!sessionId.value || !memoryPane.value || !loveResult.value || busy.value) return;
-  const targetSession = sessionId.value;
-  const targetView = sessionView;
-  const isCurrent = () => sessionId.value === targetSession && sessionView === targetView;
+  if (!loveResult.value) return;
   const result = loveResult.value;
-  const note = [
-    memoryPane.value.manual_note,
-    `[恋爱人格测试] ${result.memoryLine} 核心需求：${result.relationshipNeed} 角色互动建议：${result.partnerCue}`
-  ].filter(Boolean).join("\n");
-  manualNoteDraft.value = note;
-  busy.value = true;
-  error.value = "";
-  try {
-    const pane = await patchMemory(targetSession, { manual_note: note });
-    if (!isCurrent()) return;
-    memoryPane.value = pane;
-    currentPage.value = "chat";
-  } catch (err) {
-    if (isCurrent()) error.value = readableError(err);
-  } finally {
-    if (isCurrent()) busy.value = false;
+  const saved = await applyProfileNote(`[恋爱人格测试] ${result.memoryLine} 核心需求：${result.relationshipNeed} 角色互动建议：${result.partnerCue}`);
+  if (saved && currentPage.value === "love-test") currentPage.value = "chat";
+}
+
+async function changeVisitor(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const next = input.value.trim();
+  if (currentPage.value === "characters" && next !== visitorId.value && workshopRef.value && !workshopRef.value.canLeave()) {
+    input.value = visitorId.value;
+    return;
   }
+  if (currentPage.value === "writing") {
+    visitorId.value = next;
+    await initializeWritingIdentity();
+  } else {
+    await switchVisitor(next);
+  }
+  input.value = visitorId.value;
 }
 
 onMounted(() => {
@@ -265,7 +268,7 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
 
       <label v-if="currentPage === 'chat' || currentPage === 'characters' || currentPage === 'novel' || currentPage === 'writing'" class="field">
         <span>Visitor ID</span>
-        <input v-model="visitorId" @change="currentPage === 'writing' ? initializeWritingIdentity() : currentPage === 'characters' ? refreshWorkshopCharacters() : openSession()" spellcheck="false" />
+        <input :value="visitorId" @change="changeVisitor" spellcheck="false" />
       </label>
 
       <section v-if="currentPage === 'chat' || currentPage === 'novel'" class="character-list">
@@ -316,6 +319,7 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
     />
 
     <CharacterWorkshopPanel
+      ref="workshopRef"
       v-else-if="currentPage === 'characters'"
       :visitor-id="visitorId"
       :characters="characters"
@@ -376,6 +380,8 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
       />
 
       <ChatMemoryPanel
+        :busy="busy"
+        :saving="memorySaving"
         v-model:manual-note-draft="manualNoteDraft"
         v-model:memory-filter="memoryFilter"
         v-model:memory-draft="memoryDraft"

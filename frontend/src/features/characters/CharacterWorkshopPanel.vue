@@ -19,6 +19,7 @@ const workshop = useCharacterWorkshop(
   { get value() { return props.visitorId; } },
   { get value() { return props.characters; } }
 );
+defineExpose({ canLeave: () => workshop.canLeave() });
 
 async function saveCharacter() {
   const saved = await workshop.save();
@@ -33,7 +34,6 @@ async function removeCharacter(character: CharacterCard) {
 }
 
 function startChat(characterId: string) {
-  emit("refresh", characterId);
   emit("startChat", characterId);
 }
 

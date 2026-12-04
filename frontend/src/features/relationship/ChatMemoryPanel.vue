@@ -6,6 +6,8 @@ type MemoryCounts = Record<MemoryFilter, number>;
 type PostprocessStage = { key: string; status: string; detail: string };
 
 defineProps<{
+  busy: boolean;
+  saving: boolean;
   memoryPane: MemoryPane | null;
   memoryCounts: MemoryCounts;
   filteredMemories: MemoryItem[];
@@ -44,13 +46,14 @@ defineEmits<{
         <p class="eyebrow">Memory</p>
         <h3>{{ memoryPane?.frozen ? "Frozen" : "Live" }}</h3>
       </div>
-      <button class="ghost" @click="$emit('toggleFreeze')">
+      <button class="ghost" :disabled="busy" @click="$emit('toggleFreeze')">
         {{ memoryPane?.frozen ? "Unfreeze" : "Freeze" }}
       </button>
     </div>
 
     <textarea v-model="manualNoteDraft" class="note" rows="4" placeholder="手动记忆" />
-    <button class="wide" @click="$emit('saveMemoryNote')">Save note</button>
+    <button class="wide" :disabled="busy" @click="$emit('saveMemoryNote')">Save note</button>
+    <p v-if="saving" role="status">正在保存记忆，可继续编辑。</p>
 
     <div class="postprocess-diagnostics" :class="postprocessStatus">
       <div>
@@ -105,7 +108,7 @@ defineEmits<{
             <input v-model.number="memoryDraft.importance" type="range" min="0" max="1" step="0.05" />
           </label>
           <div class="memory-actions">
-            <button class="ghost" @click="$emit('saveMemoryItem', memory.id)">Save</button>
+            <button class="ghost" :disabled="busy" @click="$emit('saveMemoryItem', memory.id)">Save</button>
             <button class="ghost muted" @click="$emit('cancelEditMemory')">Cancel</button>
           </div>
         </template>
@@ -116,7 +119,7 @@ defineEmits<{
             </button>
             <div class="memory-actions">
               <button @click="$emit('startEditMemory', memory)">Edit</button>
-              <button @click="$emit('removeMemoryItem', memory.id)">Delete</button>
+              <button :disabled="busy" @click="$emit('removeMemoryItem', memory.id)">Delete</button>
             </div>
           </div>
           <div class="score-row">

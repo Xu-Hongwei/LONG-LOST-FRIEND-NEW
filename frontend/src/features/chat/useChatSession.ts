@@ -69,22 +69,55 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
   }
 
   async function initializeChatSession() {
-    const token = view;
+    await switchVisitor(visitorId.value);
+  }
+
+  async function switchVisitor(id: string) {
+    if (draftOwner) drafts.set(draftOwner, draft.value);
+    draftOwner = "";
+    const token = ++view;
+    ++characterRequest;
+    visitorId.value = id.trim();
+    let targetVisitor = visitorId.value;
+    const isCurrent = () => view === token && visitorId.value === targetVisitor;
+    characters.value = [];
+    selectedCharacterId.value = "";
+    draft.value = "";
+    clearSessionView();
+    busy.value = true;
     try {
-      const resolved = await api.resolveVisitor(visitorId.value);
-      if (view !== token) return;
-      visitorId.value = resolved.visitor_id;
-      localStorage.setItem(options.visitorKey, resolved.visitor_id);
-      options.onVisitorChanged?.(resolved.visitor_id);
-      const cards = await api.listCharacters(resolved.visitor_id);
-      if (view !== token || visitorId.value !== resolved.visitor_id) return;
+      const resolved = await api.resolveVisitor(targetVisitor);
+      if (!isCurrent()) return;
+      targetVisitor = resolved.visitor_id;
+      visitorId.value = targetVisitor;
+      localStorage.setItem(options.visitorKey, targetVisitor);
+      options.onVisitorChanged?.(targetVisitor);
+      const cards = await api.listCharacters(targetVisitor);
+      if (!isCurrent()) return;
       characters.value = cards;
-      const storedCharacterId = localStorage.getItem(characterStorageKey(resolved.visitor_id)) || "";
+      const storedCharacterId = localStorage.getItem(characterStorageKey(targetVisitor)) || "";
       selectedCharacterId.value = cards.some((character) => character.id === storedCharacterId) ? storedCharacterId : cards[0]?.id || "";
       if (selectedCharacterId.value) await openSession();
     } catch (err) {
-      if (view === token) error.value = readableError(err);
+      if (isCurrent()) error.value = readableError(err);
+    } finally {
+      if (isCurrent()) busy.value = false;
     }
+  }
+
+  function clearSessionView() {
+    latestAnalysis = "";
+    loadedOwner = "";
+    sessionId.value = "";
+    messages.value = [];
+    memoryPane.value = null;
+    promptSlots.value = [];
+    characterState.value = null;
+    characterBond.value = null;
+    postprocessNotice.value = "";
+    needsReload.value = false;
+    error.value = "";
+    busy.value = false;
   }
 
   async function openSession() {
@@ -97,18 +130,8 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
     draft.value = drafts.get(key) || "";
     const token = ++view;
     const isCurrent = () => currentView(token, targetVisitor, targetCharacter);
-    latestAnalysis = "";
-    loadedOwner = "";
-    sessionId.value = "";
-    messages.value = [];
-    memoryPane.value = null;
-    promptSlots.value = [];
-    characterState.value = null;
-    characterBond.value = null;
-    postprocessNotice.value = "";
+    clearSessionView();
     needsReload.value = uncertain.has(key);
-    error.value = "";
-    busy.value = false;
     if (!targetCharacter || !targetVisitor) return;
     busy.value = true;
     try {
@@ -279,5 +302,5 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
 
   return { visitorId, chatPanelRef, characters, selectedCharacterId, activeCharacter, sessionId, messages, draft,
     busy, error, needsReload, canSend, postprocessNotice, memoryPane, promptSlots, characterState, characterBond,
-    initializeChatSession, openSession, selectCharacter, refreshCharacters, submit, exportDebugBundle };
+    initializeChatSession, switchVisitor, openSession, selectCharacter, refreshCharacters, submit, exportDebugBundle };
 }

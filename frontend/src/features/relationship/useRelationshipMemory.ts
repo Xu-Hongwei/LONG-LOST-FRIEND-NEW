@@ -24,6 +24,9 @@ export function useRelationshipMemory(
   const expandedSlotKey = ref("");
   const stateExpanded = ref(false);
   const bondExpanded = ref(false);
+  const memorySaving = ref(false);
+  let editRevision = 0;
+  watch([editingMemoryId, memoryDraft], () => { editRevision++; }, { deep: true, flush: "sync" });
 
   let savedNote = memoryPane.value?.manual_note || "";
   const noteDrafts = new Map<string, string>();
@@ -121,33 +124,45 @@ export function useRelationshipMemory(
   let sessionRevision = 0;
   watch(sessionId, () => {
     sessionRevision++;
+    memorySaving.value = false;
     cancelEditMemory();
     expandedMemoryId.value = "";
   }, { flush: "sync" });
 
   async function mutateMemory(action: (targetSession: string) => Promise<MemoryPane>, after?: () => void) {
-    if (!sessionId.value || busy.value) return;
+    if (!sessionId.value || busy.value) return false;
     const target = sessionId.value;
     const revision = sessionRevision;
     const isCurrent = () => sessionId.value === target && sessionRevision === revision;
     busy.value = true;
+    memorySaving.value = true;
     error.value = "";
     try {
       const pane = await action(target);
-      if (!isCurrent()) return;
+      if (!isCurrent()) return false;
       memoryPane.value = pane;
       after?.();
+      return true;
     } catch (err) {
       if (isCurrent()) error.value = readableError(err);
+      return false;
     } finally {
-      if (isCurrent()) busy.value = false;
+      if (isCurrent()) { busy.value = false; memorySaving.value = false; }
     }
   }
 
   async function saveMemoryNote() {
-    if (!memoryPane.value) return;
+    if (!memoryPane.value) return false;
     const manual_note = manualNoteDraft.value;
-    await mutateMemory((target) => api.patchMemory(target, { manual_note }));
+    return mutateMemory((target) => api.patchMemory(target, { manual_note }));
+  }
+
+  async function applyProfileNote(line: string) {
+    if (!sessionId.value || !memoryPane.value || busy.value) return false;
+    if (!manualNoteDraft.value.split("\n").includes(line)) {
+      manualNoteDraft.value = [manualNoteDraft.value, line].filter(Boolean).join("\n");
+    }
+    return saveMemoryNote();
   }
 
   async function toggleFreeze() {
@@ -173,8 +188,12 @@ export function useRelationshipMemory(
   }
 
   async function saveMemoryItem(memoryId: string) {
+    if (editingMemoryId.value !== memoryId) return;
+    const revision = editRevision;
     const payload = { ...memoryDraft.value };
-    await mutateMemory((target) => api.updateMemoryItem(target, memoryId, payload), cancelEditMemory);
+    await mutateMemory((target) => api.updateMemoryItem(target, memoryId, payload), () => {
+      if (editingMemoryId.value === memoryId && editRevision === revision) cancelEditMemory();
+    });
   }
 
   async function removeMemoryItem(memoryId: string) {
@@ -193,6 +212,8 @@ export function useRelationshipMemory(
   }
 
   return {
+    memorySaving,
+    applyProfileNote,
     manualNoteDraft,
     memoryFilter,
     editingMemoryId,
