@@ -54,7 +54,7 @@ class ChatRequestsTest(OfflineTestCase):
                 first = asyncio.create_task(self.service.send_message(self.payload(), first_bg))
                 await asyncio.wait_for(entered.wait(), 2)
                 duplicate = await self.service.send_message(self.payload(), duplicate_bg)
-                self.assertEqual(duplicate['status'], 'processing')
+                self.assertEqual(duplicate.status, 'processing')
                 with self.assertRaises(HTTPException) as conflict:
                     await self.service.send_message(self.payload('two'), BackgroundTasks())
                 self.assertEqual(conflict.exception.status_code, 409)
@@ -99,9 +99,11 @@ class ChatRequestsTest(OfflineTestCase):
     def test_completion_failure_rolls_back_reply_and_receipt_together(self):
         async def scenario():
             before = len(self.storage.session_messages(self.session.session_id))
+            background = BackgroundTasks()
             with patch.object(self.storage, 'complete_chat_request', side_effect=RuntimeError('commit failure')):
                 with self.assertRaises(RuntimeError):
-                    await self.service.send_message(self.payload(), BackgroundTasks())
+                    await self.service.send_message(self.payload(), background)
+            self.assertEqual(background.tasks, [])
             self.assertEqual(len(self.storage.session_messages(self.session.session_id)), before + 1)
             self.assertEqual(self.service.request_status(self.session.visitor_id, self.session.session_id, 'one')['status'], 'failed')
         asyncio.run(scenario())

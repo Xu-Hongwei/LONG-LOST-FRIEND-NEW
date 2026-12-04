@@ -74,8 +74,8 @@ def register_chat_routes(
     @app.post("/api/chat/send", response_model=ChatResponse | ChatRequestStatus)
     async def send_message(payload: SendMessageRequest, background_tasks: BackgroundTasks) -> ChatResponse | JSONResponse:
         result = await service.send_message(payload, background_tasks)
-        if isinstance(result, dict):
-            return JSONResponse(status_code=202 if result['status'] == 'processing' else 200, content=ChatRequestStatus.model_validate(result).model_dump(mode='json'))
+        if isinstance(result, ChatRequestStatus):
+            return JSONResponse(status_code=202 if result.status == 'processing' else 200, content=result.model_dump(mode='json'))
         return result
 
     @app.get("/api/sessions/{session_id}/memory", response_model=MemoryPaneResponse)
