@@ -25,8 +25,6 @@ class ChatPostprocessTask:
     reply: str
     recalled: list[MemoryItem]
     recent: list[dict[str, Any]]
-    previous_state: dict[str, Any]
-    previous_bond: dict[str, Any]
 
 
 @dataclass(frozen=True)

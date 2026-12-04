@@ -112,7 +112,7 @@ class ModelResultsTest(OfflineTestCase):
                  patch.object(client, 'score_character_state_result', return_value=ModelResult(None)), \
                  patch.object(client, 'extract_relationship_events_result', return_value=ModelResult([])):
                 await service.postprocess.run(session.visitor_id, session.session_id, message, session.character_id,
-                    'hello', 'reply', [], [], {}, {})
+                    'hello', 'reply', [], [])
             diagnostics = json.loads(storage.get_session(session.session_id)['postprocess_diagnostics_json'])
             self.assertEqual(diagnostics['stages']['memory']['status'], 'failed')
             self.assertEqual(diagnostics['stages']['state']['status'], 'succeeded')

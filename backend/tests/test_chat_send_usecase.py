@@ -52,8 +52,6 @@ class ChatSendUsecaseTest(OfflineTestCase):
                 self.assertEqual(replay.response, outcome.response)
                 self.assertIsNone(replay.postprocess)
                 self.assertFalse(run.called)
-                outcome.response.character_state['changed-after-send'] = True
-                self.assertNotIn('changed-after-send', outcome.postprocess.previous_state)
         asyncio.run(scenario())
 
     def test_usecase_has_domain_errors_and_typed_pending_result(self):

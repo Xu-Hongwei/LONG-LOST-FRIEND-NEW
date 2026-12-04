@@ -55,6 +55,8 @@ memory 路由仍在 chat 路由文件注册以保持 URL 不变，但处理者�
 
 非 HTTP 调用使用 `service.sender.execute(payload)`，返回 `SendOutcome`：`response` 为 ChatResponse 或 ChatRequestStatus，`postprocess` 仅在新回复提交成功时存在。调用方负责将该任务交给 `service.postprocess_runner.run`；本地用例不启动后台工作。HTTP 路径仍使用 `service.send_message(payload, background_tasks)`，由适配器完成交接；处理中返回值现在是有类型的 ChatRequestStatus，HTTP JSON 与状态码保持不变。
 
+后处理任务不携带旧 state/bond 快照；关系服务取得会话锁后读取数据库中的最新状态，避免与发送时用于 prompt 的状态混淆。轮次顺序和锁内重读保持不变。
+
 任务使用具名字段及上下文副本，避免多位置参数错配、返回响应修改影响延后执行。runner 仍按原规则在会话锁内读取已提交的最新关系状态，不改关系算法或原有排序。事务中只构建任务数据，提交成功后才将任务交出；回滚和重放均不会登记新任务。
 
 登记失败时记录日志，原子更新独立的 `postprocess_status=failed` 与会话诊断 `reason=registration_failed`，只持久化错误类型。回复及其快照保持成功，重放不重新登记。原响应中的 queued 是提交时的快照，当前状态以请求查询及后处理诊断为准。若连失败记录也无法落库，异常继续上抛，已提交回复仍可查询／重放，未落库的失败记录不伪装为成功；启动时仍按原策略将遗留 queued/running 标为 interrupted。此改造没有增加自动重试或持久化任务队列。

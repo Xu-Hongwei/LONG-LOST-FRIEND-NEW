@@ -60,6 +60,22 @@ def main():
 
         original_records = None
         try:
+            env['CAMPUS_PYTHON'] = str(workspace / 'missing-python.exe')
+            for mode, port in [((), frontend), (('-Preview',), preview)]:
+                run('start-frontend.ps1', '-NoLocalConfig', *mode)
+                records = state()
+                assert len(records) == 1 and records[0]['service'] == 'frontend'
+                with urllib.request.urlopen(f'http://127.0.0.1:{port}/', timeout=5) as response:
+                    assert response.status == 200
+                assert not (workspace / 'test.db').exists()
+                run('stop-dev.ps1')
+                assert state() == []
+            for script in ['start-backend.ps1', 'start-dev.ps1', 'test-backend.ps1']:
+                run(script, '-NoLocalConfig', success=False)
+                assert state() == [] and not (workspace / 'test.db').exists()
+            env.pop('CAMPUS_PYTHON')
+            print('PASS: standalone frontend/preview ignore invalid Python; backend entry points reject it', flush=True)
+
             start()
             original_records = state()
             assert len(original_records) == 2 and (workspace / 'test.db').exists()

@@ -162,8 +162,7 @@ class SendMessage:
                 session_id=payload.session_id, user_message_id=user_message_id,
                 assistant_message_id=assistant_message_id, card_id=card.id,
                 user_text=user_text, reply=reply, recalled=deepcopy(prompt_memories),
-                recent=deepcopy(recent), previous_state=deepcopy(current_state),
-                previous_bond=deepcopy(current_bond),
+                recent=deepcopy(recent),
             )
 
             recent_pane = self.memory.build_pane(payload.session_id, recall)
@@ -226,8 +225,7 @@ class ChatPostprocessRunner:
                 visitor_id=task.visitor_id, session_id=task.session_id,
                 user_message_id=task.user_message_id, card_id=task.card_id,
                 user_text=task.user_text, reply=task.reply, recalled=task.recalled,
-                recent=task.recent, previous_state=task.previous_state,
-                previous_bond=task.previous_bond,
+                recent=task.recent,
             )
             self.storage.chat_postprocess_status(task.session_id, task.request_key, 'finished')
         except asyncio.CancelledError:

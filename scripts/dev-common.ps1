@@ -4,15 +4,18 @@ if ($env:CAMPUS_RUNTIME_DIR) { $script:RuntimeDir = [IO.Path]::GetFullPath($env:
 $script:StateFile = Join-Path $script:RuntimeDir 'dev-processes.json'
 
 function Initialize-DevConfig {
-    param([string]$Python = '', [switch]$NoLocalConfig)
+    param([string]$Python = '', [switch]$NoLocalConfig, [switch]$RequirePython)
     $localConfig = Join-Path $script:ProjectRoot 'config.local.ps1'
     if (-not $NoLocalConfig -and (Test-Path -LiteralPath $localConfig)) { . $localConfig }
-    if (-not $Python) { $Python = $env:CAMPUS_PYTHON }
-    if (-not $Python) {
-        $venvPython = Join-Path $script:ProjectRoot '.venv\Scripts\python.exe'
-        if (Test-Path -LiteralPath $venvPython) { $Python = $venvPython } else { $Python = 'python' }
+    $script:PythonExe = $null
+    if ($RequirePython) {
+        if (-not $Python) { $Python = $env:CAMPUS_PYTHON }
+        if (-not $Python) {
+            $venvPython = Join-Path $script:ProjectRoot '.venv\Scripts\python.exe'
+            if (Test-Path -LiteralPath $venvPython) { $Python = $venvPython } else { $Python = 'python' }
+        }
+        $script:PythonExe = (Get-Command $Python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     }
-    $script:PythonExe = (Get-Command $Python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     $script:BackendPort = Get-DevPort 'CAMPUS_BACKEND_PORT' 8766
     $script:FrontendPort = Get-DevPort 'CAMPUS_FRONTEND_PORT' 5176
     $script:PreviewPort = Get-DevPort 'CAMPUS_PREVIEW_PORT' 4176

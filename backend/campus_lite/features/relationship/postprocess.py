@@ -55,8 +55,6 @@ class RelationshipPostprocessService:
         reply: str,
         recalled: list,
         recent: list[dict[str, str]],
-        previous_state: dict[str, object],
-        previous_bond: dict[str, object],
     ) -> None:
         # The desktop server has one worker. Keep each session's reductions in
         # order and read their inputs after the preceding turn has committed.
@@ -69,13 +67,12 @@ class RelationshipPostprocessService:
             if order <= self.storage.postprocess_message_order(session_id, session["postprocess_last_message_id"]):
                 return
             await self._run_turn(visitor_id, session_id, user_message_id, card_id, user_text, reply,
-                                 recalled, recent, previous_state, previous_bond)
+                                 recalled, recent)
             self.storage.finish_postprocess_turn(session_id, user_message_id)
 
     async def _run_turn(
         self, visitor_id: str, session_id: str, user_message_id: str, card_id: str,
         user_text: str, reply: str, recalled: list, recent: list[dict[str, str]],
-        previous_state: dict[str, object], previous_bond: dict[str, object],
     ) -> None:
         started = time.perf_counter()
         diagnostics = {

@@ -149,3 +149,16 @@ F2–F5 已完成：
 本地证据：`runtime/editing-consistency-tests.log`、`runtime/editing-consistency-build.log`、`runtime/editing-ui-check.js`、`runtime/editing-ui-profile.js`、`runtime/editing-ui-memory.js`；均为忽略的测试产物。
 
 剩余为 F8 独立前端启动依赖，以及删除冗余快照、合并重复记忆 API 等小范围简化。
+
+## 第三批简化与收尾（2026-12-04）
+
+- F8 已修复：共享配置新增 RequirePython 开关，只有后端启动、联合启动和后端测试要求解析 Python；独立前端开发与预览不受失效 Python 配置影响。
+- 删除 ChatPostprocessTask、调度器及关系服务中的 previous_state/previous_bond 参数与多余 deepcopy。发送时用于 prompt 的读取、关系服务锁内重读、串行顺序保持不变。
+- 删除聊天 API 中重复的三个记忆写入实现，以 relationship/api.ts 为唯一实现；原聊天导出路径保留转出兼容。
+- Windows 生命周期检查增加无效 Python 场景，实际验证开发前端与生产预览独立启动成功，后端启动、联合启动及后端测试入口失败；验证不创建后端数据库。原有 API 代理、重复启动、WhatIf、进程身份保护、端口占用保护和启动失败回滚均通过，临时进程与数据已清理。
+
+本轮 F1–F8 均已按各批次范围修复并验证；身份切换、备注保存已收敛，冗余快照与重复记忆写入 API 已清除。暂缓诊断类型整理和未调用兼容入口的进一步清理，不据此自动开启新一轮重构。
+
+最终验收：后端 **448 项通过**（108.403 秒），前端 **136 项通过**，类型检查与生产构建通过，Windows 生命周期集成检查、仓库卫生及 diff 检查通过。本批无 UI 改动，不重复第二批浏览器交互检查。日志保留在 `runtime/cleanup-backend.log`、`cleanup-frontend.log`、`cleanup-build.log`、`cleanup-lifecycle.log`。
+
+仍保留的边界：历史重复会话未自动合并；角色草稿以离开确认保护，不提供自动保存；未做完整移动端矩阵或真实模型质量评测。当前技术栈保持不变。

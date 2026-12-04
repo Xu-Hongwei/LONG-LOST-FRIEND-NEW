@@ -34,8 +34,8 @@ class RelationshipConcurrencyTest(OfflineTestCase):
         self.memory = MemoryService(self.storage)
         self.state = CharacterStateService(self.storage)
         self.bond = CharacterBondService(self.storage)
-        self.previous_state = self.state.ensure_state(self.session, self.card)
-        self.previous_bond = self.bond.ensure_bond(self.visitor, self.card.id, self.card)
+        self.state.ensure_state(self.session, self.card)
+        self.bond.ensure_bond(self.visitor, self.card.id, self.card)
 
     def service(self, llm):
         return RelationshipPostprocessService(storage=self.storage, characters=self.characters,
@@ -43,7 +43,7 @@ class RelationshipConcurrencyTest(OfflineTestCase):
 
     def args(self, text):
         message = self.storage.add_message(self.session, self.visitor, self.card.id, "user", text)
-        return (self.visitor, self.session, message, self.card.id, text, "fictional reply", [], [], self.previous_state, self.previous_bond)
+        return (self.visitor, self.session, message, self.card.id, text, "fictional reply", [], [])
 
     def test_queued_turn_uses_committed_state_and_cannot_be_overwritten(self):
         async def scenario():

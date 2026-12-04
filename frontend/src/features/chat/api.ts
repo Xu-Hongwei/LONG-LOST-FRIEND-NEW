@@ -1,11 +1,11 @@
 import { request } from "../../lib/apiClient";
 import { sendWithReceipt } from './sendRecovery';
 export { recoverSend, acknowledgeSend } from './sendRecovery';
+export { patchMemory, updateMemoryItem, deleteMemoryItem } from '../relationship/api';
 import type {
   CharacterCard,
   ChatResponse,
   MemoryPane,
-  MemoryPatch,
   SessionResponse,
   StoryPane
 } from "../../types";
@@ -33,13 +33,6 @@ export async function sendMessage(visitorId: string, sessionId: string, message:
   return sendWithReceipt(visitorId, sessionId, message);
 }
 
-export async function patchMemory(sessionId: string, patch: { frozen?: boolean; manual_note?: string }): Promise<MemoryPane> {
-  return request(`/api/sessions/${sessionId}/memory`, {
-    method: "PATCH",
-    body: JSON.stringify(patch)
-  });
-}
-
 export async function getMemoryPane(sessionId: string): Promise<MemoryPane> {
   return request(`/api/sessions/${sessionId}/memory`);
 }
@@ -50,19 +43,6 @@ export async function waitForMemoryPostprocess(sessionId: string, userMessageId:
     timeout_seconds: String(timeoutSeconds)
   });
   return request(`/api/sessions/${sessionId}/memory/wait?${params.toString()}`, {}, { timeoutMs: (timeoutSeconds + 10) * 1000 });
-}
-
-export async function updateMemoryItem(sessionId: string, memoryId: string, patch: MemoryPatch): Promise<MemoryPane> {
-  return request(`/api/sessions/${sessionId}/memory/items/${memoryId}`, {
-    method: "PATCH",
-    body: JSON.stringify(patch)
-  });
-}
-
-export async function deleteMemoryItem(sessionId: string, memoryId: string): Promise<MemoryPane> {
-  return request(`/api/sessions/${sessionId}/memory/items/${memoryId}`, {
-    method: "DELETE"
-  });
 }
 
 export async function exportSession(sessionId: string): Promise<Record<string, unknown>> {

@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $backend = Join-Path $root "backend"
 . (Join-Path $PSScriptRoot 'dev-common.ps1')
-Initialize-DevConfig -Python $Python -NoLocalConfig:$NoLocalConfig
+Initialize-DevConfig -Python $Python -NoLocalConfig:$NoLocalConfig -RequirePython
 
 Push-Location $backend
 try {

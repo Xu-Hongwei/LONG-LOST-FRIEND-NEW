@@ -6,6 +6,7 @@
 
 - `ChatPanel.vue`：聊天消息、输入框、角色切换和调试导出入口。
 - `api.ts`：visitor、角色、session、chat send、story pane 和 export 请求。
+  记忆写入操作仅兼容转出 `relationship/api.ts` 的实现，不再维护重复请求函数。
 - `useChatSession.ts`：visitor 初始化、角色本地存储 key、会话恢复、发送消息、滚动到底部和 memory postprocess 等待。
 
 ## 运行边界

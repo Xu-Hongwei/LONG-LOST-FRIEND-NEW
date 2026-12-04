@@ -31,7 +31,9 @@ Copy-Item config.example.ps1 config.local.ps1
 真实密钥不提交 Git，禁止使用 `VITE_*` 存放密钥。无需配置模型也可以启动本地兜底模式。
 
 Python 选择顺序为：`-Python` 参数 → `CAMPUS_PYTHON` → 项目 `.venv\Scripts\python.exe`
-→ PATH 中第一个 `python`，不再依赖固定 Miniconda 路径。启动和后端测试使用同一套规则。
+→ PATH 中第一个 `python`，不再依赖固定 Miniconda 路径。后端启动和后端测试使用同一套规则。
+独立前端启动（包括 `-Preview`）只检查 Node/Vite，不解析 Python；无效的 `CAMPUS_PYTHON`
+不会阻止前端启动。前端的 API 请求仍需要对应后端服务可用。
 
 默认端口为后端 8766、开发前端 5176、预览前端 4176，均仅监听 127.0.0.1。
 对应配置为 `CAMPUS_BACKEND_PORT`、`CAMPUS_FRONTEND_PORT`、`CAMPUS_PREVIEW_PORT`。
