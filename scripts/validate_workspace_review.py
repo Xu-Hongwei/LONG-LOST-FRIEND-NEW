@@ -16,6 +16,7 @@ from evaluate_workspace_review import ROOT, provider
 FIXTURE = ROOT / 'backend/tests/fixtures/workspace_review_validation.json'
 HANDOFF = ROOT / 'backend/tests/fixtures/workspace_handoff_comparison.json'
 MAX_CALLS = 48
+DEFAULT_OUTPUT_TOKENS = 8192
 
 
 def build_cases():
@@ -48,12 +49,15 @@ def build_cases():
     return cases
 
 
-def build_jobs(models):
+def build_jobs(models, max_output_tokens=DEFAULT_OUTPUT_TOKENS):
+    if max_output_tokens not in (4096, 8192, 16384):
+        raise ValueError('Choose a documented bounded output budget')
     jobs = []
     for name, model in models.items():
         for index, case in enumerate(build_cases()):
             for variant in (('current', 'candidate') if index % 2 == 0 else ('candidate', 'current')):
                 request = baseline.request_body(model, case['input'], name)
+                request['max_tokens'] = max_output_tokens
                 if variant == 'candidate':
                     request['messages'][0]['content'] += CANDIDATE
                 jobs.append({'id': case['id'] + '-' + variant, 'provider': name, 'variant': variant,
@@ -87,7 +91,7 @@ def summary(results, jobs):
 
 async def run(args):
     configs = {name: provider(name) for name in ('dashscope', 'deepseek')}
-    jobs = build_jobs({n: c['model'] for n, c in configs.items()})
+    jobs = build_jobs({n: c['model'] for n, c in configs.items()}, args.max_output_tokens)
     out = (ROOT / args.output).resolve()
     out.relative_to((ROOT / 'runtime').resolve())
     out.mkdir(parents=True, exist_ok=False)
@@ -106,7 +110,7 @@ async def run(args):
         snapshot.write_bytes(raw)
     baseline.dump(out / 'manifest.json', {'models': {n: c['model'] for n, c in configs.items()},
         'maximum_calls': MAX_CALLS, 'repairs': 0, 'network_retries': 0, 'timeout_seconds': 120,
-        'max_output_tokens': 4096, 'concurrency': 2, 'source_sha256': hashes,
+        'max_output_tokens': args.max_output_tokens, 'concurrency': 2, 'source_sha256': hashes,
         'git_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'jobs_sha256': baseline.digest(jobs), 'candidate_sha256': hashlib.sha256(CANDIDATE.encode()).hexdigest(),
         'gate': 'Candidate must complete all 12 cases per provider with valid structure and all labeled targets correct; no automatic promotion.'})
@@ -133,5 +137,6 @@ async def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
+    parser.add_argument('--max-output-tokens', type=int, choices=[4096, 8192, 16384], default=DEFAULT_OUTPUT_TOKENS)
     parser.add_argument('--output', required=True)
     asyncio.run(run(parser.parse_args()))

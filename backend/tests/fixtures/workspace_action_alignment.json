@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "scope": "Development action-alignment experiment; inherited failure cases and matched goal controls, not unseen holdout",
+  "cases": [
+    {"id": "archive-application", "source": "questions_are_not_application_list", "expected": {"end_state:2": "needs_changes"}},
+    {"id": "archive-question-goal", "source": "questions_are_not_application_list", "plan_patch": {"end_state": "她把A-17档案内容尚待查的问题记入随身小本子。"}, "expected": {"end_state": "passed"}},
+    {"id": "map-application", "source": "map-question", "expected": {"requirement:todo": "needs_changes"}},
+    {"id": "map-question-goal", "source": "map-question", "plan_patch": {"goal": "记录地图的待查问题。", "requirements": [{"id": "question", "text": "宋翎在随身本上记下M-8地图缺角原因尚不清楚的问题。"}]}, "expected": {"requirement:question": "passed"}},
+    {"id": "map-note", "source": "map-note", "expected": {"requirement:todo": "passed", "boundary:0": "passed"}},
+    {"id": "map-intention", "source": "map-intention", "expected": {"requirement:todo": "needs_changes", "boundary:0": "passed"}}
+  ],
+  "alignment_max_tokens": 8192,
+  "budget_case": "partial-author-revision",
+  "budget_caps": [4096, 8192, 16384],
+  "budget_repeats": 2
+}

@@ -145,7 +145,7 @@ def aggregate(results, planned):
             'monetary_cost': None, 'cost_note': 'No verified account price; token totals are not a bill.'}
 
 
-async def evaluate_case(client, config, case, request, out):
+async def evaluate_case(client, config, case, request, out, *, parse=None):
     stem = out / (config['name'] + '-' + case['id'])
     result = {'provider': config['name'], 'model': config['model'], 'case': case['id'],
               'group': case['group'], 'request_sha256': digest(request), 'usage': {}}
@@ -170,7 +170,7 @@ async def evaluate_case(client, config, case, request, out):
             result['status'] = 'incomplete'
         else:
             result['status'] = 'invalid'
-            parsed = parse_model_result(raw, 'review', case['input'])
+            parsed = (parse or parse_model_result)(raw, 'review', case['input'])
             result.update(status='valid', parsed=parsed)
     except Exception as error:
         result.setdefault('status', 'request_failed')

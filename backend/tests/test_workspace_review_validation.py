@@ -12,6 +12,19 @@ from campus_lite.novel_workspace_models import ChapterPlanContent
 
 
 class ReviewValidationTest(unittest.TestCase):
+    def test_output_budget_is_explicit_equal_in_pairs_and_can_reproduce_old_requests(self):
+        models = {'dashscope': 'qwen4-35b-a3b', 'deepseek': 'deepseek-flash'}
+        current = validation.build_jobs(models)
+        legacy = validation.build_jobs(models, 4096)
+        self.assertTrue(all(j['request']['max_tokens'] == 8192 for j in current))
+        for a, b in zip(current, legacy):
+            self.assertEqual(b['request']['max_tokens'], 4096)
+            normalized = copy.deepcopy(a)
+            normalized['request']['max_tokens'] = 4096
+            self.assertEqual(normalized, b)
+        with self.assertRaises(ValueError):
+            validation.build_jobs(models, 999999)
+
     def test_new_cases_preserve_author_and_body_sources(self):
         cases = {c['id']: c for c in validation.build_cases()}
         self.assertEqual(len(cases), 12)

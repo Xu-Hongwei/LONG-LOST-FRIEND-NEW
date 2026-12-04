@@ -18,6 +18,8 @@
 python scripts/validate_workspace_review.py --run --output runtime/p4-review-validation-new
 ```
 
+第四批预算对照后，该脚本默认上限改为 8192，可用 `--max-output-tokens 4096` 重现本节历史请求，或显式选择 16384。每轮 manifest 记录实际预算。下面记录的第三批结果始终对应 4096，不随当前默认值重写；更大预算没有在本批证明能解决语义漏判。
+
 请求温度字段为 0.25；千问的有效思考/采样模式遵循提供方，不能仅凭此字段认定两模型随机性一致。金额未核实，保存服务 usage，不按字符猜 token 或宣称费用为零。单轮样本不用于统计显著性或速度排名。
 
 ## 结果
