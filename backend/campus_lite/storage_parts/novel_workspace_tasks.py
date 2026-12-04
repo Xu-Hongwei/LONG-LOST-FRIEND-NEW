@@ -5,7 +5,9 @@ from datetime import datetime, timezone
 from .common import StoragePayloadError
 from .novel_workspace import NovelWorkspaceConflictError, NovelWorkspaceNotFoundError, _id, _json
 
-ACTIVE = ('queued', 'running')
+from ..features.novel.workspace_task_policy import (
+    ACTIVE, task_input_current, review_stale, fact_stale, facts_retryable,
+)
 _UNSPECIFIED_FACT = object()
 
 
@@ -39,14 +41,17 @@ class NovelWorkspaceTaskStorageMixin:
 
     def workspace_activity(self, owner, project_id, chapter_id):
         with self.connect() as conn:
+            if not conn.in_transaction:
+                conn.execute('BEGIN')
             chapter = self._nw_chapter(conn, owner, project_id, chapter_id)
             basis = self._nw_basis(conn, chapter)
             reviews = [self._nw_decode(r) for r in conn.execute('SELECT * FROM novel_v2_reviews WHERE chapter_id=? ORDER BY rowid DESC', (chapter_id,))]
+            prior_ready = self._nw_prior_ready(conn, chapter) if reviews else True
             for review in reviews:
-                review['stale'] = (review['version_id'] != chapter['working_version_id'] or review['plan_id'] != chapter['selected_plan_id'] or review['basis'] != basis or not self._nw_prior_ready(conn, chapter))
+                review['stale'] = review_stale(review, chapter, basis, prior_ready)
             facts = [self._nw_decode(r) for r in conn.execute("SELECT f.*, CASE WHEN t.kind='correct_facts' THEN 'confirmed' ELSE 'candidate' END AS confirmation_status FROM novel_v2_facts f LEFT JOIN novel_v2_tasks t ON t.id=f.task_id WHERE f.chapter_id=? ORDER BY f.rowid DESC", (chapter_id,))]
             for fact in facts:
-                fact['stale'] = fact['id'] != facts[0]['id'] or fact['acceptance_id'] != chapter['acceptance_id'] or fact['basis'] != basis or chapter['dependency_status'] != 'current'
+                fact['stale'] = fact_stale(fact, facts[0]['id'], chapter, basis)
             tasks = [self._nw_decode(r) for r in conn.execute('SELECT * FROM novel_v2_tasks WHERE chapter_id=? ORDER BY rowid DESC', (chapter_id,))]
             # Polling does not repeatedly transfer full prompt snapshots.
             for task in tasks:
@@ -57,11 +62,8 @@ class NovelWorkspaceTaskStorageMixin:
     def _nwt_valid(self, conn, row):
         chapter = conn.execute('SELECT * FROM novel_v2_chapters WHERE id=?', (row['chapter_id'],)).fetchone()
         data = json.loads(row['input_json'])
-        if data['basis'] != self._nw_basis(conn, chapter) or not self._nw_prior_ready(conn, chapter):
-            return False
-        if row['kind'] == 'extract_facts':
-            return chapter['acceptance_id'] == row['acceptance_id'] and chapter['dependency_status'] == 'current'
-        return (data['plan_id'] == chapter['selected_plan_id'] and data['working_version_id'] == chapter['working_version_id'] and data['candidate_plan_id'] == chapter['candidate_plan_id'])
+        return task_input_current(row['kind'], data, row['acceptance_id'], chapter,
+                                  self._nw_basis(conn, chapter), self._nw_prior_ready(conn, chapter))
 
     def _nwt_event(self, conn, row, step, status=None, error=None):
         events = json.loads(row['events_json'])
@@ -130,7 +132,7 @@ class NovelWorkspaceTaskStorageMixin:
         with self._nw_write(owner, project_id, expected_revision) as conn:
             data = self._nwt_input(conn, owner, project_id, chapter_id, 'extract_facts')
             row = conn.execute('SELECT * FROM novel_v2_tasks WHERE acceptance_id=?', (data['acceptance_id'],)).fetchone()
-            if row['status'] not in (*ACTIVE, 'succeeded'):
+            if facts_retryable(row['status']):
                 conn.execute('UPDATE novel_v2_tasks SET input_json=?, result_json=? WHERE id=?', (_json(data), '{}', row['id']))
                 self._nwt_event(conn, row, '作者重试事实整理', 'queued')
             return self._nw_decode(self._nwt_row(conn, owner, row['id']))
