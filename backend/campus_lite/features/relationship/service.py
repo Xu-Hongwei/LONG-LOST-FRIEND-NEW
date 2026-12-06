@@ -9,7 +9,7 @@ from ...llm import LlmClient
 from ...schemas import MemoryItemPatchRequest, MemoryPaneResponse, MemoryPatchRequest
 from ...storage import Storage
 from .memory import MemoryService
-from .memory_policy import COMPLETABLE_TYPES, MemoryConflict
+from .memory_policy import COMPLETABLE_TYPES, MemoryConflict, snapshot_visible
 
 
 class RelationshipService:
@@ -32,7 +32,8 @@ class RelationshipService:
         session = self._require_session(session_id)
         if not self.storage.memory_visible_in_session(memory_id, session['visitor_id'], session['character_id'], session_id):
             raise HTTPException(404, 'Memory not found')
-        return self.storage.memory_history(memory_id)
+        return [entry for entry in self.storage.memory_history(memory_id)
+                if snapshot_visible(entry['snapshot'], session['visitor_id'], session['character_id'], session_id)]
 
     async def wait_memory(
         self,

@@ -11,6 +11,8 @@ from ...schemas import MemoryItem
 from ...storage import Storage
 from .memory_policy import COMPLETABLE_TYPES, MEMORY_TYPES, PROFILE_TYPES, MemoryConflict, effective_status, expiration, extraction_scope
 from .memory_retrieval import MemoryRanker, select_memories
+from .memory_tasks import MemoryTasks
+from .memory_history import MemoryHistory
 
 
 PROFILE_MEMORY_TYPES = PROFILE_TYPES
@@ -26,6 +28,8 @@ class MemoryApplyResult:
 class MemoryService:
     def __init__(self, storage: Storage) -> None:
         self.storage = storage
+        self.tasks = MemoryTasks(storage)
+        self.history = MemoryHistory(storage)
 
     def row_to_memory(self, row: Any) -> MemoryItem:
         keys = set(row.keys()) if hasattr(row, "keys") else set()
@@ -43,6 +47,8 @@ class MemoryService:
             status=effective_status(row['status'], row['expires_at']),
             subject=row['subject'], expires_at=row['expires_at'], revision=row['revision'],
             evidence_text=row['evidence_text'],
+            task_participants=(json.loads(row['task_participants_json']) if 'task_participants_json' in keys else
+                               self.tasks.participants(row['id'])) if row['memory_type'] == 'open_thread' else [],
         )
 
     def list_memories(self, session_id: str) -> list[MemoryItem]:
@@ -93,9 +99,12 @@ class MemoryService:
         recent = sorted(self.list_memories(session_id), key=lambda item: item.updated_at, reverse=True)
         relevant = self._rank_hybrid(recent, user_text)[:16]
         candidates = self._dedupe([*candidates, *relevant, *recent])
-        return dict(character_id=character.id, character_name=character.name, memories=[
+        session = self.storage.get_session(session_id)
+        return dict(character_id=character.id, character_name=character.name,
+                    share_candidates=self.tasks.candidates(session['visitor_id']) if session else [], memories=[
             dict(id=item.id, revision=item.revision, content=item.content, memory_type=item.memory_type,
-                 memory_scope=item.memory_scope, subject=item.subject, status=item.status, expires_at=item.expires_at)
+                 memory_scope=item.memory_scope, subject=item.subject, status=item.status, expires_at=item.expires_at,
+                 task_participants=item.task_participants)
             for item in candidates
         ][:40])
 
@@ -134,7 +143,7 @@ class MemoryService:
             content = str(item.get("content") or "").strip()[:420]
             memory_type = str(item.get("memory_type") or "").strip()
             operation = item.get('operation', 'add')
-            if memory_type not in MEMORY_TYPES or operation not in {'add', 'replace', 'retract', 'complete', 'restore'} or (operation in {'add', 'replace'} and not content):
+            if memory_type not in MEMORY_TYPES or operation not in {'add', 'replace', 'retract', 'complete', 'restore', 'share', 'unshare'} or (operation in {'add', 'replace'} and not content):
                 result.rejected.append('invalid_item')
                 continue
             try:
@@ -155,6 +164,26 @@ class MemoryService:
                     result.rejected.append('ungrounded_change')
                     continue
             ttl = item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None
+            if operation in {'share', 'unshare'}:
+                if memory_type != 'open_thread' or item.get('subject') != 'user':
+                    result.rejected.append('invalid_shared_task')
+                    continue
+                reason = self.tasks.apply(item, snapshots, memory_context or {}, visitor_id, character_id,
+                                          session_id, source_message_id, evidence, source_text)
+                if reason:
+                    result.rejected.append(reason)
+                else:
+                    result.changed_count += 1
+                continue
+            participants = None
+            if item.get('share_with_character_ids') is not None:
+                if operation != 'add' or memory_type != 'open_thread' or item.get('subject') != 'user':
+                    result.rejected.append('invalid_shared_task')
+                    continue
+                participants, reason = self.tasks.validate(item, memory_context or {}, visitor_id, evidence, source_text)
+                if reason:
+                    result.rejected.append(reason)
+                    continue
             temporary_preference = False
             preference_target = None
             if memory_type == 'user_preference' and operation in {'add', 'replace', 'restore'}:
@@ -236,7 +265,8 @@ class MemoryService:
                 scope = 'character'
             if temporary_preference:
                 scope = 'session'
-            if any(old['memory_scope'] == scope and old['memory_type'] == memory_type
+            if any((old['memory_scope'] == scope or memory_type == 'open_thread' and old.get('task_participants'))
+                   and old['memory_type'] == memory_type
                    and self.storage._normalize_memory_key(old['content']) == self.storage._normalize_memory_key(content)
                    for old in snapshots.values()):
                 result.rejected.append('duplicate_snapshot_add')
@@ -257,6 +287,12 @@ class MemoryService:
                 memory_scope=scope, subject=subject, expires_at=expiration(memory_type, source_time, ttl), evidence_text=evidence,
             )
             if memory_id:
+                if participants:
+                    target = self.storage.memory_visible_in_session(memory_id, visitor_id, character_id, session_id)
+                    reason = self.tasks.change_participants(target, visitor_id, character_id, session_id,
+                                                           source_message_id, evidence, participants)
+                    if reason and reason != 'unchanged_task_participants':
+                        raise ValueError(reason)  # Roll back the entire add, never a partially shared task.
                 result.records.append((memory_id, content))
                 result.changed_count += 1
         return result

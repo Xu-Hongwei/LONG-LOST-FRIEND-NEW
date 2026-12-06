@@ -69,7 +69,7 @@ class SendMessage:
         try:
             receipt, claimed = self.storage.claim_chat_request(
                 payload.visitor_id, payload.session_id, key, text, payload.retry_attempt,
-                require_postprocess_complete=bool(self.llm.provider and getattr(self.llm, 'prepare_turn_result', None)),
+                require_postprocess_complete=bool(getattr(self.llm, 'provider', None) and getattr(self.llm, 'prepare_turn_result', None)),
             )
         except LookupError as exc:
             raise ChatResourceNotFound(str(exc)) from exc
@@ -119,11 +119,13 @@ class SendMessage:
         session = self.storage.get_session(payload.session_id)
         current_state = self.character_state.get_state(payload.session_id, card)
         current_bond = self.character_bond.ensure_bond(payload.visitor_id, card.id, card)
+        historical = self.memory.history.recall(payload.session_id, user_text, user_message_id)
         analysis_started = time.perf_counter()
         prepared = None
         prepare = getattr(self.llm, 'prepare_turn_result', None)
         if prepare and self.llm.provider:
             memory_context = self.memory.extraction_context(payload.session_id, user_text, card)
+            memory_context['historical_evidence'] = historical
             interpretation = await prepare(card, current_state, current_bond, recent, user_text,
                                            prompt_memories, memory_context)
             prepared = PreparedTurn(payload.session_id, user_message_id, user_text, deepcopy(memory_context),
@@ -141,6 +143,8 @@ class SendMessage:
             relationship_memory=self.character_bond.bond_to_prompt(current_bond),
             time_awareness=time_awareness,
             turn_context=prepared.response_context() if prepared else '',
+            historical_context=self.memory.history.render(historical),
+            task_context=self.memory.tasks.context(payload.session_id, user_text),
         )
         slots = self.composer.compose(compose_input)
         self.storage.set_prompt_slots(payload.session_id, [slot.model_dump() for slot in slots])

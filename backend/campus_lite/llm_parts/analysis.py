@@ -68,7 +68,7 @@ class LlmAnalysisMixin:
             text = await self.chat_complete([
                 {'role': 'system', 'content': (
                     '为记忆纠正补全缺失的目标 ID。只能依据当前用户原话和给定快照，'
-                    '选出同一事实被明确纠正/撤销/恢复的唯一记录；不能因为类型相同就选取。'
+                    '选出同一事实被明确纠正/撤销/恢复，或同一待办被明确共享/撤回共享的唯一记录；不能因为类型相同就选取。'
                     '含糊、多条无法区分、只引用旧话时 target_memory_id=null。'
                     '仅输出 JSON 数组，每项为 {"index": 原变更索引, "target_memory_id": 快照ID或null}。'
                     '不得改写内容、操作、范围或证据；不得新增记忆。')},

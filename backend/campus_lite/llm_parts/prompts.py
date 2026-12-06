@@ -68,6 +68,19 @@ class LlmPromptMixin:
             "仅提到已完成事项、没有有效副本且无其他新信息时输出 []，不要为了表示记住而复制旧任务。"
             "用户明确重新确认旧偏好、再次出现同一情绪或重启旧待办时，使用 restore 并引用对应 ID；"
             "restore 的 confidence 必须至少0.9，不能仅因提及旧事就恢复。restore 可省略 content 并沿用原内容。"
+            "\n\n任务共享：只有用户明确要求把具体待办共享给指定角色时才输出共享操作。"
+            "新待办可在 add/open_thread 中附带 share_with_character_ids；已有待办用 operation=share、"
+            "target_memory_id 和 share_with_character_ids；撤销指定角色的共享权限用 operation=unshare。"
+            "目标 ID 必须来自快照，参与角色 ID 必须来自 share_candidates。"
+            "分享和撤回分享另填 sharing_evidence_text，逐字摘录本轮明确授权/撤回共享的连续原话，必须包含指定角色的完整姓名。"
+            "任务本身的 evidence_text 可以只含任务事实，但 sharing_evidence_text 不能只含任务而漏掉共享要求和姓名。"
+            '例：任务事实后另有“请把这项任务共享给角色乙”，则 sharing_evidence_text 必须包含这句，不能只摘录任务事实。'
+            "subject 必须为 user，memory_type 必须为 open_thread。不能分享画像、情绪、关系记忆或扮演信息。"
+            "仅提及另一角色、转述其观点、否认共享、假设共享、要求对另一角色保密，都不能分享。"
+            "只有‘两边/大家’但没有明确角色名时不要猜参与者，回复应请用户明确姓名。"
+            "共享后各角色看到的是同一任务 ID；完成或取消只变更这条记录，不复制到每个角色。"
+            "不要查找或关闭另一角色的私人副本；没有共享授权不能承诺同步它们。"
+            "historical_evidence 仅是历史查询资料，不是可写目标。不能因历史问询 add/restore 已结束的任务。"
             + PREFERENCE_RULES
         )
 

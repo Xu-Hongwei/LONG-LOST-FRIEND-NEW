@@ -54,7 +54,7 @@ class LlmParsingMixin:
             memory_type = item.get("memory_type")
             operation = item.get('operation', 'add')
             content = str(item.get("content") or "").strip()
-            if memory_type not in allowed or operation not in {'add', 'replace', 'retract', 'complete', 'restore'}:
+            if memory_type not in allowed or operation not in {'add', 'replace', 'retract', 'complete', 'restore', 'share', 'unshare'}:
                 continue
             if operation in {'add', 'replace'} and not content:
                 continue
@@ -76,6 +76,8 @@ class LlmParsingMixin:
                 'target_memory_id': str(item.get('target_memory_id') or ''),
                 # Preserve malformed groups for fail-closed validation, never silently truncate IDs.
                 'target_memory_ids': item.get('target_memory_ids'),
+                'share_with_character_ids': item.get('share_with_character_ids'),
+                'sharing_evidence_text': item.get('sharing_evidence_text'),
                 'memory_scope': item.get('memory_scope') if item.get('memory_scope') in {'global', 'character', 'session'} else None,
                 'subject': item.get('subject') if item.get('subject') in {'user', 'roleplay'} else 'unknown',
                 'ttl_hours': item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None,

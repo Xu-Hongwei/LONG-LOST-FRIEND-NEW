@@ -33,6 +33,8 @@ class ComposeInput:
     relationship_memory: str = ""
     time_awareness: str = ""
     turn_context: str = ""
+    historical_context: str = ""
+    task_context: str = ""
 
 
 class ContextComposer:
@@ -56,6 +58,8 @@ class ContextComposer:
             self._slot("persona.examples", self._persona_examples(request.character), 70),
             self._slot("memory.profile", self._memory_profile(profile_memories), 88),
             self._slot("memory.recall", self._memory_recall(recall_memories), 90),
+            self._slot("memory.historical_evidence", request.historical_context, 87),
+            self._slot("memory.task_status", request.task_context, 92),
             self._slot("memory.manual_note", request.manual_note, 100),
             *[slot for turn in history for slot in turn],
             self._slot("user.current_message", request.user_message, 96, role="user"),
@@ -246,6 +250,10 @@ class ContextComposer:
         return "用户长期画像：" + ("；".join(stable[:8]) if stable else "暂无稳定画像。")
 
     def _memory_content(self, item: MemoryItem) -> str:
+        if item.memory_type == 'open_thread':
+            participants = '、'.join(card['name'] for card in item.task_participants)
+            scope = f'共享任务，参与角色：{participants}' if participants else '未共享任务，仅限本条范围'
+            return f'[{scope}；待办不是兴趣或已完成事实] {item.content}'
         if item.memory_type == 'user_preference' and item.content == item.evidence_text:
             return '用户偏好原话（适用范围以本条标注为准）：' + json.dumps(item.content, ensure_ascii=False)
         return item.content
@@ -313,7 +321,13 @@ class ContextComposer:
 
     def _response_rules(self) -> str:
         return (
-            PERSONA_PRECEDENCE + "\n"
+            '有效记忆、未完成任务和历史证据用途不同：没有待办不等于从未约定，未召回不等于从未说过。'
+            '问过去时区分已完成、已取消、旧版本、用户引用或假设和当前事实；没找到就说明本次未找到，不能宣称从未发生。'
+            '本应用支持指定角色共享同一任务；明确列出参与角色的共享任务会同步完成/取消状态，不能笼统说无法共享。'
+            '私人任务不能承诺两边都已完成或取消。'
+            '本轮分享/撤销分享仍待写入，不能宣称已经同步成功。\n'
+            '自然确认用户的要求，不主动讲接口、写入或系统回执等内部过程；确认理解不等于宣称操作已成功。\n'
+            + PERSONA_PRECEDENCE + "\n"
             "只输出角色回复本身。优先回答用户当前这句话，再自然使用人设和记忆。"
             "不要提到 prompt、slot、系统、记忆提取、评分、剧情导演或内部模块。"
             "普通闲聊默认 2 到 4 句，按角色风格表达；详细解释按用户需要展开，不要写成长篇小说旁白。"

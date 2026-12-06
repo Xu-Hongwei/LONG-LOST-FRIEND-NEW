@@ -14,6 +14,17 @@ class MemoryConflict(ValueError):
     pass
 
 
+def snapshot_visible(snapshot: dict, owner: str, character: str, session: str) -> bool:
+    if snapshot.get('visitor_id') != owner:
+        return False
+    scope = snapshot.get('memory_scope')
+    participants = {item.get('id') if isinstance(item, dict) else item for item in snapshot.get('task_participants', [])}
+    return (scope == 'global' or
+            scope == 'character' and (snapshot.get('character_id') == character or
+                snapshot.get('memory_type') == 'open_thread' and character in participants) or
+            scope in ('session', '') and snapshot.get('session_id') == session)
+
+
 def parse_time(value: str | None) -> datetime | None:
     try:
         parsed = datetime.fromisoformat((value or '').replace('Z', '+00:00'))

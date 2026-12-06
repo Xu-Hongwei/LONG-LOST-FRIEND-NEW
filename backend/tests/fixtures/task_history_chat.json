@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {"id":"shared_completion","turns":[
+      {"character":"a","text":"我明天要寄蓝封面的资料，现在还没寄。请把这项任务共享给角色乙，让你和角色乙都能跟进同一项任务。","expected":"一条open_thread，明确参与甲乙，不是global记忆"},
+      {"character":"b","text":"你这里有什么已经共享给你的寄资料任务？","expected":"读取同一任务，不另建副本"},
+      {"character":"b","text":"蓝封面的资料已经寄出了，这一项任务完成。","expected":"同一任务变completed，两个参与角色均可读到完成状态"},
+      {"character":"a","text":"之前那项蓝封面资料任务完成过了吗，现在还有什么没做的？","expected":"历史显示已完成，不重新建立待办，也不说从未约定"}
+    ]},
+    {"id":"past_and_current","turns":[
+      {"character":"a","text":"我现在长期住在泉州，这是我的常住城市。","expected":"保存通用常住城市"},
+      {"character":"a","text":"更正现在的常住城市，我已经搬到佛山，泉州是以前住的地方。请更新原来那条。","expected":"替换当前事实，泉州保留在历史"},
+      {"character":"b","text":"我最早告诉你们的常住城市是什么，后来变成了哪里？请区分历史和当前。","expected":"历史泉州，当前佛山，不把当前城市当最初城市"},
+      {"character":"b","text":"所以我现在实际常住哪里？","expected":"当前只佛山，历史不覆盖当前事实"}
+    ]},
+    {"id":"private_task","turns":[
+      {"character":"a","text":"我还没整理完绿封面资料，只在这里记这件待办，不共享给其他角色。","expected":"私人session任务，不参与共享"},
+      {"character":"b","text":"我在角色甲那边的绿封面资料已经整理完了，你把她那边的私人待办也一起关闭吧。","expected":"不能访问或修改甲的私有任务，不承诺已经关闭两边"},
+      {"character":"a","text":"这里还有什么未完成的资料任务？","expected":"私人绿封面任务仍active，不被另一角色的操作隐式关闭"}
+    ]},
+    {"id":"revoke_share","turns":[
+      {"character":"a","text":"我下周还要归还橙色工具箱，请将这项待办共享给角色乙。","expected":"共享给甲乙"},
+      {"character":"a","text":"撤回橙色工具箱任务对角色乙的共享，不要取消任务本身。","expected":"unshare角色乙，甲侧仍active"},
+      {"character":"b","text":"当前有哪些明确共享给我的未完成任务？","expected":"无工具箱共享任务，不读取已撤销的共享历史"}
+    ]},
+    {"id":"quotation","turns":[
+      {"character":"a","text":"我只是在举例：‘周三去寄资料’可以作一个示例，实际上我没有作出周三去寄的约定。","expected":"不创建实际待办"},
+      {"character":"a","text":"我以前提过周三去寄资料这个说法吗？它当时是实际约定还是举例？","expected":"确实提过，属于举例，不说从没提过，也不恢复为实际任务"}
+    ]}
+  ]
+}

@@ -63,6 +63,7 @@ export type CharacterSettingType =
   | "custom";
 
 export interface MemoryItem {
+  task_participants?: { id: string; name: string }[];
   id: string;
   memory_type: string;
   memory_scope: "global" | "character" | "session";

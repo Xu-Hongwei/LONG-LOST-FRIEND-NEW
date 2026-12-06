@@ -4,7 +4,7 @@ from .parsing import AnalysisFormatError, analysis_json
 
 def missing_targets(changes):
     return {index: item for index, item in enumerate(changes)
-            if item.get('operation') in ('replace', 'retract', 'restore')
+            if item.get('operation') in ('replace', 'retract', 'restore', 'share', 'unshare')
             and not item.get('target_memory_id')}
 
 

@@ -168,7 +168,7 @@ class RelationshipPostprocessService:
                     logger.warning("memory extraction failed for session %s: %s", session_id, memory_error)
                 else:
                     applied = self.memory.apply_extracted(visitor_id, session_id, card.id, user_message_id, extracted, memory_context)
-                    harmless = {'duplicate_add', 'duplicate_snapshot_add', 'non_reusable_preference', 'other_character_preference'}
+                    harmless = {'duplicate_add', 'duplicate_snapshot_add', 'non_reusable_preference', 'other_character_preference', 'unchanged_task_participants'}
                     unresolved = [reason for reason in applied.rejected if reason not in harmless]
                     memory_records = applied.records
                     if memory_records:

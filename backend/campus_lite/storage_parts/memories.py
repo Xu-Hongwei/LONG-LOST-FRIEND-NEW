@@ -11,7 +11,10 @@ from ..features.relationship.memory_policy import MemoryConflict, expiration, ef
 
 class MemoryStorageMixin:
     def _memory_select_with_source_time(self, prefix: str = "memories.*") -> str:
-        return f"{prefix}, COALESCE(source_messages.created_at, memories.created_at) AS source_created_at"
+        return f"""{prefix}, COALESCE(source_messages.created_at, memories.created_at) AS source_created_at,
+            (SELECT json_group_array(json_object('id', c.id, 'name', c.name))
+             FROM memory_task_participants p JOIN characters c ON c.id=p.character_id
+             WHERE p.memory_id=memories.id AND c.deleted_at='') AS task_participants_json"""
 
     def _normalize_memory_key(self, text: str) -> str:
         compact = re.sub(r"[^\w\u4e00-\u9fff]+", "", (text or "").lower())
@@ -243,6 +246,9 @@ class MemoryStorageMixin:
         row = conn.execute('SELECT * FROM memories WHERE id = ?', (memory_id,)).fetchone()
         snapshot = dict(row)
         snapshot['status'] = effective_status(row['status'], row['expires_at'])
+        snapshot['task_participants'] = [dict(r) for r in conn.execute(
+            '''SELECT c.id,c.name FROM memory_task_participants p JOIN characters c ON c.id=p.character_id
+               WHERE p.memory_id=? ORDER BY c.id''', (memory_id,))]
         conn.execute('INSERT INTO memory_history(memory_id, action, snapshot_json, source_message_id) VALUES (?, ?, ?, ?)',
                      (memory_id, action, json.dumps(snapshot, ensure_ascii=False), source_message_id))
 
@@ -269,6 +275,9 @@ class MemoryStorageMixin:
             if collision:
                 raise MemoryConflict('相同内容的记忆已存在，请编辑或撤销对应条目。')
             self._archive_memory(conn, memory_id, action, source_message_id)
+            if (values.get('memory_type', row['memory_type']) != 'open_thread'
+                    or values.get('memory_scope', row['memory_scope']) != 'character'):
+                conn.execute('DELETE FROM memory_task_participants WHERE memory_id=?', (memory_id,))
             assignments = ', '.join(f'{key} = ?' for key in values)
             conn.execute(f"UPDATE memories SET {assignments}, normalized_key = ?, revision = revision + 1, updated_at = datetime('now') WHERE id = ?",
                          (*values.values(), self._normalize_memory_key(content), memory_id))
@@ -341,7 +350,11 @@ class MemoryStorageMixin:
         return f"""
             {prefix}visitor_id = ? AND (
                 {prefix}memory_scope = 'global'
-                OR ({prefix}memory_scope = 'character' AND {prefix}character_id = ?)
+                OR ({prefix}memory_scope = 'character' AND ? IN (
+                    SELECT {prefix}character_id UNION ALL
+                    SELECT task_member.character_id FROM memory_task_participants AS task_member
+                    WHERE task_member.memory_id = {prefix or 'memories.'}id AND {prefix}memory_type = 'open_thread'
+                ))
                 OR ({prefix}memory_scope = 'session' AND {prefix}session_id = ?)
                 OR ({prefix}memory_scope = '' AND {prefix}session_id = ?)
             )

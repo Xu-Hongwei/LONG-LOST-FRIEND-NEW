@@ -382,6 +382,7 @@ class ChatMessage(BaseModel):
 
 
 class MemoryItem(BaseModel):
+    task_participants: list[dict[str, str]] = Field(default_factory=list)
     id: str
     memory_type: MemoryType
     memory_scope: MemoryScope = "session"

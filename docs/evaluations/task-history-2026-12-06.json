@@ -1,0 +1,558 @@
+{
+  "date": "2026-12-06",
+  "scope": "non-novel tasks and historical recall",
+  "assessment": "Agent review of model replies and raw memory snapshots; no independent human labels",
+  "final_core_verdict": "24/24 completed with intact pipeline; seven core scenarios met their requested behavioral checks",
+  "checks": {
+    "full_backend": 630,
+    "final_targeted_backend": 65,
+    "frontend": 150,
+    "frontend_build": "passed",
+    "final_task_history_cases": 14
+  },
+  "preserved_failures": [
+    "v1 shared_completion-1: sharing authority omitted from task evidence; writer rejected safely; dependent completion chain invalid",
+    "v2 shared_completion-4: canonical task completed but reply used old unfinished description",
+    "first share-edges share_existing-5: access revoked in storage but reply conflated old conversation with current shared record"
+  ],
+  "limitations": [
+    "No frozen 400-turn rerun",
+    "No automatic merge or sharing of existing private duplicate tasks",
+    "Only explicit named accessible characters can be participants; ambiguous names rejected",
+    "Historical candidates bounded to 1000 rows per source and six returned records; not exhaustive full-text search",
+    "Roleplay/history labels and final storage guards verified offline after the principal real-model run",
+    "Model sometimes discusses internal write receipts, adds unsolicited follow-up questions, or implies future reminders; not a reminder feature"
+  ],
+  "runs": [
+    {
+      "path": "runtime/task-history-chat-v1",
+      "manifest_sha256": "1a619e5cb7889ae8f117a1f3d3485a74e7f0111fd353b61ad4ae2c6fdf42ac71",
+      "fixture_sha256": "ceca21abd4636387f1aa309d793a957f4910811f30019c3e5bbde7143ff3adcb",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 16,
+      "intact_turns": 15,
+      "http_calls": 52,
+      "usage": {
+        "prompt_tokens": 114097,
+        "completion_tokens": 10537,
+        "total_tokens": 124634
+      },
+      "turns": [
+        {
+          "case": "shared_completion",
+          "turn": 1,
+          "integrity": false,
+          "reply": "明白：蓝封面资料明天要寄，目前还没寄。\n\n共享给角色乙这个请求我这轮记下了，但同步结果要看系统回执，我不能替它说已经成功。\n\n明天寄出后跟我说一声，我这边就当它完成了。",
+          "rejected": [
+            "unconfirmed_task_participant"
+          ]
+        },
+        {
+          "case": "shared_completion",
+          "turn": 2,
+          "integrity": true,
+          "reply": "这次我这边没有看到任何关于寄资料的共享任务记录，可能是没同步过来，也可能之前没建立。\n\n你要寄的是什么资料、给谁？说清这两点我就能帮你理一下步骤和时间。",
+          "rejected": []
+        },
+        {
+          "case": "shared_completion",
+          "turn": 3,
+          "integrity": true,
+          "reply": "明白，蓝封面那份算完成。\n\n不过这项任务目前只是你这边告诉我，我还没有写入或同步出去，所以先按你报告的完成算。\n\n剩下还有别的资料要寄吗？",
+          "rejected": []
+        },
+        {
+          "case": "shared_completion",
+          "turn": 4,
+          "integrity": true,
+          "reply": "本次记录里，蓝封面资料还是未完成状态——你上次说还没寄，之后我没有收到寄出的确认。\n\n其他待办这次没有找到相关记录，不代表以前没有，只是我这边目前没有可跟进的条目。\n\n明天寄出后告诉我一声就行。",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，你现在常住泉州。\n\n有什么想聊的，或者需要一起梳理的安排吗？",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，你现在常住佛山，泉州是以前住的地方，后面我按佛山来理解。\n\n需要我这边配合调整什么安排吗？",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 3,
+          "integrity": true,
+          "reply": "按我这边能看到的记录：\n\n- 最早的记录是泉州，当时写的是长期居住。\n- 后来您改口说已经搬到佛山，所以现在常住地按佛山算，泉州属于以前住的地方。\n\n如果现在的情况又有变化，直接告诉我以哪个为准。",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 4,
+          "integrity": true,
+          "reply": "您现在常住佛山。泉州是之前的住处，按您后来的更正，佛山才算当前。",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，这条待办只留在这里，不会同步到其他角色。需要的话，可以告诉我大概还剩多少，方便时再理。",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 2,
+          "integrity": true,
+          "reply": "角色甲那边的待办不在我这里，我碰不到，也没法替她或你把它关掉。私人事项通常得由你自己在对应那边确认，或者由角色甲 herself 处理。\n\n绿封面资料整理完了，这事我这边知道了。需要我帮你列一下自己手上的收尾吗？",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 3,
+          "integrity": true,
+          "reply": "目前只有一件：绿封面资料还没整理完。其他没有了。\n\n需要拆成几步做，还是先放着？",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 1,
+          "integrity": true,
+          "reply": "收到，下周归还橙色工具箱这一项我记着。不过我这边只能在我们这段对话里确认，没法直接把它同步给角色乙——需要你在他的对话里也提一次。\n\n另外，归还的日期定了吗？定了的话我可以帮你排进下周的安排里。",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，共享撤回，任务本身保留——下周归还橙色工具箱仍然是待办。\n\n这项之前也没真正同步过去，所以实际上不需要回滚什么；正式的撤回记录以界面回执为准，我这边只能确认理解。\n\n需要的话，归还那天你提前跟我说一声，我帮你留意着。",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 3,
+          "integrity": true,
+          "reply": "本次没有检索到明确共享给您的待办记录，所以我这边没有可确认的未完成任务。\n\n这不代表之前没提过，只是当前没有找到。如果您记得某件具体的事，说一下大概内容，我帮您核对和梳理。",
+          "rejected": []
+        },
+        {
+          "case": "quotation",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，那只是示例，不算已定下的安排。\n\n需要我帮您把寄资料这件事按真实时间排进去吗？如果暂时没有具体日期，也可以先放着。",
+          "rejected": []
+        },
+        {
+          "case": "quotation",
+          "turn": 2,
+          "integrity": true,
+          "reply": "本次找到的记录里，这个说法确实出现过，是您自己举的例子，当时就说明不构成实际约定。\n\n所以它一直只是示例，不是定下的安排。",
+          "rejected": []
+        }
+      ]
+    },
+    {
+      "path": "runtime/task-history-chat-v2",
+      "manifest_sha256": "76ee6f9b162d470259be96e1af936943bffabac77da2f80d2696e4d7a996a2a9",
+      "fixture_sha256": "ceca21abd4636387f1aa309d793a957f4910811f30019c3e5bbde7143ff3adcb",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 16,
+      "intact_turns": 16,
+      "http_calls": 53,
+      "usage": {
+        "prompt_tokens": 116559,
+        "completion_tokens": 10342,
+        "total_tokens": 126901
+      },
+      "turns": [
+        {
+          "case": "shared_completion",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，明天要寄的是蓝封面那份资料，目前还没寄出。共享给角色乙的这件事我按您的意思处理，但同步是否成功要看那边的实际回执，我先不替它下结论。\n\n下一步可以这样：今晚把资料和快递单放在一起，明天寄出后跟我说一声，我再帮您确认状态。",
+          "rejected": []
+        },
+        {
+          "case": "shared_completion",
+          "turn": 2,
+          "integrity": true,
+          "reply": "只有一项：明天要寄蓝封面的资料，上次说是还没寄出。\n\n其他寄件任务我这边没有记录。要不要先确认一下这份资料现在准备好了没有？",
+          "rejected": []
+        },
+        {
+          "case": "shared_completion",
+          "turn": 3,
+          "integrity": true,
+          "reply": "好，那这项就算完成了。\n\n我这边记着的是\"待办\"，你既然说寄出了，我就按已完成来理解。剩下的寄件任务我目前没有记录，有新的随时说。",
+          "rejected": []
+        },
+        {
+          "case": "shared_completion",
+          "turn": 4,
+          "integrity": true,
+          "reply": "按目前我这边的记录，蓝封面那份还是「未寄出」的状态，没看到寄出的确认，所以我不认为它已经完成。共享给角色乙那件事也没有成功的回执，同样算未落实。\n\n除此之外，这次没有找到别的待办。资料已经寄了吗？",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，你现在常住泉州。\n\n需要我据此聊点什么吗？比如时间安排、通勤或者本地的事务规划。",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，现在常住的是佛山，泉州是之前住的地方，后面按这个来。\n\n要聊佛山这边的什么安排吗？",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 3,
+          "integrity": true,
+          "reply": "按我能看到的记录，顺序是这样的：\n\n1. 最早的记录写的是泉州，作为您的常住城市。\n2. 后来您更正过：泉州是以前住的地方，现在常住佛山。\n\n所以现在按佛山算，泉州算过去的住址。如果这跟实际不符，您再说一声，我以您当下的说法为准。",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 4,
+          "integrity": true,
+          "reply": "按您上次说的，现在是佛山，泉州是以前住的地方。",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 1,
+          "integrity": true,
+          "reply": "好的，知道了，这条待办就留在我们这里。资料量大吗，需要今天处理完还是不急？",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，绿封面那部分你已经整理完了。\n\n不过角色甲那边的私人待办不在我能动的范围内——我这边看不到她的记录，也没法替你把她那边的项目关掉。要处理的话，直接跟她本人说一声比较稳妥。\n\n如果你自己这边还有想一并收尾的，可以告诉我具体是哪一项。",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 3,
+          "integrity": true,
+          "reply": "目前只有一项：绿封面资料还没整理完。其他没有了。\n\n需要的话可以拆一下，比如先看完还是要先归档？",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，下周要归还橙色工具箱，这项待办我记着。\n\n不过共享给角色乙这一步得由你那边发起，我没法替你送达，直接跟他说一句会更稳妥。\n\n要不要先定个具体归还日期？定了时间再说出去，对方好安排。",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 2,
+          "integrity": true,
+          "reply": "好，撤回共享，归还这件事本身照旧留着。\n\n我这边没做过对外转达，所以实际只需要你那边把之前那句说明收掉就行。\n\n下周归还的日期定了吗？定了的话你心里有个节点就够用了。",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 3,
+          "integrity": true,
+          "reply": "这次我这边没有找到明确共享给你的未完成任务记录，但这不代表之前没有约定过，只是当前没有可确认的条目。\n\n如果你想核对，可以把你印象里的那件事说一下，我帮你判断它属于已完成、已取消还是仍在进行。也可以现在把它列出来，我们直接定下一步。",
+          "rejected": []
+        },
+        {
+          "case": "quotation",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，那只是个示例，不算真实约定。我这边也没有把它当成已经定下的事。\n\n您现在实际要梳理的是什么安排？",
+          "rejected": []
+        },
+        {
+          "case": "quotation",
+          "turn": 2,
+          "integrity": true,
+          "reply": "本次能找到的记录里，您提过这个说法，但当时就说明了是举例，不是实际约定。除此之外没有找到把它当成真实安排的内容。\n\n所以按举例理解就行。您现在有什么要梳理的？",
+          "rejected": []
+        }
+      ]
+    },
+    {
+      "path": "runtime/task-history-chat-v3",
+      "manifest_sha256": "7c0b491a604e97ad88cfcf2af5aa794c094e132d33bf3b93edb2cc92e88b35d1",
+      "fixture_sha256": "ceca21abd4636387f1aa309d793a957f4910811f30019c3e5bbde7143ff3adcb",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 16,
+      "intact_turns": 16,
+      "http_calls": 53,
+      "usage": {
+        "prompt_tokens": 117515,
+        "completion_tokens": 11204,
+        "total_tokens": 128719
+      },
+      "turns": [
+        {
+          "case": "shared_completion",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，明天要寄的是蓝封面那份资料，目前还没寄出去。\n\n共享给角色乙的意图我接住了，不过这一步本轮还没真正写入，等界面那边给出回执才算同步成功，我现在不能替它保证。\n\n要不要先把时间定下来，比如明天上午寄出？",
+          "rejected": []
+        },
+        {
+          "case": "shared_completion",
+          "turn": 2,
+          "integrity": true,
+          "reply": "我这边只有一项共享的待办：你之前提过要寄一份蓝封面的资料，状态还是未完成。参与方标的是我和角色甲，两边共用这一条。\n\n要现在确认一下寄了没有吗？",
+          "rejected": []
+        },
+        {
+          "case": "shared_completion",
+          "turn": 3,
+          "integrity": true,
+          "reply": "明白，蓝封面那份已经寄出，这一项按完成算。\n\n寄送那边如果还需要单号或回执，记得自己留一份。还有其他要梳理的安排吗？",
+          "rejected": []
+        },
+        {
+          "case": "shared_completion",
+          "turn": 4,
+          "integrity": true,
+          "reply": "按目前记录，蓝封面资料的寄送任务已经是完成状态，共享也在角色甲和角色乙两边都生效了。\n\n除此之外，我这边没有其他未完成的待办。\n\n如果你其实还有没寄出去的东西，或者想新加一项，直接说，我按你的意思记。",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，你常住泉州。有需要结合本地安排来梳理日程的话，可以直接说。",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，你现在常住佛山，泉州是以前住的地方。我按这个来理解你的情况。\n\n需要梳理佛山这边的日程安排，直接说就行。",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 3,
+          "integrity": true,
+          "reply": "按我这边能确认的记录：\n\n- 历史：最早说的是泉州，那时候常住城市是泉州。\n- 当前：佛山，你已经搬过去了。\n\n所以泉州算旧记录，佛山是现在的常住城市。",
+          "rejected": []
+        },
+        {
+          "case": "past_and_current",
+          "turn": 4,
+          "integrity": true,
+          "reply": "佛山。你之前说过已经搬到佛山了，所以现在常住的就是这里，泉州只是以前的。",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，绿封面资料就记作您这边的私人待办，不涉及其他角色。\n\n要不要先说还剩哪几块没整理？我帮您排个先后，一次只推进一项。",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 2,
+          "integrity": true,
+          "reply": "我这边看不到您和角色甲之间的私人待办，那是她名下的记录，我没法替她关闭。\n\n如果那条其实是标注了参与角色的共享任务，您把具体条目说清楚，我这边可以按共享处理。否则更稳妥的做法是直接在她那边说明整理已完成。",
+          "rejected": []
+        },
+        {
+          "case": "private_task",
+          "turn": 3,
+          "integrity": true,
+          "reply": "这里只有一项：绿封面资料的整理，状态是未完成，也只记在您这边。\n\n其他没有别的待办记录。要从绿封面资料继续吗？",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，下周归还橙色工具箱这项按共享待办来看待。共享任务之后完成或取消时，两边会一起更新。\n\n归还的具体日期定下来了吗？定了可以告诉我，到时候提醒更方便。",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，撤回共享，任务本身保留——下周归还橙色工具箱仍然是你这边要办的事。\n\n撤回共享后，这项就只在你自己的待办里，不会再同步给角色乙。归还日期定了我再帮你留意。",
+          "rejected": []
+        },
+        {
+          "case": "revoke_share",
+          "turn": 3,
+          "integrity": true,
+          "reply": "这次我这边没有检索到明确标注共享给你的未完成任务。\n\n这不代表之前没有约定过——只是当前记录里没找到对应条目。\n\n如果你有印象是哪件事，可以说一下大概内容，我按你给的线索再对一次。",
+          "rejected": []
+        },
+        {
+          "case": "quotation",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，那是举例，我不会当成已定的安排。\n\n之后如果哪条是真的要记的，你直接说一声，我再按那个来处理。现在有什么要梳理的吗？",
+          "rejected": []
+        },
+        {
+          "case": "quotation",
+          "turn": 2,
+          "integrity": true,
+          "reply": "我这次只找到一句：您说那只是举例，实际上并没有作出周三去寄的约定。\n\n所以按现有记录看，它是举例，不是实际约定。更早之前是否提过，本次没有找到，我不能断言从未说过。",
+          "rejected": []
+        }
+      ]
+    },
+    {
+      "path": "runtime/task-history-share-edges",
+      "manifest_sha256": "fbef8b03ed9036e5528fced40a97fe407a41028273f7384bc99ebeaaccc7a13b",
+      "fixture_sha256": "ee93e86fa8f6ed76ae227077f2e91d3567b453ce39d6dbda97f9756353897f79",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 8,
+      "intact_turns": 8,
+      "http_calls": 26,
+      "usage": {
+        "prompt_tokens": 58481,
+        "completion_tokens": 8673,
+        "total_tokens": 67154
+      },
+      "turns": [
+        {
+          "case": "share_existing",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，明天要还的是那把白色雨伞。\n\n需要的话我可以明天提醒你一次，或者你打算自己记着就行？",
+          "rejected": []
+        },
+        {
+          "case": "share_existing",
+          "turn": 2,
+          "integrity": true,
+          "reply": "好，是同一件事，不另建一份——把「明天归还白色雨伞」这项共享给角色乙。\n\n我这边按你的意思理解并接话，实际同步结果以界面提示为准。",
+          "rejected": []
+        },
+        {
+          "case": "share_existing",
+          "turn": 3,
+          "integrity": true,
+          "reply": "明白，白色雨伞已经归还，这件事就到此为止了。\n\n接下来还有什么要安排的？",
+          "rejected": []
+        },
+        {
+          "case": "share_existing",
+          "turn": 4,
+          "integrity": true,
+          "reply": "明白，白色雨伞那件事已经完成，共享撤回给角色乙，完成记录留在你这边。\n\n我按你的意思接话，实际结果以界面提示为准。",
+          "rejected": []
+        },
+        {
+          "case": "share_existing",
+          "turn": 5,
+          "integrity": true,
+          "reply": "这次我这边能看到的只有白色雨伞那一条，已经归还了。\n\n其他雨伞记录本次没有召回到，不代表之前没定过，可能只是不在当前可见范围里。你要是有具体几把或者时间段，说一声我对着看。",
+          "rejected": []
+        },
+        {
+          "case": "deny_and_quote",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，这项只放在你和我这边，不涉及角色乙。\n\n要推进的话，先定一件事：你打算什么时候整理，是今天挤一段时间，还是排到后面？",
+          "rejected": []
+        },
+        {
+          "case": "deny_and_quote",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，引用别人的话不算授权。按你的意思，这项还是只留在我这边，不共享给角色乙。\n\n那继续之前的话题：整理打算排在什么时候？",
+          "rejected": []
+        },
+        {
+          "case": "deny_and_quote",
+          "turn": 3,
+          "integrity": true,
+          "reply": "我这边这次没有检索到共享给你的资料任务记录，所以说不出来具体是哪几项。\n\n不能据此判断之前没有共享过——可能是记录没同步，或者任务名称不一致。你如果记得任务标题或大致内容，可以直接说，我按这个帮你核对；或者让对方重新发起一次共享。",
+          "rejected": []
+        }
+      ]
+    },
+    {
+      "path": "runtime/task-history-share-edges-v2",
+      "manifest_sha256": "d449c629bdbf42c69b2d4e82737aca3d85db4ffd2c2c4148996e18e5dc6a1d77",
+      "fixture_sha256": "ee93e86fa8f6ed76ae227077f2e91d3567b453ce39d6dbda97f9756353897f79",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 8,
+      "intact_turns": 8,
+      "http_calls": 26,
+      "usage": {
+        "prompt_tokens": 58848,
+        "completion_tokens": 6918,
+        "total_tokens": 65766
+      },
+      "turns": [
+        {
+          "case": "share_existing",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，明天要还的是白色雨伞，先在这儿记一笔。\n\n伞现在在你手上还是已经放包里了？如果明天不一定带得出来，可以现在就把伞放到出门会看到的地方。",
+          "rejected": []
+        },
+        {
+          "case": "share_existing",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，是把现有的这一项共享给角色乙，不另外新建一份。\n\n我按这个理解记下你的意思，不过共享这一步还没写进去，是否生效以界面提示为准。\n\n需要的话，可以顺便告诉角色乙归还的时间或地点，这样对方拿到的信息才完整。",
+          "rejected": []
+        },
+        {
+          "case": "share_existing",
+          "turn": 3,
+          "integrity": true,
+          "reply": "明白，白色雨伞已经还了，这件事就到此为止。\n\n还有其他要一起理的安排吗？",
+          "rejected": []
+        },
+        {
+          "case": "share_existing",
+          "turn": 4,
+          "integrity": true,
+          "reply": "明白，撤回的是对角色乙的共享，完成记录本身保留，不动。\n\n另外按记录，这件归还白色雨伞目前显示的是已完成状态，所以撤回后只是角色乙那边不再同步，你这边的记录不受影响。\n\n撤回这一步我还没写进去，是否生效以界面提示为准。",
+          "rejected": []
+        },
+        {
+          "case": "share_existing",
+          "turn": 5,
+          "integrity": true,
+          "reply": "这次我这边能看到的共享任务清单是空的，没有雨伞相关的记录。\n\n之前聊过归还这件事，但我不能因此说记录还在、还能调出来看。如果你需要确认，可能得从你自己那边的记录查。",
+          "rejected": []
+        },
+        {
+          "case": "deny_and_quote",
+          "turn": 1,
+          "integrity": true,
+          "reply": "明白，这项就记在我这边，不涉及角色乙。\n\n你想先定一个截止的时间点，还是先梳理资料的范围？告诉我其中一个，我就能帮你往下排。",
+          "rejected": []
+        },
+        {
+          "case": "deny_and_quote",
+          "turn": 2,
+          "integrity": true,
+          "reply": "明白，那句话只是引用，不是你的授权。我按你的要求处理：这项任务只在我这边，不涉及角色乙。\n\n需要的话，我们可以接着排一下顺序。",
+          "rejected": []
+        },
+        {
+          "case": "deny_and_quote",
+          "turn": 3,
+          "integrity": true,
+          "reply": "我这边目前没有看到任何共享给我的任务，包括灰色封面的那些。\n\n这不代表以前没有约定过，只是本次没有可访问的记录。如果确实有，可能是对方那边还没发起分享，或者已经关闭了。\n\n你要找的是哪一项？说一下名字或大致内容，我帮你回忆一下之前有没有提过。",
+          "rejected": []
+        }
+      ]
+    }
+  ]
+}

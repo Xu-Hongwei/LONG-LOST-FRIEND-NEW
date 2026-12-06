@@ -17,6 +17,11 @@ def init_memory_lifecycle(conn, ensure_column):
         changed_at TEXT NOT NULL DEFAULT (datetime('now'))
     )''')
     conn.execute('CREATE INDEX IF NOT EXISTS idx_memory_history ON memory_history(memory_id, id)')
+    conn.execute('''CREATE TABLE IF NOT EXISTS memory_task_participants (
+        memory_id TEXT NOT NULL REFERENCES memories(id) ON DELETE CASCADE,
+        character_id TEXT NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
+        PRIMARY KEY(memory_id, character_id)
+    )''')
     # This backfill runs once. Do not reinterpret old global/character assignments.
     marker = 'memory_lifecycle_v1'
     if not conn.execute('SELECT 1 FROM schema_migrations WHERE name = ?', (marker,)).fetchone():

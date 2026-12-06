@@ -142,6 +142,7 @@ defineEmits<{
             <span>confidence {{ Math.round(memory.confidence * 100) }}%</span>
           </div>
           <p>{{ memory.content }}</p>
+          <small v-if="memory.task_participants?.length">共享任务 · {{ memory.task_participants.map(item => item.name).join('、') }} · 完成、取消与编辑会同步到参与角色</small>
           <small>{{ statusLabels[memory.status || 'active'] }}<template v-if="memory.subject === 'roleplay'"> · 扮演身份</template><template v-if="memory.expires_at"> · 有效至 {{ memory.expires_at }} UTC</template></small>
           <dl v-if="expandedMemoryId === memory.id" class="detail-grid">
             <div>
