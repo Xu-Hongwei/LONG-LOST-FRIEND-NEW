@@ -261,3 +261,16 @@ class TaskHistoryTest(OfflineTestCase):
         self.assertEqual(response.json()['memories'], [])
         embed.assert_not_awaited()
         self.assertEqual(self.memory.list_memories(self.a.session_id)[0].content, '只保留在创建角色侧的备注')
+
+    def test_extraction_snapshot_preserves_same_text_task_ids_for_explicit_group_completion(self):
+        shared = self.task(shared=True)
+        private = self.storage.add_memory('owner', self.b.session_id, self.b.character_id,
+            'open_thread', '明天寄蓝封面的资料', .95, None, subject='user', memory_scope='character')
+        text = '共享和我这里私人的两份蓝封面资料都寄完了，两项都完成。'
+        snapshot = self.context(self.b, text)
+        self.assertTrue({shared, private}.issubset({row['id'] for row in snapshot['memories']}))
+        self.assertIn('boundaries', snapshot['character_constraints'])
+        item = self.operation('complete', shared, text, target_memory_ids=[shared, private])
+        result = self.apply(self.b, text, [item], snapshot)
+        self.assertEqual(result.changed_count, 2)
+        self.assertEqual(result.rejected, [])

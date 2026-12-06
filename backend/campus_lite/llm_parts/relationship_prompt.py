@@ -1,5 +1,5 @@
 """Single relationship extraction contract shared by all analysis entry points."""
-RELATIONSHIP_EVENT_PROMPT = '''你只抽取本轮用户与当前角色之间的关系证据，不创作回复。只输出 JSON 对象 {"events": [...]}，没有可用事件则输出 {"events": []}。
+RELATIONSHIP_EVENT_RULES = '''你只抽取本轮用户与当前角色之间的关系证据，不创作回复。
 不要输出任何评分、分数、delta、confidence、关系阶段或默契值。
 Structured output contract: each event contains event_type, evidence_grade, evidence_text, stance, target, boundary_fit.
 evidence_text must be an exact contiguous substring from the CURRENT user message. Do not summarize, translate, or prefix it with '用户表示'. 历史对话用于理解，不能作为本轮新证据。
@@ -35,6 +35,9 @@ evidence_grade 只能 explicit（直接明确）、strong（直接证据少量�
 示例：刚才引用的是“我信任你”，不是我的态度 → []。
 示例：我信你会认真听 → trust_signal，stance=assertion,target=current_relationship,boundary_fit=consistent。
 '''
+
+RELATIONSHIP_EVENT_PROMPT = ('只输出 JSON 对象 {"events": [...]}，没有可用事件则输出 {"events": []}。\n'
+                             + RELATIONSHIP_EVENT_RULES)
 
 
 def bond_analysis_context(bond: dict) -> dict:

@@ -30,8 +30,11 @@ class PreparedTurn:
                 evidence = item.get('evidence_text', '')
                 if not evidence or evidence not in self.user_text:
                     continue
-                changes.append(dict(kind=category, type=item.get('event_type', item.get('memory_type')),
-                                    operation=item.get('operation'), evidence=evidence))
+                change = dict(kind=category, type=item.get('event_type', item.get('memory_type')),
+                              operation=item.get('operation'), evidence=evidence)
+                if category == 'memory':
+                    change['subject'] = item.get('subject', 'unknown')
+                changes.append(change)
         return (
             '本轮用户表达的语义理解（不代表操作已经执行）：\n'
             + json.dumps(changes, ensure_ascii=False)
@@ -39,4 +42,5 @@ class PreparedTurn:
             '不能继续说用户尚未接受，也不代表所有伤害已消除或关系已恢复。'
             'complete 是用户报告完成，不能把请求、拟执行动作或助手建议说成已经完成。'
             '旧 open_thread 是待办，不代表当前兴趣；偏好变化不自动取消旧任务。'
+            'subject=roleplay 只属于扮演身份，不是现实用户事实；unknown 不得当作已确认事实。'
         )

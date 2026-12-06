@@ -160,7 +160,9 @@ class MemoryLifecycleTest(OfflineTestCase):
         self.assertEqual(self.memory.list_memories(self.sid)[0].status, 'completed')
 
     def test_temporary_thread_expires_but_does_not_change_long_term_ttl(self):
-        short = self.add('现在选晚饭', memory_type='open_thread', ttl_hours=2)
+        text = '现在选晚饭，两小时后这项待办作废。'
+        short = self.add(text, memory_type='open_thread', ttl_hours=2,
+                         task_expiry='explicit_discard', expiry_evidence_text=text)
         long = self.add('我喜欢茶', ttl_hours=2)
         items = {m.id: m for m in self.memory.list_memories(self.sid)}
         self.assertIsNotNone(items[short].expires_at)
@@ -300,6 +302,29 @@ class MemoryLifecycleTest(OfflineTestCase):
         self.assertEqual(row['evidence_text'], '')
         with self.store.connect() as conn:
             self.assertEqual(conn.execute('SELECT count(*) FROM embeddings WHERE owner_id=?', (target,)).fetchone()[0], 1)
+
+    def test_due_dates_and_ungrounded_expiry_cannot_expire_unfinished_tasks(self):
+        cases = [
+            ('明天要归还白色雨伞，目前未还。', {}),
+            ('周五前交红色封面的稿件。', dict(task_expiry='due_date', expiry_evidence_text='周五前')),
+            ('明天要寄蓝色封面资料。', dict(task_expiry='explicit_discard', expiry_evidence_text='两小时后这项待办作废')),
+        ]
+        for text, extra in cases:
+            with self.subTest(text=text):
+                mid = self.add(text, memory_type='open_thread', ttl_hours=24, **extra)
+                row = self.store.memory_visible_in_session(mid, self.visitor, self.card.id, self.sid)
+                self.assertIsNone(row['expires_at'])
+                self.assertEqual(row['status'], 'active')
+
+    def test_explicit_task_expiry_survives_model_parsing_and_is_grounded(self):
+        text = '两小时内选好晚饭，两小时后这个待办作废。'
+        item = self.proposal(text, memory_type='open_thread', ttl_hours=2,
+                             task_expiry='explicit_discard', expiry_evidence_text=text)
+        parsed = LlmClient()._parse_memory_json(json.dumps([item], ensure_ascii=False))[0]
+        result = self.apply(text, parsed)
+        self.assertEqual(result.changed_count, 1)
+        row = self.store.memory_visible_in_session(result.records[0][0], self.visitor, self.card.id, self.sid)
+        self.assertIsNotNone(row['expires_at'])
 
     def test_postprocess_passes_snapshot_and_applies_completed_event(self):
         target = self.add('下次寄照片', memory_type='open_thread')

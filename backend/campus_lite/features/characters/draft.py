@@ -9,6 +9,7 @@ from typing import Any, Protocol
 
 from ...llm_parts.results import ModelResult
 from ...setting_types import normalize_setting_type, setting_guidance
+from ...response_policy import PRODUCT_CAPABILITIES
 from .draft_parsing import parse_character_draft_json
 from .draft_policy import (
     character_draft_part_fields, complete_character_draft_fields, complete_story_seed_pool,
@@ -26,6 +27,7 @@ CHARACTER_DRAFT_CORE_PROMPT = (
     "speech_style, relationship_pace, opening_line, boundaries, anti_patterns. "
     "Use natural Chinese for user-facing fields. gender must be Chinese display text. "
     "setting_type is fixed by the request. Do not write style samples or story_seed_pool here."
+    + PRODUCT_CAPABILITIES + "开场白不得声称已保存用户信息或保证永久记忆。"
 )
 CHARACTER_DRAFT_PACK_PROMPT = (
     "Expand a short idea into the STYLE AND SEED PACK fields of a fictional AI chat character. "
@@ -40,6 +42,7 @@ CHARACTER_DRAFT_PACK_PROMPT = (
     "Include 4 to 8 compact places, 4 to 8 visible event_seeds, 4 to 8 relationship hook_seeds, "
     "3 to 6 motifs, and 3 to 6 forbidden_defaults. Make every item concrete, reusable, and translatable; "
     "do not lock a future novel chapter or decide what happens next. Use natural Chinese."
+    + PRODUCT_CAPABILITIES + "对话示例和行为规则不得许诺永久记忆；追问方式只定义必要提问的表达，不要求每轮提问。"
 )
 
 

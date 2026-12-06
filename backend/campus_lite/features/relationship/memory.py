@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 
 from ...schemas import MemoryItem
 from ...storage import Storage
+from ...persona_policy import character_constraints
 from .memory_policy import COMPLETABLE_TYPES, MEMORY_TYPES, PROFILE_TYPES, MemoryConflict, effective_status, expiration, extraction_scope
 from .memory_retrieval import MemoryRanker, select_memories
 from .memory_tasks import MemoryTasks
@@ -101,6 +102,7 @@ class MemoryService:
         candidates = self._dedupe([*candidates, *relevant, *recent])
         session = self.storage.get_session(session_id)
         return dict(character_id=character.id, character_name=character.name,
+                    character_constraints=character_constraints(character),
                     share_candidates=self.tasks.candidates(session['visitor_id']) if session else [], memories=[
             dict(id=item.id, revision=item.revision, content=item.content, memory_type=item.memory_type,
                  memory_scope=item.memory_scope, subject=item.subject, status=item.status, expires_at=item.expires_at,
@@ -164,6 +166,13 @@ class MemoryService:
                     result.rejected.append('ungrounded_change')
                     continue
             ttl = item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None
+            if memory_type == 'open_thread':
+                # A due date is not permission to forget an unfinished task.
+                expiry_evidence = item.get('expiry_evidence_text')
+                if (item.get('task_expiry') != 'explicit_discard'
+                        or not isinstance(expiry_evidence, str) or not expiry_evidence.strip()
+                        or expiry_evidence not in source_text):
+                    ttl = None
             if operation in {'share', 'unshare'}:
                 if memory_type != 'open_thread' or item.get('subject') != 'user':
                     result.rejected.append('invalid_shared_task')
@@ -378,7 +387,7 @@ class MemoryService:
         seen: set[str] = set()
         result: list[MemoryItem] = []
         for item in memories:
-            key = f"{item.memory_scope}:{item.memory_type}:{item.content}"
+            key = item.id
             if key in seen:
                 continue
             seen.add(key)

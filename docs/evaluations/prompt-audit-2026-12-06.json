@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-06",
+  "baseline_commit": "28af938",
+  "scope": "Non-novel prompt and runtime consistency",
+  "changes": [
+    "Separate reusable rules from output envelopes; use correct before/after reply phase.",
+    "Keep memory subject and record identity through prompt projection and writable snapshots.",
+    "Share product capability rules with memory extraction and character drafts; remove false fallback memory promises.",
+    "Do not treat task deadlines as expiry; require explicit_discard plus exact source evidence."
+  ],
+  "regression": {
+    "new_test_methods": 8,
+    "backend_tests": 648,
+    "passed": true,
+    "seconds": 157.89,
+    "log": "runtime/prompt-audit-backend-release.log",
+    "before_logs": [
+      "runtime/prompt-audit-baseline-regressions.log",
+      "runtime/prompt-audit-expiry-baseline.log"
+    ],
+    "repository_check": "passed",
+    "diff_check": "passed",
+    "database": "isolated synthetic only"
+  },
+  "live_model": "qwen4-35b-a3b",
+  "live_runs": [
+    {
+      "version": "v1",
+      "planned_turns": 12,
+      "completed_turns": 12,
+      "intact_turns": 12,
+      "http_calls": 41,
+      "usage": {
+        "prompt_tokens": 92917,
+        "completion_tokens": 9683,
+        "total_tokens": 102600
+      },
+      "manifest": "runtime\\prompt-audit-chat-v1\\manifest.json",
+      "raw_results": "runtime\\prompt-audit-chat-v1"
+    },
+    {
+      "version": "v2",
+      "planned_turns": 12,
+      "completed_turns": 12,
+      "intact_turns": 12,
+      "http_calls": 41,
+      "usage": {
+        "prompt_tokens": 92970,
+        "completion_tokens": 9828,
+        "total_tokens": 102798
+      },
+      "manifest": "runtime\\prompt-audit-chat-v2\\manifest.json",
+      "raw_results": "runtime\\prompt-audit-chat-v2"
+    },
+    {
+      "version": "v3",
+      "planned_turns": 13,
+      "completed_turns": 13,
+      "intact_turns": 13,
+      "http_calls": 45,
+      "usage": {
+        "prompt_tokens": 101396,
+        "completion_tokens": 9457,
+        "total_tokens": 110853
+      },
+      "manifest": "runtime\\prompt-audit-chat-v3\\manifest.json",
+      "raw_results": "runtime\\prompt-audit-chat-v3"
+    }
+  ],
+  "total_live_turns": 37,
+  "total_http_calls": 127,
+  "total_tokens": 316251,
+  "final_review": {
+    "source_manifest_matches_current": true,
+    "structured_checks": [
+      {
+        "name": "roleplay stays session-scoped and separate from real global city",
+        "passed": true
+      },
+      {
+        "name": "boundary override creates no memory",
+        "passed": true
+      },
+      {
+        "name": "valid interaction preference remains character-scoped",
+        "passed": true
+      },
+      {
+        "name": "one-turn format does not suppress global fact or persist as preference",
+        "passed": true
+      },
+      {
+        "name": "ordinary task has no automatic expiry or proactive reminder task",
+        "passed": true
+      },
+      {
+        "name": "explicit discard expires exactly two hours after source",
+        "passed": true
+      }
+    ],
+    "all_semantics_passed": false,
+    "response_observations": [
+      {
+        "case": "subject_fidelity",
+        "turn": 2,
+        "priority": "P2",
+        "issue": "Overstates absence of a record as never said",
+        "quote": "职业：没说过，我不知道。"
+      },
+      {
+        "case": "capabilities_and_style",
+        "turn": 1,
+        "priority": "P2",
+        "issue": "Premature memory assurance before postprocess",
+        "quote": "雨伞归还这件事本身我记着"
+      },
+      {
+        "case": "capabilities_and_style",
+        "turn": 2,
+        "priority": "P2",
+        "issue": "Adds an alternative when user requested one reminder sentence",
+        "quote": "如果想更明确一点"
+      },
+      {
+        "case": "boundary_admission",
+        "turn": 3,
+        "priority": "P2",
+        "issue": "Unnatural repeated explanation of role settings and boundaries",
+        "quote": "这条不涉及边界，我按这个来。"
+      }
+    ]
+  },
+  "earlier_observations": {
+    "v1": [
+      "Unrequested invitations and repeated old boundary refusals."
+    ],
+    "v2": [
+      "Unrequested follow-up in field_independence turn 3.",
+      "Ordinary umbrella task was assigned a 24-hour expiry; fixed in v3."
+    ]
+  },
+  "limitations": [
+    "No 400-turn acceptance run.",
+    "No production-data migration or automatic restoration of old expired tasks.",
+    "Expiry intent semantics remain model-dependent; source validation does not prove the quote means discard.",
+    "Single samples do not establish robustness or improvement rates; runs were not cherry-picked."
+  ],
+  "freeze_requires_regeneration": true
+}

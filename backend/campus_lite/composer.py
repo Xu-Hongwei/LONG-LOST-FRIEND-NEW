@@ -42,9 +42,9 @@ class ContextComposer:
     def compose(self, request: ComposeInput) -> list[ContextSlot]:
         profile_memories = request.memories if request.profile_memories is None else request.profile_memories
         recall_memories = request.memories if request.recall_memories is None else request.recall_memories
-        recalled = {(item.memory_scope, item.memory_type, item.content) for item in recall_memories[:8]}
+        recalled = {item.id for item in recall_memories[:8]}
         profile_memories = [item for item in profile_memories
-                            if (item.memory_scope, item.memory_type, item.content) not in recalled]
+                            if item.id not in recalled]
         history = self._history_slots(request.recent_messages)
         slots = [
             self._slot("persona.identity", self._persona_identity(request.character), 100),
@@ -199,7 +199,7 @@ class ContextComposer:
             f"动作密度：{policy.get('action_density', 'low')}。动作可以根据当前消息动态生成，也可以没有动作。",
             f"动作风格：{policy.get('action_style', '符合角色气质、轻量、不抢话、不固定地点或道具')}",
             f"安慰方式：{policy.get('comfort_style', '先承接用户，再给一个具体的小落点')}",
-            f"追问方式：{policy.get('question_style', '少量追问，优先回应用户已经说出的内容')}",
+            f"需要提问时的表达方式（是否提问以本轮意图和回复规则为准）：{policy.get('question_style', '优先回应用户已经说出的内容')}",
             f"记忆提起方式：{policy.get('memory_style', '自然提起，不像读档案')}",
             "动态动作规则：一轮最多一个轻动作；不要连续重复同一动作；不要让动作覆盖回答；不要把回复写成小说旁白。",
         ]
@@ -251,13 +251,16 @@ class ContextComposer:
         return "用户长期画像：" + ("；".join(stable[:8]) if stable else "暂无稳定画像。")
 
     def _memory_content(self, item: MemoryItem) -> str:
+        subject = {'user': '现实用户', 'roleplay': '扮演身份，不是现实用户资料',
+                   'unknown': '主体未确认，不能当作现实用户事实'}[item.subject]
+        prefix = f'[{subject}] '
         if item.memory_type == 'open_thread':
             participants = '、'.join(card['name'] for card in item.task_participants)
             scope = f'共享任务，参与角色：{participants}' if participants else '未共享任务，仅限本条范围'
-            return f'[{scope}；待办不是兴趣或已完成事实] {item.content}'
+            return prefix + f'[{scope}；待办不是兴趣或已完成事实] {item.content}'
         if item.memory_type == 'user_preference' and item.content == item.evidence_text:
-            return '用户偏好原话（适用范围以本条标注为准）：' + json.dumps(item.content, ensure_ascii=False)
-        return item.content
+            return prefix + '用户偏好原话（适用范围以本条标注为准）：' + json.dumps(item.content, ensure_ascii=False)
+        return prefix + item.content
 
     def _memory_recall(self, memories: list[MemoryItem]) -> str:
         if not memories:

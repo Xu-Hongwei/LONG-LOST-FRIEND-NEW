@@ -35,7 +35,8 @@ class LlmAnalysisMixin:
                     previous_state=previous_state, previous_bond=bond_analysis_context(previous_bond),
                     repair_context=repair_context(previous_bond, recent_messages),
                     recent_messages=[{'role': m['role'], 'content': m['content']} for m in recent_messages[-12:]],
-                    current_user_message=user_message, memory_context=memory_context,
+                    current_user_message=user_message,
+                    memory_context={key: value for key, value in memory_context.items() if key != 'character_constraints'},
                 ), ensure_ascii=False)},
             ], timeout_ms=24_000, response_format={'type': 'json_object'},
                 temperature=0.2, require_complete=True, max_tokens=4096)
@@ -128,7 +129,7 @@ class LlmAnalysisMixin:
             return ModelResult(None, error='not_configured')
         recent = "\n".join(f"{item['role']}: {item['content']}" for item in recent_messages[-8:])
         memories = "\n".join(
-            f"- {item.memory_scope}/{item.memory_type}: {item.content}"
+            f"- {item.memory_scope}/{item.memory_type}/subject={item.subject}: {json.dumps(item.content, ensure_ascii=False)}"
             for item in recalled_memories[:6]
         ) or "无"
         user = (
@@ -167,7 +168,7 @@ class LlmAnalysisMixin:
             return ModelResult(None, error='not_configured')
         recent = "\n".join(f"{item['role']}: {item['content']}" for item in recent_messages[-8:])
         memories = "\n".join(
-            f"- {item.memory_scope}/{item.memory_type}: {item.content}"
+            f"- {item.memory_scope}/{item.memory_type}/subject={item.subject}: {json.dumps(item.content, ensure_ascii=False)}"
             for item in recalled_memories[:6]
         ) or "无"
         user = (
@@ -230,7 +231,7 @@ class LlmAnalysisMixin:
             return ModelResult({"state": None, "bond": None, "memories": []}, error='not_configured')
         recent = "\n".join(f"{item['role']}: {item['content']}" for item in recent_messages[-8:])
         memories = "\n".join(
-            f"- {item.memory_scope}/{item.memory_type}: {item.content}"
+            f"- {item.memory_scope}/{item.memory_type}/subject={item.subject}: {json.dumps(item.content, ensure_ascii=False)}"
             for item in recalled_memories[:6]
         ) or "无"
         user = (
@@ -245,7 +246,7 @@ class LlmAnalysisMixin:
         )
         try:
             text = await self.chat_complete([
-                {"role": "system", "content": self.turn_analysis_system_prompt()},
+                {"role": "system", "content": self.turn_analysis_system_prompt(before_reply=False)},
                 {"role": "user", "content": user},
             ], require_complete=True)
 

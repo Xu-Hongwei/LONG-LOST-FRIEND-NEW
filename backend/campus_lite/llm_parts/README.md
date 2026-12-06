@@ -7,11 +7,30 @@ LLM 组合入口是 `backend/campus_lite/llm.py`，具体能力拆在当前目�
 - `providers.py`：选择聊天和 embedding provider，读取 LLM Router、DashScope、DeepSeek、ARK 相关环境变量。
 - `chat.py`：统一 chat completion 请求。
 - `embeddings.py`：embedding 配置和文本向量化。
-- `prompts.py`：聊天后处理需要的系统 prompt，如记忆抽取、角色状态、关系、turn analysis。
+- `prompts.py`：记忆与状态的共享规则、独立输出格式，以及回复前/回复后的合并分析入口。
 - `analysis.py`：记忆抽取、角色状态评分、关系事件抽取、turn analysis、角色卡 AI 草稿。
 - `parsing.py`：LLM JSON 解析、角色草稿 payload 清洗和字段规范化。
 - `mock.py`：无远程 LLM 或调用失败时的本地角色化回复。
 - `results.py`：每次调用独立的 `ModelResult` 与旧值接口适配。
+
+## 非小说提示词的职责边界
+
+| 内容 | 唯一维护位置 | 使用方式 |
+| --- | --- | --- |
+| 产品能力 | `../response_policy.py` 的 `PRODUCT_CAPABILITIES` | 回复、记忆抽取和角色工坊共用，角色口吻不能扩展能力 |
+| 回复长度与追问条件 | `../response_policy.py` 的 `RESPONSE_POLICY` | 追问的必要性优先于角色表达偏好 |
+| 身份、用户边界、关系与短期状态的优先级 | `../persona_policy.py` | 回复及分析共用 |
+| 记忆准入、生命周期、共享操作 | `prompts.py` 的 `memory_extraction_rules` | 独立和合并分析直接复用规则正文 |
+| 偏好期限、对象和原文保真 | `preference_prompt.py` | 记忆规则引用，不维护第二套副本 |
+| 关系事件语义 | `relationship_prompt.py` 的 `RELATIONSHIP_EVENT_RULES` | 独立入口加 events 外壳，合并入口写入 bond 数组 |
+| 短期状态语义 | `prompts.py` 的 `character_state_rules` | 输出格式由调用入口指定 |
+| 上下文裁剪和角色表达 | `../composer.py` | 保留主体信息；角色卡的追问方式仅约束需要提问时的表达 |
+
+规则正文不声明顶层 JSON 格式；格式由入口负责，禁止通过删第一行、字符串 replace 等方式转换协议。没有某类有效信息只清空对应字段，不能抹掉同轮其他有效信息。`prepare_turn_result` 在回复前执行；兼容入口 `analyze_turn_result` 已有本轮回复，必须使用回复后语义，且助手回复仍不能作为用户证据。
+
+记忆的 subject 在抽取快照、回复召回、任务状态和本轮语义投影中都要保留。roleplay 不得当作现实身份，unknown 不得默认升级为现实事实。可写目标快照按记录 ID 去重，同文独立任务仍是不同目标；只能按用户明确指认成组变更。
+
+待办的计划时间、截止时间不等于自动失效时间。`open_thread` 只有同时携带 `task_expiry=explicit_discard` 和源消息中逐字可核对的 `expiry_evidence_text`，写入侧才接受 `ttl_hours`；否则保留待办并忽略 TTL。失效证据的语义仍由模型判断，不能仅凭字段存在证明用户要求作废。本规则不自动改写旧数据或恢复旧的过期任务。
 
 ## 调用结果与诊断
 
