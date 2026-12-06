@@ -39,12 +39,15 @@ class MemoryTasks:
         if not rows:
             return access + ('本次可见记录中未找到相关待办；不能据此断言从未约定，也不能关闭其他角色的私人任务。' if explicit else '')
         labels = {'active': '未完成', 'completed': '已完成', 'retracted': '已取消', 'expired': '已过期，不能推断完成'}
+        subjects = {'user': '现实用户待办', 'roleplay': '扮演身份，不是现实用户待办',
+                    'unknown': '主体未确认，不能当作现实用户待办'}
         lines = ['已保存的任务状态（优先于旧对话或原说明中的“尚未做”；不含本轮待处理变更）：']
         for row in rows[:6]:
             participants = json.loads(row['task_participants_json'])
             scope = '共享：' + '、'.join(card['name'] for card in participants) if participants else '仅当前记录范围，未共享'
             status = labels[effective_status(row['status'], row['expires_at'])]
-            lines.append(f"- [{status}；{scope}] 原任务说明：" + json.dumps(row['content'], ensure_ascii=False))
+            subject = subjects.get(row['subject'], subjects['unknown'])
+            lines.append(f"- [{status}；{scope}；{subject}] 原任务说明：" + json.dumps(row['content'], ensure_ascii=False))
         lines.append('仅列出最多六条相关记录；已经完成或取消的任务不属于待办，不要因原说明仍写“未做”而重新打开。')
         return access + '\n'.join(lines)
 

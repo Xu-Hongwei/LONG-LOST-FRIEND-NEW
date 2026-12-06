@@ -220,7 +220,9 @@ class MemoryStorageMixin:
                 return False
             if expected_revision is not None and existing['revision'] != expected_revision:
                 raise MemoryConflict('记忆已发生变化，请刷新后重新编辑。')
-            next_content = (content if content is not None else existing["content"]).strip()
+            # Extraction accepts up to 420 characters. Metadata-only edits (and
+            # full-form submissions of unchanged text) must preserve the source.
+            next_content = existing['content'] if content is None or content == existing['content'] else content.strip()[:420]
             next_type = memory_type or existing["memory_type"]
             next_scope = memory_scope or existing["memory_scope"] or self._memory_scope(next_type)
             next_confidence = max(0.0, min(1.0, float(confidence if confidence is not None else existing["confidence"] or 0)))
@@ -232,12 +234,12 @@ class MemoryStorageMixin:
                 # Manual reactivation must not turn an expired temporary preference into a permanent one.
                 ttl = 24 if next_type == 'user_preference' and existing['expires_at'] else None
                 next_expiry = expiration(next_type, datetime.now(timezone.utc).isoformat(), ttl)
-            values = dict(memory_type=next_type, memory_scope=next_scope, content=next_content[:280],
+            values = dict(memory_type=next_type, memory_scope=next_scope, content=next_content,
                           confidence=next_confidence, importance=next_importance,
                           status=status or existing['status'], expires_at=next_expiry)
             if next_scope != existing['memory_scope'] and next_scope in {'character', 'session'}:
                 values.update(character_id=character_id, session_id=session_id)
-            if next_content[:280] != existing['content']:
+            if next_content != existing['content']:
                 values.update(source_message_id=None, evidence_text='')
             self.change_memory(memory_id, visitor_id, character_id, session_id, existing['revision'], values, 'manual_edit')
             return True

@@ -175,3 +175,47 @@ class PreparedTurnTest(OfflineTestCase):
                 self.assertEqual(analyze.await_count, 2)
                 await self.service.postprocess_runner.run(second.postprocess)
         asyncio.run(scenario())
+
+    def test_runner_failure_releases_pending_pane_without_losing_saved_reply(self):
+        async def scenario():
+            prepared = dict(memory=ModelResult([]), state=ModelResult(STATE), bond=ModelResult([]))
+            owner, sid = self.session.visitor_id, self.session.session_id
+            cases = [('queued', asyncio.CancelledError), ('running', asyncio.CancelledError), ('queued', RuntimeError)]
+            with patch.object(self.llm, 'prepare_turn_result', AsyncMock(return_value=prepared)), \
+                 patch.object(self.llm, 'chat_complete', AsyncMock(return_value='已收到你的消息。')), \
+                 patch.object(self.llm, 'embed_texts_result', AsyncMock(return_value=ModelResult([]))):
+                for index, (phase, failure) in enumerate(cases):
+                    with self.subTest(phase=phase, failure=failure):
+                        key = f'runner-failure-{index}'
+                        outcome = await self.service.sender.execute(SendMessageRequest(
+                            visitor_id=owner, session_id=sid, message='你好', request_key=key))
+                        if phase == 'running':
+                            self.store.set_postprocess_diagnostics(sid, dict(status='running',
+                                user_message_id=outcome.postprocess.user_message_id,
+                                stages=dict(memory=dict(status='succeeded', changed_count=1), state=dict(status='running'))))
+                        with patch.object(self.service.postprocess, 'run', AsyncMock(side_effect=failure)):
+                            if failure is asyncio.CancelledError:
+                                with self.assertRaises(asyncio.CancelledError):
+                                    await self.service.postprocess_runner.run(outcome.postprocess)
+                            else:
+                                await self.service.postprocess_runner.run(outcome.postprocess)
+                        expected = 'interrupted' if failure is asyncio.CancelledError else 'failed'
+                        receipt = self.store.chat_request(owner, sid, key)
+                        self.assertEqual(receipt['status'], 'succeeded')
+                        self.assertEqual(receipt['postprocess_status'], expected)
+                        diag = json.loads(self.store.get_session(sid)['postprocess_diagnostics_json'])
+                        self.assertEqual(diag['status'], expected)
+                        if phase == 'running':
+                            self.assertEqual(diag['stages']['memory']['status'], 'succeeded')
+                            self.assertEqual(diag['stages']['state']['status'], expected)
+                        self.assertIsNotNone(self.store.get_message(receipt['assistant_message_id']))
+                        self.store.interrupt_chat_requests()
+                        self.assertEqual(json.loads(self.store.get_session(sid)['postprocess_diagnostics_json'])['status'], expected)
+                next_turn = await self.service.sender.execute(SendMessageRequest(
+                    visitor_id=owner, session_id=sid, message='下一条', request_key='after-runner-failure'))
+                self.service.postprocess_runner.registration_failed(outcome.postprocess, 'LateRegistrationFailure')
+                latest = json.loads(self.store.get_session(sid)['postprocess_diagnostics_json'])
+                self.assertEqual(latest['user_message_id'], next_turn.postprocess.user_message_id)
+                self.assertEqual(latest['status'], 'queued')
+                await self.service.postprocess_runner.run(next_turn.postprocess)
+        asyncio.run(scenario())

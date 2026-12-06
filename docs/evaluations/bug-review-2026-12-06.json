@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-06",
+  "baseline_commit": "c492e86e01add93f1e0b80a8cea0bd1cf216feb3",
+  "status": "fixed_offline_verified",
+  "scope": "Non-novel memory, task history, roleplay subjects, shared analysis and chat request lifecycle",
+  "findings": [
+    {
+      "fixed": true,
+      "id": "pending_pane_after_runner_failure",
+      "regression": "test_prepared_turn.PreparedTurnTest.test_runner_failure_releases_pending_pane_without_losing_saved_reply",
+      "priority": "P1"
+    },
+    {
+      "fixed": true,
+      "id": "metadata_edit_truncates_long_memory",
+      "regression": "test_memory_lifecycle.MemoryLifecycleTest.test_metadata_edit_preserves_long_preference_content_and_evidence",
+      "priority": "P1"
+    },
+    {
+      "regressions": [
+        "test_task_history.TaskHistoryTest.test_completed_state_survives_same_text_history_and_timestamp",
+        "test_task_history.TaskHistoryTest.test_identical_task_text_does_not_merge_distinct_records_or_statuses"
+      ],
+      "fixed": true,
+      "id": "history_text_dedup_loses_identity_and_status",
+      "priority": "P2"
+    },
+    {
+      "fixed": true,
+      "id": "task_context_omits_roleplay_subject",
+      "regression": "test_task_history.TaskHistoryTest.test_task_status_context_does_not_turn_roleplay_into_real_user_tasks",
+      "priority": "P2"
+    }
+  ],
+  "validation": {
+    "new_test_methods": 7,
+    "backend": {
+      "tests": 640,
+      "log": "runtime/bug-review-backend-final.log",
+      "seconds": 148.62,
+      "failures": 0
+    },
+    "frontend": {
+      "tests": 150,
+      "log": "runtime/bug-review-frontend.log",
+      "failures": 0
+    },
+    "build": {
+      "status": "passed",
+      "log": "runtime/bug-review-build.log"
+    },
+    "repository_check": "passed",
+    "diff_check": "passed",
+    "model_http_calls": 0,
+    "databases": "isolated temporary fixtures only",
+    "production_data_modified": false,
+    "full_suite_includes_existing_novel_regressions": true
+  },
+  "freeze_impact": {
+    "original_candidate": "15edca207c5ac711be85b01979aa760e2f7c5b1b",
+    "original_candidate_superseded": true,
+    "original_manifest_preserved": true,
+    "new_freeze_required": true,
+    "acceptance_400_turns_executed": false
+  },
+  "remaining_observations": [
+    "Historical revisions lack a unified relevance threshold; the six-item limit is bounded, not exhaustive.",
+    "Previously documented semantic response issues still require live-model acceptance."
+  ],
+  "working_tree_sha256": {
+    "backend/campus_lite/features/chat/send.py": "55965fc3d6f88eccdd11b3e4ce3014683dbe838882b2e8d8679f4e49ffe33d91",
+    "backend/campus_lite/features/relationship/memory_history.py": "6b07818c7725f06a2cebd106547d73600bba6d9f67d8eb4635dbcd7e4dd84cbd",
+    "backend/campus_lite/features/relationship/memory_tasks.py": "1a28ba35f05e7d0b39948932af6d2ee039c0625c2e9b7b151fc8bf1c0cfd09d8",
+    "backend/campus_lite/features/relationship/service.py": "ca3750b1b82567029b0bad3791aeb2797ae201d4c86a8315c0b231b03fc64582",
+    "backend/campus_lite/storage_parts/memories.py": "e3105983f0e059ca5e945d626079a987abab66fd36cb2a53b0cf3fb0b9a1214a",
+    "backend/tests/test_memory_lifecycle.py": "ac0bc36c24c9430b542818813136d09ca8cb92d8a38264e39a36f1c7b752e7f2",
+    "backend/tests/test_prepared_turn.py": "bd7541d7858d40548b269158f4a81791b3cb16fd717d02965b99db567747395a",
+    "backend/tests/test_task_history.py": "728ea648bcbeda4d52cc04ee41ea6e0bcad798956ec65269ed620e682ea3967d"
+  }
+}

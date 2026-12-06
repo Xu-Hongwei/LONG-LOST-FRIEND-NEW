@@ -1,5 +1,8 @@
 """Explicit task participants and scoped historical evidence never widen private memory."""
 import json
+from unittest.mock import AsyncMock, patch
+
+from fastapi.testclient import TestClient
 
 from campus_lite.api import create_app
 from campus_lite.schemas import CreateSessionRequest, MemoryHistoryEntry
@@ -212,3 +215,49 @@ class TaskHistoryTest(OfflineTestCase):
         result = self.memory.history.recall(self.a.session_id, '最初扮演什么身份？')
         self.assertIn('扮演身份，不是现实用户资料', self.memory.history.render(result))
         self.assertEqual(self.memory.profile(self.a.session_id), [])
+
+    def test_completed_state_survives_same_text_history_and_timestamp(self):
+        mid = self.task(shared=True)
+        text = '蓝封面的资料已经寄出。'
+        self.apply(self.b, text, [self.operation('complete', mid, text)])
+        # SQLite timestamps have second precision; completion can share a timestamp
+        # with the archived active version and its original user message.
+        with self.storage.connect() as conn:
+            conn.execute("UPDATE messages SET created_at='2026-01-01 00:00:00'")
+            conn.execute("UPDATE memories SET updated_at='2026-01-01 00:00:00'")
+        found = self.memory.history.recall(self.b.session_id, '以前完成过蓝封面的资料任务吗？')
+        self.assertTrue(any(item.get('memory_id') == mid and item.get('status') == 'completed'
+                            for item in found['items']), found)
+        self.assertIn('当前已保存状态：已完成', self.memory.history.render(found))
+
+    def test_identical_task_text_does_not_merge_distinct_records_or_statuses(self):
+        shared = self.task(shared=True)
+        private = self.storage.add_memory('owner', self.b.session_id, self.b.character_id,
+            'open_thread', '明天寄蓝封面的资料', .95, None, subject='user', memory_scope='session')
+        for mid, status in [(shared, 'completed'), (private, 'retracted')]:
+            row = self.storage.memory_visible_in_session(mid, 'owner', self.b.character_id, self.b.session_id)
+            self.storage.change_memory(mid, 'owner', self.b.character_id, self.b.session_id,
+                                       row['revision'], dict(status=status), 'manual_edit')
+        found = self.memory.history.recall(self.b.session_id, '以前寄蓝封面的资料任务？')
+        ended = {(item['memory_id'], item['status']) for item in found['items']
+                 if item['kind'] == 'inactive_memory'}
+        self.assertEqual(ended, {(shared, 'completed'), (private, 'retracted')})
+
+    def test_task_status_context_does_not_turn_roleplay_into_real_user_tasks(self):
+        for subject, text in [('roleplay', '船长明天前往火星'), ('unknown', '明天调查月球')]:
+            self.storage.add_memory('owner', self.a.session_id, self.a.character_id,
+                'open_thread', text, .95, None, subject=subject, memory_scope='session')
+        context = self.memory.tasks.context(self.a.session_id, '还有哪些未完成任务？')
+        self.assertIn('扮演身份，不是现实用户待办', context)
+        self.assertIn('主体未确认，不能当作现实用户待办', context)
+
+    def test_manual_type_edit_can_remove_shared_visibility_without_failing(self):
+        mid = self.task(shared=True)
+        with patch.object(self.service.llm, 'embed_texts', AsyncMock(return_value=[])) as embed, \
+             TestClient(create_app(storage=self.storage, llm=self.service.llm)) as client:
+            response = client.patch(f'/api/sessions/{self.b.session_id}/memory/items/{mid}',
+                json=dict(memory_type='manual_note', content='只保留在创建角色侧的备注', expected_revision=2))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['memories'], [])
+        embed.assert_not_awaited()
+        self.assertEqual(self.memory.list_memories(self.a.session_id)[0].content, '只保留在创建角色侧的备注')

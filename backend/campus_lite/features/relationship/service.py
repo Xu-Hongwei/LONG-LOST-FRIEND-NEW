@@ -83,13 +83,16 @@ class RelationshipService:
         if not updated:
             raise HTTPException(status_code=404, detail="Memory not found")
         if payload.content:
-            content = payload.content.strip()[:280]
-            vectors = await self.llm.embed_texts([content])
-            self.memory.store_embeddings(
-                [(memory_id, content)],
-                vectors,
-                self.llm.embedding_provider_name() if vectors else None,
-            )
+            saved = self.storage.memory_visible_in_session(memory_id, session['visitor_id'], session['character_id'], session_id)
+            # A type/scope edit can remove this participant's visibility.
+            if saved is not None:
+                content = saved['content']
+                vectors = await self.llm.embed_texts([content])
+                self.memory.store_embeddings(
+                    [(memory_id, content)],
+                    vectors,
+                    self.llm.embedding_provider_name() if vectors else None,
+                )
         return self._pane_response(session_id)
 
     def delete_memory_item(self, session_id: str, memory_id: str) -> MemoryPaneResponse:

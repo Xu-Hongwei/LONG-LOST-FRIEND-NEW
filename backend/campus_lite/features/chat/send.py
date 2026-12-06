@@ -253,18 +253,30 @@ class ChatPostprocessRunner:
             )
             self.storage.chat_postprocess_status(task.session_id, task.request_key, 'finished')
         except asyncio.CancelledError:
-            self.storage.chat_postprocess_status(task.session_id, task.request_key, 'interrupted')
+            self._record_failure(task, 'interrupted', 'cancelled', 'CancelledError')
             raise
-        except Exception:
-            self.storage.chat_postprocess_status(task.session_id, task.request_key, 'failed')
+        except Exception as exc:
+            self._record_failure(task, 'failed', 'runner_failed', type(exc).__name__)
             logger.exception('chat postprocess failed')
 
     def registration_failed(self, task: ChatPostprocessTask, error_type: str) -> None:
+        self._record_failure(task, 'failed', 'registration_failed', error_type)
+
+    def _record_failure(self, task: ChatPostprocessTask, status: str, reason: str, error_type: str) -> None:
+        # Both the durable receipt and the pane drive send/reload gating. Updating
+        # only the receipt leaves the UI pending forever, even after a restart.
         with self.storage.transaction():
-            self.storage.chat_postprocess_status(task.session_id, task.request_key, 'failed')
-            self.storage.set_postprocess_diagnostics(task.session_id, {
-                'status': 'failed', 'reason': 'registration_failed', 'error_type': error_type,
-                'user_message_id': task.user_message_id,
-                'assistant_message_id': task.assistant_message_id,
-                'finished_at': utc_timestamp(),
-            })
+            self.storage.chat_postprocess_status(task.session_id, task.request_key, status)
+            session = self.storage.get_session(task.session_id)
+            if not session:
+                return
+            diagnostics = json.loads(session['postprocess_diagnostics_json'] or '{}')
+            if (diagnostics.get('user_message_id') != task.user_message_id
+                    or diagnostics.get('status') not in {'queued', 'running'}):
+                return  # An older task must not overwrite a newer or final pane.
+            for stage in diagnostics.get('stages', {}).values():
+                if stage.get('status') in {'queued', 'running'}:
+                    stage.update(status=status, error_type=error_type)
+            diagnostics.update(status=status, reason=reason, error_type=error_type,
+                               assistant_message_id=task.assistant_message_id, finished_at=utc_timestamp())
+            self.storage.set_postprocess_diagnostics(task.session_id, diagnostics)

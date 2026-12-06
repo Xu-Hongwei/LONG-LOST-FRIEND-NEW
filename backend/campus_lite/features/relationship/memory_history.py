@@ -53,9 +53,14 @@ class MemoryHistory:
         candidates.sort(key=lambda item: ranker.keyword_score(item['content']), reverse=True)
         selected, seen = [], set()
         for item in candidates:
-            if item['content'] in seen:
+            # Identical wording can describe different tasks, or an archived
+            # active version and the same task's now-completed record. Neither
+            # identity nor evidence kind/status may be erased by text dedup.
+            key = (item['kind'], item.get('memory_id') or item.get('message_id'),
+                   item.get('subject'), item['status'], item.get('action'), item['content'])
+            if key in seen:
                 continue
-            seen.add(item['content'])
+            seen.add(key)
             selected.append(item)
             if len(selected) == 6:
                 break

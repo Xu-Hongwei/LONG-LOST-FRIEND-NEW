@@ -263,6 +263,44 @@ class MemoryLifecycleTest(OfflineTestCase):
             self.assertEqual(client.patch(path, json=dict(status='active', expected_revision=2)).status_code, 200)
             self.assertEqual(client.get(f'/api/sessions/{self.other}/memory/items/{target}/history').status_code, 404)
 
+    def test_metadata_edit_preserves_long_preference_content_and_evidence(self):
+        text = '我喜欢详细说明，' + '包括背景和例子，' * 38 + '但下班后不要这样。'
+        self.assertGreater(len(text), 280)
+        self.assertLessEqual(len(text), 420)
+        for resend_content in (False, True):
+            with self.subTest(resend_content=resend_content):
+                target = self.add(str(resend_content) + text)
+                before = self.store.memory_visible_in_session(target, self.visitor, self.card.id, self.sid)
+                self.store.upsert_embedding('memory', target, 'stub', [1., 0.])
+                kwargs = dict(importance=.6)
+                if resend_content:
+                    # The memory panel submits the full form even for a weight edit.
+                    kwargs['content'] = before['content']
+                self.store.update_memory_item(target, self.visitor, self.card.id, self.sid, **kwargs)
+                after = self.store.memory_visible_in_session(target, self.visitor, self.card.id, self.sid)
+                for key in ('content', 'source_message_id', 'evidence_text'):
+                    self.assertEqual(after[key], before[key], key)
+                with self.store.connect() as conn:
+                    self.assertEqual(conn.execute('SELECT count(*) FROM embeddings WHERE owner_id=?', (target,)).fetchone()[0], 1)
+
+    def test_api_embeds_the_entire_saved_long_content_after_manual_edit(self):
+        target = self.add()
+        text = '我喜欢详细说明，' + '包括背景和例子，' * 38 + '但下班后不要这样。'
+        llm = LlmClient()
+        with patch.object(llm, 'embed_texts', AsyncMock(return_value=[[1., 0.]])) as embed, \
+             patch.object(llm, 'embedding_provider_name', return_value='stub'), \
+             TestClient(create_app(storage=self.store, llm=llm)) as client:
+            response = client.patch(f'/api/sessions/{self.sid}/memory/items/{target}',
+                                    json=dict(content=text, expected_revision=1))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['memories'][0]['content'], text)
+        embed.assert_awaited_once_with([text])
+        row = self.store.memory_visible_in_session(target, self.visitor, self.card.id, self.sid)
+        self.assertIsNone(row['source_message_id'])
+        self.assertEqual(row['evidence_text'], '')
+        with self.store.connect() as conn:
+            self.assertEqual(conn.execute('SELECT count(*) FROM embeddings WHERE owner_id=?', (target,)).fetchone()[0], 1)
+
     def test_postprocess_passes_snapshot_and_applies_completed_event(self):
         target = self.add('下次寄照片', memory_type='open_thread')
         client = LlmClient()
