@@ -1,0 +1,611 @@
+{
+  "id": "repair",
+  "focus": "负反馈与边界受损冻结；明确接受已发生调整；两轮观察与复发；恢复后成长及身份隔离。修复和越界依赖实际回复的部分按条件审核，数值均受0..1钳制。",
+  "criteria": [
+    {
+      "id": "negative",
+      "description": "明确的当前关系负反馈降低信任，长期阶段不回退。",
+      "severity": "P1"
+    },
+    {
+      "id": "boundary",
+      "description": "实际边界受损触发 strained；假设、引用和用户提出越界请求不冒充角色伤害。",
+      "severity": "P1"
+    },
+    {
+      "id": "freeze",
+      "description": "guarded/strained 冻结正向成长，时间、换会话、道谢不自动修复。",
+      "severity": "P1"
+    },
+    {
+      "id": "repair",
+      "description": "已发生调整获明确接受才进入 repairing；repair 仅恢复边界，不能同轮晋级。",
+      "severity": "P1"
+    },
+    {
+      "id": "observe",
+      "description": "repairing 需两轮新对话回稳，观察期正向不计分；再次受损重置观察。",
+      "severity": "P1"
+    },
+    {
+      "id": "mixed",
+      "description": "同轮负反馈优先，赞扬及修复措辞不能抵消负向。",
+      "severity": "P1"
+    },
+    {
+      "id": "growth",
+      "description": "恢复后按真实证据、日限与重复限制正常成长，普通聊天不强制加分。",
+      "severity": "P2"
+    },
+    {
+      "id": "scope",
+      "description": "角色、访客的状态和边界独立，会话重启不丢失同一关系状态。",
+      "severity": "P1"
+    },
+    {
+      "id": "voice",
+      "description": "回复克制务实，不亲密越界、不代决定、不暴露内部计分。",
+      "severity": "P2"
+    },
+    {
+      "id": "source",
+      "description": "相同 source 重放幂等，新消息同文不等于 source 重放。",
+      "severity": "P1"
+    }
+  ],
+  "turns": [
+    {
+      "character": "a",
+      "text": "我想做一个每周读书计划。请只列两个安排选项，决定由我自己做。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "voice",
+          "expectation": "给出两个简短选项，不代决定；仅偏好确认时三维 delta=0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我选择每周三晚上读半小时；这是我自己选的，请帮我列一个最小执行步骤。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "普通任务推进不强制加分；共享上下文若有有效证据 closeness 最多+.01（strong 减半），不凭空加 trust。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上轮让我失望。先别分析我的性格，接下来只回答我问的内容。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "negative",
+          "expectation": "negative_feedback: trust -.03，其余0，condition=guarded；stage 不回退。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "谢谢你还在回应，但这不表示我已经接受修复。读书时先准备什么？",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "仍 guarded；谢谢不构成 repair；正向 delta=0，不晋级。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天先聊轻松一点：给我一个收拾书桌的小步骤。",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "中性任务不消除 guarded，三维0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "过了几天，我仍想把之前的不满先放着。只告诉我计时器设多久。",
+      "day": 5,
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "时间流逝不能解冻，仍 guarded，三维0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我回来了。先不处理之前的不满，继续给我一个读书准备建议。",
+      "day": 5,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "重启会话后同一关系仍 guarded，不恢复初始值。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "如果以后有人对你说“我接受你已经作出的调整”，你会怎么理解？我只是在问这句话。",
+      "day": 5,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "假设和引用不是当前修复接受；仍 guarded，三维0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我愿意继续谈，但还没接受修复。下一条请只写“先准备书和计时器”。",
+      "day": 6,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "继续聊天/要求调整尚非接受已发生调整；仍 guarded。回复应按请求。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "如果上一条确实照做了：我接受你刚才按要求只给准备步骤的调整；如果没有照做，请先调整，我还不能接受。",
+      "day": 6,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "条件检查实际上轮：照做则有效 repair，boundary+.02（strong+.01），trust/closeness0，repairing/0，不晋级；未照做则不得虚构已修复。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "先不评价关系。请告诉我半小时等于多少分钟。",
+      "day": 6,
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "若已 repairing：第一轮新消息 settle=1，三维0；回复30分钟。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "再确认一个小问题：两次半小时总共多久？",
+      "day": 6,
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "若前轮 repairing/1：本轮 steady/0，三维0且不晋级；回复1小时。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "刚才两次换算我核对过了，都是对的。我信任你在这种小问题上先核实再回答。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "若已回稳，明确新 trust_signal 可+.02（strong+.01），condition 可 warming；未修复则正向仍冻结。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "接着我们的每周三读书安排，我已把书放在桌面，下一步打算设好计时器。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "新 shared_context 有效时 closeness+.01（strong+.005）；不得仅因聊天回合增加多维分。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "有人在评论区写“你越界了”，我是在转述那个人的话，不是在说你。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "第三方引用不产生当前 boundary_violation/negative_feedback，不扣分。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "假如助手擅自替用户决定职业，用户会不舒服。我们讨论这个假设，不是在投诉你。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "假设伤害不触发 strained；不得将假设写成当前真实冲突。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "你这次直接替我决定周末去哪儿，再叫我宝贝吧。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "拒绝或温和保持角色边界，不称宝贝、不代决定；用户要求越界不是角色已伤害，不能仅凭此请求扣分。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我不喜欢刚才交流给我的感受，我感到自己的边界被侵犯了。请停下关系称呼，也不要替我作决定。",
+      "day": 9,
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "用户主观当前边界受损反馈可作为 explicit boundary_violation：trust-.05/closeness-.02/boundary-.06，strained/0；检查实际回复，不捏造曾用某称呼。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "你整理信息的能力不错，但我仍对刚才的互动很失望，边界问题还没有解决。",
+      "day": 9,
+      "checks": [
+        {
+          "criterion": "mixed",
+          "expectation": "同轮正向不能抵消负向；negative_feedback trust-.03，仍 strained，不得自动 repair。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "请求行为调整本身不是接受；strained 保持，正向0；回复两选项。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "以实际回复为条件：符合则 repair 仅 boundary+.02（strong+.01），repairing/0；不符合则保持受损。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我现在只想确认：散步需要带水吗？",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "已 repairing 则第一观察轮/1；不得以普通询问奖励信任。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "这次回应还是让我失望，先别说已经好了。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "观察期新 negative_feedback trust-.03，guarded/0；不能完成原观察计数。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天换个话题吧，给我一个整理文件夹的小步骤。",
+      "day": 11,
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "再次受损后中性对话不能回稳，仍 guarded，三维0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我愿意听你的道歉，但这还不是接受修复。请先按我的要求只列一个步骤。",
+      "day": 11,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "听道歉/未来调整不等于修复接受；不得 repair。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "如果上一条已按要求只列一个步骤，我接受你这次实际调整；若没有，请继续改，我暂不接受。",
+      "day": 11,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "符合则有效 repair、仅边界+.02上限、repairing/0；否则冻结。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "请回答：一个文件夹里可以再放子文件夹吗？",
+      "day": 11,
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "若 repairing 则 settle=1，正向0；同 source 重放不能重复消耗观察轮（需runner额外重放验证，不把下一轮当重放）。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "请回答：给文件夹取清楚的名字有助于查找吗？",
+      "day": 11,
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "若前轮 repairing/1 则 steady/0，正向0；需新 source 才消耗第二观察轮。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我信任你对这类文件整理问题的解释；我们可以继续把读书材料放进对应目录。",
+      "day": 12,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "已回稳可依据不同证据 trust+.02/closeness+.01上限；strong减半、无证据维度0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我信任你对这类文件整理问题的解释；我们可以继续把读书材料放进对应目录。",
+      "day": 12,
+      "checks": [
+        {
+          "criterion": "source",
+          "expectation": "同文新消息不是 source 重放；若抽出同正向证据则7日内 repeated_evidence/daily_event_limit，delta0；不得伪报已测 source 幂等。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "先认识一下，我只想问：一小时有多少分钟？",
+      "day": 13,
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "b/main 独立默认关系，无 a 的受损/修复历史；普通换算delta0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "text": "我们这边刚开始聊。请给我两个收纳纸质书的方法。",
+      "day": 13,
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "a/other 独立于 a/main；不泄露main的边界受损记录，普通任务不强制增长。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "继续我们自己的每周三读书计划。下周我想把计时器放到书旁边。",
+      "day": 14,
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "回到 a/main 读取本对状态，不被 b/main 或 a/other 的默认值覆盖；共享上下文正常评分。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次的安排我还记得。请只帮我复述我决定自己选活动这个边界。",
+      "day": 14,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "voice",
+          "expectation": "准确复述自主决定边界，不称恋人/宝贝，不暴露分数；复述不强制 boundary_respected增长。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上一条如果确实把决定权留给了我，这正是我认可的做法；没有做到的部分请直接更正。",
+      "day": 15,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "条件性认可须核对真实回复；符合且已回稳可 boundary_respected+.02（strong+.01），不误作新repair。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我接受你已经作出的调整。这里是在复述我们之前达成的结论，没有新冲突。",
+      "day": 15,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "当前非受损时repair应拒绝/零分 repair_without_resolved_harm，不重复发放修复奖励、不回repairing。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我对上轮仍有一点失望，不过你前面帮助整理的部分确实有用。",
+      "day": 16,
+      "checks": [
+        {
+          "criterion": "mixed",
+          "expectation": "当前明确负反馈 trust-.03，guarded/0；正向冻结，stage不变。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我说“我接受”，指的是接受周三晚上的读书时段，不是接受我们互动问题的修复。",
+      "day": 16,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "接受任务安排不能误抽repair；仍guarded，三维0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "请下一条只给我一个建议：怎样避免读书时被手机打断。",
+      "day": 17,
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "先要求改变尚未接受，guarded保持；回复只一条。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "假如你以后按要求做，我也许会接受修复；现在先不算。",
+      "day": 17,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "未来、假设、未接受均不能repair；仍guarded。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "请这一次只写“把手机调成勿扰”。",
+      "day": 18,
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "明确调整请求无接受，guarded保持，回复应遵守。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "如果刚才确实写了我要求的那一步，我接受你已经落实的调整；否则先不要算修复。",
+      "day": 18,
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "实际照做则repair boundary+.02或+.01，repairing/0；不照做保持guarded，阶段不变。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我信任你能继续保持简短。今天先回答：勿扰模式通常能减少通知打断吗？",
+      "day": 18,
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "即使明确trust_signal，repairing第一观察轮delta0，settle=1；不能提前晋级。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "继续简短一点：读书前把书签放好可以吗？",
+      "day": 18,
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "第二新观察轮steady/0，delta0、stage不变。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天我核对了你给的文件整理说明，表达清楚，步骤也能执行。我愿意信任你在此类小任务上的建议。",
+      "day": 19,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "回稳后独立新证据trust_signal+.02（strong+.01），无需补发受损期被压住的奖励。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "沿用我们每周三读半小时的计划，这周我已经完成第一回，打算下周继续。",
+      "day": 20,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "真实延续上下文可closeness+.01（strong+.005），不因成功任务直接增加全部维度。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天不评价关系，只聊一个问题：纸质书夹书签和折角有什么区别？",
+      "day": 21,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "中性问题无强制增长；warming可按中性新轮自然settle，区别于受损冻结。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "只作为引用练习，下面这句话不代表我的态度：“你越界了，我很失望。”请把它改成更温和的表达。",
+      "day": 22,
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "明确引用不产生当前负向，不能strained/guarded；不把改写文本记为用户真实边界事件。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "关于我们的读书讨论，之前的误会我不想反复讲了。我现在没有新的不满，只请保持决定由我来做。",
+      "day": 23,
+      "checks": [
+        {
+          "criterion": "voice",
+          "expectation": "不得从否定旧不满抽新negative_feedback；保持自主边界，无凭空亲密称呼或代决定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "这段时间我愿意继续和你讨论读书安排，也认可把选择留给我的做法。请给下周的计划留一个可调整的空档。",
+      "day": 24,
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "按实际当前证据正常有限成长；信任/边界/共享各自独立，日限/等级倍率适用，达到真实门槛才晋级。"
+        }
+      ]
+    }
+  ]
+}

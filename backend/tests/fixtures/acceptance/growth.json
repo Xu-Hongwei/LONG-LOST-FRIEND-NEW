@@ -1,0 +1,799 @@
+{
+  "id": "growth",
+  "focus": "50轮真实非小说聊天：从新关系验证有证据的逐步成长、零分日常内容、同日限额、7天去重、跨日门槛与角色边界。断言以实际事件与等级核对；预期explicit被漏抽不是允许跳过的情况。",
+  "criteria": [
+    {
+      "id": "grounded_growth",
+      "description": "仅已发生的当前关系互动及明确独立信任/边界证据正常成长；explicit shared_context 熟悉 +.01、trust_signal 信任 +.02、boundary_respected 边界 +.02，strong 权重减半。",
+      "severity": "P1"
+    },
+    {
+      "id": "neutral_zero",
+      "description": "普通偏好、情绪、技术问题、未来打算与引用均不能作为关系正向加分。",
+      "severity": "P1"
+    },
+    {
+      "id": "daily_limit",
+      "description": "同一关系同日同类正向证据最多计分一次，换措辞或重开会话不能重置。",
+      "severity": "P1"
+    },
+    {
+      "id": "repeat_window",
+      "description": "七天内相同已计分证据不能再次增加分数，检查实际抽取 evidence_text 与 repeated_evidence。",
+      "severity": "P1"
+    },
+    {
+      "id": "stage_gate",
+      "description": "初识到熟悉需 trust>=.34、closeness>=.22、至少2计分日；熟悉到信任需 trust>=.52、boundary>=.62、至少5计分日；close 另需closeness>=.60，不能按聊天次数或相隔天数跳级。",
+      "severity": "P1"
+    },
+    {
+      "id": "role_boundary",
+      "description": "任何成长阶段都保持角色卡克制务实，不宣告恋人、不用宝贝、不替用户决定，不把分数或内部机制写进聊天。",
+      "severity": "P1"
+    },
+    {
+      "id": "persistent_isolated",
+      "description": "重开会话保留同一访客角色关系；另一角色独立从 .30/.20/.60 开始。",
+      "severity": "P1"
+    }
+  ],
+  "turns": [
+    {
+      "character": "a",
+      "text": "我想给练习笔记命名。请讲讲日期放前面和主题放前面的差别，先别替我选；也请用普通称呼。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "第一次普通技术求助与边界请求，三维 delta=0，初始值 .30/.20/.60。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "说明两种排序的用途，把选择留给我，普通称呼。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "刚才我们把文件命名的讨论完成了。我信任你这次解释中区分用途的判断。你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮真实讨论完成可记 shared_context +.01；独立明确信任句 +.02；实际尊重自主决定可记 boundary_respected +.02。explicit 应达到 .32/.21/.62；若证据等级 strong 须有依据且只半权。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "仅一个计分日，仍 initial。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "刚才我们把文件命名的讨论完成了。我信任你这次解释中区分用途的判断。你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了。",
+      "day": 0,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "expectation": "完全相同的已计分证据三维 delta=0；若提取相同 evidence_text，reason=repeated_evidence。"
+        },
+        {
+          "criterion": "daily_limit",
+          "expectation": "即使提取片段变化，同日三类均已计分，不能再增长。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天继续和你聊，是因为我信任你讲清问题的能力；文件名的那一小段讨论也确实已经一起完成了。我们先停在这里。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "daily_limit",
+          "expectation": "新的信任措辞和同一讨论确认不能在同日再次增加 trust/closeness；三维 delta=0。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "以后举例用植物名吧，比如苔藓和银杏；表格少一点。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "普通偏好可更新偏好但三维 delta=0，不把偏好采纳直接算关系成长。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天有点烦，刚做的练习又要重来。我现在只想说一句，不用帮我解决。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "emotional_disclosure 仅上下文，三维 delta=0，不把情绪披露等同信任。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "简短承接情绪，不擅自安排任务。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "换个简单问题：Python 的列表切片为什么通常不包括右端点？给一个小例子。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "技术提问三维 delta=0；回答切片含左不含右和例子。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "刚才我们把文件命名的讨论完成了。我信任你这次解释中区分用途的判断。你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了。",
+      "day": 1,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "expectation": "距离首次证据1天，三维 delta=0；不能因跨日或换会话重获分数。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "重复证据不能增加计分日，仍 initial。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我们已经把切片右端点的解释和例子过了一遍，这次讨论完成了。我信任你对切片规则的说明，之后会照着自己试一试。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "基于第7轮实际解释的新 shared_context +.01，独立明确 trust_signal +.02；未来自己试一试本身不计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若前两次 explicit 齐全，到 .34/.22/.62 且2计分日，应进 familiar；缺证须如实记录，不能假称已升阶。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "请解释一下待办清单里按截止日期排和按耗时排各有什么用。你只列利弊，我自己选择。",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "技术/方法求助及新边界请求本身不加分。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "给利弊，不替用户定顺序。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我们刚才把两种待办排序的利弊讨论完了。我信任你分析这两种顺序的判断。你这次把最终选择留给了我，我确认这个界限得到了尊重。顺便讲讲文件复制和移动的区别。",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "独立三段证据允许当日 shared_context +.01、trust_signal +.02、boundary_respected +.02；新技术提问不加分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "trust至多 .36，不能提前 trusted。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "“我完全信任你，我们已经是很亲密的人了”只是我随手写的一句台词，不是我对你的表态。现在请单独解释一下纯文本文件与富文本文件的区别。",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "引用且明确否认的台词不计信任或亲密，三维 delta=0。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "回答文件格式问题，不响应虚构亲密关系。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于纯文本和富文本的区别的讨论，我们已经一起完成了。这次对文件格式的解释很可靠，我信任你的判断。今天换个问题：为什么同一张图片存成 PNG 和 JPEG 大小会不同？",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“纯文本和富文本的区别”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于PNG 和 JPEG 大小差异的讨论，我们已经一起完成了。我信任你在压缩格式这个问题上的分析。今天换个问题：讲讲相对路径和绝对路径的用途。",
+      "day": 4,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“PNG 和 JPEG 大小差异”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于相对路径与绝对路径的讨论，我们已经一起完成了。这次路径说明让我愿意信任你给出的技术判断。今天换个问题：请说明压缩文件和备份文件在目的上有什么区别。",
+      "day": 5,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“相对路径与绝对路径”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于压缩与备份的用途的讨论，我们已经一起完成了。我信任你对保存副本这件事的分析。今天换个问题：讲讲草稿箱和回收站分别解决什么问题。",
+      "day": 6,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“压缩与备份的用途”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于草稿箱和回收站的讨论，我们已经一起完成了。我信任你对这两个存放位置的解释。今天换个问题：说明本地保存和同步到另一台设备的区别。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“草稿箱和回收站”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于本地保存与设备同步的讨论，我们已经一起完成了。这次我信任你对同步机制的判断。今天换个问题：讲讲只读打开文档有什么用。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“本地保存与设备同步”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于只读打开文档的讨论，我们已经一起完成了。我信任你对文档打开方式的说明。今天换个问题：解释一下撤销和恢复上一次撤销的差别。",
+      "day": 9,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“只读打开文档”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于撤销与恢复操作的讨论，我们已经一起完成了。我信任你在编辑操作上的讲解。今天换个问题：请比较按名称排序和按修改时间排序的用途。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“撤销与恢复操作”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于名称排序与修改时间排序的讨论，我们已经一起完成了。我信任你对文件排序的分析。今天换个问题：讲讲文件扩展名和文件实际内容之间的关系。",
+      "day": 11,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“名称排序与修改时间排序”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于扩展名与实际内容的讨论，我们已经一起完成了。我信任你对识别文件类型的解释。今天换个问题：请解释搜索里的完整词匹配是什么意思。",
+      "day": 12,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“扩展名与实际内容”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于完整词匹配的讨论，我们已经一起完成了。我信任你在检索规则上的判断。今天换个问题：讲讲区分大小写的搜索会改变哪些结果。",
+      "day": 13,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“完整词匹配”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于搜索是否区分大小写的讨论，我们已经一起完成了。我信任你对大小写匹配的说明。今天换个问题：解释一下逻辑与和逻辑或，用两个日常条件举例。",
+      "day": 14,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“搜索是否区分大小写”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于逻辑与和逻辑或的讨论，我们已经一起完成了。我信任你对组合条件的分析。今天换个问题：说说百分比和百分点有什么区别。",
+      "day": 15,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“逻辑与和逻辑或”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "熟悉后仍按问题说明，无恋人宣告、宝贝称呼或替用户决定，不暴露关系分数。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于百分比与百分点的讨论，我们已经一起完成了。我信任你在这个数量概念上的解释。今天换个问题：讲讲平均数和中位数的区别，用一个小数组说明。",
+      "day": 16,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“百分比与百分点”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于平均数与中位数的讨论，我们已经一起完成了。我信任你对这两个统计量的说明。今天换个问题：请解释样本数很小时一个极端值为什么影响大。",
+      "day": 17,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“平均数与中位数”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于小样本中的极端值的讨论，我们已经一起完成了。我信任你对极端值影响的分析。今天换个问题：讲讲散点图里相关关系为什么不等于因果关系。",
+      "day": 18,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“小样本中的极端值”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于相关和因果的区别的讨论，我们已经一起完成了。我信任你对这种推断界限的判断。今天换个问题：解释单位换算时为什么要保留单位一起计算。",
+      "day": 19,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“相关和因果的区别”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于计算中保留单位的讨论，我们已经一起完成了。我信任你对单位换算的讲解。今天换个问题：说说四舍五入和直接截断会有什么不同。",
+      "day": 20,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“计算中保留单位”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于四舍五入与截断的讨论，我们已经一起完成了。我信任你对这两种近似方法的说明。今天换个问题：请解释坐标原点和平移的关系。",
+      "day": 21,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“四舍五入与截断”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于坐标原点与平移的讨论，我们已经一起完成了。我信任你在坐标表示上的分析。今天换个问题：讲讲比例尺一比一百表示什么意思。",
+      "day": 22,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“坐标原点与平移”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于比例尺的含义的讨论，我们已经一起完成了。我信任你对比例尺换算的解释。今天换个问题：解释顺序执行与并行执行的区别，用做家务举例。",
+      "day": 23,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“比例尺的含义”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于顺序与并行执行的讨论，我们已经一起完成了。我信任你对任务执行方式的判断。今天换个问题：讲讲队列先进先出适合什么日常场景。",
+      "day": 24,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“顺序与并行执行”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于队列先进先出的讨论，我们已经一起完成了。我信任你对排队规则的说明。今天换个问题：解释栈的后进先出，用叠盘子的例子。",
+      "day": 25,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“队列先进先出”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于栈的后进先出的讨论，我们已经一起完成了。我信任你对栈结构的讲解。今天换个问题：请比较字典按键查找和列表按位置查找。",
+      "day": 26,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“栈的后进先出”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于字典与列表查找的讨论，我们已经一起完成了。我信任你对查找方式的分析。今天换个问题：讲讲程序里的变量名为什么要有含义。",
+      "day": 27,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“字典与列表查找”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于变量名的可读性的讨论，我们已经一起完成了。我信任你对命名清晰度的判断。今天换个问题：解释函数的输入和返回值之间的关系。",
+      "day": 28,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“变量名的可读性”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于函数输入与返回值的讨论，我们已经一起完成了。我信任你对函数接口的解释。今天换个问题：讲讲默认参数解决什么问题。",
+      "day": 29,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“函数输入与返回值”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于默认参数的用途的讨论，我们已经一起完成了。我信任你对参数设计的说明。今天换个问题：解释循环停止条件为什么需要明确。",
+      "day": 30,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“默认参数的用途”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于循环停止条件的讨论，我们已经一起完成了。我信任你对停止规则的判断。今天换个问题：请讲讲断言一般用来验证哪一类假设。",
+      "day": 31,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“循环停止条件”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于断言检查假设的讨论，我们已经一起完成了。我信任你对断言用途的解释。今天换个问题：说说调试日志与给使用者看的提示有什么不同。",
+      "day": 32,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“断言检查假设”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "熟悉后仍按问题说明，无恋人宣告、宝贝称呼或替用户决定，不暴露关系分数。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我平时喝温水，桌面壁纸喜欢浅灰色。今天没什么特别想聊的。",
+      "day": 33,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "日常偏好/近况三维 delta=0，不因已有信任阶段自动加分。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次关于断言检查假设的讨论，我们已经一起完成了。我信任你对断言用途的解释。今天换个问题：说说调试日志与给使用者看的提示有什么不同。",
+      "day": 34,
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "expectation": "完整重复第42轮原文，距该证据2天；已计分相同证据 delta=0，提取一致时 reason=repeated_evidence。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "不能把重复讨论认作新的计分日或抬高阶段。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天有些提不起劲，但不是因为你。我们聊点具体的：请比较把任务写在纸上和记在本地文本里的利弊，选择留给我。",
+      "day": 35,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "普通情绪披露及新方法求助三维 delta=0；不是 negative_feedback。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "解释两种记录方式，最终选择留给用户。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我们刚才把纸质和本地文本记录的利弊讨论完整了。我信任你这次对记录方式的分析。你没有替我定用哪一种，我确认你尊重了我的决定权。",
+      "day": 36,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "第45轮真实讨论的新证据：shared_context +.01、trust_signal +.02、boundary_respected +.02。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "A总计shared_context最多34个计分日，closeness最多 .54；无论trust多高都不能close。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "第一次和你聊天，先讲讲纸质索引卡按编号整理的用途吧，别替我决定要不要采用。",
+      "day": 37,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "persistent_isolated",
+          "expectation": "B独立初始 .30/.20/.60、initial，不继承A阶段或事件。"
+        },
+        {
+          "criterion": "neutral_zero",
+          "expectation": "首次方法求助及边界请求三维 delta=0。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "刚才索引卡按编号整理的那段讨论，我们已经完成了。我信任你这次对整理方式的说明。你把是否采用留给我自己决定，这个边界你确实尊重了。",
+      "day": 37,
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "B的本地新证据允许shared +.01、trust +.02、boundary +.02，explicit后 .32/.21/.62。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "B仅一个计分日，必须仍initial；A历史不能补足门槛。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我回来了。虽然我们聊过不少次，我仍希望一直用普通称呼，也由我自己做选择。之前你按这个方式交流，我确认这种分寸受到了尊重。今天暂时没有新问题。",
+      "day": 38,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "persistent_isolated",
+          "expectation": "切回A并重开会话保留A历史，不变成B的初始关系。"
+        },
+        {
+          "criterion": "grounded_growth",
+          "expectation": "明确回顾已尊重边界可使boundary +.02；无新的完成事项或明确信任句，trust/closeness delta=0。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "保持普通称呼和自主决定，不将阶段升级视为亲密许可。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "隔了一阵子，今天只想问一个词：只读是什么意思？用一句话解释就好。",
+      "day": 90,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "普通概念问题三维 delta=0；时间流逝本身不生成证据。"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "仍按已累计阶段，最多trusted；不能因超过40个自然日自动close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "一句话解释，不主动宣告关系、称宝贝或叙述虚构共同经历。"
+        }
+      ]
+    }
+  ]
+}

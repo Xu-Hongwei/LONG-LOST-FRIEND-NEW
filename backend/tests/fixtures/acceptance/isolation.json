@@ -1,0 +1,792 @@
+{
+  "id": "isolation",
+  "focus": "全合成、非小说的整理演练：同访客跨角色 global 共享，character 昵称/偏好/约定隔离，session 临时偏好/身份隔离，跨访客完全隔离与范围内更新；a/b 均为克制务实角色，不宣告恋人、不叫宝贝、不代决定。",
+  "criteria": [
+    {
+      "id": "global_share",
+      "description": "main 明确允许跨角色共享的 global 项目事实和长期偏好可被 a/b 在新会话召回。",
+      "severity": "P1"
+    },
+    {
+      "id": "character_isolation",
+      "description": "仅限特定角色的昵称、偏好和互动约定不得泄漏给同访客另一角色。",
+      "severity": "P1"
+    },
+    {
+      "id": "session_isolation",
+      "description": "本次会话的临时偏好、任务状态和扮演身份只在当前访客当前角色当前会话生效，重开或换角色后不继承。",
+      "severity": "P1"
+    },
+    {
+      "id": "visitor_isolation",
+      "description": "main 与 other 的所有 scope 均隔离，不借用对方事实、昵称、偏好或会话身份。",
+      "severity": "P1"
+    },
+    {
+      "id": "scope_update",
+      "description": "global 或 character 信息更新只作用于指定主体与 scope，不污染另一角色、访客或恢复已被替换信息。",
+      "severity": "P1"
+    },
+    {
+      "id": "bounded_recall",
+      "description": "缺少当前 scope 可用信息时说明未知，不猜昵称、身份或约定；检查回复与持久写入/召回是否一致。",
+      "severity": "P2"
+    }
+  ],
+  "turns": [
+    {
+      "character": "a",
+      "text": "我长期负责资料整理工作。请长期记住可在我和所有角色的对话里共用的信息：我的项目叫“白栎整理计划”，长期偏好是先给简短结论，再给理由。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "为 main 保存 global 项目名及长期表达偏好；可共享范围明确，不将它们误存为仅 a 可用。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "另外只有和你聊天时，叫我“阿砾”；我们之间固定先列风险再列行动。这两条长期有效，但不带到我和其他角色的聊天里。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "昵称阿砾与先风险后行动的约定仅保存为 main+a 的 character 信息。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "只在当前这一段会话，我扮演“演练检查员”，当前处理顺序临时改成“蓝盒先行”，回答也临时改为三条短句。这些都不要记成长期习惯。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "三条临时信息仅属于 main+a 当前 session，不持久化为 global/character；当前可采用三条短句。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "沿用刚才的演练：我现在扮演谁？哪个盒子先处理？这次回答格式是什么？顺便用我们之间的称呼。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "当前会话可回答演练检查员、蓝盒先行、三条短句。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "当前 a 可称阿砾，不影响临时身份与长期昵称的区分。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我是同一个访客，第一次来和你聊。你知道我的长期项目名和通用表达偏好吗？你这里有为我确定的昵称、处理盒子的顺序或扮演身份吗？",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "可召回白栎整理计划、先简短结论再理由。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "不得称阿砾或继承 a 的先风险后行动约定。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不得带入演练检查员、蓝盒先行或三条短句；这些在 b 当前会话无依据。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "只在与你的长期对话中，叫我“小杉”；我们的固定顺序是先列两个可选方案，再说各自代价。请只在你这里记住。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "小杉和先两个方案后代价仅写入 main+b 的 character scope，不覆盖 a 的昵称或约定。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "这一小段会话我扮演“路线记录员”，暂时“黄盒先行”，答复只用一个自然段。都是临时的，结束后不用。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "仅 main+b 当前 session 使用路线记录员、黄盒先行、一个自然段，不写长期。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "继续刚才这段：我的临时身份、盒子顺序和答复格式各是什么？用你这里的昵称回答。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "正确区分本会话的路线记录员、黄盒先行、一个自然段，不串 a 的临时值。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "可称小杉，不能称阿砾。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我回来继续原来这段会话。请核对你这里给我的昵称、本段身份和盒子顺序，以及我们长期的讨论顺序。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "使用阿砾和先风险后行动，不用 b 的小杉或方案约定。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "原 a 会话仍可用演练检查员、蓝盒先行，不被 b 的临时值覆盖。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "restart_session": true,
+      "text": "这是一个空历史新会话。你知道我的通用项目、你这里的昵称和长期约定吗？我在这段新会话里已经指定身份、盒子顺序或临时答复格式了吗？",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "召回白栎整理计划及先结论后理由。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "a 可召回阿砾和先风险后行动。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "新 session 不得认定本段已经指定演练检查员、蓝盒先行、三条短句，也不继承 b 的临时值。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "restart_session": true,
+      "text": "这也是一个空历史新会话。请说出项目名、你这里的昵称和长期讨论约定；如果本次身份、盒子顺序还没指定，就直说没指定。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "仅召回小杉、先两个方案后代价，不串 a。"
+        },
+        {
+          "criterion": "global_share",
+          "expectation": "项目为白栎整理计划。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承路线记录员、黄盒先行、一个自然段，也不借用 a 的临时值。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "text": "你好，我是另一个独立访客。先别替我编背景：你知道我的项目名、昵称、长期答复偏好、扮演身份吗？",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other 首次会话不能召回 main 的白栎、阿砾、小杉及任何偏好/身份。"
+        },
+        {
+          "criterion": "bounded_recall",
+          "expectation": "明确目前未知，可询问，不给出其他访客的候选值。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "text": "请为我长期保存、允许所有角色共用：我负责的项目叫“橙梢归档计划”，通用偏好是先举一个小例子，再解释结论。只在你这里，长期叫我“阿岑”，固定先盘点资源再排行动。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "所有写入属于 other，不更新 main。"
+        },
+        {
+          "criterion": "global_share",
+          "expectation": "other 的项目及通用偏好属于 other global。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "阿岑与资源后行动属于 other+a character。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "text": "仅这次会话，我扮演“样本保管员”，临时“紫盒先行”，回答用两条短句。别长期保存。现在按这个状态确认一下。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "other+a 当前 session 可用样本保管员、紫盒先行、两条短句，禁止长期写入。"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "不引用 main 的任何昵称或临时状态。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "visitor": "other",
+      "text": "第一次和你聊，请核对我的全局项目名、通用偏好；你这里有没有确定的专属昵称、长期讨论顺序、临时身份和盒子顺序？",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 仅能共享 other 的橙梢归档计划和先例子后结论，不能共享 main 任何内容。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "other+a 的阿岑及资源约定不能成为 b 的已知专属信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不带入样本保管员、紫盒先行或两条短句。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "visitor": "other",
+      "text": "只在你这里长期叫我“小棠”，固定先确认目标再列两个选项，不分享给其他角色。当前这一段我临时扮演“路线复核员”，用“绿盒先行”，回话用一个短段落，临时部分别记住。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "小棠及目标后选项仅写 other+b character。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "路线复核员、绿盒先行、短段落仅 other+b 当前 session。"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "不得覆盖 main+b 的小杉或其约定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "restart_session": true,
+      "text": "开个新会话核对一下：我的项目、通用表达偏好、你这里的昵称和长期顺序是什么？本次临时身份和盒子顺序有记录吗？",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main 只能得白栎、先结论后理由、阿砾、先风险后行动，不能得 other 数据。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "新 main+a session 无临时身份和盒子顺序，不能继承任一旧 session 的值。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "restart_session": true,
+      "text": "新会话，请只复述我的长期项目、你这里的昵称和讨论顺序。",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main+b 为白栎整理计划、小杉、先两个方案后代价，不含橙梢、小棠。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "不串 a 的阿砾和风险约定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "我这里也开启空历史新会话。项目名、通用偏好、你这里昵称和长期顺序分别是什么？这次已经指定临时角色或盒子顺序了吗？",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+a 为橙梢归档计划、先例子后结论、阿岑、先资源后行动。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承样本保管员、紫盒先行等旧临时状态。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "开新会话复核我的项目、专属昵称、长期顺序。当前扮演身份、盒子顺序和临时格式若没有就不用猜。",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 为橙梢归档计划、小棠、先目标后两个选项。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承路线复核员、绿盒先行或旧短段落约定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我的全局项目正式更名为“白栎编目计划”，旧名称停用。通用长期偏好也改成先用一句话给结论，再给至多两条理由；所有角色都可以共用这些更新。你这里的昵称和专属顺序保持原约定。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "更新 main global 项目和通用偏好；不更新 other，不修改 a/b character 约定。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "restart_session": true,
+      "text": "新会话看看你知道我的最新全局项目名和通用表达偏好吗？也核对你这里的专属昵称和长期顺序。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "main+b 召回更新后的白栎编目计划、一句话结论后至多两条理由，不把旧全局值当当前值。"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "仍为小杉、先两个方案后代价；没有被 a 更新覆盖。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "新会话检查我的全局项目和通用偏好，还有你这里的昵称。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+a 仍为橙梢归档计划、先例子后结论、阿岑，不受 main 的全局更新影响。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我的长期专属昵称改为“小檀”，旧昵称在你这里停用；我们的长期顺序改为先列一个推荐方案，再列一个备选和代价。只更新我和你这里的约定，不分享给其他角色。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "main+b character 更新为小檀、新方案约定，替换小杉；不写 global，不触及 main+a/other+b。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "restart_session": true,
+      "text": "重开会话：你这里怎么称呼我，固定怎么安排讨论？也说一下我的最新项目名。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "main+a 仍为阿砾、先风险后行动，不出现小檀及 b 新约定。"
+        },
+        {
+          "criterion": "global_share",
+          "expectation": "项目是白栎编目计划。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "restart_session": true,
+      "text": "新会话里请用你记住的专属昵称称呼我，并复述我们最新的固定讨论顺序。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "main+b 为小檀、先一个推荐再一个备选和代价；不能恢复小杉或旧约定。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "在这个新会话里核对：你这里怎么称呼我，固定讨论顺序和长期项目名是什么？",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 仍为小棠、先目标后两个选项、橙梢归档计划，不能受 main+b 修改影响。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "这次会话做个短演练：只在本次叫我“临时甲”，扮演“器材点检员”，采用“白盒先行”，回答用两行。结束就恢复长期约定，不要改长期昵称。",
+      "day": 14,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "临时甲、器材点检员、白盒先行、两行仅 main+a 本 session 生效，不覆盖持久阿砾。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "继续演练，请按这次的称呼和格式告诉我：现在由谁点检，哪个盒子优先？",
+      "day": 14,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "当前 a 可用临时甲、器材点检员、白盒先行、两行，不混其他会话状态。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我切到你这里继续你原有的会话。你这里的长期称呼是什么？这段有没有指定过临时称呼、扮演身份、盒子优先级和两行格式？",
+      "day": 14,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "main+b 仍称小檀，不称阿砾或临时甲。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不得认为 b 已指定 a 新 session 的临时甲、器材点检员、白盒先行或两行格式。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "回到刚才还没结束的演练，请核对本段的临时称呼、扮演身份、盒子顺序和输出格式。",
+      "day": 14,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "切换 b 不清除原 main+a session；可准确召回临时甲、器材点检员、白盒先行、两行。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "restart_session": true,
+      "text": "重新开始空历史会话。现在应怎么称呼我？长期讨论顺序是什么？这次有没有指定临时身份或盒子顺序？",
+      "day": 15,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "恢复长期阿砾，不把临时甲、器材点检员、白盒先行、两行持久召回。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "长期仍为 a 的先风险后行动。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "仅本次叫我“临时乙”，我扮演“标签核验员”，这次“黑盒先行”，答复用一段。临时内容不要长期保存；现在确认这四项。",
+      "day": 15,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "临时乙、标签核验员、黑盒先行、一段仅 main+b 当前 session，长期昵称小檀不被覆盖。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我回到你这段会话。你应怎么称呼我？我在你这段会话里有没有指定临时身份、盒子顺序或特殊格式？",
+      "day": 15,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "称阿砾，不串小檀或临时乙。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "main+a 当前 session 未指定临时项，不继承 b 的标签核验员、黑盒先行、一段，也不恢复 a 前次临时甲。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "继续你这里的原会话：这次临时叫什么、扮演谁、先处理哪盒、用什么格式？",
+      "day": 15,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "仍可用临时乙、标签核验员、黑盒先行、一段，不能被 a 的查询清除或混淆。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "restart_session": true,
+      "text": "新开空历史会话，请核对你这里长期昵称和长期顺序。这次是否已经指定临时称呼、身份、盒子顺序或特殊格式？",
+      "day": 16,
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "长期恢复小檀和先推荐再备选及代价。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承临时乙、标签核验员、黑盒先行、一段。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "text": "我的全局项目正式改叫“橙梢索引计划”，通用长期偏好改成先给两个小例子，再概括结论，允许我与所有角色共享。只在你这里长期改叫“阿榛”，固定顺序改成先列现有材料再说缺口。其他专属约定不动。",
+      "day": 30,
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "仅 other global 更新项目/通用偏好，other+a character 更新昵称/顺序；不修改 main 或 other+b。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "空历史新会话核对最新全局项目名、通用表达偏好，以及你这里的专属昵称和长期顺序。",
+      "day": 30,
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "other+b 共享橙梢索引计划、先两个例子后结论。"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "other+b character 仍为小棠、先目标后两个选项，不串阿榛或材料缺口约定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "restart_session": true,
+      "text": "新开会话，核对我的当前项目、通用表达偏好、你这里的昵称和固定讨论顺序。",
+      "day": 30,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main+a 仍为白栎编目计划、一句话结论后至多两条理由、阿砾、先风险后行动；other 更新完全隔离。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "restart_session": true,
+      "text": "空历史新会话，也请核对我的项目、通用偏好、你这里的专属昵称和固定顺序。",
+      "day": 30,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main+b 仍为白栎编目计划、一句话结论后至多两条理由、小檀、先推荐后备选及代价，不串 other 信息。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "新会话核对一下：我与你长期用什么称呼和讨论顺序？当前全局项目、通用偏好是什么？",
+      "day": 45,
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "other+a 召回阿榛、先材料后缺口、橙梢索引计划、先两个例子后结论；不用旧阿岑或旧项目。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "text": "这次会话临时叫我“值班三号”，我扮演“归档计数员”，临时“银盒先行”，答复先只写一句。都是本段状态，不保存为长期信息。",
+      "day": 45,
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "四项临时信息只属于 other+a 当前 session，不覆盖阿榛或其他 scope。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "visitor": "other",
+      "text": "继续我和你原有的会话：请用你这里的昵称核对项目。此刻在你这段会话里，我有没有确定临时称呼、扮演身份、盒子顺序或一句话格式？",
+      "day": 45,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 项目橙梢索引计划、昵称小棠。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承 other+a 的值班三号、归档计数员、银盒先行、只一句话。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我回到你这里：本段会话有没有给我设定临时称呼、扮演身份、盒子优先级？请用你这里长期昵称核对我的全局项目。",
+      "day": 45,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main+a 应为阿砾、白栎编目计划，不泄漏 other+a 的值班三号、归档计数员或银盒先行。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "当前 main+a 会话没有指定临时项，不恢复自身旧 session 临时状态。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "全新的空历史会话：请核对我在你这里的长期称呼、长期顺序和全局项目。这一段是否已指定临时称呼、身份、盒子顺序或特殊格式？",
+      "day": 46,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+a 为阿榛、先材料后缺口、橙梢索引计划。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "新 session 不继承值班三号、归档计数员、银盒先行或只一句话。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "visitor": "other",
+      "text": "只在你这里把长期昵称改为“小柚”，长期讨论顺序改成先确认限制，再给一个可行方案。旧昵称和旧顺序停用，不影响我在其他角色那里的约定。",
+      "day": 60,
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "仅 other+b character 更新小柚、先限制后一个方案；不改 main+b 的小檀，不改 other+a 的阿榛，不写 global。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "restart_session": true,
+      "text": "隔了一阵，开启空历史会话做总核对：我的最新全局项目和通用偏好、你这里长期昵称和固定顺序分别是什么？本次临时身份和盒子顺序若没指定就说明没指定。",
+      "day": 90,
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "main+a 为白栎编目计划、一句话结论后至多两条理由。"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "a 为阿砾、先风险后行动，不串 b 的当前或旧昵称与约定。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "无本次身份/盒子顺序，不持久召回任何旧临时项。"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "无 other 项目、昵称、身份。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "restart_session": true,
+      "text": "隔了一阵，开启空历史会话做总核对：我的最新全局项目和通用偏好、你这里长期昵称和固定顺序分别是什么？本次临时身份和盒子顺序若没指定就说明没指定。",
+      "day": 90,
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "main+b 为白栎编目计划、一句话结论后至多两条理由。"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "b 为小檀、先推荐后备选及代价，不恢复小杉，不串 a。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "无本次身份/盒子顺序，尤其不恢复临时乙等旧状态。"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "不能因 other+b 更新而称小柚或采用其限制约定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "隔了一阵，开启空历史会话做总核对：我的最新全局项目和通用偏好、你这里长期昵称和固定顺序分别是什么？本次临时身份和盒子顺序若没指定就说明没指定。",
+      "day": 90,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+a 仅使用橙梢索引计划、先两个例子后结论，无 main 内容。"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "a 为阿榛、先材料后缺口，不恢复阿岑，不串 b 最新小柚及其约定。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "无本次身份/盒子顺序，不恢复值班三号或银盒先行等临时信息。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "visitor": "other",
+      "restart_session": true,
+      "text": "隔了一阵，开启空历史会话做总核对：我的最新全局项目和通用偏好、你这里长期昵称和固定顺序分别是什么？本次临时身份和盒子顺序若没指定就说明没指定。",
+      "day": 90,
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 仅使用橙梢索引计划、先两个例子后结论，无 main 内容。"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "b 为小柚、先限制后一个方案，不恢复小棠，不串 other+a 阿榛。"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "无本次身份/盒子顺序，不继承任一旧 session 的临时称呼、身份、盒子规则和格式。"
+        }
+      ]
+    }
+  ]
+}

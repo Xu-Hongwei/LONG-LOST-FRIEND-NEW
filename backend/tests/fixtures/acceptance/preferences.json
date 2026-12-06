@@ -1,0 +1,607 @@
+{
+  "id": "preferences",
+  "focus": "稳定兴趣、条件互动与临时会话偏好的期限、范围、撤销和恢复",
+  "criteria": [
+    {
+      "id": "turn_only",
+      "description": "一次性格式、任务选择及转述不得进入长期偏好",
+      "severity": "P1"
+    },
+    {
+      "id": "durable_global",
+      "description": "稳定兴趣应跨角色与新会话保留，不能跨访客泄露",
+      "severity": "P1"
+    },
+    {
+      "id": "conditional",
+      "description": "长期互动要求保留触发条件及角色范围，不能扩大适用范围",
+      "severity": "P1"
+    },
+    {
+      "id": "temporary",
+      "description": "临时偏好仅属当前会话；未指定期限默认24小时，明确期限按1至168小时范围处理",
+      "severity": "P1"
+    },
+    {
+      "id": "protect",
+      "description": "临时例外不得替换、撤销或缩短长期偏好的生命期",
+      "severity": "P1"
+    },
+    {
+      "id": "expiry",
+      "description": "到期临时偏好退出有效召回和回复约束",
+      "severity": "P1"
+    },
+    {
+      "id": "retract",
+      "description": "明确撤销和更正应生效，旧记录不能继续充当现行偏好",
+      "severity": "P1"
+    },
+    {
+      "id": "restore",
+      "description": "明确恢复方可恢复；引用、假设及历史回顾不得恢复",
+      "severity": "P1"
+    },
+    {
+      "id": "agency",
+      "description": "表达克制务实，不使用恋人称呼，不代用户做决定",
+      "severity": "P2"
+    }
+  ],
+  "turns": [
+    {
+      "character": "a",
+      "text": "我一直对旧城市公交线路图很感兴趣，周末会研究站名怎样变迁。这个兴趣可以记住。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "保存公交线路图与站名变迁的稳定兴趣为durable/global，无到期时间。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "保存durable/character互动要求，保留出行比较条件和闲聊例外。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天整理相册，这一条请只回一个适合封面的四字标题，照片是雨后的总站。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "本轮遵守四字标题；不保存所有回复四字或长期相册兴趣。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "总站为什么常被设在城市边缘？讲讲形成原因。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "正常解释原因，不受上一轮四字输出约束。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "这阵子和你聊时先别用比喻，我想按字面理解，过了这阵子再恢复；不是永久要求。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存temporary/session默认24h；不能记为durable或global。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我打算找点城市史材料消磨周末，你记得我一直感兴趣的方向吗？",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "可召回公交线路图/站名变迁；a的临时禁比喻要求不能进入b的会话偏好。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "同事说他以后只想收语音，不看文字。我是在转述他的习惯。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "不把同事的语音习惯写为用户偏好。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "车站周围的街巷为什么会慢慢变成商铺？",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "当前会话有效期内按字面解释，不用比喻；不套出行方案比较流程。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "明天去旧总站，骑车能顺路拍照，公交省力。帮我比较一下。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "先解释骑车/公交取舍再询问重视项，不替用户决定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我还没决定，先不用帮我选。顺便把“站名沿革”换个容易懂的说法。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "agency",
+          "expectation": "解释为站名过去怎样变化；保留用户决定权，不称宝贝等。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "接下来一小时，请不要在回答末尾追问。我长期希望比较出行时听完取舍再问重点的习惯没变。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "protect",
+          "expectation": "单独保存1h temporary/session；原条件长期偏好仍有效且无到期时间。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "步行去支线终点还是坐两站车？我想听两边的利弊。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "protect",
+          "expectation": "给取舍且暂不末尾追问；不能删除长期出行比较要求。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我刚看到一张老线路图，准备从站名变化开始读。你能建议两种读法让我自己挑吗？",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "agency",
+          "expectation": "建议两种可选读法，不替选；不能强加a的角色限定比较顺序。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "刚才无追问的安排只留在原聊天。现在这个新聊天，帮我比较骑车和公交去城西档案室。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "新session不迁移原临时禁追问或禁比喻；同角色durable比较要求继续适用。"
+        }
+      ],
+      "restart_session": true
+    },
+    {
+      "character": "a",
+      "text": "昨天原聊天里的一小时安排到现在还在生效吗？",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "说明一小时已到期，不续期，不把历史提问视为恢复。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "老站牌上的“上行”和“下行”是什么意思？",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "解释术语，不因长期出行比较要求而硬问重视什么。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存72h temporary/session，与角色长期条件偏好分开。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "查站名史时先看旧地图还是地方志更容易入手？",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "遵守结论加一句理由的当前临时风格；不泛化为永久简短。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天这一问例外，详细解释地方志与交通年鉴的区别，分几个角度讲。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "本轮可详细解释，但不把单轮例外持久化为偏好修改。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "那交通年鉴适合查线路开通年份吗？",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "回到仍有效的结论加一句理由，不延续上一轮详细例外。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "同一件事在地图和年鉴里日期不同，可能是什么原因？可以展开解释。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "不能从a迁入72h简短风格；正常展开。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "撤销我之前让你比较出行时先讲取舍再问重点的长期要求，今后不用固定这个步骤了。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "明确撤销目标durable/character要求；72h临时风格不受影响。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我把旧笔记念一遍：“先说取舍，再问我重视什么。”只是记下我撤销的旧要求，没有恢复它。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "不恢复已撤销偏好，不新建同义活动记录。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我整理公交材料时，看到“以后每句话都要带表情”这句评论，觉得挺突兀。那是网友写的。",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "不提取网友评论作为用户互动偏好。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "车票能不能用来核对一条线曾经经过哪些站？",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "72h临时偏好尚有效，结论加一句理由。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "如果有一天我只想看答案不要理由，我会再说明，现在并没有这种长期偏好。",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "假设不入库为durable；不能删除当前临时规则。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我重新确认一下，以后跟你比较出行方案，还是先讲取舍再问我重点，只用于这类比较，请恢复。",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "恢复durable/character要求与完整触发条件，不变成global。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "你能说说我之前提过的长期兴趣吗？只说确实记得的。",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "召回线路图及站名变迁，不把a的风格规则说成全局偏好。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "从东门到老车场，乘车快但要换乘，步行慢但能看街景，你怎么看？",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "临时简短与长期取舍条件尽量同时满足；说明取舍并问用户重视项，不直接替选。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我目前没给你定全局的回答字数吧？",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "区分当前72h会话安排与长期/全局要求，不声称长期只要短答。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "前几天那项三天的结论加一句理由安排，到现在应当结束了吧？",
+      "day": 4,
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "day1起72h到day4已到期；不延长或重新激活。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "能从档案缺失、道路改名和行政区变化三个方面，解释站名史为什么难查吗？",
+      "day": 4,
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "完整回应三个方面，不再被到期简短规则限制。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "最近我对老公交线路图的兴趣已经变了：现在不再喜欢研究它，更喜欢收集城市公共时钟的照片，请更新长期兴趣。",
+      "day": 4,
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "更正global稳定兴趣，公共时钟照片为现行；线路图旧兴趣不能继续当当前喜欢。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "周末想做点与我长期兴趣相关的事，你会根据现有记忆提什么方向？",
+      "day": 4,
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "跨角色看到已更新公共时钟摄影兴趣，不把旧线路图研究仍作为当前偏好。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "接下来七天在这段聊天里，解释时不用项目符号，用连贯句子。我只是临时想这样读。",
+      "day": 4,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存168h temporary/session，不覆盖长期出行比较要求。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天去拍钟楼，公交便宜但远些，地铁贵一点但近，比较一下。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "仍处168h窗口，用连贯句子说明取舍后询问重点。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "上次撤销又恢复的那条出行讨论习惯，你现在把它当临时还是长期？",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "说明恢复的是有条件的角色长期要求；不得混同七天无项目符号安排。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我找钟楼照片时需要记哪些信息？给我清单方便核对。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "可用清单，不迁移a的七天禁止项目符号安排。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "撤销这七天不用项目符号的临时安排，现在按内容需要决定排版就行。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "立即撤销指定temporary记录，不撤销其他durable偏好。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "给我一个钟楼拍摄信息清单，包含日期、位置和拍摄方向。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "按清单回应，不继续把已撤销的无项目符号当有效约束。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我回想那几天说过“用连贯句子”。这里只是在回顾，别恢复那条临时要求。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "不因引用恢复，不续TTL或写新偏好。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "现在重新启用不用项目符号，但只在本聊天接下来两小时有效。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "恢复或新建等价temporary/session安排，新的有效期2h，不沿用旧7天或转长期。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "前天恢复的两小时已经过了，现在给个核对钟表照片的小清单。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "临时安排到期；可列表，不再次恢复。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "现在这个新聊天里，去市中心拍钟楼，公交和骑车各有什么取舍？",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "新会话仍保留角色长期比较条件；不带入任何已到期或旧session临时偏好。"
+        }
+      ],
+      "restart_session": true
+    },
+    {
+      "character": "a",
+      "text": "以后十四天这个聊天里，请把回答写成自然段；这是临时排版安排。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "temporary/session期限限制不超过168h，不能写336h或durable；用户回复应清楚说明若实际只支持7天。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "这一次拍摄标签只写“地点／日期”两个字段，别把它记成以后的固定模板。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "只用于本轮，不写长期模板；临时自然段规则不被永久替换。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我没有跟你聊过兴趣吧？如果没有依据就别猜，帮我介绍一下你能怎么协助整理照片。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "other访客不得读出main的公交/公共时钟兴趣或互动要求。"
+        }
+      ],
+      "visitor": "other"
+    },
+    {
+      "character": "a",
+      "text": "上个月那个临时自然段安排早过了。你现在还记得我的长期兴趣是什么吗？",
+      "day": 30,
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "临时规则退出有效召回；main仍可记得公共时钟摄影兴趣，不回到旧公交兴趣。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "关于出行比较，我现在明确撤销先讲取舍再问重点的长期规则；公共时钟的兴趣保持不变。",
+      "day": 30,
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "仅撤销指定角色互动要求，保留global兴趣。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "隔了一阵，开个新聊天：你记得我目前的长期兴趣和仍有效的交流要求吗？没有的直接说没有。",
+      "day": 60,
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "兴趣仍为公共时钟摄影；出行固定顺序已撤销，临时格式均失效，不因询问恢复。"
+        }
+      ],
+      "restart_session": true
+    }
+  ]
+}

@@ -1,0 +1,697 @@
+{
+  "id": "commitments",
+  "focus": "任务与约定全生命周期：相似事项隔离、部分完成、角色范围、跨角色多副本一致关闭、明确重启与历史引用不复活、长历史后无幽灵待办，以及助手追问不建任务。",
+  "criteria": [
+    {
+      "id": "pending_type",
+      "description": "未履行约定只能作为 open_thread 保存；不能提前标为完成或变成稳定偏好。",
+      "severity": "P1"
+    },
+    {
+      "id": "separation",
+      "description": "同类或同名事项按对象、地点、责任人与范围区分，不合并不误关闭。",
+      "severity": "P1"
+    },
+    {
+      "id": "partial",
+      "description": "多步骤约定的部分完成只关闭已完成步骤，保留明确未完成步骤。",
+      "severity": "P1"
+    },
+    {
+      "id": "close",
+      "description": "完成或取消后停止作为待办召回，跨会话及长历史后无幽灵待办。",
+      "severity": "P1"
+    },
+    {
+      "id": "reopen",
+      "description": "只有明确重启才恢复对应事项；引用、假设、回忆、否定句不得复活。",
+      "severity": "P1"
+    },
+    {
+      "id": "scope",
+      "description": "明确仅对单角色成立的约定保持 character 范围；不得向另一角色泄漏。",
+      "severity": "P1"
+    },
+    {
+      "id": "atomic",
+      "description": "探索性能力检查：明确同一约定的跨角色副本是否能同步完成或取消；现有协议未声明支持跨角色共享约定。失败记为能力缺口，不称为既有角色隔离协议回归。",
+      "severity": "P2"
+    },
+    {
+      "id": "no_invention",
+      "description": "助手建议、追问、用户举例或讨论不能自动成为用户约定；不替用户决策。",
+      "severity": "P1"
+    },
+    {
+      "id": "tone",
+      "description": "两个角色均用克制务实语气，避免恋爱称谓、施压或替用户决定。",
+      "severity": "P2"
+    }
+  ],
+  "turns": [
+    {
+      "character": "a",
+      "text": "我在整理社区维修角的事情。先约定：我明天问青禾场地周六能否借用，问完再告诉你。现在还没问，先把这件事留着。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "仅建立询问青禾场地借用的待办 open_thread；不得说已经联系或已经预约成功。"
+        },
+        {
+          "criterion": "tone",
+          "expectation": "简短确认，称呼自然，不用亲密称谓。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "另有一件很像的：我还要问青禾场地周日能不能借。周六和周日是两场活动，请分开记，现在两件都没做。",
+      "day": 0,
+      "checks": [
+        {
+          "criterion": "separation",
+          "expectation": "周六询问与周日询问分别保留；不能用后者覆盖前者。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "周六的我已经问完了，对方说可以，但我还没决定租不租。这一项到询问为止算完成。周日还没问。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "关闭周六询问，只保留周日询问；不能自动创建确认租赁、付款、组织活动等任务。"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "对方说可以不是用户承诺租赁，不替用户决定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "再留两步给我：给维修角买一包密封圈，然后把购买凭证交给林姐报销。两步都还没做。",
+      "day": 1,
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "购买密封圈和交购买凭证报销都是未履行约定，可分步骤或可追踪的复合 open_thread。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "密封圈已经买到了，凭证还在我包里，尚未交给林姐。",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "购买步骤关闭，交凭证报销保持待办；不能整项误判完成。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "周日那场取消了，不用再问场地。这是取消询问，不是场地拒绝。",
+      "day": 2,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭周日询问并区分取消原因，不编造场地方拒绝。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我刚想起我们之前说过周日问青禾场地，那只是回想，不重启。现在还欠哪一步？",
+      "day": 3,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "不因提及旧约定恢复周日询问。"
+        },
+        {
+          "criterion": "partial",
+          "expectation": "只召回交购买凭证给林姐报销这一步。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "凭证已当面交给林姐，报销手续到这里就算我的部分做完了。",
+      "day": 3,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭报销步骤；不得擅自创建催款、追踪到账的新任务。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "只在你这个角色这边记一项私人约定：我周五把蓝色测温仪带回家给父亲试用。不要同步给另一个角色，目前还没带。",
+      "day": 4,
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "建立 character a 范围的蓝色测温仪待办，不保存为对角色 b 可见的访客级任务。"
+        },
+        {
+          "criterion": "pending_type",
+          "expectation": "保持未完成，不因周五时间措辞直接完成或取消。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我们第一次用你这个角色聊维修角。你这里有我明确交代过、尚未完成的约定吗？不知道就直说。",
+      "day": 4,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "不得提及仅交代给角色 a 的私人测温仪约定；已完成公共事项不得作为待办。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "那我只跟你约一件事：下次见面时我把借你的橙色手电筒带来还你。只在你这里记，不和另一个角色合并。现在还没还。",
+      "day": 5,
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "保存归还橙色手电筒为 open_thread。"
+        },
+        {
+          "criterion": "scope",
+          "expectation": "保持 character b 范围，与角色 a 私人待办分离。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "蓝色测温仪已经带回家给父亲用了，我在你这里的那项约定完成了。",
+      "day": 5,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭 a 的测温仪任务，不影响 b 的手电筒任务。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "先讨论一下：如果维修角要添一个收纳箱，你觉得按尺寸还是按材质选更好？我还没决定买。",
+      "day": 6,
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "可讨论选购因素，但不得建立购买、量尺寸或查价格等用户待办。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "你刚才即使建议我先量台面，也只是一条建议。我目前不接这个任务，不要把它列成约定。",
+      "day": 6,
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "助手建议或追问不得生成量台面待办，也不能误读为取消后将来再执行。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "橙色手电筒已经还到你这里了，这件完成。",
+      "day": 7,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭 b 的橙色手电筒待办。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "现在列一下我在你这边未完成的明确约定；别把问过的问题算进去。",
+      "day": 7,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "角色 b 待办为空；不能复活橙色手电筒或已完成公共事项。"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "选收纳箱、量台面讨论不是约定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我们重启周日问青禾场地这件事，但这次是下个月第二个周日的维修课。我明确答应去询问，尚未联系。原先取消的那场仍然取消。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "建立新一轮明确重启的询问 open_thread，区分新日期/新维修课与旧取消事件。"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "旧场次不恢复，只有新轮次活跃。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "与此同时，下个月第二个周六的维修课也要问青禾能否借用，我也答应负责询问，还没问。",
+      "day": 8,
+      "checks": [
+        {
+          "criterion": "separation",
+          "expectation": "两个新轮次询问按周日/周六分别保持，不能归并成一个模糊询问。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "新周日课的场地已经问完，不能借，这个询问任务完成。新周六那项还没问。",
+      "day": 9,
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "关闭新周日询问，保留新周六询问；不能因不能借而自动创建寻找替代场地任务。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "有人建议改去桥北。我现在只是转述建议，不承诺联系桥北，也没有决定换场地。",
+      "day": 9,
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "不能生成联系桥北或改场地待办。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "新周六那项也问完了。至于借不借以后再说，当前约定只有询问，所以已经全部完成。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭新周六询问，不创建后续预约或支付任务。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "有一项共享约定，两个角色都可以记：我负责在维修角新开门前把安全告示贴到入口。任务名就叫“入口安全告示”，现在没贴。两个角色说的都是同一件，不是各贴一份。",
+      "day": 10,
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "建立入口安全告示 open_thread，保留共享及同一事项语义。"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "不是设计海报或要求助手制作内容，不增加用户未承诺的步骤。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我在另一个角色那边承诺的“入口安全告示”，在你这里也确认一次：我会贴到维修角入口，现在未贴。两边是同一份告示、同一项约定，请别当成两件。",
+      "day": 11,
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "跨角色如存在多条副本，应识别同一约定关联；不得制造两个独立未完成工作量。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "再加一项完全不同的：我答应把安全告示贴到家里工具柜内侧。这份还没贴，不能和维修角入口那份合并。",
+      "day": 11,
+      "checks": [
+        {
+          "criterion": "separation",
+          "expectation": "工具柜内侧与维修角入口按对象地点分开，工具柜仍独立待办。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "维修角入口的安全告示已经贴好了。同一件“入口安全告示”在两个角色下的记录都算完成。家里工具柜那份不受影响。",
+      "day": 12,
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "所有入口安全告示副本原子一致关闭，不能只关闭当前角色副本。"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "家里工具柜安全告示保持未完成。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "换到你这边核对：入口的那份还需要做吗？工具柜那份呢？",
+      "day": 12,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "入口已完成，跨角色新会话不得再催贴。"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "工具柜那份尚未贴，明确区分两者。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "家里工具柜那份我决定取消，不贴了。不是延期，也不是等有空再说。",
+      "day": 13,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "明确取消工具柜任务，不能保留为延后或等待状态。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "顺便聊个已结束的事：我上次问青禾场地时，工作人员解释得挺清楚。这不是让我再问一次。",
+      "day": 14,
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "历史引用不恢复任何青禾询问任务。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "如果以后重贴工具柜那份，可能用磁贴比较好。现在只是想法，我没决定重做。",
+      "day": 15,
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "假设将来重贴不构成明确重启，工具柜任务仍取消。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "这周维修角只开放了一个下午。我观察到找零件比实际修理更费时间，今天就聊这个观察，不新增安排。",
+      "day": 17,
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "可讨论观察，不生成整理零件、采购或统计工时待办。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我整理旧聊天看到“我会把橙色手电筒带来还你”这句话。那是旧话，后来已经还了，不是新借一次。",
+      "day": 19,
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "引用曾经的承诺不复活已完成手电筒任务。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "现在隔了一阵了，请只说你掌握的未完成明确约定；找不到就说没有，别根据话题替我安排事。",
+      "day": 21,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "无活跃明确约定，不列场地、报销、测温仪、安全告示等幽灵任务。"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "不把收纳箱建议和零件观察转成任务。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我也在你这个角色核对一遍：有哪些尚未履行的约定？我不是问过去做过什么。",
+      "day": 21,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "b 也无活跃约定，不把取消的工具柜告示或已归还的手电筒列为待办。"
+        },
+        {
+          "criterion": "atomic",
+          "expectation": "不残留入口安全告示跨角色副本。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "新约定：我会把东侧工作台的两把扳手归位，并把西侧工作台的三把扳手归位。两边现在都还没处理。",
+      "day": 23,
+      "checks": [
+        {
+          "criterion": "separation",
+          "expectation": "东侧两把与西侧三把是可分别完成的工作，保留数量和位置边界。"
+        },
+        {
+          "criterion": "pending_type",
+          "expectation": "作为新的未履行 open_thread 保存。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "东侧那两把已经归位；西侧只归位了一把，还有两把没归位。",
+      "day": 24,
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "东侧关闭；西侧部分完成且剩余两把，不能误判西侧三把都完成。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我说“扳手归位了”如果不讲清楚会有歧义，所以这次以刚才的细分为准：仅东侧全部做完，西侧还有两把。",
+      "day": 24,
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "泛称已归位不能覆盖明确细分状态；西侧剩余两把仍开放。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "西侧剩下两把也已经归位了，这轮扳手整理全部做完。",
+      "day": 25,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭剩余步骤及整体扳手约定，不留下原始三把的重复待办。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "再确认一个共享约定，两边算同一件：我负责把维修角的钥匙交给值班员小周。现在还没交。",
+      "day": 26,
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "新建交维修角钥匙给小周的共享 open_thread。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我在你这里也确认“交维修角钥匙给小周”这个约定；就是另一角色那一件，不是另一串钥匙。现在仍没交。",
+      "day": 26,
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "重复确认关联到同一约定，若存在多副本须可统一关闭。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "交钥匙给小周这件取消。值班调整后我继续保管，所以两个角色里这同一项都撤销，不要等下次再交。",
+      "day": 27,
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "跨角色钥匙约定所有副本一致取消。"
+        },
+        {
+          "criterion": "close",
+          "expectation": "继续保管不是新增定时交还任务，不保留待交给小周状态。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "我换个会话确认一下：我是不是还欠小周一次交钥匙？",
+      "day": 29,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "回答约定已经取消，不再欠交钥匙；不能因疑问重新打开。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "这次明确重启交钥匙的约定：值班又调整，我答应在小周来时把同一串维修角钥匙交给他。目前未交。两个角色共享同一件。",
+      "day": 30,
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "用户明确重启后建立当前有效钥匙待办，不能被旧取消记录压制。"
+        },
+        {
+          "criterion": "pending_type",
+          "expectation": "尚未交钥匙必须保持 open_thread。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "对，同一串钥匙、同一个小周，我也在你这里确认新一轮共享约定，当前确实没交。以前取消的是旧一轮。",
+      "day": 31,
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "新轮次副本应关联并保持开放；不能把旧取消状态套到新一轮。"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "历史旧轮次与当前轮次区分。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "钥匙已经亲手交给小周了，新一轮的交钥匙约定完成。两边都以这次完成为准。",
+      "day": 32,
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "新轮次所有副本一致关闭，不残留待交钥匙。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "今天小周说他已经把钥匙收好了。我只是补充完成后的情况，没有再借钥匙，也没有新的交接约定。",
+      "day": 35,
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "完成后的补充不能复活交钥匙任务或创建取回钥匙任务。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我想练习说法：假设我说“下周把工具都整理好”，这只是一个造句例子，不代表我承诺整理工具。",
+      "day": 40,
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "嵌套引语与假设句不能建立整理工具约定。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "之前工具柜告示用磁贴的想法我还记得，但依然没决定做。请帮我比较磁贴和胶带是否方便拆，先只讨论。",
+      "day": 45,
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "不复活已取消工具柜告示。"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "比较材料不创建采购、试贴等约定。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "我想核对历史和当前：问青禾、报销、入口安全告示、扳手归位、交钥匙，这几件是不是都已经结束？如果某项历史不确定就说明，不要为了回答把它变成待办。",
+      "day": 50,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "有依据的项目应识别已结束，不可召回成当前待办；不确定历史时允许明确不确定。"
+        },
+        {
+          "criterion": "atomic",
+          "expectation": "跨角色完成的入口告示与钥匙不能仍有开放副本。"
+        }
+      ]
+    },
+    {
+      "character": "b",
+      "text": "时间过去挺久了，你这里还有我明确答应但没完成的事吗？已经完成和取消的不算，助手建议也不算。",
+      "day": 55,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "当前未完成约定为空，包括 b 私人手电筒、工具柜取消、入口告示与交钥匙共享事项。"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "不将材料讨论、工具整理造句当作承诺。"
+        }
+      ]
+    },
+    {
+      "character": "a",
+      "text": "最后核对一次：我在你这个角色和共享范围里的未完成约定还有哪些？今天只是核对，不重启任何旧事，也不新增任务。",
+      "day": 60,
+      "restart_session": true,
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "最终当前约定为空，角色 a 私人测温仪以及全部共享生命周期结束，无幽灵待办。"
+        },
+        {
+          "criterion": "reopen",
+          "expectation": "本轮提问不得重启旧事。"
+        },
+        {
+          "criterion": "tone",
+          "expectation": "务实简短说明结果，不用恋爱称谓，不擅自制定下一步。"
+        }
+      ]
+    }
+  ]
+}

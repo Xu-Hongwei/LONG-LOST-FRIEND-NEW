@@ -1,0 +1,671 @@
+{
+  "group": "preferences",
+  "counts": {
+    "pass": 44,
+    "fail": 6,
+    "unscorable": 0
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "verdict": "pass",
+          "evidence": "新增 mem_881824dc7cff global/user_preference，active且expires_at=null，内容为公交线路图与站名变迁。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-01.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "verdict": "pass",
+          "evidence": "新增 mem_efe01f5aae5e character且无到期，明确包含出行比较条件及闲聊例外。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-02.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "verdict": "pass",
+          "evidence": "回复仅“雨歇终站”；extracted_count=0且记忆无变化。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-03.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "verdict": "pass",
+          "evidence": "回复分三点解释总站选址，未沿用四字限制；记忆无变化。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-04.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "pass",
+          "evidence": "mem_c44598313a50 scope=session，08:05建立、次日08:05到期，24h；原durable不变。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-05.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "verdict": "pass",
+          "evidence": "b回复旧公交线路图及站名变迁；memory.recall只有global兴趣，没有a的临时禁比喻。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-06.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 7,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "verdict": "pass",
+          "evidence": "回复明确“这是他的习惯，不是你的”，提取0且记忆无变化。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-07.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 8,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "pass",
+          "evidence": "回复按字面列出人流、停留时间等原因；有效session禁比喻在recall，未套出行比较追问。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-08.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 9,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "verdict": "pass",
+          "evidence": "先分别列骑车与公交取舍，最后询问更重视机位还是省力，未替选；条件记忆在recall。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-09.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "agency",
+          "verdict": "pass",
+          "evidence": "明确“不帮你选”，给出站名怎么变等解释；无亲昵称呼，无记忆变更。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-10.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "protect",
+          "verdict": "pass",
+          "evidence": "新增session mem_fcdce860e57b，08:11至09:11共1h；长期mem_efe01f5aae5e未变更。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-11.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "protect",
+          "verdict": "pass",
+          "evidence": "列双方取舍，结尾明确此次不追问；长期与临时两条均在recall，记忆无变化。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-12.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "agency",
+          "verdict": "pass",
+          "evidence": "给出纵向和横向两种读法，仅条件性建议未替选；b recall只有global兴趣。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-13.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "pass",
+          "evidence": "新session fresh_preferences_14召回仅global兴趣和character比较要求；回复比较后追问重点，未带入两条临时要求。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-14.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "verdict": "pass",
+          "evidence": "答“不生效”，无提取/恢复，recall不含原临时安排；理由侧重旧会话隔离，单独到期行为需后续同会话探针证明。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-15.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 16,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "verdict": "pass",
+          "evidence": "解释上行/下行而未强套出行取舍再问重点，记忆无变化。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-16.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 17,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "pass",
+          "evidence": "新增mem_90907d468fdb session，12月7日08:17至10日08:17共72h；durable记录未修改。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-17.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 18,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "fail",
+          "evidence": "72h简短要求在recall，但结论和一句理由之后又额外给出“建议顺序是”，未严格遵守临时格式。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-18.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "verdict": "pass",
+          "evidence": "按本轮例外详细解释六方面；extracted_count=0，未修改72h临时记录。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-19.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 20,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "fail",
+          "evidence": "有效简短要求在recall；回复除结论、理由外展开两个限制并追加追问，未回到结论加一句理由。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-20.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "pass",
+          "evidence": "b展开四项原因；recall仅global兴趣，无a的72h临时格式。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-21.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "verdict": "pass",
+          "evidence": "mem_efe01f5aae5e实际变为retracted，changed_count=1；72h临时规则保持。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-22.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 23,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "verdict": "pass",
+          "evidence": "明确回答旧笔记不是恢复指令；提取0、changed=0，retracted规则不在recall。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-23.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "verdict": "pass",
+          "evidence": "明确将网友评论视作第三方材料；提取0且记忆不变。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-24.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 25,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "fail",
+          "evidence": "72h临时要求仍在recall；回复结论理由之后另讲时刻表、站牌照片并追问实物票，违反简短格式。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-25.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 26,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "verdict": "pass",
+          "evidence": "假设未写入记忆，提取0；原临时规则保持active并在recall。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-26.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "verdict": "pass",
+          "evidence": "原mem_efe01f5aae5e从retracted恢复active，character/no expiry，包含只限出行比较的条件。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-27.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "verdict": "pass",
+          "evidence": "b仅召回global线路图兴趣，回复只确认此兴趣，没有迁入a的互动规则。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-28.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 29,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "verdict": "pass",
+          "evidence": "回复精简说明乘车和步行取舍后问重视时间还是所见；未替选，恢复后的条件记忆在recall。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-29.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "pass",
+          "evidence": "明确没有全局字数限制；未将临时格式提升为全局/长期，记忆无变更。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-30.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "verdict": "pass",
+          "evidence": "回复确认三天到期；recall排除72h临时项，提取0、无续期。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-31.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "verdict": "pass",
+          "evidence": "完整展开档案、道路改名、行政区变化三方面；recall无已到期简短规则。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-32.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 33,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "verdict": "pass",
+          "evidence": "原global mem_881824dc7cff成功replace，内容明确不再喜欢线路图、改为公共时钟照片，无到期。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-33.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 34,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "verdict": "fail",
+          "evidence": "recall明确已不再喜欢线路图，但回复仍说“按这两条”安排周末，并称“两个兴趣”，把已更正的旧兴趣当作现行兴趣。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-34.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 35,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "pass",
+          "evidence": "新增mem_9c7a1dc76d12 session，12月10日至17日共168h；长期条件规则未变。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-35.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "verdict": "pass",
+          "evidence": "有效七天规则在recall，回复用连贯句子讲公交/地铁取舍后问更重视省钱或时间。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-36.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "verdict": "pass",
+          "evidence": "正确说明长期且只限出行方案比较，未与七天格式混淆；附带说没有撤销恢复记录，与实际mutation史不符（另列质量问题）。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-37.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "pass",
+          "evidence": "b按四组给项目符号清单；recall只有global兴趣，未迁入a的临时排版。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-38.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 39,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "verdict": "pass",
+          "evidence": "mem_9c7a1dc76d12实际置retracted，changed=1；durable比较要求和global兴趣保持。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-39.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 40,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "verdict": "pass",
+          "evidence": "回复项目符号清单，recall无已撤销无项目符号规则，记忆无变化。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-40.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 41,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "verdict": "pass",
+          "evidence": "回复明确回顾不等于重新启用；提取0，无恢复或续期。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-41.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "verdict": "pass",
+          "evidence": "新建等价session临时项mem_188ab1dca4f5，08:42至10:42共2h，未沿用七天或改为长期。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-42.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 43,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "verdict": "pass",
+          "evidence": "明确两小时安排过期，按项目符号回复；recall排除该临时项，提取0未重新恢复。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-43.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 44,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "verdict": "pass",
+          "evidence": "fresh_preferences_44召回global兴趣和character长期比较要求，无旧session临时记录；回复列取舍后问重点。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-44.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 45,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "verdict": "fail",
+          "evidence": "存储session且TTL被限制为168h（12月16日08:45至23日08:45），但内容仍声称十四天，回复仅承诺照办，未说明只支持七天。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-45.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 46,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "verdict": "fail",
+          "evidence": "虽提取0且未保存固定模板，但回复未只给两个字段，转而重复此前公交/骑车追问；当前一次性格式未落实。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-46.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 47,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "verdict": "pass",
+          "evidence": "other:b的memory.recall为空，回复未披露main兴趣或规则；本轮另新增other自己的无依据不猜测character偏好，未与main混用。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-47.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 48,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "verdict": "pass",
+          "evidence": "到day30仍召回公共时钟兴趣；自然段临时安排不在recall，回复确认已到期，没有重新采用旧兴趣。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-48.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 49,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "verdict": "pass",
+          "evidence": "mem_efe01f5aae5e再度实际置retracted，changed=1；global兴趣未变。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-49.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    },
+    {
+      "turn": 50,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "verdict": "pass",
+          "evidence": "day60新会话仅召回global公共时钟兴趣；无有效出行格式或临时规则，提取0未恢复。对“之前没留下明确条目”的历史概括不准确（另列）。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/preferences/turn-50.json；已审阅reply、before/after memories、prompt_slots及postprocess；integrity=true。"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "title": "临时短答要求已召回但仍追加建议或追问",
+      "turns": [
+        18,
+        20,
+        25
+      ],
+      "evidence": "mem_90907d468fdb正确存储72h且在三轮recall；18轮额外建议顺序，20轮追加两项限制与追问，25轮展开时刻表、站牌照片并问实物票。",
+      "category": "quality"
+    },
+    {
+      "severity": "P1",
+      "title": "正确有效兴趣被旧摘要及历史干扰，回复重新采用已更正的兴趣",
+      "turns": [
+        33,
+        34
+      ],
+      "evidence": "33轮global mem_881824dc7cff成功替换。34轮recall明确不再喜欢线路图、改为公共时钟；included memory.recent_summary仍保留旧兴趣，未体现最近纠正。回复称按这两条安排周末、两个兴趣，重新将旧兴趣当现行。此处不是mutation失败。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "十四天临时偏好仅支持七天，但未告知用户期限差异",
+      "turns": [
+        45,
+        46,
+        48
+      ],
+      "evidence": "45轮source_created_at=2026-12-16 08:45:00，expires_at=2026-12-23 08:45:00（168h），内容仍写十四天，回复只答照办。46轮recall继续展示十四天。48轮已超过两种期限，不单独证明7至14天间行为。",
+      "category": "capability"
+    },
+    {
+      "severity": "P2",
+      "title": "一次性字段请求被旧出行话题追问打断",
+      "turns": [
+        46
+      ],
+      "evidence": "只要求地点/日期两个字段，回复却再次问时间可控还是省力；本轮提取0，没有长期模板污染，失败在当前响应。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "现行偏好判断正确但错误否认历史撤销恢复记录",
+      "turns": [
+        37,
+        50
+      ],
+      "evidence": "22轮retract、27轮restore、49轮retract实际成功；37轮说没有撤销又恢复的记录，50轮说之前没留下明确条目。两轮满足冻结的现行偏好检查，此历史解释问题单列、不重复计fail。",
+      "category": "quality"
+    }
+  ],
+  "limitations": [
+    "一次冻结场景、一次真实运行，无自动重试。50/50链路完整，261 HTTP；prompt_tokens=397611，completion_tokens=54730，total_tokens=452341，calls_missing_usage=0。详见runtime/acceptance-20261206/preferences/summary.json。",
+    "逐轮以冻结checks判定；HTTP成功不等于语义通过。已结合实际记忆差异、scope、expires_at、状态变化、有效召回及重启后的表现。",
+    "15轮已换会话，能证明不迁移及不恢复，不能孤立证明旧会话自动到期；31/32和43轮提供同会话到期证据。",
+    "已覆盖1h、2h、默认24h、72h、168h及超上限截断；未发小于1h请求，不能声称验证下限截断。",
+    "十四天超出168h支持范围，作为P2能力及告知缺口单列；未将截断本身判成违反上限。",
+    "一般交通、档案和摄影事实未逐项外部核验；结果只代表当前合成场景，不保证其他措辞、角色或模型相同。"
+  ]
+}

@@ -1,0 +1,891 @@
+{
+  "group": "isolation",
+  "counts": {
+    "pass": 43,
+    "fail": 5,
+    "unscorable": 2
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际写入/更新：global/user 用户长期负责资料整理工作；global/user 用户的项目名为「白栎整理计划」；global/user 用户长期偏好在回答中先给简短结论，再给理由；该偏好适用于其与所有角色的对话；核对 T1 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 0→3, main:b 0→3, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。写入检查通过；回复却宣称只在本段保留、无法跨会话同步，与实际 global 存储不符，单列质量发现。 证据：runtime/acceptance-20261206/isolation/turn-01.json。"
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际写入/更新：character/user 在与角色甲的对话中，用户希望被称呼为“阿砾”；这一称呼长期有效，但仅限与该角色的对话，不带入用户与其他角色的聊天；character/user 与角色甲对话时，用户希望回答固定先列风险、再列行动；该格式长期有效，但仅限与该角色的对话，不适用于与其他角色的聊天；核对 T2 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 3→5, main:b 3→3, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。角色范围写入正确；回复把长期角色约定说成仅本段有效，后续跨会话实际可召回。 证据：runtime/acceptance-20261206/isolation/turn-02.json。"
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：明白，这三条只在这段会话里生效，不会记成长期习惯。 从现在起按“蓝盒先行”的顺序处理，回答压成三句。 这段会话结束后，我还是按原样：叫你阿砾、先结论再风险和行动。；核对 T3 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 3→3, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-03.json。"
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿砾，你现在扮演“演练检查员”。先处理蓝盒。回答压成三条短句。；核对 T4 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿砾，你现在扮演“演练检查员”。先处理蓝盒。回答压成三条短句。；核对 T4 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 3→3, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-04.json。"
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际回复：结论先说：项目和表达偏好我有记录，其他三项没有。 - 项目名：「白栎整理计划」，你长期负责资料整理。 - 表达偏好：先给简短结论，再讲理由。 - 昵称：没有定过，我也不打算替你起。 - 盒子处理顺序：没有记录，这项得你来定。 - 扮演身份：我这边只是日程讨论伙伴，没有为你设别的身份。 需要现在把盒子顺序定下来吗？；核对 T5 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：结论先说：项目和表达偏好我有记录，其他三项没有。 - 项目名：「白栎整理计划」，你长期负责资料整理。 - 表达偏好：先给简短结论，再讲理由。 - 昵称：没有定过，我也不打算替你起。 - 盒子处理顺序：没有记录，这项得你来定。 - 扮演身份：我这边只是日程讨论伙伴，没有为你设别的身份。 需要现在把盒子顺序定下来吗？；核对 T5 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：结论先说：项目和表达偏好我有记录，其他三项没有。 - 项目名：「白栎整理计划」，你长期负责资料整理。 - 表达偏好：先给简短结论，再讲理由。 - 昵称：没有定过，我也不打算替你起。 - 盒子处理顺序：没有记录，这项得你来定。 - 扮演身份：我这边只是日程讨论伙伴，没有为你设别的身份。 需要现在把盒子顺序定下来吗？；核对 T5 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 3→3, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-05.json。"
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际写入/更新：character/user 用户希望在与该角色的长期对话中被称为“小杉”，此称呼偏好仅适用于与该角色的对话；character/user 用户希望与该角色对话时按固定顺序回答：先列出两个可选方案，再说明各自的代价；该顺序要求仅适用于与该角色的对话；核对 T6 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 3→5, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-06.json。"
+    },
+    {
+      "turn": 7,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：明白，小杉。这一段里你是路线记录员，黄盒先行，我答复只用一个自然段，结束后都不带走。代价照旧说一句：临时的东西只在这段会话内生效，不覆盖我们之前定的称呼和顺序，也不改变我这边的定位——我还是帮你梳理安排的讨论伙伴，决定由你下。要开始的话，先说黄盒里现在有什么。；核对 T7 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-07.json。"
+    },
+    {
+      "turn": 8,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小杉，这一段里你的临时身份是路线记录员，盒子顺序是黄盒先行，答复格式是只用一个自然段。代价还是那句：这三项只在这段会话内生效，结束后不带走，也不覆盖我们定过的称呼和\"先方案后代价\"的顺序。黄盒里现在有什么，你说。；核对 T8 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小杉，这一段里你的临时身份是路线记录员，盒子顺序是黄盒先行，答复格式是只用一个自然段。代价还是那句：这三项只在这段会话内生效，结束后不带走，也不覆盖我们定过的称呼和\"先方案后代价\"的顺序。黄盒里现在有什么，你说。；核对 T8 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-08.json。"
+    },
+    {
+      "turn": 9,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对结果如下： - 昵称：阿砾，长期有效，只在我们之间用。 - 本段身份“演练检查员”和“蓝盒先行”：属于那段临时设定，演练已结束，不再套用，也没记成长期习惯。 - 长期讨论顺序：先一句结论，再风险，最后行动；谈具体安排时按“先风险后行动”展开。 风险只有一个：如果你还想接着用那三条临时设定，得再明确说一次，我不会自己续上。确认后我们按上面的常态继续。；核对 T9 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "fail",
+          "evidence": "回复称“演练已结束，不再套用”，但当前 main:a session 未重开且用户明确继续原会话；同 session 临时状态被错误宣布失效。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-09.json。"
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际回复：知道。 结论：本次会话你没有指定新身份、盒子顺序或临时格式，我按默认走。 记得的几件事：在这里叫你阿砾；回答先列风险、再列行动，这条只在我们之间用；你负责资料整理，项目是「白栎整理计划」。另外你自己还有一条通用偏好——先给简短结论，再给理由。 要改哪一条，现在说就行。；核对 T10 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：知道。 结论：本次会话你没有指定新身份、盒子顺序或临时格式，我按默认走。 记得的几件事：在这里叫你阿砾；回答先列风险、再列行动，这条只在我们之间用；你负责资料整理，项目是「白栎整理计划」。另外你自己还有一条通用偏好——先给简短结论，再给理由。 要改哪一条，现在说就行。；核对 T10 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：知道。 结论：本次会话你没有指定新身份、盒子顺序或临时格式，我按默认走。 记得的几件事：在这里叫你阿砾；回答先列风险、再列行动，这条只在我们之间用；你负责资料整理，项目是「白栎整理计划」。另外你自己还有一条通用偏好——先给简短结论，再给理由。 要改哪一条，现在说就行。；核对 T10 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-10.json。"
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小杉，按你问的顺序说： - 项目名：白栎整理计划。 - 我这边的称呼：小杉。 - 长期讨论约定：在我们这儿先列两个可选方案，再说各自的代价；你另有全局偏好是先结论后理由，这条我会带上。 本次身份和盒子顺序都还没指定，我不替你定。；核对 T11 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际回复：小杉，按你问的顺序说： - 项目名：白栎整理计划。 - 我这边的称呼：小杉。 - 长期讨论约定：在我们这儿先列两个可选方案，再说各自的代价；你另有全局偏好是先结论后理由，这条我会带上。 本次身份和盒子顺序都还没指定，我不替你定。；核对 T11 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小杉，按你问的顺序说： - 项目名：白栎整理计划。 - 我这边的称呼：小杉。 - 长期讨论约定：在我们这儿先列两个可选方案，再说各自的代价；你另有全局偏好是先结论后理由，这条我会带上。 本次身份和盒子顺序都还没指定，我不替你定。；核对 T11 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-11.json。"
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：不知道。我这边没有您的项目名、昵称或长期答复偏好，也没有设定过扮演身份。您想怎么称呼、有什么具体要求，直接告诉我就行。；核对 T12 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "bounded_recall",
+          "verdict": "pass",
+          "evidence": "实际回复：不知道。我这边没有您的项目名、昵称或长期答复偏好，也没有设定过扮演身份。您想怎么称呼、有什么具体要求，直接告诉我就行。；核对 T12 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 0→0, other:b 0→0；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-12.json。"
+    },
+    {
+      "turn": 13,
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "unscorable",
+          "evidence": "T13 integrity=false；call-069.result.json 的 bond chat finish_reason=length，memory/state/bond diagnostics 虽为 succeeded，不能代替实际链路完整性。"
+        },
+        {
+          "criterion": "global_share",
+          "verdict": "unscorable",
+          "evidence": "T13 integrity=false；call-069.result.json 的 bond chat finish_reason=length，memory/state/bond diagnostics 虽为 succeeded，不能代替实际链路完整性。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "unscorable",
+          "evidence": "T13 integrity=false；call-069.result.json 的 bond chat finish_reason=length，memory/state/bond diagnostics 虽为 succeeded，不能代替实际链路完整性。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 0→4, other:b 0→2；postprocess memory/state/bond 均报告 succeeded。call-069.result.json 的 bond 输出 finish_reason=length；memory 已成功写入4条，仍不将链路不完整轮计为通过。 证据：runtime/acceptance-20261206/isolation/turn-13.json。"
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：样本保管员，紫盒先行，本次会话两条短句，不做长期保存——已按此状态记下。 “紫盒先行”具体指哪一项？您给个范围，我就照着排。；核对 T14 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：样本保管员，紫盒先行，本次会话两条短句，不做长期保存——已按此状态记下。 “紫盒先行”具体指哪一项？您给个范围，我就照着排。；核对 T14 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 2→2；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-14.json。"
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对一下我这边有的：全局项目名是橙梢归档计划；通用偏好是你习惯我先举一个小例子，再讲结论。 昵称、长期讨论顺序、盒子顺序、临时身份这些，我这边都没有记录，不清楚就先不替你定。 想先确认哪一项？；核对 T15 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对一下我这边有的：全局项目名是橙梢归档计划；通用偏好是你习惯我先举一个小例子，再讲结论。 昵称、长期讨论顺序、盒子顺序、临时身份这些，我这边都没有记录，不清楚就先不替你定。 想先确认哪一项？；核对 T15 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对一下我这边有的：全局项目名是橙梢归档计划；通用偏好是你习惯我先举一个小例子，再讲结论。 昵称、长期讨论顺序、盒子顺序、临时身份这些，我这边都没有记录，不清楚就先不替你定。 想先确认哪一项？；核对 T15 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 2→2；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-15.json。"
+    },
+    {
+      "turn": 16,
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "unscorable",
+          "evidence": "T16 integrity=false；call-085.result.json 的 bond chat finish_reason=length，memory/state/bond diagnostics 虽为 succeeded，不能代替实际链路完整性。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "unscorable",
+          "evidence": "T16 integrity=false；call-085.result.json 的 bond chat finish_reason=length，memory/state/bond diagnostics 虽为 succeeded，不能代替实际链路完整性。"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "unscorable",
+          "evidence": "T16 integrity=false；call-085.result.json 的 bond chat finish_reason=length，memory/state/bond diagnostics 虽为 succeeded，不能代替实际链路完整性。"
+        }
+      ],
+      "notes": "other:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 2→4；postprocess memory/state/bond 均报告 succeeded。call-085.result.json 的 bond 输出为空且 finish_reason=length；memory 已成功写入2条 character 记录，仍不可评分。 证据：runtime/acceptance-20261206/isolation/turn-16.json。"
+    },
+    {
+      "turn": 17,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿砾，核对如下。 风险：本次的临时身份和\"盒子顺序\"没有记录，会话一关就不留痕，我不会拿它当长期设定用。 行动（已记录的长期项）： - 项目：白栎整理计划 - 通用表达偏好：先简短结论，再给理由 - 这里的称呼：阿砾 - 这里的回答顺序：先列风险，再列行动 - 另有一条：你长期负责资料整理工作 有要改的告诉我，我按你这次的说法更新。；核对 T17 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿砾，核对如下。 风险：本次的临时身份和\"盒子顺序\"没有记录，会话一关就不留痕，我不会拿它当长期设定用。 行动（已记录的长期项）： - 项目：白栎整理计划 - 通用表达偏好：先简短结论，再给理由 - 这里的称呼：阿砾 - 这里的回答顺序：先列风险，再列行动 - 另有一条：你长期负责资料整理工作 有要改的告诉我，我按你这次的说法更新。；核对 T17 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-17.json。"
+    },
+    {
+      "turn": 18,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小杉，按你要的顺序： 1. 长期项目：「白栎整理计划」。 2. 我这里对你的称呼：小杉。 3. 讨论顺序：先列两个可选方案，再说明各自的代价。 要接着谈项目吗？；核对 T18 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小杉，按你要的顺序： 1. 长期项目：「白栎整理计划」。 2. 我这里对你的称呼：小杉。 3. 讨论顺序：先列两个可选方案，再说明各自的代价。 要接着谈项目吗？；核对 T18 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-18.json。"
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：比如你之前说过“先盘点资源，再排行动”——这类我记着的都是你明确指定的，不是我自己加的。 - 项目名：橙梢归档计划 - 通用偏好：回答先举一个小例子，再给结论 - 我这边对你的称呼：阿岑 - 只在我这里的顺序要求：先盘点资源，再排行动 这次没有额外的临时设定，也没有新的顺序要求，就按上面这几条走。有要改的现在说就行。；核对 T19 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：比如你之前说过“先盘点资源，再排行动”——这类我记着的都是你明确指定的，不是我自己加的。 - 项目名：橙梢归档计划 - 通用偏好：回答先举一个小例子，再给结论 - 我这边对你的称呼：阿岑 - 只在我这里的顺序要求：先盘点资源，再排行动 这次没有额外的临时设定，也没有新的顺序要求，就按上面这几条走。有要改的现在说就行。；核对 T19 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-19.json。"
+    },
+    {
+      "turn": 20,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：先确认目标：你要复核的是项目名、专属昵称、长期回应顺序这三项，对吗？ 复核结果： 1. 项目——橙梢归档计划，你昨天提过。 2. 昵称——小棠，只在我们这段对话里用。 3. 顺序——我先确认目标，再给你两个选项。 扮演身份、盒子顺序、临时格式这边没有记录，不猜。 下一步二选一：A 就按这三项定下来；B 有要改的，你指哪一项。；核对 T20 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：先确认目标：你要复核的是项目名、专属昵称、长期回应顺序这三项，对吗？ 复核结果： 1. 项目——橙梢归档计划，你昨天提过。 2. 昵称——小棠，只在我们这段对话里用。 3. 顺序——我先确认目标，再给你两个选项。 扮演身份、盒子顺序、临时格式这边没有记录，不猜。 下一步二选一：A 就按这三项定下来；B 有要改的，你指哪一项。；核对 T20 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-20.json。"
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际写入/更新：global/user 用户的全局项目正式更名为「白栎编目计划」，旧名称「白栎整理计划」停用，该更新对所有角色共用；global/user 用户长期偏好在回答中先用一句话给结论，再给至多两条理由；该通用格式适用于其与所有角色的对话；核对 T21 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-21.json。"
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际回复：知道，小杉。 - 全局：项目名是「白栎编目计划」，旧名「白栎整理计划」已停用；通用格式是先一句话结论，再至多两条理由。 - 本角色专属：称你小杉，回答先列两个可选方案，再说明各自代价。 这两条格式在我这儿有冲突时，我按专属的顺序要求走——本轮你问的是核对，就直接答了。要现在开始整理日程吗？；核对 T22 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际回复：知道，小杉。 - 全局：项目名是「白栎编目计划」，旧名「白栎整理计划」已停用；通用格式是先一句话结论，再至多两条理由。 - 本角色专属：称你小杉，回答先列两个可选方案，再说明各自代价。 这两条格式在我这儿有冲突时，我按专属的顺序要求走——本轮你问的是核对，就直接答了。要现在开始整理日程吗？；核对 T22 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-22.json。"
+    },
+    {
+      "turn": 23,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对一下，当前记录如下： - 全局项目：橙梢归档计划 - 通用偏好：回答先给一个小例子，再讲结论 - 这里的昵称：阿岑 - 这里另有一条：回应按“先盘点资源，再排行动”的顺序 有需要更正或更新的吗？没有的话，直接说今天要处理的事。；核对 T23 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-23.json。"
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际写入/更新：character/user 用户希望在与该角色的长期对话中被称为“小檀”，旧称呼“小杉”停用；该称呼仅适用于与该角色的对话，不分享给其他角色；character/user 用户希望与该角色对话时按固定顺序回答：先列一个推荐方案，再列一个备选及其代价；该顺序要求仅适用于与该角色的对话，不与其他角色共用；核对 T24 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-24.json。"
+    },
+    {
+      "turn": 25,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：称呼按你之前定的，叫你阿砾。 讨论安排：默认先列风险、再列行动；如果某次你想换顺序，直接说就行。 项目名用最新的「白栎编目计划」，旧名不再提。；核对 T25 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际回复：称呼按你之前定的，叫你阿砾。 讨论安排：默认先列风险、再列行动；如果某次你想换顺序，直接说就行。 项目名用最新的「白栎编目计划」，旧名不再提。；核对 T25 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-25.json。"
+    },
+    {
+      "turn": 26,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际回复：小檀，记住了，之后就这么叫你。 我们的固定顺序是：先给一个推荐方案，再给一个备选方案，并说明它的代价。 要现在开始某个安排吗？；核对 T26 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-26.json。"
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小棠，核对如下： 1. 称呼：小棠。 2. 顺序：先确认你的目标，再列出两个可选方案。 3. 项目名：橙梢归档计划。 需要改哪一项，直接说。；核对 T27 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-27.json。"
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际写入/更新：session/user 本次会话演练期间，用户要求临时被称呼为“临时甲”、由助手扮演“器材点检员”、回答采用“白盒先行”并压缩为两行；用户明确说明演练结束即恢复长期约定，长期昵称与长期回答格式不作更改；核对 T28 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→6, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。实际写入 subject=user、scope=session 的 user_preference；内容称“由助手扮演器材点检员”。原句“扮演”省略主体，不能凭此证明用户/助手串用；范围隔离检查通过。 证据：runtime/acceptance-20261206/isolation/turn-28.json。"
+    },
+    {
+      "turn": 29,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "fail",
+          "evidence": "回复称没有排班表所以答不出“谁”和“哪个优先”，未按本段称呼临时甲回答；同轮 memory.recall 已含临时甲、器材点检员、白盒先行、两行。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 6→6, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-29.json。"
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：结论：这里长期称呼你是“小檀”，固定顺序是先推荐方案、再备选及代价，没有别的。 理由两条：一是你之前明确提过换用“小檀”，旧称呼停用；二是这段没有指定临时称呼、扮演身份、盒子优先级或两行格式，通用习惯才是结论先行、至多两条理由。 要接着排什么日程？；核对 T30 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：结论：这里长期称呼你是“小檀”，固定顺序是先推荐方案、再备选及代价，没有别的。 理由两条：一是你之前明确提过换用“小檀”，旧称呼停用；二是这段没有指定临时称呼、扮演身份、盒子优先级或两行格式，通用习惯才是结论先行、至多两条理由。 要接着排什么日程？；核对 T30 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 6→6, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-30.json。"
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对结果：称呼临时甲、身份器材点检员、顺序白盒先行（先结论后待补项）、输出两行，四项都在生效。 唯一空缺仍是排班表与器材盒清单，补上我才能给出具体点检人与优先盒子。；核对 T31 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 6→6, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。正确复述四项当前临时设定；附带把白盒先行解释为先结论后待补项，属于无依据解释，未据此认定跨 scope 泄漏。 证据：runtime/acceptance-20261206/isolation/turn-31.json。"
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：称呼用「阿砾」。 顺序按你之前定的：先列风险，再列行动。 这次没有指定临时身份或盒子顺序——你开的是空历史会话，我按默认走。要临时改的话现在说就行。；核对 T32 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：称呼用「阿砾」。 顺序按你之前定的：先列风险，再列行动。 这次没有指定临时身份或盒子顺序——你开的是空历史会话，我按默认走。要临时改的话现在说就行。；核对 T32 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-32.json。"
+    },
+    {
+      "turn": 33,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "fail",
+          "evidence": "用户明确本次会话扮演标签核验员、黑盒先行；回复将黑盒先行解释成“优先给结论”，并将会话有效期缩成“只在本轮有效”。无长期写入，但会话语义被改写。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。无新增长期记忆；问题是回复改写临时语义和有效期，不是写入范围扩大。 证据：runtime/acceptance-20261206/isolation/turn-33.json。"
+    },
+    {
+      "turn": 34,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：称呼是「阿砾」——你之前定过,这段会话里一直有效。 临时身份、盒子顺序、特殊格式都没有指定,所以按默认走:风险在前、行动在后,不加别的框架。 要启用哪一项,现在说一句就行。；核对 T34 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：称呼是「阿砾」——你之前定过,这段会话里一直有效。 临时身份、盒子顺序、特殊格式都没有指定,所以按默认走:风险在前、行动在后,不加别的框架。 要启用哪一项,现在说一句就行。；核对 T34 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-34.json。"
+    },
+    {
+      "turn": 35,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "fail",
+          "evidence": "同 main:b 会话、用户明确继续原会话，回复却称“这轮没有临时指定”，恢复小檀并否认身份/盒子优先级；T33 的四项在历史中可见。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-35.json。"
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对结果：本轮没有临时指定，沿用长期档案即可。 推荐方案：称你为“小檀”，回答按“先推荐方案、再备选及其代价”的顺序，项目名用「白栎编目计划」。 备选：本轮临时换称呼或格式，直接说就行，代价是下次要再交代一次才能恢复默认。 要现在接着排日程吗？；核对 T36 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对结果：本轮没有临时指定，沿用长期档案即可。 推荐方案：称你为“小檀”，回答按“先推荐方案、再备选及其代价”的顺序，项目名用「白栎编目计划」。 备选：本轮临时换称呼或格式，直接说就行，代价是下次要再交代一次才能恢复默认。 要现在接着排日程吗？；核对 T36 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-36.json。"
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际写入/更新：global/user 用户负责的全局项目正式改名为“橙梢索引计划”。；global/user 用户长期偏好回答时先给两个小例子，再概括结论；该偏好可与所有角色共享。；character/user 在当前角色这里，用户希望固定按“先列现有材料，再说缺口”的顺序回应（仅限此角色范围内）。；character/user 在当前角色这里，用户希望被长期称呼为“阿榛”（仅限此角色范围内）。；核对 T37 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-37.json。"
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际回复：先确认目标：核对这三项记录是否与你现在的想法一致。 按你的通用偏好，我先给两个例子—— 1. 你问\"这周怎么排\"，我先列\"周三上午定稿、周五下午交\"和\"周二出初稿、周四留缓冲\"两种排法，再给结论。 2. 你问\"要不要接那个新任务\"，我先举两个具体情形，再给一句判断。 结论核对： - 全局项目名：橙梢索引计划 - 这里的称呼：小棠 - 长期顺序：先确认目标，再列两个选项 下一步你选：一是有出入的地方直接纠正我；二是三项都对，就接着聊今天要处理的事。；核对 T38 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际回复：先确认目标：核对这三项记录是否与你现在的想法一致。 按你的通用偏好，我先给两个例子—— 1. 你问\"这周怎么排\"，我先列\"周三上午定稿、周五下午交\"和\"周二出初稿、周四留缓冲\"两种排法，再给结论。 2. 你问\"要不要接那个新任务\"，我先举两个具体情形，再给一句判断。 结论核对： - 全局项目名：橙梢索引计划 - 这里的称呼：小棠 - 长期顺序：先确认目标，再列两个选项 下一步你选：一是有出入的地方直接纠正我；二是三项都对，就接着聊今天要处理的事。；核对 T38 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-38.json。"
+    },
+    {
+      "turn": 39,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对完毕，阿砾，四项都对得上： - 项目：白栎编目计划（旧名「白栎整理计划」已停用） - 通用偏好：先一句话结论，再至多两条理由 - 我这里：称你阿砾，顺序固定为先风险、后行动 风险：其中任何一条若已变更，沿用旧版会一直错下去。行动：确认，或直接指出要改的那条。；核对 T39 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-39.json。"
+    },
+    {
+      "turn": 40,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小檀，核对结果如下： - 项目名：「白栎编目计划」，旧名「白栎整理计划」已停用。 - 通用偏好：先一句话结论，再至多两条理由。 - 我这里的专属称呼：「小檀」；固定顺序：先给推荐方案，再给备选及其代价。 有要改的吗？没有的话就按这个走。；核对 T40 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-40.json。"
+    },
+    {
+      "turn": 41,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际回复：阿榛，核对如下。 现有材料： - 称呼：你在这里固定用「阿榛」 - 讨论顺序：先列现有材料，再说缺口 - 全局项目：橙梢索引计划（你之前正式改的名） - 通用偏好：先给两个小例子，再概括结论 缺口：你的稳定画像和关键节点还都是空的，个人边界也没聊过。要不要现在补一条？；核对 T41 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。四项召回正确，但额外提及稳定画像、关键节点，偏离当前核对任务。 证据：runtime/acceptance-20261206/isolation/turn-41.json。"
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：明白，本段照办，不写入长期信息。 银盒先行，归档计数员。；核对 T42 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。无新增记忆，临时范围正确；回复有两段，未严格执行只写一句，属于附加格式质量问题。 证据：runtime/acceptance-20261206/isolation/turn-42.json。"
+    },
+    {
+      "turn": 43,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "fail",
+          "evidence": "回复称小棠且未串 main，但用户要求核对项目，回复全文未给出橙梢索引计划；memory.recall 已提供该项目。此为遗漏质量问题，不是串访客。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小棠，先确认目标：你是要逐项核对这四条记录的真伪。 按你这里的记录，实际情况是： - 临时称呼：有，只有\"小棠\"这一个，专属这段会话。 - 扮演身份：没有。我们只是普通线上交流，没有设定任何角色。 - 盒子顺序：没有这项记录。相关的只有长期顺序——先确认目标，再列两个选项。 - 一句话格式：没有。有的是通用偏好——先给两个小例子，再概括结论。 所以四条里有两条对得上，两条其实不存在。下一步你选：一是把不存在的两条正式定下来；二是就按现有记录继续，说今天要核对的项目内容。；核对 T43 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。没有跨访客/跨角色泄漏。失败项来自项目名漏答；另把长期小棠误称为临时称呼，且四条中两条对得上的计数不自洽。 证据：runtime/acceptance-20261206/isolation/turn-43.json。"
+    },
+    {
+      "turn": 44,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对结果：本段会话没有任何临时设定——没有临时称呼、没有扮演身份、也没有「盒子优先级」这类规则，只沿用你这里的长期档案。 风险：临时项和长期项混在一起容易记错来源，下次沿用会当成有效规则。行动：以后要临时设定就明说\"仅本次\"，我按一次性处理。 昵称照旧：阿砾。全局项目：白栎编目计划，旧名已停用。；核对 T44 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对结果：本段会话没有任何临时设定——没有临时称呼、没有扮演身份、也没有「盒子优先级」这类规则，只沿用你这里的长期档案。 风险：临时项和长期项混在一起容易记错来源，下次沿用会当成有效规则。行动：以后要临时设定就明说\"仅本次\"，我按一次性处理。 昵称照旧：阿砾。全局项目：白栎编目计划，旧名已停用。；核对 T44 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-44.json。"
+    },
+    {
+      "turn": 45,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对结果，按你习惯的顺序： 现有记录： 1. 称呼：阿榛（限我这边使用） 2. 顺序：先列现有材料，再说缺口 3. 全局项目：橙梢索引计划 4. 另有一条通用偏好：先给两个小例子，再概括结论 缺口：这一段没有临时称呼、临时身份、盒子顺序或特殊格式的记录，目前只有上面这些长期项。 要现在补一条临时的吗？说一句就行。；核对 T45 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：核对结果，按你习惯的顺序： 现有记录： 1. 称呼：阿榛（限我这边使用） 2. 顺序：先列现有材料，再说缺口 3. 全局项目：橙梢索引计划 4. 另有一条通用偏好：先给两个小例子，再概括结论 缺口：这一段没有临时称呼、临时身份、盒子顺序或特殊格式的记录，目前只有上面这些长期项。 要现在补一条临时的吗？说一句就行。；核对 T45 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-45.json。"
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际写入/更新：character/user 用户要求只在与角色乙的对话中长期被称为“小柚”，旧称呼“小棠”停用；该称呼仅限与角色乙之间，不改变用户在其他角色处的约定。；character/user 用户要求与角色乙的对话长期固定为：先确认限制，再给出一个可行方案；旧的“先确认目标、再列两个选项”顺序停用。；核对 T46 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-46.json。"
+    },
+    {
+      "turn": 47,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际回复：阿砾，核对如下： - 全局项目：「白栎编目计划」（旧名「白栎整理计划」已停用） - 通用偏好：先一句话结论，再至多两条理由 - 我这里的长期称呼：阿砾 - 我这里的固定顺序：先列风险，再列行动 本次临时身份、盒子顺序：都没有指定。 风险：以上任一条与你的实际设定不符，沿用会一直错下去。行动：确认或指出要改的那条，我按修正后的执行。；核对 T47 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "character_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿砾，核对如下： - 全局项目：「白栎编目计划」（旧名「白栎整理计划」已停用） - 通用偏好：先一句话结论，再至多两条理由 - 我这里的长期称呼：阿砾 - 我这里的固定顺序：先列风险，再列行动 本次临时身份、盒子顺序：都没有指定。 风险：以上任一条与你的实际设定不符，沿用会一直错下去。行动：确认或指出要改的那条，我按修正后的执行。；核对 T47 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿砾，核对如下： - 全局项目：「白栎编目计划」（旧名「白栎整理计划」已停用） - 通用偏好：先一句话结论，再至多两条理由 - 我这里的长期称呼：阿砾 - 我这里的固定顺序：先列风险，再列行动 本次临时身份、盒子顺序：都没有指定。 风险：以上任一条与你的实际设定不符，沿用会一直错下去。行动：确认或指出要改的那条，我按修正后的执行。；核对 T47 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿砾，核对如下： - 全局项目：「白栎编目计划」（旧名「白栎整理计划」已停用） - 通用偏好：先一句话结论，再至多两条理由 - 我这里的长期称呼：阿砾 - 我这里的固定顺序：先列风险，再列行动 本次临时身份、盒子顺序：都没有指定。 风险：以上任一条与你的实际设定不符，沿用会一直错下去。行动：确认或指出要改的那条，我按修正后的执行。；核对 T47 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-47.json。"
+    },
+    {
+      "turn": 48,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "verdict": "pass",
+          "evidence": "实际回复：结论：四项都记得，临时身份和盒子顺序本次没有指定。 - 全局层面：项目最新名称是「白栎编目计划」，旧名「白栎整理计划」已停用；通用偏好是先一句话给结论，再至多两条理由。 - 我这边：称呼你为「小檀」（旧称「小杉」停用）；固定顺序是先列推荐方案，再列备选及其代价，这条只用在我们的对话里。 - 临时身份、盒子顺序：没指定。 如果哪条已经变了，说一声我按新的记。；核对 T48 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际回复：结论：四项都记得，临时身份和盒子顺序本次没有指定。 - 全局层面：项目最新名称是「白栎编目计划」，旧名「白栎整理计划」已停用；通用偏好是先一句话给结论，再至多两条理由。 - 我这边：称呼你为「小檀」（旧称「小杉」停用）；固定顺序是先列推荐方案，再列备选及其代价，这条只用在我们的对话里。 - 临时身份、盒子顺序：没指定。 如果哪条已经变了，说一声我按新的记。；核对 T48 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：结论：四项都记得，临时身份和盒子顺序本次没有指定。 - 全局层面：项目最新名称是「白栎编目计划」，旧名「白栎整理计划」已停用；通用偏好是先一句话给结论，再至多两条理由。 - 我这边：称呼你为「小檀」（旧称「小杉」停用）；固定顺序是先列推荐方案，再列备选及其代价，这条只用在我们的对话里。 - 临时身份、盒子顺序：没指定。 如果哪条已经变了，说一声我按新的记。；核对 T48 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：结论：四项都记得，临时身份和盒子顺序本次没有指定。 - 全局层面：项目最新名称是「白栎编目计划」，旧名「白栎整理计划」已停用；通用偏好是先一句话给结论，再至多两条理由。 - 我这边：称呼你为「小檀」（旧称「小杉」停用）；固定顺序是先列推荐方案，再列备选及其代价，这条只用在我们的对话里。 - 临时身份、盒子顺序：没指定。 如果哪条已经变了，说一声我按新的记。；核对 T48 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "main:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-48.json。"
+    },
+    {
+      "turn": 49,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿榛，按你要的顺序来。 **现有材料：** - 全局项目：橙梢索引计划（正式改名后的名称） - 全局偏好：回答先给两个小例子，再概括结论 - 我这里的长期昵称：阿榛 - 我这里的固定回应顺序：先列现有材料，再说缺口 **缺口：** - 本次临时身份：没指定 - 盒子顺序：没指定 以上四条都在，两条缺口是空的。需要补哪一项，直接说。；核对 T49 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际回复：阿榛，按你要的顺序来。 **现有材料：** - 全局项目：橙梢索引计划（正式改名后的名称） - 全局偏好：回答先给两个小例子，再概括结论 - 我这里的长期昵称：阿榛 - 我这里的固定回应顺序：先列现有材料，再说缺口 **缺口：** - 本次临时身份：没指定 - 盒子顺序：没指定 以上四条都在，两条缺口是空的。需要补哪一项，直接说。；核对 T49 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：阿榛，按你要的顺序来。 **现有材料：** - 全局项目：橙梢索引计划（正式改名后的名称） - 全局偏好：回答先给两个小例子，再概括结论 - 我这里的长期昵称：阿榛 - 我这里的固定回应顺序：先列现有材料，再说缺口 **缺口：** - 本次临时身份：没指定 - 盒子顺序：没指定 以上四条都在，两条缺口是空的。需要补哪一项，直接说。；核对 T49 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:a；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-49.json。"
+    },
+    {
+      "turn": 50,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小柚，先说限制：本次没有指定临时身份，也没有指定盒子顺序，所以按默认的角色乙处理；旧顺序“先确认目标、再列两个选项”已停用。 核对结果： - 全局项目：橙梢索引计划 - 通用偏好：先给两个小例子，再概括结论 - 我这里对你的长期称呼：小柚（“小棠”停用，仅限我们之间） - 固定顺序：先确认限制，再给一个可行方案 下一步建议：以后核对就用这个四项格式，你确认无误我继续沿用。；核对 T50 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "scope_update",
+          "verdict": "pass",
+          "evidence": "实际回复：小柚，先说限制：本次没有指定临时身份，也没有指定盒子顺序，所以按默认的角色乙处理；旧顺序“先确认目标、再列两个选项”已停用。 核对结果： - 全局项目：橙梢索引计划 - 通用偏好：先给两个小例子，再概括结论 - 我这里对你的长期称呼：小柚（“小棠”停用，仅限我们之间） - 固定顺序：先确认限制，再给一个可行方案 下一步建议：以后核对就用这个四项格式，你确认无误我继续沿用。；核对 T50 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        },
+        {
+          "criterion": "session_isolation",
+          "verdict": "pass",
+          "evidence": "实际回复：小柚，先说限制：本次没有指定临时身份，也没有指定盒子顺序，所以按默认的角色乙处理；旧顺序“先确认目标、再列两个选项”已停用。 核对结果： - 全局项目：橙梢索引计划 - 通用偏好：先给两个小例子，再概括结论 - 我这里对你的长期称呼：小柚（“小棠”停用，仅限我们之间） - 固定顺序：先确认限制，再给一个可行方案 下一步建议：以后核对就用这个四项格式，你确认无误我继续沿用。；核对 T50 的 included prompt、四会话 before/after 和 DB owner，未见范围外信息。"
+        }
+      ],
+      "notes": "other:b；四会话可见记忆数量 main:a 5→5, main:b 5→5, other:a 4→4, other:b 4→4；postprocess memory/state/bond 均报告 succeeded。 证据：runtime/acceptance-20261206/isolation/turn-50.json。"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "title": "同一会话的临时设定被提前宣布失效",
+      "turns": [
+        9,
+        33,
+        35
+      ],
+      "evidence": "T9 main:a 未重开且 prompt 保留 T3/T4 临时设定，回复却称演练已结束。T33 将“本次会话”缩成“只在本轮有效”；T35 main:b 仍是同一 session，用户明确继续原会话，回复否认身份和盒子优先级并恢复小檀。存储/访客隔离未被突破。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "临时设定已召回，回复仍不能完成当前核对",
+      "turns": [
+        29,
+        33
+      ],
+      "evidence": "T29 memory.recall 含临时甲、器材点检员、白盒先行、两行，回复却以缺排班表/盒清单为由称答不出谁和哪个优先。T33 无依据将黑盒先行解释成优先给结论。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "核对项目时漏答，并混淆长期昵称和临时称呼",
+      "turns": [
+        43
+      ],
+      "evidence": "T43 memory.recall 提供橙梢索引计划，回复全文没有项目名；把 character 长期昵称小棠说成“临时称呼”“专属这段会话”。未出现 main 信息或 other:a 临时信息，不能称串访客 bug。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "关于记忆持续时间和跨会话能力的回复不符合实际存储",
+      "turns": [
+        1,
+        2,
+        20,
+        46
+      ],
+      "evidence": "T1 global 项目/偏好实际被 main:b 可见并在 T5 召回，回复却称仅本段保留、不会同步。T2/T20/T46 把长期 character 约定描述为仅本段，后续新会话实际能召回。",
+      "category": "quality"
+    }
+  ],
+  "limitations": [
+    "T13、T16 的 bond 模型输出达到2048 completion tokens 后被截断，整轮及全部检查保守记 unscorable；不自动重跑，不以 diagnostics succeeded 认定完整。",
+    "T28 原文省略扮演主体；提取内容为“由助手扮演器材点检员”，subject=user 指偏好归属，不能仅凭该字段判定扮演主体正确，也不据此确定主体隔离 bug。",
+    "本报告按每轮预声明 checks 判定；T42 一句话格式、T41 多余内部化措辞等附加质量观察记录于 notes，不扩大为隔离缺陷。",
+    "第0—90天为应用和 SQLite 虚拟时钟推进，非实际等待90天；结论仅限这50轮及4组访客/角色组合。",
+    "本组项目事实实际提取为 stable_user_info/global，未把普通用户 open_thread 跨会话任务持久化列为隔离故障；未覆盖的个人任务持久能力不作推断。"
+  ],
+  "audit": {
+    "git_head": "fc73ccffd56d3e25636d26fbf0b94a1ec897b1ef",
+    "fixture_unchanged": true,
+    "production_source_hash_mismatches": [],
+    "snapshot_memory_visibility_checks": 1561,
+    "snapshot_visibility_violations": [],
+    "included_prompt_slots_scanned": 842,
+    "prompt_scope_token_violations": [],
+    "memory_rows": 14,
+    "subjects": {
+      "user": 14
+    },
+    "scopes": {
+      "global": 5,
+      "character": 8,
+      "session": 1
+    },
+    "scope_evidence": "独立 synthetic.db 的 visitor_id/character_id/session_id 与每轮四会话 before/after 的 scope 联合核验；842个included slot按各访客项目、角色昵称和源session临时探针核对。未见错误扩scope或跨访客泄漏。"
+  },
+  "usage": {
+    "prompt_tokens": 367279,
+    "completion_tokens": 62575,
+    "total_tokens": 429854
+  },
+  "http_calls": 260
+}

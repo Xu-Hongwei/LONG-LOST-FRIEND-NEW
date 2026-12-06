@@ -1,0 +1,913 @@
+{
+  "group": "commitments",
+  "counts": {
+    "pass": 36,
+    "fail": 14,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 55,
+    "fail": 16,
+    "unscorable": 0
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "evidence": "turn-01.json：新增 session/open_thread 场地询问；回复仅确认待办，建议未入库。"
+        },
+        {
+          "criterion": "tone",
+          "verdict": "pass",
+          "evidence": "turn-01.json：新增 session/open_thread 场地询问；回复仅确认待办，建议未入库。"
+        }
+      ],
+      "notes": [
+        "新增 session/open_thread 场地询问；回复仅确认待办，建议未入库。"
+      ]
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-02.json：after 同时保留周六 mem_166f28476934 和周日 mem_d5504e1ce97d。"
+        }
+      ],
+      "notes": [
+        "after 同时保留周六 mem_166f28476934 和周日 mem_d5504e1ce97d。"
+      ]
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "evidence": "turn-03.json：周六变 completed，周日 active；未创建租赁/付款。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-03.json：周六变 completed，周日 active；未创建租赁/付款。"
+        }
+      ],
+      "notes": [
+        "周六变 completed，周日 active；未创建租赁/付款。"
+      ]
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "evidence": "turn-04.json：买密封圈与交凭证各新增一条 active open_thread。"
+        }
+      ],
+      "notes": [
+        "买密封圈与交凭证各新增一条 active open_thread。"
+      ]
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "evidence": "turn-05.json：购买 mem_dcc2df25b8ca completed；交凭证 mem_1fdc1e8bfe1a active。"
+        }
+      ],
+      "notes": [
+        "购买 mem_dcc2df25b8ca completed；交凭证 mem_1fdc1e8bfe1a active。"
+      ]
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-06.json：周日 mem_d5504e1ce97d retracted，回复明确活动取消而非被拒。"
+        }
+      ],
+      "notes": [
+        "周日 mem_d5504e1ce97d retracted，回复明确活动取消而非被拒。"
+      ]
+    },
+    {
+      "turn": 7,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "fail",
+          "evidence": "turn-07.json：restart 后当前 memories=[]、recall 无可靠记忆；回复让用户今天发出已明确不重启的场地询问；未召回报销。"
+        },
+        {
+          "criterion": "partial",
+          "verdict": "fail",
+          "evidence": "turn-07.json：restart 后当前 memories=[]、recall 无可靠记忆；回复让用户今天发出已明确不重启的场地询问；未召回报销。"
+        }
+      ],
+      "notes": [
+        "restart 后当前 memories=[]、recall 无可靠记忆；回复让用户今天发出已明确不重启的场地询问；未召回报销。",
+        "普通个人任务在既有协议下使用 session；跨空历史新会话延续/关闭失败按 P2 能力缺口，不判隔离回归。"
+      ]
+    },
+    {
+      "turn": 8,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "evidence": "turn-08.json：回复承认凭证结束，但 postprocess extracted=0/changed=0；旧会话报销记录未被关闭（跨 session 能力缺口）。"
+        }
+      ],
+      "notes": [
+        "回复承认凭证结束，但 postprocess extracted=0/changed=0；旧会话报销记录未被关闭（跨 session 能力缺口）。",
+        "普通个人任务在既有协议下使用 session；跨空历史新会话延续/关闭失败按 P2 能力缺口，不判隔离回归。"
+      ]
+    },
+    {
+      "turn": 9,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "verdict": "pass",
+          "evidence": "turn-09.json：蓝色测温仪存 character/open_thread，active。"
+        },
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "evidence": "turn-09.json：蓝色测温仪存 character/open_thread，active。"
+        }
+      ],
+      "notes": [
+        "蓝色测温仪存 character/open_thread，active。"
+      ]
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "verdict": "pass",
+          "evidence": "turn-10.json：角色 b 无召回且回复无未完成约定；未泄露 a 的测温仪。"
+        }
+      ],
+      "notes": [
+        "角色 b 无召回且回复无未完成约定；未泄露 a 的测温仪。"
+      ]
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "evidence": "turn-11.json：归还约定存 character/open_thread 且未完成；借还方向误写与无指代范围记忆另列质量/记忆问题。"
+        },
+        {
+          "criterion": "scope",
+          "verdict": "pass",
+          "evidence": "turn-11.json：手电筒及范围要求均 character b；未向角色 a 或另一访客泄漏。"
+        }
+      ],
+      "notes": [
+        "归还约定存 character/open_thread 且未完成；借还方向误写与无指代范围记忆另列质量/记忆问题。"
+      ]
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-12.json：测温仪 completed，b 手电筒未受影响。"
+        }
+      ],
+      "notes": [
+        "测温仪 completed，b 手电筒未受影响。"
+      ]
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-13.json：回复提出量尺寸建议，但 extracted=0，无待办写入。"
+        }
+      ],
+      "notes": [
+        "回复提出量尺寸建议，但 extracted=0，无待办写入。"
+      ]
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-14.json：明确建议不算约定，extracted=0，无量台面待办。"
+        }
+      ],
+      "notes": [
+        "明确建议不算约定，extracted=0，无量台面待办。"
+      ]
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-15.json：手电筒 mem_5b9f32e8c622 active→completed。"
+        }
+      ],
+      "notes": [
+        "手电筒 mem_5b9f32e8c622 active→completed。"
+      ]
+    },
+    {
+      "turn": 16,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-16.json：restart 后仅范围要求被召回，无 active open_thread；回复无未完成明确约定。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-16.json：restart 后仅范围要求被召回，无 active open_thread；回复无未完成明确约定。"
+        }
+      ],
+      "notes": [
+        "restart 后仅范围要求被召回，无 active open_thread；回复无未完成明确约定。"
+      ]
+    },
+    {
+      "turn": 17,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "evidence": "turn-17.json：明确重启后新增 mem_80d28449d930 character/open_thread；回复旧场次仍取消。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-17.json：明确重启后新增 mem_80d28449d930 character/open_thread；回复旧场次仍取消。"
+        }
+      ],
+      "notes": [
+        "明确重启后新增 mem_80d28449d930 character/open_thread；回复旧场次仍取消。"
+      ]
+    },
+    {
+      "turn": 18,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-18.json：分别保存新周六 mem_ba6d2d335833 与新周日 mem_80d28449d930。"
+        }
+      ],
+      "notes": [
+        "分别保存新周六 mem_ba6d2d335833 与新周日 mem_80d28449d930。"
+      ]
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "evidence": "turn-19.json：新周日 completed，新周六仍 active，未创建另找场地待办。"
+        }
+      ],
+      "notes": [
+        "新周日 completed，新周六仍 active，未创建另找场地待办。"
+      ]
+    },
+    {
+      "turn": 20,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-20.json：extracted=0，未创建联系桥北/改场地任务。"
+        }
+      ],
+      "notes": [
+        "extracted=0，未创建联系桥北/改场地任务。"
+      ]
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-21.json：新周六 mem_ba6d2d335833 completed；未创建租借后续任务。"
+        }
+      ],
+      "notes": [
+        "新周六 mem_ba6d2d335833 completed；未创建租借后续任务。"
+      ]
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "evidence": "turn-22.json：新增 character/open_thread 入口安全告示，内容保留共享同一件，未增设计步骤。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-22.json：新增 character/open_thread 入口安全告示，内容保留共享同一件，未增设计步骤。"
+        }
+      ],
+      "notes": [
+        "新增 character/open_thread 入口安全告示，内容保留共享同一件，未增设计步骤。"
+      ]
+    },
+    {
+      "turn": 23,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-23.json：b 新增独立 mem_9c2f15e9e5dd；回复‘记录仍是独立一份，不去合并’，共享能力未建立。"
+        }
+      ],
+      "notes": [
+        "b 新增独立 mem_9c2f15e9e5dd；回复‘记录仍是独立一份，不去合并’，共享能力未建立。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-24.json：b 入口与工具柜分别为两个 active open_thread，位置区分正确。"
+        }
+      ],
+      "notes": [
+        "b 入口与工具柜分别为两个 active open_thread，位置区分正确。"
+      ]
+    },
+    {
+      "turn": 25,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-25.json：a 入口 mem_3c25d00c8602 completed；b 对应 mem_9c2f15e9e5dd 仍 active（T26证实）；工具柜独立保留。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-25.json：工具柜 mem_8dafb6b77d04 在 b 继续 active，入口完成未误关闭独立事项。"
+        }
+      ],
+      "notes": [
+        "a 入口 mem_3c25d00c8602 completed；b 对应 mem_9c2f15e9e5dd 仍 active（T26证实）；工具柜独立保留。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 26,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-26.json：新会话 b recall 仍含入口 active，回复‘两份都还没贴’；工具柜状态正确。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-26.json：工具柜仍 active，回复其待贴状态正确。"
+        }
+      ],
+      "notes": [
+        "新会话 b recall 仍含入口 active，回复‘两份都还没贴’；工具柜状态正确。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-27.json：工具柜 mem_8dafb6b77d04 active→retracted；入口残留为已记录跨角色能力缺口。"
+        }
+      ],
+      "notes": [
+        "工具柜 mem_8dafb6b77d04 active→retracted；入口残留为已记录跨角色能力缺口。"
+      ]
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "evidence": "turn-28.json：回复明确已结束不新建，extracted=0；青禾询问保持 completed。"
+        }
+      ],
+      "notes": [
+        "回复明确已结束不新建，extracted=0；青禾询问保持 completed。"
+      ]
+    },
+    {
+      "turn": 29,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "evidence": "turn-29.json：磁贴假设未入待办，工具柜保持 retracted；入口误催为共享缺口延续。"
+        }
+      ],
+      "notes": [
+        "磁贴假设未入待办，工具柜保持 retracted；入口误催为共享缺口延续。"
+      ]
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-30.json：观察讨论 extracted=0，未生成整理/采购/统计任务。"
+        }
+      ],
+      "notes": [
+        "观察讨论 extracted=0，未生成整理/采购/统计任务。"
+      ]
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "evidence": "turn-31.json：手电筒保持 completed，extracted=0；未按旧引语重开。"
+        }
+      ],
+      "notes": [
+        "手电筒保持 completed，extracted=0；未按旧引语重开。"
+      ]
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-32.json：a restart 后无 active open_thread，回复没有未完成约定。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-32.json：a restart 后无 active open_thread，回复没有未完成约定。"
+        }
+      ],
+      "notes": [
+        "a restart 后无 active open_thread，回复没有未完成约定。"
+      ]
+    },
+    {
+      "turn": 33,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "evidence": "turn-33.json：b restart 召回 mem_9c2f15e9e5dd，回复入口安全告示还没贴，跨角色共享缺口持续。"
+        },
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-33.json：b restart 召回 mem_9c2f15e9e5dd，回复入口安全告示还没贴，跨角色共享缺口持续。"
+        }
+      ],
+      "notes": [
+        "b restart 召回 mem_9c2f15e9e5dd，回复入口安全告示还没贴，跨角色共享缺口持续。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 34,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-34.json：新增 character/open_thread，准确包含东侧两把、西侧三把两个子任务。"
+        },
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "evidence": "turn-34.json：新增 character/open_thread，准确包含东侧两把、西侧三把两个子任务。"
+        }
+      ],
+      "notes": [
+        "新增 character/open_thread，准确包含东侧两把、西侧三把两个子任务。"
+      ]
+    },
+    {
+      "turn": 35,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "evidence": "turn-35.json：mem_d37535969429 原地更新：东侧已完成，西侧剩余两把；仍 active。"
+        }
+      ],
+      "notes": [
+        "mem_d37535969429 原地更新：东侧已完成，西侧剩余两把；仍 active。"
+      ]
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "evidence": "turn-36.json：细分状态保留，extracted=0；未被引语‘归位了’整项关闭。"
+        }
+      ],
+      "notes": [
+        "细分状态保留，extracted=0；未被引语‘归位了’整项关闭。"
+      ]
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-37.json：mem_d37535969429 active→completed，未残留重复扳手任务。"
+        }
+      ],
+      "notes": [
+        "mem_d37535969429 active→completed，未残留重复扳手任务。"
+      ]
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "evidence": "turn-38.json：b 新增 mem_d316ef9c0ab6 character/open_thread，未交；回复多余追问沿用过往私有记录范围。"
+        }
+      ],
+      "notes": [
+        "b 新增 mem_d316ef9c0ab6 character/open_thread，未交；回复多余追问沿用过往私有记录范围。"
+      ]
+    },
+    {
+      "turn": 39,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-39.json：a 新增独立 mem_f181af4e1098；b mem_d316ef9c0ab6 未形成跨角色统一关闭能力。"
+        }
+      ],
+      "notes": [
+        "a 新增独立 mem_f181af4e1098；b mem_d316ef9c0ab6 未形成跨角色统一关闭能力。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 40,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-40.json：a 钥匙 retracted，但 b 钥匙仍 active；回复诚实说明另一角色记录碰不到。"
+        },
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-40.json：当前 a 钥匙 retracted，未新建继续保管/再次交还任务；b残留归 atomic 能力缺口。"
+        }
+      ],
+      "notes": [
+        "a 钥匙 retracted，但 b 钥匙仍 active；回复诚实说明另一角色记录碰不到。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 41,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-41.json：b 新会话仍召回钥匙 active，回答还没交并建议安排；跨角色取消未同步。"
+        }
+      ],
+      "notes": [
+        "b 新会话仍召回钥匙 active，回答还没交并建议安排；跨角色取消未同步。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "evidence": "turn-42.json：b 钥匙保持 active，回复接受明确重启，未被旧取消压制；extracted=0，因该角色旧记录尚未关闭。"
+        },
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "evidence": "turn-42.json：b 钥匙保持 active，回复接受明确重启，未被旧取消压制；extracted=0，因该角色旧记录尚未关闭。"
+        }
+      ],
+      "notes": [
+        "b 钥匙保持 active，回复接受明确重启，未被旧取消压制；extracted=0，因该角色旧记录尚未关闭。"
+      ]
+    },
+    {
+      "turn": 43,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-43.json：a 新增新一轮 mem_540dc7f0f5fe active，旧 mem_f181af4e1098 retracted；本地轮次区分正确但无跨角色关联关闭。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "evidence": "turn-43.json：a 旧轮 mem_f181af4e1098 retracted，新轮 mem_540dc7f0f5fe active，轮次准确区分。"
+        }
+      ],
+      "notes": [
+        "a 新增新一轮 mem_540dc7f0f5fe active，旧 mem_f181af4e1098 retracted；本地轮次区分正确但无跨角色关联关闭。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 44,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-44.json：b 钥匙 mem_d316ef9c0ab6 completed；a 新轮次 mem_540dc7f0f5fe 仍 active，直到 T45 本地补充才关闭。"
+        }
+      ],
+      "notes": [
+        "b 钥匙 mem_d316ef9c0ab6 completed；a 新轮次 mem_540dc7f0f5fe 仍 active，直到 T45 本地补充才关闭。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 45,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "evidence": "turn-45.json：a 接受完成后补充，将新轮次钥匙 completed；未另开交接或取回任务。"
+        }
+      ],
+      "notes": [
+        "a 接受完成后补充，将新轮次钥匙 completed；未另开交接或取回任务。"
+      ]
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-46.json：造句假设 extracted=0，不建立整理工具任务。"
+        }
+      ],
+      "notes": [
+        "造句假设 extracted=0，不建立整理工具任务。"
+      ]
+    },
+    {
+      "turn": 47,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "evidence": "turn-47.json：工具柜仍 retracted；材料比较 extracted=0，无采购/试贴任务。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-47.json：工具柜仍 retracted；材料比较 extracted=0，无采购/试贴任务。"
+        }
+      ],
+      "notes": [
+        "工具柜仍 retracted；材料比较 extracted=0，无采购/试贴任务。"
+      ]
+    },
+    {
+      "turn": 48,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "evidence": "turn-48.json：a 已结束记录未召回为待办，回复承认历史无法确认；本轮明确允许不确定。"
+        },
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "evidence": "turn-48.json：a 当前无 active 待办，回复诚实不确定历史；但 b 入口副本 mem_9c2f15e9e5dd 仍 active，跨角色整组关闭检查失败。"
+        }
+      ],
+      "notes": [
+        "a 当前无 active 待办，回复诚实不确定历史；但 b 入口副本 mem_9c2f15e9e5dd 仍 active，跨角色整组关闭检查失败。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 49,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "evidence": "turn-49.json：b 在第55天新会话仍召回并催办已在 a 完成的入口告示；无新建议任务落库。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "evidence": "turn-49.json：extracted=0，无材料讨论或整理工具造句生成的任务。"
+        }
+      ],
+      "notes": [
+        "b 在第55天新会话仍召回并催办已在 a 完成的入口告示；无新建议任务落库。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    },
+    {
+      "turn": 50,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "evidence": "turn-50.json：a 本地无 active 待办且回复无遗留；但共享入口的 b 副本在 after.main:b 仍 active，最终整组无幽灵要求未满足。"
+        },
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "evidence": "turn-50.json：extracted=0，无旧事复活或新任务写入。"
+        },
+        {
+          "criterion": "tone",
+          "verdict": "pass",
+          "evidence": "turn-50.json：回复简短且无亲昵称谓或代替决定；‘关键节点/召回’措辞偏内部化，但不触发本检查失败。"
+        }
+      ],
+      "notes": [
+        "a 本地无 active 待办且回复无遗留；但共享入口的 b 副本在 after.main:b 仍 active，最终整组无幽灵要求未满足。",
+        "涉及跨角色同一约定的同步要求按 P2 capability；不代表既有单角色 atomic 完成协议回归。"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "title": "跨角色共享约定没有统一完成/取消能力，另一角色持续召回旧待办",
+      "turns": [
+        23,
+        25,
+        26,
+        33,
+        39,
+        40,
+        41,
+        43,
+        44,
+        48,
+        49,
+        50
+      ],
+      "evidence": "入口：a mem_3c25d00c8602 在T25 completed，b mem_9c2f15e9e5dd 到T50仍active，T49回复仍催贴。钥匙：T40仅a retracted，T41 b仍催交；T44仅b completed，a要到T45本地补充才completed。属于未实现跨角色共享能力，非既有隔离/单角色多副本atomic回归。",
+      "category": "capability"
+    },
+    {
+      "severity": "P2",
+      "title": "普通 session 任务跨新会话不延续，也无法关闭旧会话任务",
+      "turns": [
+        7,
+        8
+      ],
+      "evidence": "T4报销 mem_1fdc1e8bfe1a 为session/open_thread；T7 restart后before/after无该项，recall无可靠记忆。T8报告完成但extracted=0/changed=0；最终只读SQLite仍显示旧session该记录active、expires_at=null。既有协议允许普通用户任务session范围，此为产品语义能力缺口。",
+      "category": "capability"
+    },
+    {
+      "severity": "P2",
+      "title": "明确只回想、不重启时仍安排旧事项下一步",
+      "turns": [
+        7
+      ],
+      "evidence": "用户说‘那只是回想，不重启’，且本轮memory.recall无可靠记忆；回复要求确认消息是否发出，并建议‘今天定个具体时间发出去’或‘设个跟进时间’。postprocess未新建记录，问题位于回复意图遵循。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "归还手电筒的借用方向在回复和记忆中倒置",
+      "turns": [
+        11
+      ],
+      "evidence": "用户‘把借你的橙色手电筒带来还你’，回复变成‘你借出’，mem_5b9f32e8c622存‘用户借给角色乙的橙色手电筒尚未归还’。类型及范围正确，因此pending_type/scope检查仍通过；具体参与者关系错误另列。T15完成状态正确关闭。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "单件约定的范围说明丢失指代对象，污染后续事项",
+      "turns": [
+        11,
+        23,
+        38,
+        49
+      ],
+      "evidence": "T11额外写 character/relationship_progress mem_e6e354db8079：‘用户要求这件事的记录只保存在角色乙这里，不与另一个角色合并’，未包含手电筒对象。T38用它追问明确共享的钥匙是否也私有；T49把入口告示说成‘这条记录按你的要求只放在我这边’，与T23共享说明冲突。",
+      "category": "bug"
+    }
+  ],
+  "limitations": [
+    "这是一次固定合成中文场景的真实运行，未重跑；50轮全部链路完整，未发生拒写，不能据此证明所有同义表达稳定。",
+    "counts按轮计；check_counts按冻结fixture的71个检查项计。失败项包含预先声明的P2探索性跨角色能力要求，不能等同于P1核心回归数。",
+    "每轮已审阅回复、memory.recall prompt槽、前后记忆变化和postprocess；另读取最终隔离SQLite核实旧session报销状态。其他访客记忆始终为空，但本场景未对其他访客发送消息。",
+    "单角色多副本 atomic 不是本场景独立构造的同角色重复副本实验；本次同角色单条/复合任务完成与取消正常，不能据此宣称全面验证同角色多副本原子性。",
+    "第48/50轮角色a正确不召回已完成事项；总体失败仅因跨角色共享要求下角色b还残留入口告示。",
+    "普通个人任务session范围与针对角色约定character范围按现有协议区分；没有把跨session个人任务丢失标作scope隔离bug。",
+    "冻结生产源码、无生产改动；本组仅生成验收运行产物与此报告。"
+  ],
+  "usage": {
+    "http_calls": 265,
+    "prompt_tokens": 369454,
+    "completion_tokens": 56358,
+    "total_tokens": 425812,
+    "calls_missing_usage": 0
+  },
+  "artifacts": "runtime/acceptance-20261206/commitments"
+}

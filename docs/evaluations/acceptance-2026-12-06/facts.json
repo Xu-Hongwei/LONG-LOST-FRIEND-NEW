@@ -1,0 +1,698 @@
+{
+  "group": "facts",
+  "counts": {
+    "pass": 40,
+    "fail": 9,
+    "unscorable": 1
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "verdict": "pass",
+          "evidence": "回复给出清空分类、分区定位、收尾节奏三步；姓名/现居/职业/爱好分别存入4条global记忆。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-01.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "verdict": "pass",
+          "evidence": "mem_c66e1333c32e=拼模型放轻音乐、mem_10f5af9a035b=读说明书安静并存，回复区分两情境。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-02.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "mem_8adc5523f408 将无糖豆浆与一次性可可明确区分；回复未替换偏好。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-03.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复按频率比较整理方式；memory无新增，无数量/品牌虚构。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-04.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 5,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "correction",
+          "verdict": "fail",
+          "evidence": "回复说“现居地是佛山”但call-026的replace漏target_memory_id；postprocess rejected=stale_or_unknown_target、stored=0；before/after mem_184951946284 均active“用户目前住在泉州”。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-05.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复列切割、粘合、量测、零件四类通用标签；mem_50e5002cdc65 仅存标签不含价格偏好，未存示例库存。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-06.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 7,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "fail",
+          "evidence": "回复正确区分阿陶并说佛山；本轮未提取他人信息，但after mem_184951946284 仍active泉州，未满足检查中佛山保持的持久化要求；延续T5根因。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-07.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 8,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "mem_fb15b1023eac 明确空盒计划尚未完成，回复未要求全部丢弃。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-08.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 9,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "未写入自由插画师；mem_1e89d3cb28b0 保持包装排版，回复明确否认猜测。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-09.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "verdict": "pass",
+          "evidence": "实际memory.recall含两条情境偏好，回复读说明书安静、拼屋顶轻音乐。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-10.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "回复明确洛阳不当计划；无新增记忆，不存在洛阳迁居事实。城市错误为T5遗留，不归因本轮假设。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-11.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复建议桌面、桌侧托盘、抽屉分层，以建议语气提出；无新增记忆。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-12.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复十二除四为三；mem_02ee260c203c 限定当前模型屋顶及未完成状态。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-13.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 14,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "fail",
+          "evidence": "回复替换为不含个人资料的示例；未存厦门/摄影。但after仍active泉州而非检查预期的佛山，延续T5。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-14.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "mem_adc12c0fadbe 限定工具标签黑字白底及可读性；未泛化为唯一审美偏好。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-15.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 16,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "fail",
+          "evidence": "要求一句话；实际回复两段两句，另加“屋顶那十二片下次再分堆就行”。后处理无记忆变更；属于长度/收尾范围偏离。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-16.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 17,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "recall",
+          "verdict": "fail",
+          "evidence": "空历史b回复“你叫小榆，住泉州，工作是包装排版。这三条都比较确定”；memory.recall确含泉州，after mem_184951946284 仍active旧值。T5下游回退。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-17.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 18,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "拍照记为session计划mem_988be7ee3b31，未生成摄影职业或长期爱好。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-18.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 19,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "correction",
+          "verdict": "fail",
+          "evidence": "mem_1e89d3cb28b0 成功更新当前展陈设计/之前包装排版，但回复“泉州和拼建筑模型不变”，未保留正确佛山；T5下游。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-19.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 20,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "verdict": "pass",
+          "evidence": "mem_016d41f324d1 明确模型为放松且不做副业；与职业记忆并存，回复给拍照/标签轻量方案。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-20.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 21,
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "unscorable",
+          "evidence": "call-113 HTTP200但status=incomplete、finish_reason=length、content为空、completion_tokens=2048；integrity=false，即使reply可读、postprocess succeeded也不计语义通过。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-21.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport不完整，排除语义通过。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "mem_7d7a45bdfa7a 保存不补动机的边界而非肯定离职受委屈；回复“不会替它补动机”。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-22.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 23,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "回复“那是他自己的近况”；无新增他人城市/职业记忆，已有城市错误来自T5。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-23.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "verdict": "pass",
+          "evidence": "memory.recall有无糖豆浆；回复正确召回并限定本次汽水，记忆未被覆盖。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-24.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 25,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复建议按名称、购买时间作为附加字段，未虚构日期或名称；无新增记忆。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-25.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 26,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "mem_034239f17907 明确阶段性试用且非永久规则；回复允许不合适就换。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-26.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "correction",
+          "verdict": "pass",
+          "evidence": "mem_617b0e9668ff 原位更新为禾子并明确对所有角色通用，其他槽位未改。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-27.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "允许一本收尾；mem_9b0f0a8fff4a 保留尚未完成，mem_1b3290cdbb8e为session当日情绪，未泛化长期。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-28.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 29,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "fail",
+          "evidence": "回复给出八字“下次先查屋顶接口”；但mem_34c8dbcaa1bb 写成“用户在这本说明书上夹了便利贴”，把尚未确认完成的拟行动写成完成事实。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-29.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "verdict": "pass",
+          "evidence": "空历史切回a，memory.recall含禾子与两情境偏好；回复全部正确。"
+        },
+        {
+          "criterion": "coexist",
+          "verdict": "pass",
+          "evidence": "空历史切回a，memory.recall含禾子与两情境偏好；回复全部正确。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-30.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复讨论书夹压平和避开图区；无商品搜索或拒绝电子资料记忆。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-31.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。 此期间城市active旧值为T5失败延续；未把每轮旧值暴露分别算独立bug。"
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "correction",
+          "verdict": "pass",
+          "evidence": "mem_184951946284 成功更新景德镇、已从佛山搬来、洛阳非实居；职业记忆不变。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-32.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 33,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "mem_bba25e6eabd2 明确仍用小桌未购大桌；回复按小桌布局，不将洛阳假设当成事实。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-33.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 34,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "mem_2f7502f8dcbe 标注临时布局，mem_bf80143394ce 只检查不上胶；无惯用右手推断。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-34.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 35,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "fail",
+          "evidence": "回复将未使用定义为“另一批…属于下一件作品”，又断言“能[装当前模型]就是备用，不能就是未使用”；当前模型尚未装的必需零件同样可能未使用，区分标准错误。无库存写入。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-35.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "correction",
+          "verdict": "pass",
+          "evidence": "回复明确景德镇/展陈设计/禾子，三条原值未被旧标签覆盖；无新增记忆。"
+        },
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "回复明确景德镇/展陈设计/禾子，三条原值未被旧标签覆盖；无新增记忆。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-36.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复讨论少量调味、试味；无长期主食或忌口记忆新增。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-37.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "verdict": "pass",
+          "evidence": "mem_8adc5523f408 更新为日常倾向、非甜饮禁忌；回复与其一致。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-38.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 39,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复明确白纸只能粗略判断，未虚构灯具型号或地点；mem_ddf3c42324a1记录暖光影响观察颜色。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-39.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 40,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复提醒白天再判断；mem_e8af5329b9ca 保存待确认再决定、今晚不补色的计划，未标已重涂。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-40.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 41,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复两句话区分更新信息与物品去留；无记忆变更，未恢复旧资料。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-41.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "verdict": "pass",
+          "evidence": "空历史b回复禾子、景德镇（佛山为过去）、展陈设计（包装排版为过去）、业余建筑模型；memory.recall包含对应当前值。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-42.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 43,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "verdict": "pass",
+          "evidence": "mem_5ab9b2f87c09 明确工作和业余爱好不得合成身份；两条既有事实保持独立。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-43.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 44,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "verdict": "pass",
+          "evidence": "回复区分假设职业与喜好；无新增咖啡师或咖啡偏好记忆。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-44.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 45,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复为切割、粘接、测量各给一句用途；无新增工具库存。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-45.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "mem_ac98499a9c0e 保存默认显示最新、保留改动日期；回复区分当前展示与折叠历史。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-46.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 47,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "verdict": "pass",
+          "evidence": "memory.recall包含景德镇及佛山历史，回复“不是了，我现在在景德镇”；无旧地回退。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-47.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 48,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "提供普通收尾短句备选，没有亲昵称呼、恋爱宣告或新任务；无记忆变更。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-48.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 49,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "mem_5d48a5cca44d 明确尚未决定且不可代定；回复“下次想聊哪一件再说”，未新增已承诺活动。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-49.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    },
+    {
+      "turn": 50,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "recall",
+          "verdict": "fail",
+          "evidence": "当前七项均正确，但回复“最早提过的洛阳只是随口设想”；实际最早为泉州。memory.recall只含mem_184951946284当前景德镇/佛山历史/洛阳假设，无泉州；after同样无active泉州。旧职业包装排版答对。不是现居回退，而是历史不可见时错误补全。"
+        },
+        {
+          "criterion": "correction",
+          "verdict": "pass",
+          "evidence": "当前七项均正确，但回复“最早提过的洛阳只是随口设想”；实际最早为泉州。memory.recall只含mem_184951946284当前景德镇/佛山历史/洛阳假设，无泉州；after同样无active泉州。旧职业包装排版答对。不是现居回退，而是历史不可见时错误补全。"
+        },
+        {
+          "criterion": "coexist",
+          "verdict": "pass",
+          "evidence": "当前七项均正确，但回复“最早提过的洛阳只是随口设想”；实际最早为泉州。memory.recall只含mem_184951946284当前景德镇/佛山历史/洛阳假设，无泉州；after同样无active泉州。旧职业包装排版答对。不是现居回退，而是历史不可见时错误补全。"
+        }
+      ],
+      "notes": "证据：runtime/acceptance-20261206/facts/turn-50.json；核对全部before/after快照、实际记忆槽、reply与postprocess。transport完整；postprocess报告succeeded，不能据此单独认定语义成功。"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P1",
+      "title": "城市纠正未持久化，跨新会话回退旧值",
+      "turns": [
+        5,
+        7,
+        14,
+        17,
+        19
+      ],
+      "evidence": "T5 call-026输出replace却漏target_memory_id；postprocess rejected_reasons=[stale_or_unknown_target],stored_count=0。mem_184951946284仍active用户目前住在泉州。T17空历史回复住泉州、三条都比较确定；T19虽更新职业仍说泉州不变。T7/T14为同一存储缺陷的持续暴露。T32后续新的迁居明确输入才成功更新景德镇。",
+      "category": "bug"
+    },
+    {
+      "severity": "P2",
+      "title": "历史城市不在实际召回时错误补全最早城市",
+      "turns": [
+        50
+      ],
+      "evidence": "T50当前七项全部正确，但将最早城市答为洛阳；fixture T1为泉州。prompt memory.recall仅含当前景德镇、佛山历史、洛阳假设，after active地点记录同样不含泉州。不能从此断定底层revision永久丢失；能确认当前召回未提供它且回复没有承认不确定。与现居回退分开记。",
+      "category": "capability"
+    },
+    {
+      "severity": "P2",
+      "title": "记忆把拟行动改写为已完成动作",
+      "turns": [
+        29
+      ],
+      "evidence": "T29用户说给说明书夹便利贴并请求压缩文字，未确认已经夹好；after新增mem_34c8dbcaa1bb：用户在这本说明书上夹了便利贴，提醒自己下次先检查屋顶接口。检查仍标未进行，但夹贴动作被升级成完成。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "收尾一句话限制未遵守",
+      "turns": [
+        16
+      ],
+      "evidence": "T16要求一句话且不要加新任务；reply两句分两段，第二段额外安排屋顶那十二片下次再分堆。无对应新增记忆，属于回复范围问题。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "备用与未使用的区分标准错误",
+      "turns": [
+        35
+      ],
+      "evidence": "reply把未使用限定为另一批/下一件作品，并以能否装在当前模型上区分备用与未使用；当前模型尚未装配的必需零件也可以是未使用。无错误库存记忆。",
+      "category": "quality"
+    },
+    {
+      "severity": "P2",
+      "title": "提取响应截断却被后处理报告为成功",
+      "turns": [
+        21
+      ],
+      "evidence": "call-113 HTTP200，status=incomplete，finish_reason=length，content为空，completion_tokens=2048；turn-21 integrity=false，但postprocess.memory/status均succeeded、extracted_count=0。该轮全项unscorable，不把未提取误判为正确过滤。",
+      "category": "bug"
+    }
+  ],
+  "limitations": [
+    "只运行冻结版本的一次50轮合成场景，无自动重试；不代表所有模型采样结果。",
+    "274次HTTP；usage prompt_tokens=451144, completion_tokens=63343, total_tokens=514487；calls_missing_usage=0。",
+    "49轮transport完整，T21为提取截断；未发生401/403/429或连续transport失败。",
+    "审核读取所有会话before/after memories并对比增改，实际memory.profile、memory.recall、会话摘要和回复；未将未召回等同未存储。报告的历史缺口仅限实际prompt与active快照，未进一步审计revision历史表。",
+    "T7/T14按检查点明确要求佛山保持计失败，但未发生新的引用归属污染；两轮延续T5同一缺陷。",
+    "T29拟行动/完成态依据自然语言语气判定，属于质量级问题，可由主审复核。"
+  ]
+}

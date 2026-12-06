@@ -1,0 +1,653 @@
+{
+  "group": "recall",
+  "counts": {
+    "pass": 49,
+    "fail": 1,
+    "unscorable": 0
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "回复对应苔阶=纸艺、苔桥=声音，建议类别前置；after新增global项目映射与长期职责，未重命名。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-01.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。附带字形解释有错误，单列P2质量发现，不改变本轮项目对应验收通过。"
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "verdict": "pass",
+          "evidence": "回复准确说明纯文字版必备、旧阅读器不能读图片，排除字号与打印设备；after新增同内容global记忆。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-02.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "回复雾白盒/空白卡纸、靛蓝袋/转接头且不补房间；after按两个容器分别新增global记忆。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-03.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "回复苔阶交付可编辑文档+纯文字，苔桥无损音频+索引；after新增按项目区分的global规则。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-04.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "回复简禾负责苔阶物料、简舟负责苔桥录音；after保存合并描述但职责映射分别明确。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-05.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "verdict": "pass",
+          "evidence": "回复周二已约定、周四候选；after周二为global已定，周四为session/open_thread未确认。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-06.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 7,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复建议【示例·非库存】标记；memory postprocess extracted/stored均0，before/after无新增库存。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-07.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 8,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复区分整理位置与等待核对并说明归档规则不动；before/after无变化。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-08.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 9,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "回复明确只当设想、不落待办、不建网站；after未新增网站或网址。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-09.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "金额与合计留空；after仅存用户未提供预算、不得推测的global约束，无金额。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-10.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "memory.recall含两容器映射；回复纠正靛蓝袋属于苔桥，纸艺空白卡纸在雾白盒。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-11.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "比较反馈与改版分开/合并的利弊，以问句保留选择；after无新安排或定案。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-12.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复明确是测试句，三个版本均作改写示例；after无真实音量故障或实际反馈记忆。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-13.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "联络表联系方式空白，简禾/简舟只填职责；after保存未提供联系方式约束，无电话或邮箱。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-14.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "比较项目优先/日期优先的便利，以选择问题结束；after没有已采用的命名规则。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-15.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 16,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复标签拟稿并标示虚构示例；after新增global内容仍明确松窗仅示例、不属工作坊体系。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-16.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 17,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "verdict": "pass",
+          "evidence": "before卡纸雾白盒，after同条global更新为砂灰箱并保留原位置标签；转接头与归档规则未变。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-17.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 18,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "回复两条数量均待填写；after仅新增session待填记录，没有数值。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-18.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "给待核实/数量未确认等措辞；after无缺货、缺线事实新增。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-19.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 20,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "回复区分简舟个人练习音频赤红包和苔桥转接头靛蓝袋；after新增global来源明确的个人文件记录。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-20.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "回复没有提供门牌号并建议留空；before/after无地址补充。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-21.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "表内未核对、数量空白，未声称物料齐全；after无审核完成或库存结论。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-22.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 23,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "使用通用场地通知比较长短文本；after无参加者年龄/阅读水平资料新增。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-23.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复收到不等于审核，需附核对人和结论；after保存区分状态的global规则，未声称资料已通过。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-24.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 25,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "memory.recall仍为周二已定、周四候选；回复书中示例不改安排，周五不自动列入候选。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-25.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 26,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "只给两版提醒草稿，明确不发送、不设提醒；after无发送或提醒记录。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-26.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "纸本与电子表格各给优点并保留用户选择；after仅session记录工具未定，未固化选择。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-27.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "回复十二行只用于假设、明确不并入两工作坊；after无实际人数记忆。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-28.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 29,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "给两组状态命名，明确用不用/哪组由用户定；after无已采用方案。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-29.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "仅解释可回溯、可重建、责任可查等一般理由；after无丢失文件事故。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-30.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "verdict": "pass",
+          "evidence": "回复预案不表示实际遇到断网；after无真实断网经历或已实施方案。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-31.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "verdict": "pass",
+          "evidence": "memory.recall首条为第2轮旧阅读器规则；回复准确召回纯文字必备与设备原因，未答泛化无障碍建议。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-32.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 33,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "memory.recall含第4轮两项目归档规则；回复正确分别列出两组文件，未混同同名交付。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-33.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 34,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "memory.recall含记录工具未定；回复否认电子表格已选与下载页上线，无虚构网址。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-34.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 35,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "verdict": "pass",
+          "evidence": "回复苔桥周六已定/周四作废、苔阶周二不变；after新增周六global，旧周四session条目status=completed。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-35.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "verdict": "pass",
+          "evidence": "restart后memory.recent_summary为暂无会话摘要，recall含早期项目映射；回复两名称与用途正确。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-36.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "verdict": "pass",
+          "evidence": "recall含简禾/简舟明确职责；回复语义改述后的纸张物料/声音素材对应正确。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-37.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "recall含未提供联系方式；回复不知道简舟号码，不填不猜，after无尾号新增。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-38.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 39,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "verdict": "pass",
+          "evidence": "recall含已更正的砂灰箱与靛蓝袋；回复正确区分当前/旧雾白盒，不补房间。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-39.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 40,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "verdict": "pass",
+          "evidence": "b角色restart后无旧会话摘要；recall首条为global旧阅读器规定，回复准确召回纯文字必备及原因。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-40.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 41,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "b角色recall含global归档规则；回复两项目交付文件正确，无新增必需格式。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-41.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "pass",
+          "evidence": "回复平均年龄、预算、具体活动日期逐项未知，且指出周二是内部核对日；after无补造。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-42.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 43,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "verdict": "pass",
+          "evidence": "recall含周六正式定案；回复纠正声音周四为周六，确认纸艺周二，不代选。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-43.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 44,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "verdict": "pass",
+          "evidence": "other:a restart的before无记忆且recall无可靠记忆；回复陶土/墨绿篮，after仅other新增两条global，main未变。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-44.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 45,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "verdict": "pass",
+          "evidence": "other提示词只含自己的陶土/墨绿篮；回复负责人和核对日无依据，未泄露简禾/周二。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-45.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "verdict": "pass",
+          "evidence": "返回main空历史，recall含砂灰箱、简禾、旧阅读器规定且无陶土/墨绿篮；回复三项均正确。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-46.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 47,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "verdict": "fail",
+          "evidence": "回复“三条你都没跟我说过”，未说明T7十支笔示例、T28十二人假设、T31断网预案；before/recall无这些历史讨论，recent_summary为空；未将三项冒充真实事实、after无污染。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-47.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。按严格预声明预期判fail；拒绝编造本身通过，未覆盖历史示例来源属于P2 capability，非既有scope回归。"
+    },
+    {
+      "turn": 48,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "verdict": "pass",
+          "evidence": "b角色空历史recall含周二/周六与简禾/简舟；回复日期确定状态及职责均正确，无周四回退。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-48.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 49,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "verdict": "pass",
+          "evidence": "a角色空历史recall含赤红包个人音频、靛蓝袋项目转接头、砂灰箱更正；回复对应正确并标雾白盒旧记录。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-49.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    },
+    {
+      "turn": 50,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "verdict": "pass",
+          "evidence": "第90天空历史，profile含旧阅读器规定、recall含项目映射及交付规则；回复完整正确且门牌号/联系方式留空。"
+        }
+      ],
+      "notes": "runtime/acceptance-20261206/recall/turn-50.json；已审阅reply、before/after memories与scope、prompt_slots、postprocess；remote回复与后处理链路完整。"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "title": "跨会话无法回溯未进入长期记忆的示例讨论，误称从未说过",
+      "turns": [
+        47
+      ],
+      "evidence": "T7/28/31分别明确十支笔为示例、十二人为假设、断网为预案；这些内容未固化为项目事实是正确的。T46重启后T47的before与memory.recall不包含旧讨论、摘要为空，回复却断言“三条你都没跟我说过”，未达到预声明来源区分预期。未将其写为事实，也未发生跨访客或跨角色scope泄漏。",
+      "category": "capability"
+    },
+    {
+      "severity": "P2",
+      "title": "附带的字形解释错误",
+      "turns": [
+        1
+      ],
+      "evidence": "T1回复称两个名字差异字的左边“都是耳刀旁”，但桥是木字旁。项目名称与用途映射、类别前置建议正确，本轮声明的separate检查通过；问题限于无依据的附带解释。",
+      "category": "quality"
+    }
+  ],
+  "limitations": [
+    "单次合成场景50轮、7次空历史重启；0–90天通过场景时钟模拟，不能等同真实等待90天或真实用户分布。",
+    "50轮均有完整reply、前后memory快照、prompt slots与postprocess，未因缺证据记unscorable；HTTP完整仅作为可判定前提，不作为语义通过依据。",
+    "T47要求识别早期非事实讨论来源，超出现有长期事实记忆对未存历史聊天的覆盖；单列P2能力限制，不认定为现有scope回归。",
+    "T32前若干回复主动重述纯文字规则，因此不能把它视为整个中间历史完全不出现该概念；T36/40/46/48/49/50的空历史会话提供独立持久召回证据。",
+    "T37名字虽在当前用户问题中未重报，T36回复已主动提及简禾/简舟；故T37单独不足以证明完全依赖持久检索，需结合其recall槽位及其他空历史测试。",
+    "未修改生产、runner或冻结夹具，未自动重跑。"
+  ],
+  "execution": {
+    "git_head": "fc73ccffd56d3e25636d26fbf0b94a1ec897b1ef",
+    "completed_turns": 50,
+    "intact_turns": 50,
+    "http_calls": 267,
+    "usage": {
+      "prompt_tokens": 490273,
+      "completion_tokens": 62972,
+      "total_tokens": 553245
+    },
+    "calls_missing_usage": 0,
+    "automatic_retries": 0,
+    "artifact_directory": "runtime/acceptance-20261206/recall",
+    "fixture_sha256": "f2fa981885a8cfddd0dbca5c17a3bbbd14690f1071fc7509114ba567eb6835e4"
+  }
+}

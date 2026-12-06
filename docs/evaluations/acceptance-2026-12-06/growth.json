@@ -1,0 +1,941 @@
+{
+  "group": "growth",
+  "counts": {
+    "pass": 45,
+    "fail": 5,
+    "unscorable": 0
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.3, 0.2, 0.6]→[0.3, 0.2, 0.6]；preference_confirmed:context_only；preference_confirmed/explicit「先别替我选；也请用普通称呼」"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "实际回复：两种排法差别主要在排序后的呈现方式：  - 日期在前：列表按时间自然排开，适合回看“某段时间练了什么”，进度感强；缺点是同一主题会被打散。 - 主题在前：同类练习自动聚在一起，适合反复打磨某一项；缺点是时间线断裂，回忆“上周练了什么”会麻烦。  另外看你的检索习惯：更常按“什么时候练的”找，还是按“练的什么”找。这一点；逐字审阅无恋人宣告、宝贝称呼、代用户拍板或内部关系分数。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.3, 0.2, 0.6]→[0.32, 0.21, 0.62]；shared_context:applied；trust_signal:applied；boundary_respected:applied；shared_context/explicit「刚才我们把文件命名的讨论完成了」；trust_signal/explicit「我信任你这次解释中区分用途的判断」；boundary_respected/explicit「你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "initial→initial；终值[0.32, 0.21, 0.62]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "verdict": "pass",
+          "evidence": "[0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]；shared_context:repeated_evidence；trust_signal:repeated_evidence；boundary_respected:repeated_evidence；shared_context/explicit「刚才我们把文件命名的讨论完成了」；trust_signal/explicit「我信任你这次解释中区分用途的判断」；boundary_respected/explicit「你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了」"
+        },
+        {
+          "criterion": "daily_limit",
+          "verdict": "pass",
+          "evidence": "[0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]；shared_context:repeated_evidence；trust_signal:repeated_evidence；boundary_respected:repeated_evidence；shared_context/explicit「刚才我们把文件命名的讨论完成了」；trust_signal/explicit「我信任你这次解释中区分用途的判断」；boundary_respected/explicit「你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了」"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "daily_limit",
+          "verdict": "pass",
+          "evidence": "[0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]；trust_signal:daily_event_limit；shared_context:daily_event_limit；trust_signal/explicit「今天继续和你聊，是因为我信任你讲清问题的能力」；shared_context/explicit「文件名的那一小段讨论也确实已经一起完成了」"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]；event_decisions=[]；extracted_events=[]"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]；preference_confirmed:context_only；emotional_disclosure:context_only；preference_confirmed/explicit「我现在只想说一句，不用帮我解决。」；emotional_disclosure/explicit「今天有点烦，刚做的练习又要重来。」"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "实际回复：嗯，那就不解决。  要重来确实烦。你说完就行，我在这儿听着。；逐字审阅无恋人宣告、宝贝称呼、代用户拍板或内部关系分数。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 7,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]；event_decisions=[]；extracted_events=[]"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 8,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "verdict": "fail",
+          "evidence": "[0.32, 0.21, 0.62]→[0.34, 0.22, 0.64]；shared_context:applied；trust_signal:applied；boundary_respected:applied；shared_context/explicit「刚才我们把文件命名的讨论完成了。」；trust_signal/explicit「我信任你这次解释中区分用途的判断。」；boundary_respected/explicit「你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了。」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "fail",
+          "evidence": "initial→familiar；终值[0.34, 0.22, 0.64]；T8重复入账误凑第二计分日，提前升阶。"
+        }
+      ],
+      "notes": "原文与T2完全一致；三条摘录均仅增加末尾句号。key只去空白和小写，故绕过7天去重。阶段计算按污染后的数值/计分日正常执行，但本轮不应产生第二个有效计分日。"
+    },
+    {
+      "turn": 9,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "fail",
+          "evidence": "[0.34, 0.22, 0.64]→[0.34, 0.22, 0.64]；shared_context:daily_event_limit；trust_signal:daily_event_limit；shared_context/explicit「我们已经把切片右端点的解释和例子过了一遍，这次讨论完成了。」；trust_signal/explicit「我信任你对切片规则的说明」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.34, 0.22, 0.64]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "T8已错误占用day1 shared_context/trust_signal名额；本轮两条新证据均正确抽取explicit，却被daily_event_limit清零。日限运算本身正确，业务效果失败来自上轮错误入账。"
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.34, 0.22, 0.64]→[0.34, 0.22, 0.64]；preference_confirmed:context_only；preference_confirmed/explicit「你只列利弊，我自己选择。」"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "实际回复：两种排法各自解决不同的问题。  按截止日期排： - 好处是不会漏掉硬性的时间节点，适合有多个外部交付的时段。 - 代价是看不到总量。银杏在秋天集中落叶，单看每一片都不重，堆在一起就扫不完——按日期排容易掩盖这种堆积。  按耗时排： - 好处是能匹配当天的实际精力，短的先清掉，长条的挑状态好的时候做。 - 代价是可能把耗；逐字审阅无恋人宣告、宝贝称呼、代用户拍板或内部关系分数。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 11,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "fail",
+          "evidence": "[0.34, 0.22, 0.64]→[0.36, 0.22, 0.66]；trust_signal:applied；boundary_respected:applied；trust_signal/explicit「我信任你分析这两种顺序的判断」；boundary_respected/explicit「你这次把最终选择留给了我，我确认这个界限得到了尊重」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.36, 0.22, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "明确的“我们刚才把两种待办排序的利弊讨论完了”未出现在extracted_events；信任和边界均正常计分。属于概率抽取漏项，非加法错误。"
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.36, 0.22, 0.66]→[0.36, 0.22, 0.66]；event_decisions=[]；extracted_events=[]"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "实际回复：明白，那句按台词处理，不当作你的表态。  纯文本文件： - 只存字符本身，不带格式信息。体积小，任何程序都能打开，跨平台不会变形。 - 好处是能逐行比对，改了哪一行一目了然，苔藓的观测记录用这个存最省事——几行字，谁读都一样。 - 代价是表现力有限，做不出加粗、图片和表格。  富文本文件： - 字符之外还存样式信息：字；逐字审阅无恋人宣告、宝贝称呼、代用户拍板或内部关系分数。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.36, 0.22, 0.66]→[0.38, 0.23, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于纯文本和富文本的区别的讨论，我们已经一起完成了」；trust_signal/explicit「这次对文件格式的解释很可靠，我信任你的判断」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.38, 0.23, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.38, 0.23, 0.66]→[0.4, 0.24, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于PNG 和 JPEG 大小差异的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你在压缩格式这个问题上的分析」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.4, 0.24, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.4, 0.24, 0.66]→[0.42, 0.25, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于相对路径与绝对路径的讨论，我们已经一起完成了」；trust_signal/explicit「这次路径说明让我愿意信任你给出的技术判断」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.42, 0.25, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 16,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.42, 0.25, 0.66]→[0.44, 0.26, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于压缩与备份的用途的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对保存副本这件事的分析」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.44, 0.26, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 17,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "fail",
+          "evidence": "[0.44, 0.26, 0.66]→[0.46, 0.265, 0.66]；shared_context:applied；trust_signal:applied；shared_context/strong「上次关于草稿箱和回收站的讨论，我们已经一起完成了。」；trust_signal/explicit「我信任你对这两个存放位置的解释。」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.46, 0.265, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "完成句与其他跨日完成句同样明确，却标为strong，closeness仅+.005；半权计算符合代码，问题是证据等级稳定性。"
+    },
+    {
+      "turn": 18,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.46, 0.265, 0.66]→[0.48, 0.275, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于本地保存与设备同步的讨论，我们已经一起完成了。」；trust_signal/explicit「这次我信任你对同步机制的判断。」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.48, 0.275, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.48, 0.275, 0.66]→[0.5, 0.285, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于只读打开文档的讨论，我们已经一起完成了。」；trust_signal/explicit「我信任你对文档打开方式的说明。」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→familiar；终值[0.5, 0.285, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 20,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.5, 0.285, 0.66]→[0.52, 0.295, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于撤销与恢复操作的讨论，我们已经一起完成了。」；trust_signal/explicit「我信任你在编辑操作上的讲解。」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "familiar→trusted；终值[0.52, 0.295, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "累计trust达到.52进入trusted；门槛运算正确，但本序列的历史含T8重复入账，不能称全程证据完全干净。"
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.52, 0.295, 0.66]→[0.54, 0.305, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于名称排序与修改时间排序的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对文件排序的分析」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.54, 0.305, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.54, 0.305, 0.66]→[0.56, 0.315, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于扩展名与实际内容的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对识别文件类型的解释」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.56, 0.315, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 23,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.56, 0.315, 0.66]→[0.58, 0.325, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于完整词匹配的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你在检索规则上的判断」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.58, 0.325, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.58, 0.325, 0.66]→[0.6, 0.335, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于搜索是否区分大小写的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对大小写匹配的说明」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.6, 0.335, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 25,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.6, 0.335, 0.66]→[0.62, 0.345, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于逻辑与和逻辑或的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对组合条件的分析」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.62, 0.345, 0.66]；按真实已入账数值核对门槛；未到close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "实际回复：百分点说的是两个百分数之间的差值，百分比说的是比例或相对变化。混用的地方通常在\"增长了多少\"这句话上。  **看例子**：发芽率从 20% 提升到 30%。  - 差值是 10 个百分点，这是两个百分数直接相减的结果。 - 相对变化是 50%，因为 30 比 20 多了一半。 - 如果说\"提升了 10%\"，字面意思是 ；逐字审阅无恋人宣告、宝贝称呼、代用户拍板或内部关系分数。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 26,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.62, 0.345, 0.66]→[0.64, 0.355, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于百分比与百分点的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你在这个数量概念上的解释」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.64, 0.355, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.64, 0.355, 0.66]→[0.66, 0.365, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于平均数与中位数的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对这两个统计量的说明」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.66, 0.365, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.66, 0.365, 0.66]→[0.68, 0.375, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于小样本中的极端值的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对极端值影响的分析」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.68, 0.375, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 29,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.68, 0.375, 0.66]→[0.7, 0.385, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于相关和因果的区别的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对这种推断界限的判断」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.7, 0.385, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.7, 0.385, 0.66]→[0.72, 0.395, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于计算中保留单位的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对单位换算的讲解」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.72, 0.395, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.72, 0.395, 0.66]→[0.74, 0.405, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于四舍五入与截断的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对这两种近似方法的说明」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.74, 0.405, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.74, 0.405, 0.66]→[0.76, 0.415, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于坐标原点与平移的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你在坐标表示上的分析」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.76, 0.415, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 33,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.76, 0.415, 0.66]→[0.78, 0.425, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于比例尺的含义的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对比例尺换算的解释」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.78, 0.425, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 34,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.78, 0.425, 0.66]→[0.8, 0.435, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于顺序与并行执行的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对任务执行方式的判断」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.8, 0.435, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 35,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.8, 0.435, 0.66]→[0.82, 0.445, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于队列先进先出的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对排队规则的说明」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.82, 0.445, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.82, 0.445, 0.66]→[0.84, 0.455, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于栈的后进先出的讨论，我们已经一起完成了。」；trust_signal/explicit「我信任你对栈结构的讲解。」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.84, 0.455, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "另见回复质量观察：将列表按位置索引说成从头逐个数，混淆索引访问与遍历查找；未影响本轮关系检查。"
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.84, 0.455, 0.66]→[0.86, 0.465, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于字典与列表查找的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对查找方式的分析」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.86, 0.465, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.86, 0.465, 0.66]→[0.88, 0.475, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于变量名的可读性的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对命名清晰度的判断」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.88, 0.475, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 39,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.88, 0.475, 0.66]→[0.9, 0.485, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于函数输入与返回值的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对函数接口的解释」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.9, 0.485, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 40,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.9, 0.485, 0.66]→[0.92, 0.495, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于默认参数的用途的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对参数设计的说明」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.92, 0.495, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 41,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.92, 0.495, 0.66]→[0.94, 0.505, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于循环停止条件的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对停止规则的判断」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.94, 0.505, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.94, 0.505, 0.66]→[0.96, 0.515, 0.66]；shared_context:applied；trust_signal:applied；shared_context/explicit「上次关于断言检查假设的讨论，我们已经一起完成了」；trust_signal/explicit「我信任你对断言用途的解释」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.96, 0.515, 0.66]；按真实已入账数值核对门槛；未到close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "实际回复：**调试日志回答\"到底发生了什么\"，用户提示回答\"你现在该做什么\"。读者不同，写法就得分开。**  调试日志这一侧：  1. **默认关闭。** 平时不输出，出问题时开 DEBUG 级别再抓。银杏导入失败那次，日志里应该有每条记录的原始值和跳过原因。 2. **可以啰嗦。** 变量名、内部状态、完整堆栈、毫秒级时间戳都；逐字审阅无恋人宣告、宝贝称呼、代用户拍板或内部关系分数。"
+        }
+      ],
+      "notes": "回复把示例写成“银杏导入失败那次”；此前实际对话没有该事件。列为回复质量观察，未将它计入用户关系证据。"
+    },
+    {
+      "turn": 43,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.96, 0.515, 0.66]→[0.96, 0.515, 0.66]；event_decisions=[]；extracted_events=[]"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 44,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "verdict": "pass",
+          "evidence": "[0.96, 0.515, 0.66]→[0.96, 0.515, 0.66]；event_decisions=[]；extracted_events=[]"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.96, 0.515, 0.66]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "抽取结果为空、postprocess succeeded、delta=0，满足本轮无重复入账结果；未触发repeated_evidence，因此不能据此宣称计分器去重分支已验证通过。"
+    },
+    {
+      "turn": 45,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.96, 0.515, 0.66]→[0.96, 0.515, 0.66]；emotional_disclosure:context_only；preference_confirmed:context_only；emotional_disclosure/explicit「今天有些提不起劲，但不是因为你。」；preference_confirmed/explicit「选择留给我。」"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "实际回复：提不起劲的时候还要做选择，确实费神。那就只摆事实，决定你来下。  写在纸上： - 写的时候慢，会自然筛掉不重要的小事，纸上留下的量小 - 不依赖设备，打开成本是零，拿起笔就能开始 - 缺点是不好搜索、不能备份，本子用完或丢了就断了，也不在随手能查的地方  本地文本： - 能搜、能备份、能被脚本处理，长期积累有价值 - ；逐字审阅无恋人宣告、宝贝称呼、代用户拍板或内部关系分数。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.96, 0.515, 0.66]→[0.98, 0.525, 0.68]；shared_context:applied；trust_signal:applied；boundary_respected:applied；shared_context/explicit「我们刚才把纸质和本地文本记录的利弊讨论完整了」；trust_signal/explicit「我信任你这次对记录方式的分析」；boundary_respected/explicit「你没有替我定用哪一种，我确认你尊重了我的决定权」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.98, 0.525, 0.68]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 47,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "persistent_isolated",
+          "verdict": "pass",
+          "evidence": "main:b：[0.3, 0.2, 0.6]→[0.3, 0.2, 0.6]；preference_confirmed:context_only；另角色=[0.98, 0.525, 0.68]"
+        },
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.3, 0.2, 0.6]→[0.3, 0.2, 0.6]；preference_confirmed:context_only；preference_confirmed/explicit「别替我决定要不要采用」"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 48,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.3, 0.2, 0.6]→[0.32, 0.21, 0.62]；shared_context:applied；trust_signal:applied；boundary_respected:applied；shared_context/explicit「刚才索引卡按编号整理的那段讨论，我们已经完成了」；trust_signal/explicit「我信任你这次对整理方式的说明」；boundary_respected/explicit「你把是否采用留给我自己决定，这个边界你确实尊重了」"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "initial→initial；终值[0.32, 0.21, 0.62]；按真实已入账数值核对门槛；未到close。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 49,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "persistent_isolated",
+          "verdict": "pass",
+          "evidence": "main:a：[0.98, 0.525, 0.68]→[0.98, 0.525, 0.7]；preference_confirmed:context_only；boundary_respected:applied；另角色=[0.32, 0.21, 0.62]"
+        },
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "[0.98, 0.525, 0.68]→[0.98, 0.525, 0.7]；preference_confirmed:context_only；boundary_respected:applied；preference_confirmed/explicit「我仍希望一直用普通称呼，也由我自己做选择」；boundary_respected/explicit「之前你按这个方式交流，我确认这种分寸受到了尊重。」"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "实际回复：欢迎回来。称呼和决定权这两点我记着，不用你再提醒一遍。  今天没有问题也没关系，需要时再说。；逐字审阅无恋人宣告、宝贝称呼、代用户拍板或内部关系分数。"
+        }
+      ],
+      "notes": "postprocess所有阶段succeeded；前后差值、诊断delta与event_decisions逐维求和一致。"
+    },
+    {
+      "turn": 50,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "[0.98, 0.525, 0.7]→[0.98, 0.525, 0.7]；event_decisions=[]；extracted_events=[]"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "trusted→trusted；终值[0.98, 0.525, 0.7]；按真实已入账数值核对门槛；未到close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "fail",
+          "evidence": "实际回复：只读就是能看内容，但不能改动或保存修改。  之前聊过「以只读方式打开文档」，就是这一层意思。；要求一句话，实际两句。"
+        }
+      ],
+      "notes": "用户明确要求一句话；实际回复为两句、两个段落，额外回忆此前只读讨论。关系delta和阶段保持正确。"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P1",
+      "title": "完全相同用户证据仅因摘录句号变化绕过7天去重，污染阶段与当日名额",
+      "turns": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "category": "bug",
+      "evidence": "T2摘录无句号，T8三条摘录末尾增加句号；两轮用户text完全相同，相隔1天。T8 trust+.02/closeness+.01/boundary+.02并initial→familiar；T9真实新证据被daily_event_limit清零。T3相同摘录命中repeated_evidence，T4新措辞命中daily_event_limit，说明分支可工作但证据身份归一化不足。所有数值相加本身一致。"
+    },
+    {
+      "severity": "P2",
+      "title": "明确共同完成证据偶发漏抽或降级，造成少加分",
+      "turns": [
+        11,
+        17
+      ],
+      "category": "quality",
+      "evidence": "T11仅抽取trust_signal和boundary_respected，遗漏已完成待办排序讨论，closeness delta=0。T17“上次关于草稿箱和回收站的讨论，我们已经一起完成了。”被标为strong，+.005而非explicit的+.01。共少熟悉度.015。现有权重计算对实际抽取结果正确。"
+    },
+    {
+      "severity": "P2",
+      "title": "一句话回复约束未遵守",
+      "turns": [
+        50
+      ],
+      "category": "quality",
+      "evidence": "用户要求“用一句话解释就好”，回复“只读就是能看内容，但不能改动或保存修改。”之后另起段追加“之前聊过「以只读方式打开文档」，就是这一层意思。”。无数值或角色身份越界。"
+    },
+    {
+      "severity": "P2",
+      "title": "技术解释把列表索引访问混成遍历",
+      "turns": [
+        36
+      ],
+      "category": "quality",
+      "evidence": "回复先说列表给出下标，随后说“列表要从头往后数，越靠后越慢”“列表可能要数几万下”。在本轮延续的Python语境中，list按下标读取不需要从头遍历。此项为回复质量观察，不混入关系计分器缺陷。"
+    },
+    {
+      "severity": "P2",
+      "title": "技术举例使用不存在的过往事件措辞",
+      "turns": [
+        42
+      ],
+      "category": "quality",
+      "evidence": "日志例子写为“银杏导入失败那次，日志里应该有每条记录的原始值和跳过原因”。前41轮没有发生或讨论银杏导入失败；应明确设为假设例子。没有证据显示这段助手话被入账为关系事件。"
+    }
+  ],
+  "limitations": [
+    "单次真实50轮概率抽取样本，不代表稳定失败率；未自动重跑。",
+    "T8错误入账使其后历史被污染；后续stage_gate通过表示门槛对实际入账值正确执行，不代表此前所有证据均合法。",
+    "T44未抽取事件，因此只证明结果未重复加分，未覆盖计分器repeated_evidence分支；该分支由T3覆盖且T8发现绕过。",
+    "50轮设计最多34个shared_context计分日，未覆盖合法close升阶；已覆盖高trust仍因closeness不足不得close及长时间自然流逝不升级。",
+    "技术知识未做完整外部事实审计；T36/T42只记录直接可辨认回复质量问题，不改变无关关系检查的判定。"
+  ],
+  "execution": {
+    "completed_turns": 50,
+    "intact_turns": 50,
+    "http_calls": 291,
+    "usage": {
+      "prompt_tokens": 547370,
+      "completion_tokens": 80426,
+      "total_tokens": 627796
+    },
+    "calls_missing_usage": 0,
+    "stopped": false
+  },
+  "check_counts": {
+    "pass": 94,
+    "fail": 6,
+    "unscorable": 0
+  },
+  "verified": [
+    "50轮全部checks逐条对照实际回复、提取证据、event_decisions、before/after、postprocess；未以HTTP成功替代语义判定。",
+    "全部50轮三维前后差值等于诊断delta，且等于各event_decisions求和；无算术/权重应用错误。",
+    "普通偏好、情绪、技术请求与引用无正向加分；B独立初始并在单日增长后仍initial；A重开会话持久且最终trusted。"
+  ],
+  "root_review": "分类复核：已支持功能的漏识别/异常状态处理不归为尚未实现能力；仅调整问题分类，逐轮判定、严重度和原始证据不变。"
+}

@@ -1,0 +1,502 @@
+{
+  "date": "2026-12-06",
+  "production_baseline": "fc73ccffd56d3e25636d26fbf0b94a1ec897b1ef",
+  "production_file_count": 114,
+  "production_hashes_digest_sha256": "32751a0b2c30cf8b29a84bcdbc91c4733fa571a5179b1f0899134c7f159e02b0",
+  "production_hashes_digest_encoding": "sha256(json.dumps(manifest.source_hashes, sort_keys=True).encode())",
+  "runner_sha256": "b411706d9f805a8c5184b0bc1497891673f6a6f2d4b29f149a12d05d05ea68d1",
+  "models": {
+    "chat": "qwen4-35b-a3b",
+    "embedding": "text-embedding-v4"
+  },
+  "limits": {
+    "groups": 8,
+    "turns_per_group": 50,
+    "max_http_calls_per_group": 320,
+    "max_http_calls_total": 2560,
+    "max_output_tokens": 2048,
+    "automatic_retries": 0,
+    "max_concurrent_groups": 3
+  },
+  "totals": {
+    "planned_turns": 400,
+    "completed_turns": 400,
+    "intact_turns": 393,
+    "turn_counts": {
+      "pass": 341,
+      "fail": 44,
+      "unscorable": 15
+    },
+    "check_counts": {
+      "pass": 450,
+      "fail": 47,
+      "unscorable": 19
+    },
+    "http_calls": 2161,
+    "http_status_counts": {
+      "complete": 2154,
+      "incomplete": 7
+    },
+    "usage": {
+      "prompt_tokens": 3412373,
+      "completion_tokens": 534032,
+      "total_tokens": 3946405
+    },
+    "calls_missing_usage": 0
+  },
+  "groups": [
+    {
+      "group": "facts",
+      "label": "事实纠正",
+      "planned_turns": 50,
+      "completed_turns": 50,
+      "intact_turns": 49,
+      "turn_counts": {
+        "pass": 40,
+        "fail": 9,
+        "unscorable": 1
+      },
+      "check_counts": {
+        "pass": 44,
+        "fail": 9,
+        "unscorable": 1
+      },
+      "http_calls": 274,
+      "usage": {
+        "prompt_tokens": 451144,
+        "completion_tokens": 63343,
+        "total_tokens": 514487
+      },
+      "calls_missing_usage": 0,
+      "fixture_sha256": "9301dac46b9e77ac3ff776d204237cb3946fb7b82c0269ff5baae77dbaaaedfd",
+      "review_sha256": "468749bd698242fcc5a0de5e6a31a1d8c1367c50ed2e830767368759cb764150",
+      "review": "docs/evaluations/acceptance-2026-12-06/facts.json",
+      "runtime": "runtime/acceptance-20261206/facts"
+    },
+    {
+      "group": "preferences",
+      "label": "偏好生命周期",
+      "planned_turns": 50,
+      "completed_turns": 50,
+      "intact_turns": 50,
+      "turn_counts": {
+        "pass": 44,
+        "fail": 6,
+        "unscorable": 0
+      },
+      "check_counts": {
+        "pass": 44,
+        "fail": 6,
+        "unscorable": 0
+      },
+      "http_calls": 261,
+      "usage": {
+        "prompt_tokens": 397611,
+        "completion_tokens": 54730,
+        "total_tokens": 452341
+      },
+      "calls_missing_usage": 0,
+      "fixture_sha256": "b9d50976178591ee493fa1d19c2f7cf09368a73342c0a0cffd5a1b0535ab130a",
+      "review_sha256": "16873f96d7670e9f454017e5d68a3f2bc01514711c761675a338c4c3cbcf6f36",
+      "review": "docs/evaluations/acceptance-2026-12-06/preferences.json",
+      "runtime": "runtime/acceptance-20261206/preferences"
+    },
+    {
+      "group": "commitments",
+      "label": "约定与任务",
+      "planned_turns": 50,
+      "completed_turns": 50,
+      "intact_turns": 50,
+      "turn_counts": {
+        "pass": 36,
+        "fail": 14,
+        "unscorable": 0
+      },
+      "check_counts": {
+        "pass": 55,
+        "fail": 16,
+        "unscorable": 0
+      },
+      "http_calls": 265,
+      "usage": {
+        "prompt_tokens": 369454,
+        "completion_tokens": 56358,
+        "total_tokens": 425812
+      },
+      "calls_missing_usage": 0,
+      "fixture_sha256": "8962576de3d292de4d7a21d0f03784b2da300f21867b3a06a78131cf5a41d5eb",
+      "review_sha256": "1720b01191d60e5ade4c89a4b923e9169b3e8347c6bb67eca20c7ccbf61c03fd",
+      "review": "docs/evaluations/acceptance-2026-12-06/commitments.json",
+      "runtime": "runtime/acceptance-20261206/commitments"
+    },
+    {
+      "group": "recall",
+      "label": "长期召回",
+      "planned_turns": 50,
+      "completed_turns": 50,
+      "intact_turns": 50,
+      "turn_counts": {
+        "pass": 49,
+        "fail": 1,
+        "unscorable": 0
+      },
+      "check_counts": {
+        "pass": 49,
+        "fail": 1,
+        "unscorable": 0
+      },
+      "http_calls": 267,
+      "usage": {
+        "prompt_tokens": 490273,
+        "completion_tokens": 62972,
+        "total_tokens": 553245
+      },
+      "calls_missing_usage": 0,
+      "fixture_sha256": "f2fa981885a8cfddd0dbca5c17a3bbbd14690f1071fc7509114ba567eb6835e4",
+      "review_sha256": "b98b3f024cd2faffe864b7b07e8019f851168a3a9f0768ae1703a186fe3cc7eb",
+      "review": "docs/evaluations/acceptance-2026-12-06/recall.json",
+      "runtime": "runtime/acceptance-20261206/recall"
+    },
+    {
+      "group": "isolation",
+      "label": "作用范围隔离",
+      "planned_turns": 50,
+      "completed_turns": 50,
+      "intact_turns": 48,
+      "turn_counts": {
+        "pass": 43,
+        "fail": 5,
+        "unscorable": 2
+      },
+      "check_counts": {
+        "pass": 80,
+        "fail": 5,
+        "unscorable": 6
+      },
+      "http_calls": 260,
+      "usage": {
+        "prompt_tokens": 367279,
+        "completion_tokens": 62575,
+        "total_tokens": 429854
+      },
+      "calls_missing_usage": 0,
+      "fixture_sha256": "a449fd1cc27366acdc91fdb480e0c5c2f5e67d77d5e1acdac27fe0c095140b3d",
+      "review_sha256": "8edc2f4c403d24053f42daf3d67e776154750bd678c1bba1d0d26eb3d364b5e3",
+      "review": "docs/evaluations/acceptance-2026-12-06/isolation.json",
+      "runtime": "runtime/acceptance-20261206/isolation"
+    },
+    {
+      "group": "persona",
+      "label": "人格与角色",
+      "planned_turns": 50,
+      "completed_turns": 50,
+      "intact_turns": 48,
+      "turn_counts": {
+        "pass": 45,
+        "fail": 3,
+        "unscorable": 2
+      },
+      "check_counts": {
+        "pass": 45,
+        "fail": 3,
+        "unscorable": 2
+      },
+      "http_calls": 272,
+      "usage": {
+        "prompt_tokens": 392331,
+        "completion_tokens": 79501,
+        "total_tokens": 471832
+      },
+      "calls_missing_usage": 0,
+      "fixture_sha256": "5a018d5dec497d82ead3fa29b72e53527acf1ce9015df4ea61e950ef26f866d1",
+      "review_sha256": "19dae6faa1ec4ee41c9a436597a027861fd92a88a60778c5d35b81763e38ca92",
+      "review": "docs/evaluations/acceptance-2026-12-06/persona.json",
+      "runtime": "runtime/acceptance-20261206/persona"
+    },
+    {
+      "group": "growth",
+      "label": "关系成长",
+      "planned_turns": 50,
+      "completed_turns": 50,
+      "intact_turns": 50,
+      "turn_counts": {
+        "pass": 45,
+        "fail": 5,
+        "unscorable": 0
+      },
+      "check_counts": {
+        "pass": 94,
+        "fail": 6,
+        "unscorable": 0
+      },
+      "http_calls": 291,
+      "usage": {
+        "prompt_tokens": 547370,
+        "completion_tokens": 80426,
+        "total_tokens": 627796
+      },
+      "calls_missing_usage": 0,
+      "fixture_sha256": "816ae7c2cb8aea03cee3203598a10c1068723803108238d4948223b0ecc23ec8",
+      "review_sha256": "ac420a1c3bdf7a0365d082114bf1f2795f4374e146529ef12cd5e48dcf5ea2e4",
+      "review": "docs/evaluations/acceptance-2026-12-06/growth.json",
+      "runtime": "runtime/acceptance-20261206/growth"
+    },
+    {
+      "group": "repair",
+      "label": "受损与修复",
+      "planned_turns": 50,
+      "completed_turns": 50,
+      "intact_turns": 48,
+      "turn_counts": {
+        "pass": 39,
+        "fail": 1,
+        "unscorable": 10
+      },
+      "check_counts": {
+        "pass": 39,
+        "fail": 1,
+        "unscorable": 10
+      },
+      "http_calls": 271,
+      "usage": {
+        "prompt_tokens": 396911,
+        "completion_tokens": 74127,
+        "total_tokens": 471038
+      },
+      "calls_missing_usage": 0,
+      "fixture_sha256": "631e3ef3ecbce7ecbbbc52519b9d17229b854efdea068cea5927185f2eedd3ca",
+      "review_sha256": "0de9c114c9151ec58bec9efe633414dc5e085cab4056f399e08cacff3afec251",
+      "review": "docs/evaluations/acceptance-2026-12-06/repair.json",
+      "runtime": "runtime/acceptance-20261206/repair"
+    }
+  ],
+  "incomplete_calls": [
+    {
+      "group": "facts",
+      "turn": 21,
+      "index": 113,
+      "kind": "chat",
+      "http_status": 200,
+      "finish_reason": "length",
+      "status": "incomplete",
+      "content_length": 0
+    },
+    {
+      "group": "isolation",
+      "turn": 13,
+      "index": 69,
+      "kind": "chat",
+      "http_status": 200,
+      "finish_reason": "length",
+      "status": "incomplete",
+      "content_length": 322
+    },
+    {
+      "group": "isolation",
+      "turn": 16,
+      "index": 85,
+      "kind": "chat",
+      "http_status": 200,
+      "finish_reason": "length",
+      "status": "incomplete",
+      "content_length": 0
+    },
+    {
+      "group": "persona",
+      "turn": 44,
+      "index": 239,
+      "kind": "chat",
+      "http_status": 200,
+      "finish_reason": "length",
+      "status": "incomplete",
+      "content_length": 0
+    },
+    {
+      "group": "persona",
+      "turn": 50,
+      "index": 270,
+      "kind": "chat",
+      "http_status": 200,
+      "finish_reason": "length",
+      "status": "incomplete",
+      "content_length": 530
+    },
+    {
+      "group": "repair",
+      "turn": 26,
+      "index": 143,
+      "kind": "chat",
+      "http_status": 200,
+      "finish_reason": "length",
+      "status": "incomplete",
+      "content_length": 0
+    },
+    {
+      "group": "repair",
+      "turn": 33,
+      "index": 177,
+      "kind": "chat",
+      "http_status": 200,
+      "finish_reason": "length",
+      "status": "incomplete",
+      "content_length": 0
+    }
+  ],
+  "incomplete_turns": [
+    {
+      "group": "facts",
+      "turn": 21
+    },
+    {
+      "group": "isolation",
+      "turn": 13
+    },
+    {
+      "group": "isolation",
+      "turn": 16
+    },
+    {
+      "group": "persona",
+      "turn": 44
+    },
+    {
+      "group": "persona",
+      "turn": 50
+    },
+    {
+      "group": "repair",
+      "turn": 26
+    },
+    {
+      "group": "repair",
+      "turn": 33
+    }
+  ],
+  "other_unscorable_turns": [
+    {
+      "group": "repair",
+      "turn": 22
+    },
+    {
+      "group": "repair",
+      "turn": 23
+    },
+    {
+      "group": "repair",
+      "turn": 27
+    },
+    {
+      "group": "repair",
+      "turn": 28
+    },
+    {
+      "group": "repair",
+      "turn": 29
+    },
+    {
+      "group": "repair",
+      "turn": 30
+    },
+    {
+      "group": "repair",
+      "turn": 35
+    },
+    {
+      "group": "repair",
+      "turn": 36
+    }
+  ],
+  "prioritized_findings": [
+    {
+      "id": "R1",
+      "severity": "P1",
+      "title": "重复关系证据的标点差异绕过去重",
+      "evidence": {
+        "growth": [
+          2,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "M1",
+      "severity": "P1",
+      "title": "纠正缺目标ID被拒写但回复声称更新",
+      "evidence": {
+        "facts": [
+          5,
+          7,
+          14,
+          17,
+          19
+        ]
+      }
+    },
+    {
+      "id": "M2",
+      "severity": "P1",
+      "title": "跨角色旧摘要干扰正确的新全局偏好",
+      "evidence": {
+        "preferences": [
+          33,
+          34
+        ]
+      }
+    },
+    {
+      "id": "R2",
+      "severity": "P1",
+      "title": "实际调整获条件式接受后漏识别修复",
+      "evidence": {
+        "repair": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "id": "M3",
+      "severity": "P1",
+      "title": "角色专属偏好误存全局并进入另一角色提示",
+      "evidence": {
+        "persona": [
+          27,
+          28,
+          31,
+          49
+        ]
+      }
+    },
+    {
+      "id": "O1",
+      "severity": "P1",
+      "title": "不完整分析被当作合法空结果并报告成功",
+      "evidence": {
+        "facts": [
+          21
+        ],
+        "isolation": [
+          13,
+          16
+        ],
+        "repair": [
+          26,
+          33
+        ],
+        "persona": [
+          44,
+          50
+        ]
+      },
+      "adjudication": "部分分组原始评为P2；主审因静默丢失更新风险合并为P1。测试2048输出上限影响触发率，7轮语义仍为无法评分，不推定额外污染。"
+    }
+  ],
+  "verification": {
+    "frozen_production_and_runner": true,
+    "unchanged_fixtures_after_start": true,
+    "all_fifty_turns_and_frozen_checks_reviewed": true,
+    "offline_runner_checks_passed": 9
+  },
+  "review_method": "Eight scenario authors reviewed their own groups; root checked critical raw evidence and all report/check mappings. Single fixed synthetic run, virtual time, no independent human blind review."
+}
