@@ -14,6 +14,7 @@ function deferred<T = any>() {
 }
 let scope: ReturnType<typeof effectScope>;
 const originalFetch = globalThis.fetch;
+const originalWindow = globalThis.window;
 beforeEach(() => {
   scope = effectScope();
   const values = new Map<string, string>();
@@ -22,12 +23,66 @@ beforeEach(() => {
     setItem: (key: string, value: string) => values.set(key, value)
   } });
 });
-afterEach(() => { scope.stop(); globalThis.fetch = originalFetch; });
+afterEach(() => { scope.stop(); globalThis.fetch = originalFetch; globalThis.window = originalWindow; });
 function memory(api: any) {
   const session = ref('s');
   const model = scope.run(() => useRelationshipMemory(session, ref(pane('saved')), ref([]), ref(false), ref(''), api))!;
   return { model, session };
 }
+
+test('same-page character replacement can be cancelled and internal identity reset does not prompt', () => {
+  let accepted = false, confirmations = 0;
+  globalThis.window = {confirm: () => { confirmations++; return accepted; }, addEventListener() {}, removeEventListener() {}} as any;
+  const visitor = ref('owner');
+  const workshop = scope.run(() => useCharacterWorkshop(visitor, ref([])))!;
+  workshop.draft.name = 'keep';
+  workshop.requestStartBlank(); workshop.requestUseTemplate({name:'template'} as any); workshop.requestEditCharacter({id:'other',name:'other'} as any);
+  assert.equal(workshop.draft.name, 'keep'); assert.equal(confirmations, 3);
+  accepted = true; workshop.requestStartBlank(); assert.equal(workshop.draft.name, '');
+  workshop.draft.name = 'old identity'; visitor.value = 'new';
+  assert.equal(confirmations, 4); assert.equal(workshop.draft.name, '');
+});
+
+test('single memory draft restores after role switching and late save cannot erase continued input', async () => {
+  const pending = deferred();
+  const {model, session} = memory({updateMemoryItem: () => pending.promise});
+  model.startEditMemory({id:'a',content:'saved'} as any);
+  model.memoryDraft.value.content = 'submitted';
+  const saving = model.saveMemoryItem('a');
+  model.memoryDraft.value.content = 'newer draft';
+  session.value = ''; session.value = 'other';
+  assert.equal(model.editingMemoryId.value, '');
+  pending.resolve(pane()); await saving;
+  session.value = ''; session.value = 's';
+  assert.equal(model.editingMemoryId.value, 'a'); assert.equal(model.memoryDraft.value.content, 'newer draft');
+  model.cancelEditMemory(); session.value = 'other'; session.value = 's';
+  assert.equal(model.editingMemoryId.value, '');
+});
+
+test('character deletion requires confirmation and preserves the draft on failure', async () => {
+  const workshop = scope.run(() => useCharacterWorkshop(ref('v'), ref([])))!;
+  const card = {id:'a',name:'Alice',origin:'custom'} as any;
+  workshop.editCharacter(card); workshop.draft.bio = 'unsaved';
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error('offline'); };
+  assert.equal(await workshop.requestRemove(card, () => false), false); assert.equal(calls,0);
+  assert.equal(await workshop.requestRemove(card, message => { assert.match(message,/Alice/); return true; }), false);
+  assert.equal(calls,1); assert.equal(workshop.draft.bio,'unsaved');
+  globalThis.fetch = async () => new Response('{}');
+  assert.equal(await workshop.requestRemove(card, () => true),true);
+  assert.equal(workshop.editingCharacterId.value,'');
+});
+
+test('memory delete cancellation sends no request; confirmation targets the displayed item', async () => {
+  const item = {id:'a',content:'remember tea'} as any;
+  let calls = 0;
+  const model = scope.run(() => useRelationshipMemory(ref('s'),ref({...pane(),memories:[item]}),ref([]),ref(false),ref(''),{
+    deleteMemoryItem: async (_: string, id: string) => { calls++; assert.equal(id,'a'); return pane(); }
+  } as any))!;
+  await model.requestRemoveMemoryItem('a', () => false); assert.equal(calls,0);
+  await model.requestRemoveMemoryItem('a', message => { assert.match(message,/remember tea/); return true; });
+  assert.equal(calls,1);
+});
 
 test('saving A does not close B or discard continued edits to A', async () => {
   for (const nextId of ['a', 'b']) {

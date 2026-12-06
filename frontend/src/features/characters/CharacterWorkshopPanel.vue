@@ -28,7 +28,7 @@ async function saveCharacter() {
 }
 
 async function removeCharacter(character: CharacterCard) {
-  const deleted = await workshop.remove(character);
+  const deleted = await workshop.requestRemove(character);
   if (!deleted) return;
   emit("refresh");
 }
@@ -63,7 +63,7 @@ function generationReason(diagnostics: Record<string, unknown>) {
         <h2>角色工坊</h2>
         <span>自建角色会进入聊天、关系记忆和小说工坊。</span>
       </div>
-      <button type="button" class="ghost muted" @click="workshop.startBlank">空白角色</button>
+      <button type="button" class="ghost muted" @click="workshop.requestStartBlank">空白角色</button>
     </header>
 
     <aside class="character-template-rail">
@@ -163,13 +163,13 @@ function generationReason(diagnostics: Record<string, unknown>) {
                 <small class="workshop-card-meta">{{ character.origin === "custom" ? "自建" : "模板" }}</small>
               </div>
               <div v-if="character.origin === 'custom'" class="workshop-actions">
-                <button type="button" class="ghost muted" @click="workshop.editCharacter(character)">编辑</button>
+                <button type="button" class="ghost muted" @click="workshop.requestEditCharacter(character)">编辑</button>
                 <button type="button" class="ghost muted" @click="startChat(character.id)">
                   {{ character.id === props.activeCharacterId ? "当前" : "开聊" }}
                 </button>
                 <button type="button" class="ghost danger" @click="removeCharacter(character)">删除</button>
               </div>
-              <button v-else type="button" class="ghost muted" @click="workshop.useTemplate(character)">复制</button>
+              <button v-else type="button" class="ghost muted" @click="workshop.requestUseTemplate(character)">复制</button>
             </article>
           </template>
           <p v-if="!props.characters.length" class="workshop-empty">还没有角色，可以先用 AI 扩写一版。</p>
@@ -183,7 +183,7 @@ function generationReason(diagnostics: Record<string, unknown>) {
       :can-save="workshop.canSave.value"
       :editing="Boolean(workshop.editingCharacterId.value)"
       @save="saveCharacter"
-      @start-blank="workshop.startBlank"
+      @start-blank="workshop.requestStartBlank"
     />
 
     <p v-if="workshop.error.value" class="error character-workshop-error">{{ workshop.error.value }}</p>

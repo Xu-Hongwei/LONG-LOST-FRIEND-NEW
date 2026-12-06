@@ -22,6 +22,20 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
   function canLeave(confirmLeave = (message: string) => window.confirm(message)) {
     return !(isDirty.value || busy.value) || confirmLeave("角色草稿尚未保存或请求仍在进行，离开将丢弃当前草稿。确定离开？");
   }
+  function requestStartBlank() {
+    if (canLeave()) startBlank();
+  }
+  function requestUseTemplate(card: CharacterCard) {
+    if (canLeave()) useTemplate(card);
+  }
+  function requestEditCharacter(card: CharacterCard) {
+    if (canLeave()) editCharacter(card);
+  }
+  async function requestRemove(character: CharacterCard, confirmDelete = (message: string) => window.confirm(message)) {
+    if (busy.value || character.origin !== "custom") return false;
+    if (!confirmDelete(`确定删除角色“${character.name}”？角色将从列表移除，当前没有撤销入口。`)) return false;
+    return remove(character);
+  }
   function beforeUnload(event: BeforeUnloadEvent) {
     if (!isDirty.value && !busy.value) return;
     event.preventDefault(); event.returnValue = "";
@@ -162,6 +176,10 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
   startBlank();
 
   return {
+    requestStartBlank,
+    requestUseTemplate,
+    requestEditCharacter,
+    requestRemove,
     isDirty,
     canLeave,
     draft,

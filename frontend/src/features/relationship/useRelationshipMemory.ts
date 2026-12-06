@@ -1,4 +1,4 @@
-import { computed, ref, watch, type Ref } from "vue";
+import { computed, ref, watch, getCurrentScope, onScopeDispose, type Ref } from "vue";
 import * as defaultApi from "./api";
 import type { ContextSlot, MemoryItem, MemoryPane, MemoryPatch } from "../../types";
 
@@ -25,6 +25,17 @@ export function useRelationshipMemory(
   const stateExpanded = ref(false);
   const bondExpanded = ref(false);
   const memorySaving = ref(false);
+  let savedEdit = "";
+  const editDrafts = new Map<string, { id: string; draft: MemoryPatch; saved: string }>();
+  const editDirty = () => Boolean(editingMemoryId.value) && JSON.stringify(memoryDraft.value) !== savedEdit;
+  function beforeUnload(event: BeforeUnloadEvent) {
+    if (!editDirty() && !editDrafts.size && !memorySaving.value) return;
+    event.preventDefault(); event.returnValue = "";
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("beforeunload", beforeUnload);
+    if (getCurrentScope()) onScopeDispose(() => window.removeEventListener("beforeunload", beforeUnload));
+  }
   let editRevision = 0;
   watch([editingMemoryId, memoryDraft], () => { editRevision++; }, { deep: true, flush: "sync" });
 
@@ -122,10 +133,15 @@ export function useRelationshipMemory(
   });
 
   let sessionRevision = 0;
-  watch(sessionId, () => {
+  watch(sessionId, (session, previous) => {
+    if (previous && editDirty()) editDrafts.set(previous, { id: editingMemoryId.value, draft: { ...memoryDraft.value }, saved: savedEdit });
     sessionRevision++;
     memorySaving.value = false;
-    cancelEditMemory();
+    const cached = editDrafts.get(session);
+    editingMemoryId.value = cached?.id || "";
+    memoryDraft.value = cached ? { ...cached.draft } : {};
+    savedEdit = cached?.saved || "";
+    editDrafts.delete(session);
     expandedMemoryId.value = "";
   }, { flush: "sync" });
 
@@ -180,11 +196,13 @@ export function useRelationshipMemory(
       confidence: memory.confidence,
       importance: memory.importance
     };
+    savedEdit = JSON.stringify(memoryDraft.value);
   }
 
   function cancelEditMemory() {
     editingMemoryId.value = "";
     memoryDraft.value = {};
+    savedEdit = "";
   }
 
   async function saveMemoryItem(memoryId: string) {
@@ -202,6 +220,12 @@ export function useRelationshipMemory(
       if (expandedMemoryId.value === memoryId) expandedMemoryId.value = "";
     });
   }
+  async function requestRemoveMemoryItem(memoryId: string, confirmDelete = (message: string) => window.confirm(message)) {
+    if (!sessionId.value || busy.value) return;
+    const item = memoryPane.value?.memories.find(memory => memory.id === memoryId);
+    if (!item || !confirmDelete(`确定删除这条记忆？\n${item.content}\n删除后无法撤销。`)) return;
+    await removeMemoryItem(memoryId);
+  }
 
   function toggleMemoryDetails(memoryId: string) {
     expandedMemoryId.value = expandedMemoryId.value === memoryId ? "" : memoryId;
@@ -212,6 +236,7 @@ export function useRelationshipMemory(
   }
 
   return {
+    requestRemoveMemoryItem,
     memorySaving,
     applyProfileNote,
     manualNoteDraft,

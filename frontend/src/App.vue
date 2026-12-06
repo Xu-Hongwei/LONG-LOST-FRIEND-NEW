@@ -103,7 +103,7 @@ const {
   startEditMemory,
   cancelEditMemory,
   saveMemoryItem,
-  removeMemoryItem,
+  requestRemoveMemoryItem,
   toggleMemoryDetails,
   toggleSlotDetails
 } = useRelationshipMemory(sessionId, memoryPane, promptSlots, busy, error);
@@ -403,7 +403,7 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
         @save-memory-item="saveMemoryItem"
         @cancel-edit-memory="cancelEditMemory"
         @start-edit-memory="startEditMemory"
-        @remove-memory-item="removeMemoryItem"
+        @remove-memory-item="requestRemoveMemoryItem"
         @toggle-memory-details="toggleMemoryDetails"
         @toggle-slot-details="toggleSlotDetails"
       />
