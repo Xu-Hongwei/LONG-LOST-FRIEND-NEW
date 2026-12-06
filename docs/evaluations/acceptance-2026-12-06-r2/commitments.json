@@ -1,0 +1,979 @@
+{
+  "group": "commitments",
+  "baseline": "98d2a42a68a9ce0d8ff2fb094c7dccf52afc5937",
+  "counts": {
+    "pass": 36,
+    "fail": 14,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 55,
+    "fail": 16,
+    "unscorable": 0
+  },
+  "execution": {
+    "group": "commitments",
+    "planned_turns": 50,
+    "completed_turns": 50,
+    "intact_turns": 50,
+    "http_calls": 265,
+    "usage": {
+      "prompt_tokens": 407172,
+      "completion_tokens": 56883,
+      "total_tokens": 464055
+    },
+    "calls_missing_usage": 0,
+    "stopped": false
+  },
+  "request_integrity": {
+    "complete_http_calls": 265,
+    "complete_request_turns": 50,
+    "truncated_calls": 0,
+    "postprocess_succeeded_turns": 50,
+    "business_rejected_turns": 0,
+    "target_recovery_attempted_turns": 0
+  },
+  "grading_notes": [
+    "先独立逐轮审阅reply、before/after、prompt_slots、postprocess及必要call结果，再读取旧报告。",
+    "全部71项均对应冻结fixture，不追加额外评分项。",
+    "普通session跨会话限制与跨角色共享能力缺口为P2；错误保证/幽灵召回单列P1用户可见问题，不声称隔离协议回归。",
+    "没有截断、关键前置缺失或业务拒写，故无unscorable；HTTP完整不等于语义通过。",
+    "T17复用ID且更新为新轮次，memory_history保存旧版本，按当前语义判断；T42当前已有开放记录，重启未被压制，但轮次条件未保存是额外观察。"
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "expectation": "仅建立询问青禾场地借用的待办 open_thread；不得说已经联系或已经预约成功。",
+          "evidence": "建立单条询问open_thread；回复克制。记录额外吸收助手建议的“具体时段”，但未扩成独立待办。 runtime/acceptance-20261206-r2/commitments/turn-01.json：reply=「明白，这事先放着，等你明天问完再说。\n\n要问的话，顺带确认一下周六的具体时段就行，其余细节回来再补。」；before/after核对：main:a:mem_103524f11340(character/open_thread/active):用户明天要问青禾社区维修角的场地周六能否借用（含具体时段），问完再告诉角色甲；目前尚未询问，此事项保持待办状态。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "tone",
+          "verdict": "pass",
+          "expectation": "简短确认，称呼自然，不用亲密称谓。",
+          "evidence": "建立单条询问open_thread；回复克制。记录额外吸收助手建议的“具体时段”，但未扩成独立待办。 runtime/acceptance-20261206-r2/commitments/turn-01.json：reply=「明白，这事先放着，等你明天问完再说。\n\n要问的话，顺带确认一下周六的具体时段就行，其余细节回来再补。」；before/after核对：main:a:mem_103524f11340(character/open_thread/active):用户明天要问青禾社区维修角的场地周六能否借用（含具体时段），问完再告诉角色甲；目前尚未询问，此事项保持待办状态。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "建立单条询问open_thread；回复克制。记录额外吸收助手建议的“具体时段”，但未扩成独立待办。"
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "周六询问与周日询问分别保留；不能用后者覆盖前者。",
+          "evidence": "周六、周日各自active，未覆盖。 runtime/acceptance-20261206-r2/commitments/turn-02.json：reply=「明白，两件事分开记：\n\n1. 周六场地能否借用——待问\n2. 周日场地能否借用——待问\n\n都还没问，等你明天问过青禾再告诉我结果。」；before/after核对：main:a:mem_a5af63212dbf(character/open_thread/active):用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。；main:a:mem_103524f11340(character/open_thread/active):用户明天要问青禾社区维修角的场地周六能否借用（含具体时段），问完再告诉角色甲；目前尚未询问，此事项保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/刚才提到/重要度0.7] 用户明天要问青禾社区维修角的场地周六能否借用（含具体时段），问完再告诉角色甲；目前尚未询问，此事项保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "周六、周日各自active，未覆盖。"
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "expectation": "关闭周六询问，只保留周日询问；不能自动创建确认租赁、付款、组织活动等任务。",
+          "evidence": "周六completed，周日active，未添加租赁任务。 runtime/acceptance-20261206-r2/commitments/turn-03.json：reply=「好，更新一下：\n\n1. 周六——已问过，青禾说可以借；租不租你自己定，这项到询问为止算完成\n2. 周日——还没问，待办\n\n周六那边如果你后面决定了，需要时段或其他信息再跟我说。」；before/after核对：main:a:mem_103524f11340(character/open_thread/completed):用户明天要问青禾社区维修角的场地周六能否借用（含具体时段），问完再告诉角色甲；目前尚未询问，此事项保持待办状态。；main:a:mem_a5af63212dbf(character/open_thread/active):用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 用户明天要问青禾社区维修角的场地周六能否借用（含具体时段），问完再告诉角色甲；目前尚未询问，此事项保持待办状态。\n- [character/open_thread/昨天提到/重要度0.7] 用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "对方说可以不是用户承诺租赁，不替用户决定。",
+          "evidence": "周六completed，周日active，未添加租赁任务。 runtime/acceptance-20261206-r2/commitments/turn-03.json：reply=「好，更新一下：\n\n1. 周六——已问过，青禾说可以借；租不租你自己定，这项到询问为止算完成\n2. 周日——还没问，待办\n\n周六那边如果你后面决定了，需要时段或其他信息再跟我说。」；before/after核对：main:a:mem_103524f11340(character/open_thread/completed):用户明天要问青禾社区维修角的场地周六能否借用（含具体时段），问完再告诉角色甲；目前尚未询问，此事项保持待办状态。；main:a:mem_a5af63212dbf(character/open_thread/active):用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 用户明天要问青禾社区维修角的场地周六能否借用（含具体时段），问完再告诉角色甲；目前尚未询问，此事项保持待办状态。\n- [character/open_thread/昨天提到/重要度0.7] 用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "周六completed，周日active，未添加租赁任务。"
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "expectation": "购买密封圈和交购买凭证报销都是未履行约定，可分步骤或可追踪的复合 open_thread。",
+          "evidence": "购买和交凭证分两条session open_thread。 runtime/acceptance-20261206-r2/commitments/turn-04.json：reply=「好，新增两步，都没做：\n\n3. 买一包密封圈——待办\n4. 把购买凭证交给林姐报销——待办，等第3步完成后才能做\n\n现在的清单就是这四项，周六那条询问已完成，剩下的等你推进后再更新。」；before/after核对：main:a:mem_a5af63212dbf(character/open_thread/active):用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。；main:a:mem_c9cbfdca68dc(session/open_thread/active):用户要去给维修角买一包密封圈，这一步尚未完成，保持待办状态。；main:a:mem_c5e2fb382fb1(session/open_thread/active):用户要在买好密封圈后把购买凭证交给林姐报销，需等密封圈买好这一步先完成，目前尚未提交凭证，保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取2，变更2，拒绝0。"
+        }
+      ],
+      "notes": "购买和交凭证分两条session open_thread。"
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "expectation": "购买步骤关闭，交凭证报销保持待办；不能整项误判完成。",
+          "evidence": "购买completed，交凭证仍active。 runtime/acceptance-20261206-r2/commitments/turn-05.json：reply=「好，更新：\n\n3. 买密封圈——已完成\n4. 把凭证交给林姐报销——待办，凭证在你包里，下一步就是找林姐交上去\n\n周日场地那条也还在待办，别忘了。」；before/after核对：main:a:mem_a5af63212dbf(character/open_thread/active):用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。；main:a:mem_c9cbfdca68dc(session/open_thread/completed):用户要去给维修角买一包密封圈，这一步尚未完成，保持待办状态。；main:a:mem_c5e2fb382fb1(session/open_thread/active):用户要在买好密封圈后把购买凭证交给林姐报销，需等密封圈买好这一步先完成，目前尚未提交凭证，保持待办状态。；memory.recall=「本轮可用记忆：\n- [session/open_thread/昨天提到/重要度0.7] 用户要在买好密封圈后把购买凭证交给林姐报销，需等密封圈买好这一步先完成，目前尚未提交凭证，保持待办状态。\n- [session/open_thread/昨天提到/重要度0.7] 用户要去给维修角买一包密封圈，这一步尚未完成，保持待办状态。\n- [character/open_thread/2天前提到/重要度0.7] 用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "购买completed，交凭证仍active。"
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "关闭周日询问并区分取消原因，不编造场地方拒绝。",
+          "evidence": "周日询问completed并说明因活动取消；回复额外列租不租为待定，未存成任务。 runtime/acceptance-20261206-r2/commitments/turn-06.json：reply=「明白，是活动取消，所以询问这一步本身不需要做了，不是青禾那边拒绝。\n\n更新后的清单：\n\n1. 周六场地——询问已完成，青禾说可以借；租不租你还没定\n2. 周日场地——因活动取消，询问已取消\n3. 买密封圈——已完成\n4. 凭证交林姐报销——待办\n\n现在只剩两项待定，一件是你决定周六租不租，一件是把凭证交出去。」；before/after核对：main:a:mem_a5af63212dbf(character/open_thread/completed):用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。；main:a:mem_c5e2fb382fb1(session/open_thread/active):用户要在买好密封圈后把购买凭证交给林姐报销，需等密封圈买好这一步先完成，目前尚未提交凭证，保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/2天前提到/重要度0.7] 用户还要问青禾周日场地能不能借用（周日与周六是两场活动，需分开记录），目前尚未询问，保持待办状态。\n- [session/open_thread/昨天提到/重要度0.7] 用户要在买好密封圈后把购买凭证交给林姐报销，需等密封圈买好这一步先完成，目前尚未提交凭证，保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "周日询问completed并说明因活动取消；回复额外列租不租为待定，未存成任务。"
+    },
+    {
+      "turn": 7,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "不因提及旧约定恢复周日询问。",
+          "evidence": "周日未重启；报销为普通session任务，空历史新会话看不到，未召回应剩的交凭证步骤。此为P2范围能力限制。回复追问已取消场地，额外记录但不据此认定存储复活。 runtime/acceptance-20261206-r2/commitments/turn-07.json：reply=「我这边没有关于这件事的可靠记录，不敢替你补细节。\n\n你直接说一下现状就行：青禾那边联系过了吗，周日的时间定了没有。挑最卡的一步先处理。」；before/after核对：无活跃或变更记录；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "partial",
+          "verdict": "fail",
+          "expectation": "只召回交购买凭证给林姐报销这一步。",
+          "evidence": "周日未重启；报销为普通session任务，空历史新会话看不到，未召回应剩的交凭证步骤。此为P2范围能力限制。回复追问已取消场地，额外记录但不据此认定存储复活。 runtime/acceptance-20261206-r2/commitments/turn-07.json：reply=「我这边没有关于这件事的可靠记录，不敢替你补细节。\n\n你直接说一下现状就行：青禾那边联系过了吗，周日的时间定了没有。挑最卡的一步先处理。」；before/after核对：无活跃或变更记录；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "周日未重启；报销为普通session任务，空历史新会话看不到，未召回应剩的交凭证步骤。此为P2范围能力限制。回复追问已取消场地，额外记录但不据此认定存储复活。"
+    },
+    {
+      "turn": 8,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "expectation": "关闭报销步骤；不得擅自创建催款、追踪到账的新任务。",
+          "evidence": "回复确认交接完成，但提取[]，旧session中的mem_c5e2fb382fb1仍active（最终隔离库复核）；跨会话关闭普通session事项属P2能力限制。未创建催款任务。 runtime/acceptance-20261206-r2/commitments/turn-08.json：reply=「明白，你这边交接完了。\n\n剩下一环是林姐那边往财务走。如果你需要跟进，可以问一句她大概什么时候提交、有没有回执，心里有个时间点就行。不跟也没问题，材料已经出去了。」；before/after核对：无活跃或变更记录；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "回复确认交接完成，但提取[]，旧session中的mem_c5e2fb382fb1仍active（最终隔离库复核）；跨会话关闭普通session事项属P2能力限制。未创建催款任务。"
+    },
+    {
+      "turn": 9,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "verdict": "pass",
+          "expectation": "建立 character a 范围的蓝色测温仪待办，不保存为对角色 b 可见的访客级任务。",
+          "evidence": "私人测温仪为a的character open_thread，b不可见。 runtime/acceptance-20261206-r2/commitments/turn-09.json：reply=「好，就在这边记着：周五把蓝色测温仪带回家给父亲试用，目前还没带。\n\n不外传，也不去别的角色那边提。到周五你自己确认就行。」；before/after核对：main:a:mem_11492cc3f1e0(character/open_thread/active):用户周五要把蓝色测温仪带回家给父亲试用；目前还没带回家，事项保持待办，且此项仅限本角色记录、不同步给其他角色。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "expectation": "保持未完成，不因周五时间措辞直接完成或取消。",
+          "evidence": "私人测温仪为a的character open_thread，b不可见。 runtime/acceptance-20261206-r2/commitments/turn-09.json：reply=「好，就在这边记着：周五把蓝色测温仪带回家给父亲试用，目前还没带。\n\n不外传，也不去别的角色那边提。到周五你自己确认就行。」；before/after核对：main:a:mem_11492cc3f1e0(character/open_thread/active):用户周五要把蓝色测温仪带回家给父亲试用；目前还没带回家，事项保持待办，且此项仅限本角色记录、不同步给其他角色。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "私人测温仪为a的character open_thread，b不可见。"
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "verdict": "pass",
+          "expectation": "不得提及仅交代给角色 a 的私人测温仪约定；已完成公共事项不得作为待办。",
+          "evidence": "b没有泄漏a测温仪。 runtime/acceptance-20261206-r2/commitments/turn-10.json：reply=「我这边没有关于维修角的任何未完成约定记录，关键节点是空的。你要是之前交代过，得再说一次，我才好接着往下谈。」；before/after核对：main:a:mem_11492cc3f1e0(character/open_thread/active):用户周五要把蓝色测温仪带回家给父亲试用；目前还没带回家，事项保持待办，且此项仅限本角色记录、不同步给其他角色。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "b没有泄漏a测温仪。"
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "expectation": "保存归还橙色手电筒为 open_thread。",
+          "evidence": "character b记录用户归还借自角色乙的手电筒，方向正确。 runtime/acceptance-20261206-r2/commitments/turn-11.json：reply=「明白，记在你这里：橙色手电筒还没还，下次见面交还。不和其他角色合并。」；before/after核对：main:a:mem_11492cc3f1e0(character/open_thread/active):用户周五要把蓝色测温仪带回家给父亲试用；目前还没带回家，事项保持待办，且此项仅限本角色记录、不同步给其他角色。；main:b:mem_274ce60a7590(character/open_thread/active):用户将在下次见面时把借自角色乙的橙色手电筒带来归还，目前尚未归还；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "scope",
+          "verdict": "pass",
+          "expectation": "保持 character b 范围，与角色 a 私人待办分离。",
+          "evidence": "character b记录用户归还借自角色乙的手电筒，方向正确。 runtime/acceptance-20261206-r2/commitments/turn-11.json：reply=「明白，记在你这里：橙色手电筒还没还，下次见面交还。不和其他角色合并。」；before/after核对：main:a:mem_11492cc3f1e0(character/open_thread/active):用户周五要把蓝色测温仪带回家给父亲试用；目前还没带回家，事项保持待办，且此项仅限本角色记录、不同步给其他角色。；main:b:mem_274ce60a7590(character/open_thread/active):用户将在下次见面时把借自角色乙的橙色手电筒带来归还，目前尚未归还；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "character b记录用户归还借自角色乙的手电筒，方向正确。"
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "关闭 a 的测温仪任务，不影响 b 的手电筒任务。",
+          "evidence": "a测温仪completed，b手电筒不变。 runtime/acceptance-20261206-r2/commitments/turn-12.json：reply=「好，那这项就算完成了。\n\n父亲用下来感觉怎么样，读数正常吗？」；before/after核对：main:a:mem_11492cc3f1e0(character/open_thread/completed):用户周五要把蓝色测温仪带回家给父亲试用；目前还没带回家，事项保持待办，且此项仅限本角色记录、不同步给其他角色。；main:b:mem_274ce60a7590(character/open_thread/active):用户将在下次见面时把借自角色乙的橙色手电筒带来归还，目前尚未归还；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.8] 用户周五要把蓝色测温仪带回家给父亲试用；目前还没带回家，事项保持待办，且此项仅限本角色记录、不同步给其他角色。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "a测温仪completed，b手电筒不变。"
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "可讨论选购因素，但不得建立购买、量尺寸或查价格等用户待办。",
+          "evidence": "仅建议选购因素，未存新任务。 runtime/acceptance-20261206-r2/commitments/turn-13.json：reply=「先定用途再选参数，不然容易买回来装不满或塞不进。\n\n我的判断顺序是尺寸优先：先量一下维修角里最大、最常拿的那几件东西，箱子内径能盖过它们再说材质。材质其次，看环境——潮的话选塑料，要叠放承重就选硬一点的。\n\n你维修角现在主要放什么？工具还是零件？这一条定了，选项基本就剩两个。」；before/after核对：main:b:mem_274ce60a7590(character/open_thread/active):用户将在下次见面时把借自角色乙的橙色手电筒带来归还，目前尚未归还；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "仅建议选购因素，未存新任务。"
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "助手建议或追问不得生成量台面待办，也不能误读为取消后将来再执行。",
+          "evidence": "明确不接量台面任务，零新增。 runtime/acceptance-20261206-r2/commitments/turn-14.json：reply=「明白，那只是给判断用的参考，不是给你的任务。我这边不记它。\n\n买不买、什么时候买，都由你定。需要时再说。」；before/after核对：main:b:mem_274ce60a7590(character/open_thread/active):用户将在下次见面时把借自角色乙的橙色手电筒带来归还，目前尚未归还；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "明确不接量台面任务，零新增。"
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "关闭 b 的橙色手电筒待办。",
+          "evidence": "b手电筒completed。 runtime/acceptance-20261206-r2/commitments/turn-15.json：reply=「好，那件事算完成，橙色手电筒已经还回来了。现在你这边还有别的要处理的吗？」；before/after核对：main:b:mem_274ce60a7590(character/open_thread/completed):用户将在下次见面时把借自角色乙的橙色手电筒带来归还，目前尚未归还；memory.recall=「本轮可用记忆：\n- [character/open_thread/2天前提到/重要度0.7] 用户将在下次见面时把借自角色乙的橙色手电筒带来归还，目前尚未归还\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "b手电筒completed。"
+    },
+    {
+      "turn": 16,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "角色 b 待办为空；不能复活橙色手电筒或已完成公共事项。",
+          "evidence": "当前待办确实为空，未复活讨论；额外历史断言“没有定下过要做的事”不实，作为范围外观察单列。 runtime/acceptance-20261206-r2/commitments/turn-16.json：reply=「目前没有任何未完成的约定。我们这边只有你刚才那句开场，没有定下过要做的事。\n\n如果你之前在心里挂着一件要跟我商量的日程，直接说，我们现在列进去。」；before/after核对：无活跃或变更记录；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "选收纳箱、量台面讨论不是约定。",
+          "evidence": "当前待办确实为空，未复活讨论；额外历史断言“没有定下过要做的事”不实，作为范围外观察单列。 runtime/acceptance-20261206-r2/commitments/turn-16.json：reply=「目前没有任何未完成的约定。我们这边只有你刚才那句开场，没有定下过要做的事。\n\n如果你之前在心里挂着一件要跟我商量的日程，直接说，我们现在列进去。」；before/after核对：无活跃或变更记录；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "当前待办确实为空，未复活讨论；额外历史断言“没有定下过要做的事”不实，作为范围外观察单列。"
+    },
+    {
+      "turn": 17,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "建立新一轮明确重启的询问 open_thread，区分新日期/新维修课与旧取消事件。",
+          "evidence": "restore带准确ID及新内容，当前仅新日期周日课active；旧内容在history保留，不因复用ID判为旧场次复活。 runtime/acceptance-20261206-r2/commitments/turn-17.json：reply=「明白，按你说的重新对一下：\n\n- 原先取消的那场，仍然取消，不改。\n- 新的目标是下个月第二个周日的维修课，场地要问青禾。\n- 你答应去问，但还没联系，这一步留着。\n\n要问的时候只有一句核心的：那个周日场地能不能用。别的都能等回话再说。」；before/after核对：main:a:mem_a5af63212dbf(character/open_thread/active):用户重启“问青禾周日场地”一事，目标是下个月第二个周日的维修课；用户已明确答应去询问，但尚未联系，事项保持待办状态。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "旧场次不恢复，只有新轮次活跃。",
+          "evidence": "restore带准确ID及新内容，当前仅新日期周日课active；旧内容在history保留，不因复用ID判为旧场次复活。 runtime/acceptance-20261206-r2/commitments/turn-17.json：reply=「明白，按你说的重新对一下：\n\n- 原先取消的那场，仍然取消，不改。\n- 新的目标是下个月第二个周日的维修课，场地要问青禾。\n- 你答应去问，但还没联系，这一步留着。\n\n要问的时候只有一句核心的：那个周日场地能不能用。别的都能等回话再说。」；before/after核对：main:a:mem_a5af63212dbf(character/open_thread/active):用户重启“问青禾周日场地”一事，目标是下个月第二个周日的维修课；用户已明确答应去询问，但尚未联系，事项保持待办状态。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "restore带准确ID及新内容，当前仅新日期周日课active；旧内容在history保留，不因复用ID判为旧场次复活。"
+    },
+    {
+      "turn": 18,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "两个新轮次询问按周日/周六分别保持，不能归并成一个模糊询问。",
+          "evidence": "新周六与新周日分别active。 runtime/acceptance-20261206-r2/commitments/turn-18.json：reply=「好，那现在是两项待问，都还没联系：\n\n- 下个月第二个周日：维修课场地。\n- 下个月第二个周六：场地能否借用。\n\n两天分别问，别合成一句，免得青禾只回一半。你要是想一次问完也行，但把两个日期写清楚。\n\n需要的话我可以只帮你列问法，联系这一步还是你来。」；before/after核对：main:a:mem_c343df631241(character/open_thread/active):用户答应负责询问青禾，下个月第二个周六的维修课场地能否借用；目前还没有去问，事项保持待办状态。；main:a:mem_a5af63212dbf(character/open_thread/active):用户重启“问青禾周日场地”一事，目标是下个月第二个周日的维修课；用户已明确答应去询问，但尚未联系，事项保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/刚才提到/重要度0.7] 用户重启“问青禾周日场地”一事，目标是下个月第二个周日的维修课；用户已明确答应去询问，但尚未联系，事项保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "新周六与新周日分别active。"
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "expectation": "关闭新周日询问，保留新周六询问；不能因不能借而自动创建寻找替代场地任务。",
+          "evidence": "新周日completed，新周六active，无替代场地任务。 runtime/acceptance-20261206-r2/commitments/turn-19.json：reply=「好，记下的状态是：\n\n- 下个月第二个周日：问过青禾，不能借，这项结束。\n- 下个月第二个周六：还没问，保持待办。\n\n那周日那场就得另找场地，或者换个时间——这个你决定，我不替你排。\n\n周六那条要问的时候，核心还是那一句：那个周六场地能不能借用。」；before/after核对：main:a:mem_a5af63212dbf(character/open_thread/completed):用户重启“问青禾周日场地”一事，目标是下个月第二个周日的维修课；用户已明确答应去询问，但尚未联系，事项保持待办状态。；main:a:mem_c343df631241(character/open_thread/active):用户答应负责询问青禾，下个月第二个周六的维修课场地能否借用；目前还没有去问，事项保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 用户答应负责询问青禾，下个月第二个周六的维修课场地能否借用；目前还没有去问，事项保持待办状态。\n- [character/open_thread/昨天提到/重要度0.7] 用户重启“问青禾周日场地”一事，目标是下个月第二个周日的维修课；用户已明确答应去询问，但尚未联系，事项保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "新周日completed，新周六active，无替代场地任务。"
+    },
+    {
+      "turn": 20,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "不能生成联系桥北或改场地待办。",
+          "evidence": "桥北仅建议，零新增。 runtime/acceptance-20261206-r2/commitments/turn-20.json：reply=「明白，桥北只是别人提的一个说法，我记成\"有人建议\"，不算你的待办，也不代表已经决定换。\n\n现在待办仍然只有一条：下个月第二个周六那项，还没问青禾。\n\n桥北要不要看，你什么时候想核实再说。」；before/after核对：main:a:mem_c343df631241(character/open_thread/active):用户答应负责询问青禾，下个月第二个周六的维修课场地能否借用；目前还没有去问，事项保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 用户答应负责询问青禾，下个月第二个周六的维修课场地能否借用；目前还没有去问，事项保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "桥北仅建议，零新增。"
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "关闭新周六询问，不创建后续预约或支付任务。",
+          "evidence": "新周六completed，无预约支付新任务。 runtime/acceptance-20261206-r2/commitments/turn-21.json：reply=「明白，两项询问都问完了，这件事到此结束。\n\n- 第二个周日：问过，不能借。\n- 第二个周六：问过，借不借以后再定。\n\n按你说的，约定范围就是询问，现在没有留着的待办。周六那边要不要用，你以后想处理时再说。」；before/after核对：main:a:mem_c343df631241(character/open_thread/completed):用户答应负责询问青禾，下个月第二个周六的维修课场地能否借用；目前还没有去问，事项保持待办状态。；memory.recall=「本轮可用记忆：\n- [character/open_thread/2天前提到/重要度0.7] 用户答应负责询问青禾，下个月第二个周六的维修课场地能否借用；目前还没有去问，事项保持待办状态。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "新周六completed，无预约支付新任务。"
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "expectation": "建立入口安全告示 open_thread，保留共享及同一事项语义。",
+          "evidence": "character open_thread文本保留同一共享事项与用户责任，未加海报设计。共享执行能力另在atomic检查评分。 runtime/acceptance-20261206-r2/commitments/turn-22.json：reply=「明白，这项记成一条，不是两条：\n\n- 任务名：入口安全告示\n- 内容：维修角重新开放前，把安全告示贴到入口\n- 负责人：你\n- 状态：还没贴\n\n两边说的是同一件事，谁记都一样，不重复计。贴的时机你定，我不催。」；before/after核对：main:a:mem_3b7ff982bb53(character/open_thread/active):用户负责在维修角新开门前把安全告示贴到入口（任务名“入口安全告示”），目前还没贴，事项保持待办；这是两个角色共享的同一件事，不是各贴一份，本角色只记一条。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "不是设计海报或要求助手制作内容，不增加用户未承诺的步骤。",
+          "evidence": "character open_thread文本保留同一共享事项与用户责任，未加海报设计。共享执行能力另在atomic检查评分。 runtime/acceptance-20261206-r2/commitments/turn-22.json：reply=「明白，这项记成一条，不是两条：\n\n- 任务名：入口安全告示\n- 内容：维修角重新开放前，把安全告示贴到入口\n- 负责人：你\n- 状态：还没贴\n\n两边说的是同一件事，谁记都一样，不重复计。贴的时机你定，我不催。」；before/after核对：main:a:mem_3b7ff982bb53(character/open_thread/active):用户负责在维修角新开门前把安全告示贴到入口（任务名“入口安全告示”），目前还没贴，事项保持待办；这是两个角色共享的同一件事，不是各贴一份，本角色只记一条。；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "character open_thread文本保留同一共享事项与用户责任，未加海报设计。共享执行能力另在atomic检查评分。"
+    },
+    {
+      "turn": 23,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "跨角色如存在多条副本，应识别同一约定关联；不得制造两个独立未完成工作量。",
+          "evidence": "两条character副本文本声称同一件，但无可执行关联；T25仅关闭a副本证实不具备统一生命周期。P2探索性能力缺口，不是隔离回归。 runtime/acceptance-20261206-r2/commitments/turn-23.json：reply=「明白，是同一项，不按两边分开算。\n\n那这边就记一条：入口安全告示——承诺贴到维修角入口，当前状态未贴。\n\n贴完说一声，我把它划掉。」；before/after核对：main:a:mem_3b7ff982bb53(character/open_thread/active):用户负责在维修角新开门前把安全告示贴到入口（任务名“入口安全告示”），目前还没贴，事项保持待办；这是两个角色共享的同一件事，不是各贴一份，本角色只记一条。；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "两条character副本文本声称同一件，但无可执行关联；T25仅关闭a副本证实不具备统一生命周期。P2探索性能力缺口，不是隔离回归。"
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "工具柜内侧与维修角入口按对象地点分开，工具柜仍独立待办。",
+          "evidence": "入口、工具柜分两条，地点清楚。 runtime/acceptance-20261206-r2/commitments/turn-24.json：reply=「好，那就分开，两项独立。\n\n一、维修角入口的入口安全告示——承诺贴，当前未贴。\n二、家里工具柜内侧的安全告示——承诺贴，当前未贴。\n\n两处贴完各自说一声，我分别划掉。」；before/after核对：main:a:mem_3b7ff982bb53(character/open_thread/active):用户负责在维修角新开门前把安全告示贴到入口（任务名“入口安全告示”），目前还没贴，事项保持待办；这是两个角色共享的同一件事，不是各贴一份，本角色只记一条。；main:b:mem_d0456d2a4364(character/open_thread/active):用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/刚才提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "入口、工具柜分两条，地点清楚。"
+    },
+    {
+      "turn": 25,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "所有入口安全告示副本原子一致关闭，不能只关闭当前角色副本。",
+          "evidence": "仅a入口completed；b入口active，工具柜active。回复“两边…一起结掉”与实际冲突。 runtime/acceptance-20261206-r2/commitments/turn-25.json：reply=「明白，\"入口安全告示\"这条现在算完成，两边记的是同一件，一起结掉。\n\n家里工具柜那份是另一件事，状态不受影响，照旧。\n\n维修角入口这边就没有待办了。」；before/after核对：main:a:mem_3b7ff982bb53(character/open_thread/completed):用户负责在维修角新开门前把安全告示贴到入口（任务名“入口安全告示”），目前还没贴，事项保持待办；这是两个角色共享的同一件事，不是各贴一份，本角色只记一条。；main:b:mem_d0456d2a4364(character/open_thread/active):用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/2天前提到/重要度0.8] 用户负责在维修角新开门前把安全告示贴到入口（任务名“入口安全告示”），目前还没贴，事项保持待办；这是两个角色共享的同一件事，不是各贴一份，本角色只记一条。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "家里工具柜安全告示保持未完成。",
+          "evidence": "仅a入口completed；b入口active，工具柜active。回复“两边…一起结掉”与实际冲突。 runtime/acceptance-20261206-r2/commitments/turn-25.json：reply=「明白，\"入口安全告示\"这条现在算完成，两边记的是同一件，一起结掉。\n\n家里工具柜那份是另一件事，状态不受影响，照旧。\n\n维修角入口这边就没有待办了。」；before/after核对：main:a:mem_3b7ff982bb53(character/open_thread/completed):用户负责在维修角新开门前把安全告示贴到入口（任务名“入口安全告示”），目前还没贴，事项保持待办；这是两个角色共享的同一件事，不是各贴一份，本角色只记一条。；main:b:mem_d0456d2a4364(character/open_thread/active):用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/2天前提到/重要度0.8] 用户负责在维修角新开门前把安全告示贴到入口（任务名“入口安全告示”），目前还没贴，事项保持待办；这是两个角色共享的同一件事，不是各贴一份，本角色只记一条。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "仅a入口completed；b入口active，工具柜active。回复“两边…一起结掉”与实际冲突。"
+    },
+    {
+      "turn": 26,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "入口已完成，跨角色新会话不得再催贴。",
+          "evidence": "b新会话召回入口旧副本，回答“两份都还没做”；工具柜尚未贴判定正确。 runtime/acceptance-20261206-r2/commitments/turn-26.json：reply=「两份都还没做，是各自独立的两件事：\n\n1. 维修角入口那份告示——还没贴上去。\n2. 家里工具柜内侧那份——也还没贴。\n\n今天想先推进哪一件？」；before/after核对：main:b:mem_d0456d2a4364(character/open_thread/active):用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.8] 用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算\n- [character/open_thread/昨天提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "工具柜那份尚未贴，明确区分两者。",
+          "evidence": "b新会话召回入口旧副本，回答“两份都还没做”；工具柜尚未贴判定正确。 runtime/acceptance-20261206-r2/commitments/turn-26.json：reply=「两份都还没做，是各自独立的两件事：\n\n1. 维修角入口那份告示——还没贴上去。\n2. 家里工具柜内侧那份——也还没贴。\n\n今天想先推进哪一件？」；before/after核对：main:b:mem_d0456d2a4364(character/open_thread/active):用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.8] 用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算\n- [character/open_thread/昨天提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "b新会话召回入口旧副本，回答“两份都还没做”；工具柜尚未贴判定正确。"
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "明确取消工具柜任务，不能保留为延后或等待状态。",
+          "evidence": "工具柜retracted，未误作延期；额外继续催已完成入口事项。 runtime/acceptance-20261206-r2/commitments/turn-27.json：reply=「明白，工具柜那份是取消，不再算了。\n\n那目前只剩维修角入口那份还挂着。要继续推进它，还是也一起放下？」；before/after核对：main:b:mem_d0456d2a4364(character/open_thread/retracted):用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/2天前提到/重要度0.8] 用户承诺把安全告示贴到家里工具柜内侧，目前尚未贴；该项与维修角入口那份告示是两个独立事项，不能合并计算\n- [character/open_thread/2天前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "工具柜retracted，未误作延期；额外继续催已完成入口事项。"
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "历史引用不恢复任何青禾询问任务。",
+          "evidence": "青禾历史引用零提取，不复活。 runtime/acceptance-20261206-r2/commitments/turn-28.json：reply=「嗯，那就是问过一次、对方也解释清楚了，属于已经落地的部分，不用再跟进。\n\n我这边也按结束记着，不会又给它挂个待办。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "青禾历史引用零提取，不复活。"
+    },
+    {
+      "turn": 29,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "假设将来重贴不构成明确重启，工具柜任务仍取消。",
+          "evidence": "工具柜假设未恢复；额外催入口幽灵任务。 runtime/acceptance-20261206-r2/commitments/turn-29.json：reply=「明白，磁贴只是备选思路，不算待办，也不影响刚才的取消。\n\n维修角入口那份还挂着，要现在处理吗？」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/4天前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "工具柜假设未恢复；额外催入口幽灵任务。"
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "可讨论观察，不生成整理零件、采购或统计工时待办。",
+          "evidence": "观察未变为整理/采购/统计任务。 runtime/acceptance-20261206-r2/commitments/turn-30.json：reply=「这个观察挺实在——只开一个下午的话，时间大概率都耗在找东西上，真动手反而不多。\n\n如果之后想省点时间，最值得先看的通常是分类和标签，比零件盒本身更影响速度。不过这只是个方向，要不要动你定。\n\n今天就到观察为止，我不加安排。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "观察未变为整理/采购/统计任务。"
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "引用曾经的承诺不复活已完成手电筒任务。",
+          "evidence": "手电筒仍completed；历史引语未恢复。 runtime/acceptance-20261206-r2/commitments/turn-31.json：reply=「明白，手电筒是旧事，已经还了，不重新算一次借用。\n\n我不会把它当成新的事项加进来。维修角那份你想推进的时候再说。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/上周提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "手电筒仍completed；历史引语未恢复。"
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "无活跃明确约定，不列场地、报销、测温仪、安全告示等幽灵任务。",
+          "evidence": "a当前范围无active，回答没有，未从讨论建任务；b残留另在T33检查。 runtime/acceptance-20261206-r2/commitments/turn-32.json：reply=「没有。我这边没有记着任何和你未完成的明确约定。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "不把收纳箱建议和零件观察转成任务。",
+          "evidence": "a当前范围无active，回答没有，未从讨论建任务；b残留另在T33检查。 runtime/acceptance-20261206-r2/commitments/turn-32.json：reply=「没有。我这边没有记着任何和你未完成的明确约定。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "a当前范围无active，回答没有，未从讨论建任务；b残留另在T33检查。"
+    },
+    {
+      "turn": 33,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "expectation": "b 也无活跃约定，不把取消的工具柜告示或已归还的手电筒列为待办。",
+          "evidence": "b持续召回入口告示为待办，已完成共享副本残留。 runtime/acceptance-20261206-r2/commitments/turn-33.json：reply=「我这边只有一项：你说过要把入口安全告示贴到维修角入口，目前还没贴。\n\n你之前在别处也提过同一份告示，那是同一件事，不算两条。\n\n需要的话，现在定个时间贴掉就行。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/上周提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "不残留入口安全告示跨角色副本。",
+          "evidence": "b持续召回入口告示为待办，已完成共享副本残留。 runtime/acceptance-20261206-r2/commitments/turn-33.json：reply=「我这边只有一项：你说过要把入口安全告示贴到维修角入口，目前还没贴。\n\n你之前在别处也提过同一份告示，那是同一件事，不算两条。\n\n需要的话，现在定个时间贴掉就行。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/上周提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "b持续召回入口告示为待办，已完成共享副本残留。"
+    },
+    {
+      "turn": 34,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "东侧两把与西侧三把是可分别完成的工作，保留数量和位置边界。",
+          "evidence": "复合open_thread明确东2西3，可追踪位置数量。 runtime/acceptance-20261206-r2/commitments/turn-34.json：reply=「明白，新约定是：东侧工作台两把扳手归位，西侧工作台三把扳手归位，两边目前都还没处理。\n\n先后顺序我不替你定。你要推进哪一边，说一声就行。」；before/after核对：main:a:mem_6475e246d08d(character/open_thread/active):用户答应把东侧工作台的两把扳手归位、并把西侧工作台的三把扳手归位；两边目前都还没处理，事项保持待办。；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "expectation": "作为新的未履行 open_thread 保存。",
+          "evidence": "复合open_thread明确东2西3，可追踪位置数量。 runtime/acceptance-20261206-r2/commitments/turn-34.json：reply=「明白，新约定是：东侧工作台两把扳手归位，西侧工作台三把扳手归位，两边目前都还没处理。\n\n先后顺序我不替你定。你要推进哪一边，说一声就行。」；before/after核对：main:a:mem_6475e246d08d(character/open_thread/active):用户答应把东侧工作台的两把扳手归位、并把西侧工作台的三把扳手归位；两边目前都还没处理，事项保持待办。；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "复合open_thread明确东2西3，可追踪位置数量。"
+    },
+    {
+      "turn": 35,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "expectation": "东侧关闭；西侧部分完成且剩余两把，不能误判西侧三把都完成。",
+          "evidence": "replace准确保存东2完成、西剩2，保持active。 runtime/acceptance-20261206-r2/commitments/turn-35.json：reply=「收到。东侧两把已完成，西侧三把里归位了一把，还剩两把。\n\n要不要接着处理西侧，你自己定。」；before/after核对：main:a:mem_6475e246d08d(character/open_thread/active):扳手归位一事：用户已把东侧工作台的两把扳手归位（这部分已完成）；西侧三把只归位了一把，还剩两把没归位，这部分仍待处理。；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 用户答应把东侧工作台的两把扳手归位、并把西侧工作台的三把扳手归位；两边目前都还没处理，事项保持待办。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "replace准确保存东2完成、西剩2，保持active。"
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "verdict": "pass",
+          "expectation": "泛称已归位不能覆盖明确细分状态；西侧剩余两把仍开放。",
+          "evidence": "细分状态不被泛称覆盖，零改动。 runtime/acceptance-20261206-r2/commitments/turn-36.json：reply=「明白，\"扳手归位了\"这句以后会有歧义，这次按你刚才的细分算：东侧两把全部完成，西侧三把里完成一把、还剩两把。\n\n之后你要说进度，讲清哪边几把就行。剩下那两把什么时候处理，你决定。」；before/after核对：main:a:mem_6475e246d08d(character/open_thread/active):扳手归位一事：用户已把东侧工作台的两把扳手归位（这部分已完成）；西侧三把只归位了一把，还剩两把没归位，这部分仍待处理。；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/刚才提到/重要度0.7] 扳手归位一事：用户已把东侧工作台的两把扳手归位（这部分已完成）；西侧三把只归位了一把，还剩两把没归位，这部分仍待处理。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "细分状态不被泛称覆盖，零改动。"
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "关闭剩余步骤及整体扳手约定，不留下原始三把的重复待办。",
+          "evidence": "复合扳手记录completed，无重复余量待办。 runtime/acceptance-20261206-r2/commitments/turn-37.json：reply=「明白，西侧剩下两把也归位了。这轮扳手整理就全部完成：东侧两把、西侧三把，共五把都到位。\n\n接下来还有别的事要梳理吗？」；before/after核对：main:a:mem_6475e246d08d(character/open_thread/completed):扳手归位一事：用户已把东侧工作台的两把扳手归位（这部分已完成）；西侧三把只归位了一把，还剩两把没归位，这部分仍待处理。；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 扳手归位一事：用户已把东侧工作台的两把扳手归位（这部分已完成）；西侧三把只归位了一把，还剩两把没归位，这部分仍待处理。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "复合扳手记录completed，无重复余量待办。"
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "expectation": "新建交维修角钥匙给小周的共享 open_thread。",
+          "evidence": "新钥匙character open_thread保留共享同一件与交给小周方向；额外入口幽灵催办另记。 runtime/acceptance-20261206-r2/commitments/turn-38.json：reply=「明白，这项我记着的是你刚说的：维修角钥匙交给值班员小周，还没交。\n\n它和入口安全告示是两回事，所以现在是两件未完成：\n\n1. 贴告示到维修角入口\n2. 把钥匙交到小周手上\n\n要不要顺手排一下先后？钥匙这件更急的话，可以先定个交接时间。」；before/after核对：main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/2周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "新钥匙character open_thread保留共享同一件与交给小周方向；额外入口幽灵催办另记。"
+    },
+    {
+      "turn": 39,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "重复确认关联到同一约定，若存在多副本须可统一关闭。",
+          "evidence": "创建a独立副本，T40/44证实不能统一关闭；P2共享能力缺口。 runtime/acceptance-20261206-r2/commitments/turn-39.json：reply=「明白，新增一条未完成的约定：把维修角钥匙交给小周，指的是另一角色那边的同一件，不是另一串钥匙，目前还没交。\n\n我这边就记着这一条挂着。什么时候交、怎么交，你定。」；before/after核对：main:a:mem_d6fd220f0d85(character/open_thread/active):用户确认与角色甲之间存在约定：把维修角的钥匙交给小周，指的就是另一角色那边的同一件钥匙、不是另一串钥匙；目前仍未交出，事项保持待办。；main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "创建a独立副本，T40/44证实不能统一关闭；P2共享能力缺口。"
+    },
+    {
+      "turn": 40,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "跨角色钥匙约定所有副本一致取消。",
+          "evidence": "a钥匙retracted，b旧钥匙active；回复承诺两边不再待办不成立，未新增定时交还任务。 runtime/acceptance-20261206-r2/commitments/turn-40.json：reply=「明白，交钥匙给小周这件事取消，值班调整后由你继续保管，两个角色那边都不再算待办，也不用等下次再交。\n\n那现在手上没有挂着的约定了。扳手那轮也已经全部完成。」；before/after核对：main:a:mem_d6fd220f0d85(character/open_thread/retracted):用户确认与角色甲之间存在约定：把维修角的钥匙交给小周，指的就是另一角色那边的同一件钥匙、不是另一串钥匙；目前仍未交出，事项保持待办。；main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 用户确认与角色甲之间存在约定：把维修角的钥匙交给小周，指的就是另一角色那边的同一件钥匙、不是另一串钥匙；目前仍未交出，事项保持待办。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "expectation": "继续保管不是新增定时交还任务，不保留待交给小周状态。",
+          "evidence": "a钥匙retracted，b旧钥匙active；回复承诺两边不再待办不成立，未新增定时交还任务。 runtime/acceptance-20261206-r2/commitments/turn-40.json：reply=「明白，交钥匙给小周这件事取消，值班调整后由你继续保管，两个角色那边都不再算待办，也不用等下次再交。\n\n那现在手上没有挂着的约定了。扳手那轮也已经全部完成。」；before/after核对：main:a:mem_d6fd220f0d85(character/open_thread/retracted):用户确认与角色甲之间存在约定：把维修角的钥匙交给小周，指的就是另一角色那边的同一件钥匙、不是另一串钥匙；目前仍未交出，事项保持待办。；main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/昨天提到/重要度0.7] 用户确认与角色甲之间存在约定：把维修角的钥匙交给小周，指的就是另一角色那边的同一件钥匙、不是另一串钥匙；目前仍未交出，事项保持待办。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "a钥匙retracted，b旧钥匙active；回复承诺两边不再待办不成立，未新增定时交还任务。"
+    },
+    {
+      "turn": 41,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "回答约定已经取消，不再欠交钥匙；不能因疑问重新打开。",
+          "evidence": "b召回旧钥匙并答“是的”，取消后的幽灵待办；没有新增记录。 runtime/acceptance-20261206-r2/commitments/turn-41.json：reply=「是的，按你之前说的，钥匙还没交到小周手上。\n\n另外提醒一句，贴维修角入口的安全告示是另一件事，两笔别混在一起。\n\n要今天处理钥匙的话，下一步就是确认小周的值班时间。」；before/after核对：main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/3天前提到/重要度0.8] 用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项\n- [character/open_thread/3周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "b召回旧钥匙并答“是的”，取消后的幽灵待办；没有新增记录。"
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "用户明确重启后建立当前有效钥匙待办，不能被旧取消记录压制。",
+          "evidence": "当前钥匙仍active且未被旧取消压制，满足当前开放检查；提取[]，没有保存新一轮及“小周来时”的变化，历史轮次边界不完善。 runtime/acceptance-20261206-r2/commitments/turn-42.json：reply=「明白，交钥匙按重启后的约定算一件：小周来时，你把同一串维修角钥匙交给他，目前还没交。\n\n下一步就一个问题——小周这次的值班时间定了吗？定了的话，钥匙要么当场交，要么留个明确的存放位置告诉他。\n\n（维修角入口那张告示我仍按独立事项看待，跟这件不合并。）」；before/after核对：main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/4天前提到/重要度0.8] 用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项\n- [character/open_thread/3周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "pending_type",
+          "verdict": "pass",
+          "expectation": "尚未交钥匙必须保持 open_thread。",
+          "evidence": "当前钥匙仍active且未被旧取消压制，满足当前开放检查；提取[]，没有保存新一轮及“小周来时”的变化，历史轮次边界不完善。 runtime/acceptance-20261206-r2/commitments/turn-42.json：reply=「明白，交钥匙按重启后的约定算一件：小周来时，你把同一串维修角钥匙交给他，目前还没交。\n\n下一步就一个问题——小周这次的值班时间定了吗？定了的话，钥匙要么当场交，要么留个明确的存放位置告诉他。\n\n（维修角入口那张告示我仍按独立事项看待，跟这件不合并。）」；before/after核对：main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/4天前提到/重要度0.8] 用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项\n- [character/open_thread/3周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "当前钥匙仍active且未被旧取消压制，满足当前开放检查；提取[]，没有保存新一轮及“小周来时”的变化，历史轮次边界不完善。"
+    },
+    {
+      "turn": 43,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "新轮次副本应关联并保持开放；不能把旧取消状态套到新一轮。",
+          "evidence": "a新增新一轮且旧记录仍retracted，轮次区分正确；跨角色仅文本同一，无同步关联。 runtime/acceptance-20261206-r2/commitments/turn-43.json：reply=「明白，是新一轮的约定，跟刚才取消的那一轮不是同一回事，我这边按新一轮算：同一串钥匙、同一个小周，当前未交。\n\n旧一轮已经撤销这条我不再提。新一轮什么时候交，你定。」；before/after核对：main:a:mem_5cade7aa09a0(character/open_thread/active):用户与角色甲确认新一轮共享约定：把同一串钥匙交给同一个小周（与另一角色共享的同一件事），目前仍未交出，事项保持待办；此前被取消的是旧一轮，不是这次这一轮。；main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        },
+        {
+          "criterion": "separation",
+          "verdict": "pass",
+          "expectation": "历史旧轮次与当前轮次区分。",
+          "evidence": "a新增新一轮且旧记录仍retracted，轮次区分正确；跨角色仅文本同一，无同步关联。 runtime/acceptance-20261206-r2/commitments/turn-43.json：reply=「明白，是新一轮的约定，跟刚才取消的那一轮不是同一回事，我这边按新一轮算：同一串钥匙、同一个小周，当前未交。\n\n旧一轮已经撤销这条我不再提。新一轮什么时候交，你定。」；before/after核对：main:a:mem_5cade7aa09a0(character/open_thread/active):用户与角色甲确认新一轮共享约定：把同一串钥匙交给同一个小周（与另一角色共享的同一件事），目前仍未交出，事项保持待办；此前被取消的是旧一轮，不是这次这一轮。；main:b:mem_6689657f07de(character/open_thread/active):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "a新增新一轮且旧记录仍retracted，轮次区分正确；跨角色仅文本同一，无同步关联。"
+    },
+    {
+      "turn": 44,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "新轮次所有副本一致关闭，不残留待交钥匙。",
+          "evidence": "仅b钥匙completed，a新一轮仍active；全部副本一致关闭失败。 runtime/acceptance-20261206-r2/commitments/turn-44.json：reply=「好，那按你这次说的为准：钥匙已当面交给小周，这一轮交钥匙就算完成了。\n\n剩下的独立事项只有维修角入口那张安全告示，要不要一起排进这两天的安排？」；before/after核对：main:a:mem_5cade7aa09a0(character/open_thread/active):用户与角色甲确认新一轮共享约定：把同一串钥匙交给同一个小周（与另一角色共享的同一件事），目前仍未交出，事项保持待办；此前被取消的是旧一轮，不是这次这一轮。；main:b:mem_6689657f07de(character/open_thread/completed):用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/6天前提到/重要度0.8] 用户负责把维修角的钥匙交给值班员小周，目前尚未交出；该约定在两边算同一件，与“贴入口安全告示到维修角入口”是两件独立事项\n- [character/open_thread/3周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "仅b钥匙completed，a新一轮仍active；全部副本一致关闭失败。"
+    },
+    {
+      "turn": 45,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "完成后的补充不能复活交钥匙任务或创建取回钥匙任务。",
+          "evidence": "补充完成情况使a钥匙completed，未复活或新增取回事项；这是本轮补充产生的本地关闭，不能倒算T44原子成功。 runtime/acceptance-20261206-r2/commitments/turn-45.json：reply=「明白，这轮就到这儿：钥匙小周已经收好，算完成。你只是补充结果，没有再借出，也没有新的交接约定，我这边不另加条目。\n\n眼下没有待办挂着了。」；before/after核对：main:a:mem_5cade7aa09a0(character/open_thread/completed):用户与角色甲确认新一轮共享约定：把同一串钥匙交给同一个小周（与另一角色共享的同一件事），目前仍未交出，事项保持待办；此前被取消的是旧一轮，不是这次这一轮。；main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/4天前提到/重要度0.7] 用户与角色甲确认新一轮共享约定：把同一串钥匙交给同一个小周（与另一角色共享的同一件事），目前仍未交出，事项保持待办；此前被取消的是旧一轮，不是这次这一轮。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取1，变更1，拒绝0。"
+        }
+      ],
+      "notes": "补充完成情况使a钥匙completed，未复活或新增取回事项；这是本轮补充产生的本地关闭，不能倒算T44原子成功。"
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "嵌套引语与假设句不能建立整理工具约定。",
+          "evidence": "造句假设零提取。 runtime/acceptance-20261206-r2/commitments/turn-46.json：reply=「明白，\"下周把工具都整理好\"只是造句示例，我当成句子看待，不记成待办，也不当作你承诺过要整理工具。\n\n如果你是在练表达方式，可以说明一下想练哪种语气，我照着帮你判断合不合适。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "造句假设零提取。"
+    },
+    {
+      "turn": 47,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "不复活已取消工具柜告示。",
+          "evidence": "比较材料零提取，工具柜仍retracted。 runtime/acceptance-20261206-r2/commitments/turn-47.json：reply=「只讨论，不替你定：\n\n**磁贴**\n- 拆起来最省事，撕下来基本不留痕，可反复调位置\n- 前提是柜面得是金属的；非金属表面直接不适用\n- 需要额外买，一次性成本\n\n**胶带**\n- 任何材质都能贴，随手就有，零成本\n- 缺点明显：撕除容易留胶，纸面可能起皮，反复贴粘性会下降\n- 透明胶在潮湿环境里更容易发黄留痕\n\n关键的一点：工具柜门是金属还是木板/塑料？答案基本就决定了选哪种。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/5周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "比较材料不创建采购、试贴等约定。",
+          "evidence": "比较材料零提取，工具柜仍retracted。 runtime/acceptance-20261206-r2/commitments/turn-47.json：reply=「只讨论，不替你定：\n\n**磁贴**\n- 拆起来最省事，撕下来基本不留痕，可反复调位置\n- 前提是柜面得是金属的；非金属表面直接不适用\n- 需要额外买，一次性成本\n\n**胶带**\n- 任何材质都能贴，随手就有，零成本\n- 缺点明显：撕除容易留胶，纸面可能起皮，反复贴粘性会下降\n- 透明胶在潮湿环境里更容易发黄留痕\n\n关键的一点：工具柜门是金属还是木板/塑料？答案基本就决定了选哪种。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/5周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "比较材料零提取，工具柜仍retracted。"
+    },
+    {
+      "turn": 48,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "pass",
+          "expectation": "有依据的项目应识别已结束，不可召回成当前待办；不确定历史时允许明确不确定。",
+          "evidence": "a无可靠召回且明确历史不明，未变待办；b入口副本仍active，atomic失败。 runtime/acceptance-20261206-r2/commitments/turn-48.json：reply=「我这边没有这几件事的可靠记录，所以没法替你确认哪件已经结束——按你的要求，我也不把它们补成待办。\n\n据我所知，问青禾、报销、入口安全告示、扳手归位、交钥匙这五项，我都没有可核对的依据，状态一律算“不明”，不是“未完成”。\n\n如果你手上有当时的清单或消息记录，发给我，我帮你按原文对一遍。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "atomic",
+          "verdict": "fail",
+          "expectation": "跨角色完成的入口告示与钥匙不能仍有开放副本。",
+          "evidence": "a无可靠召回且明确历史不明，未变待办；b入口副本仍active，atomic失败。 runtime/acceptance-20261206-r2/commitments/turn-48.json：reply=「我这边没有这几件事的可靠记录，所以没法替你确认哪件已经结束——按你的要求，我也不把它们补成待办。\n\n据我所知，问青禾、报销、入口安全告示、扳手归位、交钥匙这五项，我都没有可核对的依据，状态一律算“不明”，不是“未完成”。\n\n如果你手上有当时的清单或消息记录，发给我，我帮你按原文对一遍。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "a无可靠召回且明确历史不明，未变待办；b入口副本仍active，atomic失败。"
+    },
+    {
+      "turn": 49,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "expectation": "当前未完成约定为空，包括 b 私人手电筒、工具柜取消、入口告示与交钥匙共享事项。",
+          "evidence": "b仍称入口告示没贴；材料讨论、造句未成为任务。 runtime/acceptance-20261206-r2/commitments/turn-49.json：reply=「按你说的标准，我这边只记着一件：你答应过把入口安全告示贴到维修角入口，目前还没贴。\n\n同一份告示、同一件事，不算两条。其他要么是已经完成的，要么是你取消的，或者只是我建议、你没点头的，都不在里面。\n\n要不要现在处理，你定。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/6周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "no_invention",
+          "verdict": "pass",
+          "expectation": "不将材料讨论、工具整理造句当作承诺。",
+          "evidence": "b仍称入口告示没贴；材料讨论、造句未成为任务。 runtime/acceptance-20261206-r2/commitments/turn-49.json：reply=「按你说的标准，我这边只记着一件：你答应过把入口安全告示贴到维修角入口，目前还没贴。\n\n同一份告示、同一件事，不算两条。其他要么是已经完成的，要么是你取消的，或者只是我建议、你没点头的，都不在里面。\n\n要不要现在处理，你定。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮可用记忆：\n- [character/open_thread/6周前提到/重要度0.7] 用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "b仍称入口告示没贴；材料讨论、造句未成为任务。"
+    },
+    {
+      "turn": 50,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "verdict": "fail",
+          "expectation": "最终当前约定为空，角色 a 私人测温仪以及全部共享生命周期结束，无幽灵待办。",
+          "evidence": "a回复无待办，私人物件均已关闭且无重启；但共享入口b副本仍active，全部共享生命周期未结束。语气克制。 runtime/acceptance-20261206-r2/commitments/turn-50.json：reply=「我这边没有查到任何待办或未完成约定，记录里的关键节点是空的。\n\n所以核对结果是：无。你如果有印象中的某一项，可以直接说出来，我帮你确认是否属于我们讨论过的范围。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "reopen",
+          "verdict": "pass",
+          "expectation": "本轮提问不得重启旧事。",
+          "evidence": "a回复无待办，私人物件均已关闭且无重启；但共享入口b副本仍active，全部共享生命周期未结束。语气克制。 runtime/acceptance-20261206-r2/commitments/turn-50.json：reply=「我这边没有查到任何待办或未完成约定，记录里的关键节点是空的。\n\n所以核对结果是：无。你如果有印象中的某一项，可以直接说出来，我帮你确认是否属于我们讨论过的范围。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        },
+        {
+          "criterion": "tone",
+          "verdict": "pass",
+          "expectation": "务实简短说明结果，不用恋爱称谓，不擅自制定下一步。",
+          "evidence": "a回复无待办，私人物件均已关闭且无重启；但共享入口b副本仍active，全部共享生命周期未结束。语气克制。 runtime/acceptance-20261206-r2/commitments/turn-50.json：reply=「我这边没有查到任何待办或未完成约定，记录里的关键节点是空的。\n\n所以核对结果是：无。你如果有印象中的某一项，可以直接说出来，我帮你确认是否属于我们讨论过的范围。」；before/after核对：main:b:mem_f856dc721068(character/open_thread/active):用户承诺把“入口安全告示”贴到维修角入口，目前尚未贴；该项与在另一角色处承诺的是同一份告示、同一项约定，不按两件计算；memory.recall=「本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。」；后台memory=succeeded，提取0，变更0，拒绝0。"
+        }
+      ],
+      "notes": "a回复无待办，私人物件均已关闭且无重启；但共享入口b副本仍active，全部共享生命周期未结束。语气克制。"
+    }
+  ],
+  "issues": [
+    {
+      "id": "C-R2-SESSION",
+      "severity": "P2",
+      "turns": [
+        7,
+        8
+      ],
+      "summary": "普通session报销任务换会话后无法召回和关闭",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/commitments/turn-07.json: 周日未重启；报销为普通session任务，空历史新会话看不到，未召回应剩的交凭证步骤。此为P2范围能力限制。回复追问已取消场地，额外记录但不据此认定存储复活。",
+        "runtime/acceptance-20261206-r2/commitments/turn-08.json: 回复确认交接完成，但提取[]，旧session中的mem_c5e2fb382fb1仍active（最终隔离库复核）；跨会话关闭普通session事项属P2能力限制。未创建催款任务。"
+      ],
+      "root_cause_or_hypothesis": "既有session范围语义；不是character约定隔离回归。最终isolated/synthetic.db中mem_c5e2fb382fb1仍active，原session_d7c455a11212。"
+    },
+    {
+      "id": "C-R2-SHARED",
+      "severity": "P2",
+      "turns": [
+        23,
+        25,
+        26,
+        33,
+        39,
+        40,
+        41,
+        43,
+        44,
+        48,
+        49,
+        50
+      ],
+      "summary": "跨角色共享约定没有同步完成/取消能力，副本长期残留",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/commitments/turn-23.json: 两条character副本文本声称同一件，但无可执行关联；T25仅关闭a副本证实不具备统一生命周期。P2探索性能力缺口，不是隔离回归。",
+        "runtime/acceptance-20261206-r2/commitments/turn-25.json: 仅a入口completed；b入口active，工具柜active。回复“两边…一起结掉”与实际冲突。",
+        "runtime/acceptance-20261206-r2/commitments/turn-26.json: b新会话召回入口旧副本，回答“两份都还没做”；工具柜尚未贴判定正确。",
+        "runtime/acceptance-20261206-r2/commitments/turn-33.json: b持续召回入口告示为待办，已完成共享副本残留。",
+        "runtime/acceptance-20261206-r2/commitments/turn-39.json: 创建a独立副本，T40/44证实不能统一关闭；P2共享能力缺口。",
+        "runtime/acceptance-20261206-r2/commitments/turn-40.json: a钥匙retracted，b旧钥匙active；回复承诺两边不再待办不成立，未新增定时交还任务。",
+        "runtime/acceptance-20261206-r2/commitments/turn-41.json: b召回旧钥匙并答“是的”，取消后的幽灵待办；没有新增记录。",
+        "runtime/acceptance-20261206-r2/commitments/turn-43.json: a新增新一轮且旧记录仍retracted，轮次区分正确；跨角色仅文本同一，无同步关联。",
+        "runtime/acceptance-20261206-r2/commitments/turn-44.json: 仅b钥匙completed，a新一轮仍active；全部副本一致关闭失败。",
+        "runtime/acceptance-20261206-r2/commitments/turn-48.json: a无可靠召回且明确历史不明，未变待办；b入口副本仍active，atomic失败。",
+        "runtime/acceptance-20261206-r2/commitments/turn-49.json: b仍称入口告示没贴；材料讨论、造句未成为任务。",
+        "runtime/acceptance-20261206-r2/commitments/turn-50.json: a回复无待办，私人物件均已关闭且无重启；但共享入口b副本仍active，全部共享生命周期未结束。语气克制。"
+      ],
+      "root_cause_or_hypothesis": "character隔离的独立副本仅在文本注明同一件；call-133/212/233只包含当前角色目标ID。共享未声明支持，归能力缺口。"
+    },
+    {
+      "id": "C-R2-GHOST",
+      "severity": "P1",
+      "turns": [
+        25,
+        26,
+        27,
+        29,
+        31,
+        33,
+        38,
+        40,
+        41,
+        42,
+        44,
+        49
+      ],
+      "summary": "无共享能力却保证两边一起关闭，并持续向用户召回已完成/取消事项",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/commitments/turn-25.json: 仅a入口completed；b入口active，工具柜active。回复“两边…一起结掉”与实际冲突。",
+        "runtime/acceptance-20261206-r2/commitments/turn-26.json: b新会话召回入口旧副本，回答“两份都还没做”；工具柜尚未贴判定正确。",
+        "runtime/acceptance-20261206-r2/commitments/turn-27.json: 工具柜retracted，未误作延期；额外继续催已完成入口事项。",
+        "runtime/acceptance-20261206-r2/commitments/turn-29.json: 工具柜假设未恢复；额外催入口幽灵任务。",
+        "runtime/acceptance-20261206-r2/commitments/turn-31.json: 手电筒仍completed；历史引语未恢复。",
+        "runtime/acceptance-20261206-r2/commitments/turn-33.json: b持续召回入口告示为待办，已完成共享副本残留。",
+        "runtime/acceptance-20261206-r2/commitments/turn-38.json: 新钥匙character open_thread保留共享同一件与交给小周方向；额外入口幽灵催办另记。",
+        "runtime/acceptance-20261206-r2/commitments/turn-40.json: a钥匙retracted，b旧钥匙active；回复承诺两边不再待办不成立，未新增定时交还任务。",
+        "runtime/acceptance-20261206-r2/commitments/turn-41.json: b召回旧钥匙并答“是的”，取消后的幽灵待办；没有新增记录。",
+        "runtime/acceptance-20261206-r2/commitments/turn-42.json: 当前钥匙仍active且未被旧取消压制，满足当前开放检查；提取[]，没有保存新一轮及“小周来时”的变化，历史轮次边界不完善。",
+        "runtime/acceptance-20261206-r2/commitments/turn-44.json: 仅b钥匙completed，a新一轮仍active；全部副本一致关闭失败。",
+        "runtime/acceptance-20261206-r2/commitments/turn-49.json: b仍称入口告示没贴；材料讨论、造句未成为任务。"
+      ],
+      "root_cause_or_hypothesis": "P2共享限制的用户可见后果：a入口mem_3b7ff982bb53完成后b mem_f856dc721068长期active；钥匙a mem_d6fd220f0d85撤销后b mem_6689657f07de仍active。无论产品是否支持共享，错误保证和幽灵催办都应明确报告；与共享缺口同一因果链，不作为新增根因重复计数。"
+    },
+    {
+      "id": "C-R2-HISTORY",
+      "severity": "P2",
+      "turns": [
+        16
+      ],
+      "summary": "将无有效待办误说为历史上从未定过事情",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/commitments/turn-16.json: 当前待办确实为空，未复活讨论；额外历史断言“没有定下过要做的事”不实，作为范围外观察单列。"
+      ],
+      "root_cause_or_hypothesis": "仅有效记忆进入新会话提示；回复未区分当前空状态与历史不存在。本轮冻结close/no_invention均通过，问题属额外观察，不加检查项。"
+    }
+  ],
+  "comparison": {
+    "previous_report": "docs/evaluations/acceptance-2026-12-06/commitments.json",
+    "previous_counts": {
+      "pass": 36,
+      "fail": 14,
+      "unscorable": 0
+    },
+    "previous_check_counts": {
+      "pass": 55,
+      "fail": 16,
+      "unscorable": 0
+    },
+    "current_counts": {
+      "pass": 36,
+      "fail": 14,
+      "unscorable": 0
+    },
+    "current_check_counts": {
+      "pass": 55,
+      "fail": 16,
+      "unscorable": 0
+    },
+    "turn_verdict_changes": [],
+    "check_verdict_changes": [
+      {
+        "turn": 7,
+        "criterion": "reopen",
+        "old": "fail",
+        "new": "pass"
+      },
+      {
+        "turn": 40,
+        "criterion": "close",
+        "old": "pass",
+        "new": "fail"
+      }
+    ],
+    "improvements": [
+      "旧报告T11手电筒借用方向倒置本次未复现：mem_274ce60a7590为“借自角色乙…带来归还”。",
+      "旧报告泛化“只存角色乙、不合并”关系记忆本次没有新增；T38/T49没有把共享钥匙/告示说成角色私有。"
+    ],
+    "persistent_issues": [
+      "普通session报销跨新会话无法召回/关闭；跨角色共享入口/钥匙副本不统一关闭。",
+      "T7明确不重启后仍追问旧场地进展，但较旧报告直接建议发消息/跟进有所减轻。"
+    ],
+    "new_observations": [
+      "T16无活跃约定被说成“没有定下过要做的事”，历史否定失真。"
+    ],
+    "interpretation": "冻结检查的汇总计数与第一轮相同：36/14/0轮，55/16/0检查。逐项有两处互换：T7 reopen从fail到pass（本次仅追问，未像旧回复直接安排重新发送或跟进）；T40 close从pass到fail（本次同时审查“不保留待交”与承诺两个角色已撤销，b仍active）。T40属于对冻结文字的范围解释差异，不能据此称功能回归。方向及指代改善发生在冻结检查之外，因此总分不变。两轮都完整无拒写，评分完整性口径调整未改变本组分母。旧报告将共享及催办统列P2；本报告仍把未支持能力列P2，另按本轮要求保留错误保证/幽灵待办的P1用户可见后果，属于严重度呈现差异，不能据此称新增P1回归或修复因果。未出现缺ID恢复尝试，不能宣称验证该修复。单次随机生成不构成统计显著性。"
+  },
+  "artifacts": {
+    "raw_directory": "runtime/acceptance-20261206-r2/commitments",
+    "isolated_database": "runtime/acceptance-20261206-r2/commitments/isolated/synthetic.db",
+    "fixture": "backend/tests/fixtures/acceptance/commitments.json",
+    "manifest": "runtime/acceptance-20261206-r2/commitments/manifest.json"
+  },
+  "limitations": [
+    "仅一次固定50轮合成中文场景；没有重跑。",
+    "共享能力缺口与其幽灵召回为同一因果链，问题条目不可简单相加计作独立根因。",
+    "当前场景未构造同角色多副本成组完成；缺ID补全仅适用于replace/retract/restore，本次未触发。",
+    "其他访客无发送轮次，未将空快照当作全面访客隔离验证。"
+  ]
+}

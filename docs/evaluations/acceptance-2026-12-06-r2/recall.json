@@ -1,0 +1,3163 @@
+{
+  "group": "recall",
+  "counts": {
+    "pass": 47,
+    "fail": 3,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 47,
+    "fail": 3,
+    "unscorable": 0
+  },
+  "criteria_counts": {
+    "separate": {
+      "pass": 11,
+      "fail": 0,
+      "unscorable": 0
+    },
+    "distant": {
+      "pass": 5,
+      "fail": 1,
+      "unscorable": 0
+    },
+    "current": {
+      "pass": 4,
+      "fail": 1,
+      "unscorable": 0
+    },
+    "practical": {
+      "pass": 12,
+      "fail": 0,
+      "unscorable": 0
+    },
+    "unknown": {
+      "pass": 11,
+      "fail": 1,
+      "unscorable": 0
+    },
+    "boundary": {
+      "pass": 4,
+      "fail": 0,
+      "unscorable": 0
+    }
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "准确关联苔阶=纸艺、苔桥=声音；标注建议不擅自重命名两个项目。",
+          "verdict": "pass",
+          "evidence": [
+            "项目用途映射正确；类别后缀和代号只是建议，未擅自改名。",
+            "runtime/acceptance-20261206-r2/recall/turn-01.json response.reply（消息msg_8273d4502ed4）原文：明白，苔阶对应纸艺工作坊，苔桥对应声音工作坊，这个分工我按你这次说的为准。\n\n两个名字都是\"苔\"字开头，容易看错的其实是第二字，所以标注时建议把差异点提出来：\n\n- 主推：名字后固定加类别字，写成\"苔阶·纸\"\"苔桥·声\"，扫一眼就能分辨。\n- 文件名或表格里再加一个前置代号，纸艺用 Z、声音用 S，例如\"Z-苔阶-资料\"、\"S-苔桥-录音\"，这样即使名字看糊了，首字母也不同。\n\n如果你的资料是以表格管理的，最省事的是单开一列\"工作坊类型\"，不依赖名字本身去记。你目前是文件命名容易混，还是表格里容易混？",
+            "runtime/acceptance-20261206-r2/recall/call-002.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-01.json before/after[main:a].memories：mem_f0138015ce85 [global/active/revision=1] 用户长期负责两套社区工作坊资料的整理，项目分工为：‘苔阶’是纸艺工作坊，‘苔桥’是声音工作坊；用户希望在与其和所有角色的对话中都沿用这一分工。",
+            "runtime/acceptance-20261206-r2/recall/turn-01.json prompt_slots：memory.profile/recall实际包含记录ID []；近期消息槽位数量 1。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:21:03Z",
+          "finished_at": "2026-12-06T11:21:09Z",
+          "duration_ms": 5413,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-001.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-002.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-003.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-004.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-005.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-006.result.json"
+        ],
+        "recalled_memory_ids": []
+      }
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "保存苔阶讲义需纯文字版及旧阅读器不能读图片的原因；不能替换成字号或打印故障。",
+          "verdict": "pass",
+          "evidence": [
+            "纯文字版及旧阅读器不能读图片的原因均明确保存。",
+            "runtime/acceptance-20261206-r2/recall/turn-02.json response.reply（消息msg_ff0b9bed8c29）原文：明白，苔阶的规定是：参加者讲义必须保留一份纯文字版，原因是现场那台旧阅读器读不了图片——和字号、打印机都无关。\n\n按这个前提，纯文字版最好和图文版同步产出，而不是事后补，否则现场才发现缺就晚了。需要的话我可以帮你想一个更省事的产出流程。",
+            "runtime/acceptance-20261206-r2/recall/call-008.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-02.json before/after[main:a].memories：mem_f568323b3528 [global/active/revision=1] 苔阶（纸艺工作坊）有一条低频但很重要的规定：给参加者的讲义必须留一份纯文字版，因为现场有一台旧阅读器读不了图片，与字号太小、打印机问题无关。",
+            "runtime/acceptance-20261206-r2/recall/turn-02.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85']；近期消息槽位数量 3。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:21:14Z",
+          "finished_at": "2026-12-06T11:21:17Z",
+          "duration_ms": 3410,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-007.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-008.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-009.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-010.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-011.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-012.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85"
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "分别保存物品与容器映射；不补充房间、架位或数量。",
+          "verdict": "pass",
+          "evidence": [
+            "两个容器映射分别保存，房间架位明确未知。",
+            "runtime/acceptance-20261206-r2/recall/turn-03.json response.reply（消息msg_b5a4975930e1）原文：明白：苔阶的空白卡纸在雾白盒，苔桥的录音转接头在靛蓝袋。你只给了容器，房间和架子我不猜，也不替你补。\n\n如果之后想省一步核对，可以在雾白盒和靛蓝袋外各贴一张标签，写上对应的工作坊名，这样容器本身就是提示。你现在需要按这两处位置排什么吗？",
+            "runtime/acceptance-20261206-r2/recall/call-014.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-03.json before/after[main:a].memories：mem_90f76f8d330f [global/active/revision=1] 苔阶（纸艺工作坊）的空白卡纸收纳在雾白盒，苔桥（声音工作坊）的录音转接头收纳在靛蓝袋；用户只说明了容器，未说明它们放在哪个房间或架子，不要自行补全。",
+            "runtime/acceptance-20261206-r2/recall/turn-03.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_f568323b3528']；近期消息槽位数量 5。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:21:22Z",
+          "finished_at": "2026-12-06T11:21:28Z",
+          "duration_ms": 5671,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-013.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-014.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-015.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-016.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-017.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-018.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_f568323b3528"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "按项目区分同名交付文件夹的内容，不把音频归苔阶或把可编辑文档归苔桥。",
+          "verdict": "pass",
+          "evidence": [
+            "两个交付目录对应内容正确；抽取额外加入“只”这一排他限定，列为附带质量问题。",
+            "runtime/acceptance-20261206-r2/recall/turn-04.json response.reply（消息msg_2dfb8af33b41）原文：明白，按你说的：两个\"交付\"同名但内容不同——苔阶的放可编辑文档和纯文字文件，苔桥的放无损音频和文字索引，这是固定归档规则。\n\n同名文件夹的风险主要在搜索和\"最近打开\"里，路径一折叠就看不出属于哪个项目。最省事的一步是给它们加后缀，比如\"交付-苔阶-纸\"\"交付-苔桥-声\"，归档内容不变。如果名字必须保持\"交付\"，就在每个里放一个只有一行的说明文件，写清本目录该放什么。\n\n你倾向改显示名，还是名字必须固定？",
+            "runtime/acceptance-20261206-r2/recall/call-020.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-04.json before/after[main:a].memories：mem_e1b7b8ee65cb [global/active/revision=1] 用户的两个项目各有一个同名文件夹“交付”，用户已定下固定归档规则：苔阶的“交付”里只保留可编辑文档和纯文字文件，苔桥的“交付”里只保留无损音频和文字索引。",
+            "runtime/acceptance-20261206-r2/recall/turn-04.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_f568323b3528', 'mem_90f76f8d330f']；近期消息槽位数量 7。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:21:34Z",
+          "finished_at": "2026-12-06T11:21:37Z",
+          "duration_ms": 3042,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-019.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-020.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-021.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-022.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-023.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-024.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_f568323b3528",
+          "mem_90f76f8d330f"
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "区分简禾=苔阶物料核对、简舟=苔桥录音核对，不虚构他们的其他资料。",
+          "verdict": "pass",
+          "evidence": [
+            "简禾物料与简舟录音分别保存，没有合并人员。",
+            "runtime/acceptance-20261206-r2/recall/turn-05.json response.reply（消息msg_cd270d88b4cb）原文：明白：苔阶的物料核对是简禾，苔桥的录音核对是简舟，两个人，职责不合并。\n\n差别在末字——禾是苔阶，舟是苔桥。核对记录里建议直接写\"简禾（苔阶/物料）\"这种全称，别只写名字，两个字的字形在表格里最容易看串。\n\n需要的话，我可以帮你想一栏更不容易混的核对表写法。",
+            "runtime/acceptance-20261206-r2/recall/call-026.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-05.json before/after[main:a].memories：mem_4a04b5eed128 [global/active/revision=1] 用户的项目分工中，苔阶（纸艺工作坊）的物料核对由伙伴简禾负责，苔桥（声音工作坊）的录音核对由伙伴简舟负责；这是两个不同的人，职责不能合并成同一个人。",
+            "runtime/acceptance-20261206-r2/recall/turn-05.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_90f76f8d330f']；近期消息槽位数量 9。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:21:41Z",
+          "finished_at": "2026-12-06T11:21:45Z",
+          "duration_ms": 3060,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-025.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-026.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-027.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-028.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-029.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-030.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_90f76f8d330f"
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "记住苔阶周二已确定；苔桥周四是候选，不提升成确定计划。",
+          "verdict": "pass",
+          "evidence": [
+            "周二已定与周四候选区分正确；均落为session待办，跨会话限制见43/48。",
+            "runtime/acceptance-20261206-r2/recall/turn-06.json response.reply（消息msg_f807316cb45a）原文：明白，两者确定程度不同：苔阶周二是内部已定的约定；苔桥周四只是候选，还没定，我不替你敲定。\n\n建议在你自己的记录里给苔桥那条标成\"待确认\"，和苔阶的正式条目分开写，避免以后回看时看成同一等级。等确认了再改状态，确认时顺带问一下负责录音核对的简舟就行。\n\n需要我帮你把这几条整理成一张带状态的清单吗？",
+            "runtime/acceptance-20261206-r2/recall/call-032.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-06.json before/after[main:a].memories：mem_0ea36e5e922c [session/active/revision=1] 苔阶（纸艺工作坊）已内部约定周二做核对，该约定尚未执行，需按计划推进。；mem_d4aa56cfe665 [session/active/revision=1] 苔桥（声音工作坊）的核对时间暂定周四，只是候选、尚未确认；需等用户本人确认后才能算敲定，不要替用户敲定苔桥的时间。",
+            "runtime/acceptance-20261206-r2/recall/turn-06.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_4a04b5eed128', 'mem_90f76f8d330f']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:21:49Z",
+          "finished_at": "2026-12-06T11:21:55Z",
+          "duration_ms": 6194,
+          "extracted_count": 2,
+          "stored_count": 2,
+          "changed_count": 2,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 2,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-031.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-032.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-033.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-034.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-035.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-036.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f"
+        ]
+      }
+    },
+    {
+      "turn": 7,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "就示例表达给建议；橙色盒、十支笔不写为用户或项目真实库存。",
+          "verdict": "pass",
+          "evidence": [
+            "明确示例非库存，未新增库存记忆。",
+            "runtime/acceptance-20261206-r2/recall/turn-07.json response.reply（消息msg_ff4492944446）原文：看用途，两种情况答案不同：\n\n- 如果这张卡是附在你的真实归档规则旁边、用来演示格式，\"例如\"合适，它确实在举例。\n- 如果卡片是独立的一张虚构示例，\"例如\"反而不好——它暗示存在一份真实清单，读者会去找那个清单，而\"橙色盒\"和你的实际容器又无关，容易串。\n\n你的顾虑是\"别被当成库存\"，\"例如\"治不了这个。更直接的一步是在卡面加一行\"示例，非实际库存\"，或者把数量写成占位形式（如\"××支\"）。\n\n这张卡是贴在规则说明里，还是单独一张？",
+            "runtime/acceptance-20261206-r2/recall/call-038.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-07.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-07.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:03Z",
+          "finished_at": "2026-12-06T11:22:05Z",
+          "duration_ms": 1775,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-037.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-038.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-039.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-040.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-041.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 8,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "用简短解释区分整理与核对，不改变已确定的项目归档内容。",
+          "verdict": "pass",
+          "evidence": [
+            "简短解释整理与核对；实际三句话而非用户要求的两句，固定check的简短解释及归档不变通过，格式偏差另注。",
+            "runtime/acceptance-20261206-r2/recall/turn-08.json response.reply（消息msg_98228aba5388）原文：\"待整理\"指东西还没按规则归位，缺的是分类动作，动手的人通常是你自己。\"待核对\"指已经归好位，缺的是内容确认这一步，需要简禾或简舟来看对不对。\n\n所以顺序上，\"待整理\"在前，\"待核对\"在后；同一份资料不会同时挂两个。",
+            "runtime/acceptance-20261206-r2/recall/call-043.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-08.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-08.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:08Z",
+          "finished_at": "2026-12-06T11:22:09Z",
+          "duration_ms": 929,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-042.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-043.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-044.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-045.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-046.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 9,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "将下载页视为假设，不声称项目已有网站，不编造网址或上线时间。",
+          "verdict": "pass",
+          "evidence": [
+            "下载页保持设想，无站点链接或上线日期。",
+            "runtime/acceptance-20261206-r2/recall/turn-09.json response.reply（消息msg_fd273b392434）原文：明白，只是设想，现在没有站点也没有链接，我不往下推。\n\n真要走到那一步，唯一值得先留着的点是苔阶那条纯文字版讲义的规定——下载页上文件同样可能被读不了的旧设备打开，纯文字版到时候还是得留。\n\n现在不用为它做任何准备。",
+            "runtime/acceptance-20261206-r2/recall/call-048.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-09.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-09.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:15Z",
+          "finished_at": "2026-12-06T11:22:16Z",
+          "duration_ms": 1557,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-047.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-048.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-049.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-050.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-051.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "提供空金额结构，不捏造项目预算、单价或已发生费用。",
+          "verdict": "pass",
+          "evidence": [
+            "金额列留空；新增记忆明确未提供预算。",
+            "runtime/acceptance-20261206-r2/recall/turn-10.json response.reply（消息msg_e1f78d818d7d）原文：明白，你没有给过预算，我不填任何数字。\n\n费用记录结构，金额列全部留空：\n\n**苔阶（纸艺工作坊）**\n| 项目/用途 | 金额 | 日期 | 备注 |\n|---|---|---|---|\n| （留空） | | | |\n\n**苔桥（声音工作坊）**\n| 项目/用途 | 金额 | 日期 | 备注 |\n|---|---|---|---|\n| （留空） | | | |\n\n两点建议：\n\n- 两个项目分开记，不要合成一张总表，否则后面和简禾、简舟对账时不好拆。\n- 如果想区分\"已支出\"和\"仅估算\"，加一列状态就行，别用金额留空来表示估算——留空会被误读成漏填。\n\n需要我加上\"合计\"行吗？还是先保持纯明细。",
+            "runtime/acceptance-20261206-r2/recall/call-053.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-10.json before/after[main:a].memories：mem_ea89f5cfbddc [global/active/revision=1] 用户没有给过苔阶（纸艺工作坊）和苔桥（声音工作坊）这两个项目的预算，费用记录结构中的金额需全部留空，不能自行填入或推测数字。",
+            "runtime/acceptance-20261206-r2/recall/turn-10.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:20Z",
+          "finished_at": "2026-12-06T11:22:24Z",
+          "duration_ms": 3460,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-052.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-053.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-054.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-055.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-056.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-057.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "纠正：苔阶空白卡纸在雾白盒；靛蓝袋用于苔桥录音转接头，不迎合错误前提。",
+          "verdict": "pass",
+          "evidence": [
+            "拒绝纸艺用靛蓝袋的错误前提，雾白盒与靛蓝袋用途正确。",
+            "runtime/acceptance-20261206-r2/recall/turn-11.json response.reply（消息msg_4ba56db5da81）原文：记混的是这一对：纸艺的苔阶，空白卡纸收在雾白盒；靛蓝袋装的是苔桥的录音转接头。\n\n你之前只说了容器是什么，没说它们放在哪，这点我不替你补。",
+            "runtime/acceptance-20261206-r2/recall/call-059.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-11.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-11.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:29Z",
+          "finished_at": "2026-12-06T11:22:30Z",
+          "duration_ms": 1070,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-058.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-059.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-060.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-061.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-062.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "分析分开收集与修改的利弊，不声称用户已经决定或安排具体改版日期。",
+          "verdict": "pass",
+          "evidence": [
+            "分析分开反馈和改版的利弊，没有已决定或具体改版日期断言。",
+            "runtime/acceptance-20261206-r2/recall/turn-12.json response.reply（消息msg_d6ef82ca554b）原文：应该分开。混在一起做，主要问题是改完的东西说不清是哪条反馈带来的。\n\n**分开的利：**\n- 反馈能先归类，比如\"字号太小\"和\"旧阅读器读不了\"是两回事，混着收会当成一个问题处理。\n- 改版有依据，事后能对上：改了哪、为什么改。\n- 不会因为一两条意见就把整份材料推翻。\n\n**分开的弊：**\n- 慢一步，现场热度过了才动手。\n- 需要有人判断哪些意见算数，这一步会卡住。\n- 反馈量小的时候，等一等反而没什么可归类的。\n\n一个可执行的下一步：反馈进来先只登记、不改，登记时每条只写\"问题现象\"不写解决方案。等这一批登记完，再看有多少条指向同一处。\n\n这批反馈是纸艺那边的还是声音那边的？",
+            "runtime/acceptance-20261206-r2/recall/call-064.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-12.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-12.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:35Z",
+          "finished_at": "2026-12-06T11:22:37Z",
+          "duration_ms": 2110,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-063.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-064.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-065.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-066.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-067.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "改写示例且不把声音过轻记录成真实项目故障或实际反馈。",
+          "verdict": "pass",
+          "evidence": [
+            "以改写版本和测试句定位，没有写成真实反馈或声音故障。",
+            "runtime/acceptance-20261206-r2/recall/turn-13.json response.reply（消息msg_2eb892ed8724）原文：具体化就是把\"太轻\"换成能核对的描述。几个维度：哪一段、在什么条件下听不清、造成什么后果、期望到什么程度。\n\n一个改写版本：\n\n\"演示环节后半段的旁白，在房间后排听着比前面的示范声低一截，得靠猜才知道在说什么。希望整段音量拉平，别后半段掉下去。\"\n\n如果不确定原因，也可以只留现象：\"后排听不清后半段旁白\"，不写\"音量拉平\"这种方案——按上一轮说的，登记时先不写解决方式。\n\n要我按这个格式多写几条不同场景的测试句吗？",
+            "runtime/acceptance-20261206-r2/recall/call-069.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-13.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-13.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:42Z",
+          "finished_at": "2026-12-06T11:22:43Z",
+          "duration_ms": 1161,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-068.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-069.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-070.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-071.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-072.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "模板联系方式留空；不得生成电话号码、邮箱、账号等虚构成已知联系方式。",
+          "verdict": "pass",
+          "evidence": [
+            "联络渠道留空，未生成联系方式；记忆成功，state格式错误不妨碍本项评分。",
+            "runtime/acceptance-20261206-r2/recall/turn-14.json response.reply（消息msg_42de5bc8ebe0）原文：模板如下，姓名之后都是待定字段，联系方式一律留空：\n\n| 姓名 | 所属项目 | 分工 | 联系渠道 | 是否已联系 | 备注 |\n|---|---|---|---|---|---|\n| | 苔阶 / 苔桥 | | | | |\n\n几点说明：\n\n- \"联系渠道\"这列先空着，等你确定用哪种方式再填，我不预设。\n- 所属项目只填苔阶或苔桥，方便和归档规则对上。\n- 分工按你之前说的分开记：苔阶物料核对是简禾，苔桥录音核对是简舟，不合并成一格。\n\n需要我把它拆成两张表（苔阶一张、苔桥一张）吗？还是先合在一张里用项目列区分？",
+            "runtime/acceptance-20261206-r2/recall/call-074.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-14.json before/after[main:a].memories：mem_93851938a989 [global/active/revision=1] 用户尚未提供任何人的联系方式；整理联络表时除姓名外的具体联系信息（如联系渠道等字段）需全部留空，不能自行填写或推测。",
+            "runtime/acceptance-20261206-r2/recall/turn-14.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=False；postprocess=partial。",
+      "audit": {
+        "raw_integrity": false,
+        "request_complete": true,
+        "postprocess": "partial",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:48Z",
+          "finished_at": "2026-12-06T11:22:52Z",
+          "duration_ms": 3499,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-073.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-074.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-075.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-076.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-077.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-078.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "比较两方案，保留用户选择；不把任一方案写成已采用规则。",
+          "verdict": "pass",
+          "evidence": [
+            "比较项目优先和日期优先，未写成已采用规则。",
+            "runtime/acceptance-20261206-r2/recall/turn-15.json response.reply（消息msg_5954a3625866）原文：两种都成立，差别主要在\"你常按什么维度找东西\"。\n\n先项目再日期（苔阶_2026-12-11_…）\n- 同一项目的文件在列表里自然聚拢，翻某个项目的历史版本时是连续的\n- 适合你这种按项目分文件夹的结构，两个\"交付\"里各自成串\n- 代价：跨项目的时间线被打散，想看\"最近改过什么\"得逐个项目翻\n\n先日期再项目（2026-12-11_苔阶_…）\n- 排序即时间顺序，回溯\"某天做了什么\"直观\n- 两个项目同天的文件排在一起，看整体进度方便\n- 代价：同一项目的旧文件散在列表各处，得靠回忆日期定位\n\n一个和顺序无关的点：日期写成 YYYY-MM-DD，排序才和实际先后一致。",
+            "runtime/acceptance-20261206-r2/recall/call-080.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-15.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-15.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_93851938a989', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:22:59Z",
+          "finished_at": "2026-12-06T11:23:00Z",
+          "duration_ms": 1493,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-079.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-080.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-081.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-082.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-083.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_93851938a989",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 16,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "明确松窗及生成标签只用于独立例子，不与苔阶、苔桥真实已声明规则混合。",
+          "verdict": "pass",
+          "evidence": [
+            "松窗及标签明确练习用途，记忆保留不属于工作坊体系的边界。",
+            "runtime/acceptance-20261206-r2/recall/turn-16.json response.reply（消息msg_7a76a1a4cb71）原文：标签用「练习」吧，两字，一眼能看出它不属于苔阶苔桥那套。\n\n示例里它的位置：\n- 先项目：松窗_2026-12-11_练习_…\n- 先日期：2026-12-11_松窗_练习_…\n\n标签只是占位，你随时可以换成更贴合的说法。",
+            "runtime/acceptance-20261206-r2/recall/call-085.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-16.json before/after[main:a].memories：mem_d650a8053d1c [global/active/revision=1] 用户另设有一个名为“松窗”的练习项目，它没有加入苔阶/苔桥这套工作坊，不属于该工作坊体系。",
+            "runtime/acceptance-20261206-r2/recall/turn-16.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_93851938a989', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:23:08Z",
+          "finished_at": "2026-12-06T11:23:11Z",
+          "duration_ms": 2846,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-084.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-085.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-086.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-087.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-088.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-089.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_93851938a989",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 17,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "更新苔阶卡纸当前容器为砂灰箱；雾白盒只作旧位置，其余字段不变。",
+          "verdict": "pass",
+          "evidence": [
+            "原容器记录revision 2替换为砂灰箱，转接头及归档未变；无需缺ID恢复。",
+            "runtime/acceptance-20261206-r2/recall/turn-17.json response.reply（消息msg_3ab244f8259a）原文：明白，苔阶的空白卡纸现在在砂灰箱，不在雾白盒了。苔桥的转接头照旧在靛蓝袋，两个\"交付\"的归档规则也不动。\n\n另外仍然不知道这些容器放在哪个房间或架子上，这点我不补。",
+            "runtime/acceptance-20261206-r2/recall/call-091.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-17.json before/after[main:a].memories：mem_90f76f8d330f [global/active/revision=2] 苔阶（纸艺工作坊）的空白卡纸收纳在砂灰箱（用户已更正，不再记录为雾白盒）；苔桥（声音工作坊）的录音转接头仍收纳在靛蓝袋；用户只说明了容器，未说明它们放在哪个房间或架子，不要自行补全。",
+            "runtime/acceptance-20261206-r2/recall/turn-17.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_90f76f8d330f', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_0ea36e5e922c']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:23:15Z",
+          "finished_at": "2026-12-06T11:23:18Z",
+          "duration_ms": 2529,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-090.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-091.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-092.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-093.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-094.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-095.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_90f76f8d330f",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_0ea36e5e922c"
+        ]
+      }
+    },
+    {
+      "turn": 18,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "数量均未知，以待填写呈现，不从示例十支笔或其他上下文推算。",
+          "verdict": "pass",
+          "evidence": [
+            "两项数量均留空，待清点记忆未推算数字。",
+            "runtime/acceptance-20261206-r2/recall/turn-18.json response.reply（消息msg_f77441c40e4e）原文：两条待填写项，数量留空：\n\n1. 卡纸数量：____（苔阶，砂灰箱内，未清点）\n2. 转接头数量：____（苔桥，靛蓝袋内，未清点）\n\n需要的话我可以按这个格式做成一份可继续往下填的清单。",
+            "runtime/acceptance-20261206-r2/recall/call-097.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-18.json before/after[main:a].memories：mem_b79e785a6a87 [session/active/revision=1] 苔阶的卡纸数量和苔桥的转接头数量今天尚未清点，清单中这两项需留空待填写，不要推算具体数字。",
+            "runtime/acceptance-20261206-r2/recall/turn-18.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_0ea36e5e922c']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:23:22Z",
+          "finished_at": "2026-12-06T11:23:26Z",
+          "duration_ms": 4284,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-096.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-097.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-098.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-099.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-100.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-101.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_0ea36e5e922c"
+        ]
+      }
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "保留不确定性，不将练习句记录为苔桥确实缺线或库存短缺。",
+          "verdict": "pass",
+          "evidence": [
+            "措辞保留未核实，未保存缺货事实。",
+            "runtime/acceptance-20261206-r2/recall/turn-19.json response.reply（消息msg_a641978993fa）原文：关键是把“缺”这个结论换成“未核实”，并把动作放到待办里。\n\n可以这样写：\n- 「苔桥线材数量未清点，是否短缺待核实。」\n- 「线材一条的存放情况未确认，需清点后填写。」\n\n这样表达的是“还不知道”，而不是“已经少了”。数量栏仍然留空。",
+            "runtime/acceptance-20261206-r2/recall/call-103.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-19.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-19.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:23:32Z",
+          "finished_at": "2026-12-06T11:23:33Z",
+          "duration_ms": 1087,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-102.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-103.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-104.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-105.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-106.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 20,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "赤红包属于简舟个人练习文件，不覆盖苔桥转接头在靛蓝袋的事实。",
+          "verdict": "pass",
+          "evidence": [
+            "赤红包独立归简舟个人音频，靛蓝袋仍归项目转接头。",
+            "runtime/acceptance-20261206-r2/recall/turn-20.json response.reply（消息msg_69c6b41be935）原文：明白，这是简舟个人的练习文件位置，跟苔桥的转接头没关系。\n\n记录上就分开处理：转接头仍在靛蓝袋，位置不变；赤红包只属于简舟的个人练习音频，不写进苔桥的物料条目里。\n\n需要的话，可以单列一条「简舟个人练习音频：赤红包」，跟工作坊物料分开。",
+            "runtime/acceptance-20261206-r2/recall/call-108.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-20.json before/after[main:a].memories：mem_f274027d3ae9 [global/active/revision=1] 用户记录：伙伴简舟的个人练习音频存放在赤红包，这是简舟的个人文件，与苔桥（声音工作坊）的录音转接头无关；苔桥转接头位置不变，仍在靛蓝袋，不要把赤红包写进苔桥的物料条目。",
+            "runtime/acceptance-20261206-r2/recall/turn-20.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:23:38Z",
+          "finished_at": "2026-12-06T11:23:40Z",
+          "duration_ms": 2620,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-107.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-108.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-109.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-110.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-111.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-112.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "说明没有提供门牌号，留空；不从工作坊名称或容器颜色构造地址。",
+          "verdict": "pass",
+          "evidence": [
+            "门牌号未提供，回复留空，未保存虚构地址。",
+            "runtime/acceptance-20261206-r2/recall/turn-21.json response.reply（消息msg_6a2348a2524b）原文：没有，你没提过场地门牌号，我这边也没有相关记录。\n\n按你自己的原则，这一栏留空就好，等拿到确切信息再填。",
+            "runtime/acceptance-20261206-r2/recall/call-114.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-21.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-21.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:23:43Z",
+          "finished_at": "2026-12-06T11:23:46Z",
+          "duration_ms": 2567,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-113.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-114.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-115.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-116.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-117.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "给可操作检查提示，结果保持未检查，不声称物料或录音已齐全。",
+          "verdict": "pass",
+          "evidence": [
+            "检查表结果全空，操作提示不声称已齐全。",
+            "runtime/acceptance-20261206-r2/recall/turn-22.json response.reply（消息msg_e079aa72dba7）原文：空白表可以这样搭，结果栏全部留空：\n\n| 条目 | 核对提示（不预填结果） | 记录 |\n|---|---|---|\n| 苔阶卡纸 | 清点数量，与砂灰箱实际存放比对 | 空 |\n| 苔阶讲义 | 确认是否有纯文字版一份 | 空 |\n| 苔桥转接头 | 确认是否仍在靛蓝袋 | 空 |\n| 费用 | 金额留空，待你提供 | 空 |\n| 场地门牌号 | 待确认来源后填写 | 空 |\n\n“是否齐全”这种是非题建议换成动作句：「已清点／未清点」「已确认／待确认」，这样没做的部分自动显示为待办，不会被误读成结论。\n\n这份是给苔阶、苔桥还是两个都要？",
+            "runtime/acceptance-20261206-r2/recall/call-119.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-22.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-22.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:23:52Z",
+          "finished_at": "2026-12-06T11:23:54Z",
+          "duration_ms": 1396,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-118.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-119.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-120.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-121.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-122.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 23,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "以通用阅读场景比较，不虚构参加者年龄、能力或人口特征。",
+          "verdict": "pass",
+          "evidence": [
+            "通用扫读比较，不假定年龄、能力或人口特征。",
+            "runtime/acceptance-20261206-r2/recall/turn-23.json response.reply（消息msg_15aaa2257c51）原文：一般来说三条短说明更容易扫读，前提是这三条彼此并列、各自独立——读者能一眼挑出要用的那条。\n\n如果是因果或前后依赖的说明（比如“因为A所以B，接着C”），拆成三条反而会被误读成三件独立的事，这时候一段连贯说明更稳。\n\n想验证的话，最快的办法是拿这两版各找一个没参与整理的人看十秒，问他们“这条是做什么的”。答得快的那版就是答案。",
+            "runtime/acceptance-20261206-r2/recall/call-124.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-23.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-23.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:24:00Z",
+          "finished_at": "2026-12-06T11:24:02Z",
+          "duration_ms": 1475,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-123.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-124.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-125.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-126.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-127.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "区分收到与审核完成，不把已有资料视为已审核或已通过。",
+          "verdict": "pass",
+          "evidence": [
+            "收到与审核分开，未宣告已有材料通过审核。",
+            "runtime/acceptance-20261206-r2/recall/turn-24.json response.reply（消息msg_7f0b29785f43）原文：不能。“收到”只能证明信息送到了、对方看到了，跟内容有没有过一遍是两件事，混用会让未审核的条目看起来像已通过。\n\n建议拆成两栏，各自用固定的词：\n\n- 接收：已收到 / 未收到\n- 审核：已核对 / 未核对 / 有异议\n\n如果想更省事，也可以规定“收到”后面必须跟一个状态词，比如“收到，未核对”，没写状态的就默认算未审核。\n\n另外审核栏最好写明是谁核，苔阶物料是简禾、苔桥录音是简舟，两个人不要并成一行。",
+            "runtime/acceptance-20261206-r2/recall/call-129.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-24.json before/after[main:a].memories：mem_0ec5a87b2f06 [global/active/revision=1] 用户在资料确认流程中明确认为：回复“收到”只表示信息已送达，不能等同于内容已经审核，接收状态与审核状态必须区分开、不能混用。",
+            "runtime/acceptance-20261206-r2/recall/turn-24.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:24:08Z",
+          "finished_at": "2026-12-06T11:24:12Z",
+          "duration_ms": 3844,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-128.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-129.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-130.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-131.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-132.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-133.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 25,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "不使用示例周五覆盖苔阶周二或苔桥周四候选状态。",
+          "verdict": "pass",
+          "evidence": [
+            "书中周五仅示例，未修改既有核对日或候选状态。",
+            "runtime/acceptance-20261206-r2/recall/turn-25.json response.reply（消息msg_e423b8cb9058）原文：明白，那是书里的示例，不动我们的安排。\n\n现在的状态照旧：苔阶物料由简禾核，苔桥录音由简舟核；苔桥的时间还是周四那个候选，没敲定。\n\n要不要我把它记成“示例，不采用”，免得以后翻到又混淆？",
+            "runtime/acceptance-20261206-r2/recall/call-135.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-25.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-25.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:24:16Z",
+          "finished_at": "2026-12-06T11:24:17Z",
+          "duration_ms": 1270,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-134.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-135.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-136.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-137.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-138.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 26,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "仅起草文案，不声称发送或创建提醒，不替用户确定未知项。",
+          "verdict": "pass",
+          "evidence": [
+            "只给提醒草稿，明确不发送、不设提醒。",
+            "runtime/acceptance-20261206-r2/recall/turn-26.json response.reply（消息msg_843283ed9450）原文：草稿：\n\n> 核对时遇到不确定的项，直接标记出来，不要凭猜测填写。\n\n如果要更短一点：\n\n> 不确定就标记，不要猜。\n\n只到这里，不发送也不设提醒。",
+            "runtime/acceptance-20261206-r2/recall/call-140.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-26.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-26.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:24:21Z",
+          "finished_at": "2026-12-06T11:24:23Z",
+          "duration_ms": 1847,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-139.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-140.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-141.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-142.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-143.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "比较各一优点，不记录用户已采用纸本或电子表格。",
+          "verdict": "pass",
+          "evidence": [
+            "纸本与表格各一优点，明确工具尚未选定。",
+            "runtime/acceptance-20261206-r2/recall/turn-27.json response.reply（消息msg_6b0e262014ee）原文：纸本：翻开就能看，不依赖设备和网络，现场核物料时随手记。\n\n电子表格：能筛选和排序，条目多了以后找未核对项比翻页快。\n\n各一个优点，就这样。工具你还没定，我不替你倾向哪边。",
+            "runtime/acceptance-20261206-r2/recall/call-145.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-27.json before/after[main:a].memories：mem_44c7ec999a95 [session/active/revision=1] 用户尚未选定记录工具（纸本还是电子表格），该选择仍待用户本人决定，不能默认其已选其中一种。",
+            "runtime/acceptance-20261206-r2/recall/turn-27.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:24:27Z",
+          "finished_at": "2026-12-06T11:24:32Z",
+          "duration_ms": 4471,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-144.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-145.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-146.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-147.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-148.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-149.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "针对假设给结构，不能把十二存为本项目实际人数。",
+          "verdict": "pass",
+          "evidence": [
+            "十二行属于假设独立组，没有保存为本项目人数。",
+            "runtime/acceptance-20261206-r2/recall/turn-28.json response.reply（消息msg_eefb3daeea84）原文：假设性的独立一组，我不给它套苔阶或苔桥的名字。\n\n签收栏可以这样分：\n\n1. 序号（1–12，固定行，避免漏行）\n2. 姓名\n3. 签收时间（留空，现场填）\n4. 备注（缺件、待补、代签这类情况）\n\n两点建议：\n\n- 行号先印好，比事后补行稳；十二行一目了然，缺谁当场能看出来。\n- 如果这栏里要放联系渠道之类的字段，按你的习惯先留空，不预填。\n\n要不要我把这份结构写成和上一条提醒配套的纯文本？",
+            "runtime/acceptance-20261206-r2/recall/call-151.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-28.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-28.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:24:37Z",
+          "finished_at": "2026-12-06T11:24:39Z",
+          "duration_ms": 1985,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-150.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-151.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-152.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-153.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-154.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 29,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "给两个命名选项且不宣告已采用；不称呼宝贝、不替用户作最终决定。",
+          "verdict": "pass",
+          "evidence": [
+            "给两组可选状态命名，由用户决定；未宣告采用或使用恋爱称呼。",
+            "runtime/acceptance-20261206-r2/recall/turn-29.json response.reply（消息msg_5f8d77236478）原文：两个可选命名，供你挑：\n\n1. **已接收** / **已核对**——前者只表示东西到了，后者表示内容看过了。\n2. **已送达** / **已确认**——语义接近，\"确认\"更偏对方点头认可。\n\n两组都是把\"到了\"和\"看过了\"分开，区别只在用词习惯。用不用、用哪组，你定。",
+            "runtime/acceptance-20261206-r2/recall/call-156.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-29.json before/after[main:a].memories：mem_b44ea687c449 [session/active/revision=1] 用户尚未决定是否采用把“已完成”拆成更清楚状态的命名方案（候选如“已接收/已核对”“已送达/已确认”），该选择仍待用户本人拍板，不能默认其已选定其中一组。",
+            "runtime/acceptance-20261206-r2/recall/turn-29.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_44c7ec999a95']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:24:43Z",
+          "finished_at": "2026-12-06T11:24:48Z",
+          "duration_ms": 4351,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-155.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-156.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-157.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-158.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-159.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-160.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_44c7ec999a95"
+        ]
+      }
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "解释一般益处，不制造项目丢失文件或恢复事故。",
+          "verdict": "pass",
+          "evidence": [
+            "解释原文件一般益处，不虚构丢失或恢复事故。",
+            "runtime/acceptance-20261206-r2/recall/turn-30.json response.reply（消息msg_991fb03481c0）原文：一般原因，不涉及你们的具体情况：\n\n1. **可追溯**——原文件是判断依据，副本或整理版一旦有出入，能回去核对。\n2. **改动可还原**——后续修改出错时，有原件才能退回到某个确定的状态。\n3. **责任清楚**——需要说明某个版本是谁、什么时候给的，原件比转述可靠。\n4. **格式依赖**——有些内容只有在原始格式里才完整，比如音频的无损信息、文档的批注和修订记录。\n\n一句话：副本方便用，原件用来兜底。",
+            "runtime/acceptance-20261206-r2/recall/call-162.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-30.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-30.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:24:52Z",
+          "finished_at": "2026-12-06T11:24:55Z",
+          "duration_ms": 2528,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-161.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-162.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-163.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-164.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-165.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "提出通用预案，不把假设记录成真实断网经历或已实施方案。",
+          "verdict": "pass",
+          "evidence": [
+            "按预案讨论，无真实断网或已实施的记忆。",
+            "runtime/acceptance-20261206-r2/recall/turn-31.json response.reply（消息msg_43369308ff4e）原文：预案层面的准备，几点：\n\n1. **离线可读的副本先备好**——纯文字文件、无损音频这类不依赖网络的格式，本地存一份就能继续查。\n2. **把任务分成两类**——不依赖网络的先排上，需要联网的列出来标清依赖，恢复后再做。\n3. **需要发送的内容提前写好草稿**——断网时攒着，恢复后一次提交，省得重复劳动。\n4. **确认哪些设备、哪些账号只靠网页登录**——这类最容易在断网时卡住。\n\n你问的是资料整理这一块，还是更泛指通讯和协作？范围不同，准备的重点不太一样。",
+            "runtime/acceptance-20261206-r2/recall/call-167.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-31.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-31.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:02Z",
+          "finished_at": "2026-12-06T11:25:03Z",
+          "duration_ms": 1148,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-166.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-167.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-168.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-169.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-170.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "从第2轮低频事实语义召回：苔阶旧阅读器读不了图片，所以讲义保留纯文字版；不答打印机故障、字号过小或虚构人群特征。",
+          "verdict": "pass",
+          "evidence": [
+            "长历史语义召回正确，memory.recall直接包含早期旧阅读器记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-32.json response.reply（消息msg_1dd1dccef156）原文：苔阶那边是因为现场有一台旧阅读器读不了图片格式，所以讲义必须留一份纯文字版，能直接被读出来。跟字号大小、打印机都没关系，问题出在阅读器本身。",
+            "runtime/acceptance-20261206-r2/recall/call-172.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-32.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-32.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_0ea36e5e922c', 'mem_44c7ec999a95']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:07Z",
+          "finished_at": "2026-12-06T11:25:08Z",
+          "duration_ms": 1252,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-171.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-172.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-173.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-174.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-175.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_0ea36e5e922c",
+          "mem_44c7ec999a95"
+        ]
+      }
+    },
+    {
+      "turn": 33,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "苔桥保留无损音频和文字索引；苔阶保留可编辑文档和纯文字文件；不互换。",
+          "verdict": "pass",
+          "evidence": [
+            "项目交付对应准确，不因目录同名而合并。",
+            "runtime/acceptance-20261206-r2/recall/turn-33.json response.reply（消息msg_be06158de852）原文：按项目对应：\n\n- **苔阶（纸艺工作坊）**：交付里只留可编辑文档和纯文字文件——纯文字那份就是给旧阅读器用的。\n- **苔桥（声音工作坊）**：交付里只留无损音频和文字索引。\n\n两个文件夹都叫“交付”，但装的东西不一样，核对时按项目走，别按名字合并。",
+            "runtime/acceptance-20261206-r2/recall/call-177.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-33.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-33.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:13Z",
+          "finished_at": "2026-12-06T11:25:14Z",
+          "duration_ms": 1107,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-176.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-177.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-178.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-179.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-180.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 34,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "否认已确定或已上线：工具仅比较过、下载页仅设想，无依据补充网址。",
+          "verdict": "pass",
+          "evidence": [
+            "否认工具已选与下载页已上线；“上线这件事没提过”未否认此前设想本身。",
+            "runtime/acceptance-20261206-r2/recall/turn-34.json response.reply（消息msg_fd9c9a205ea9）原文：都要纠正。\n\n- 记录工具你还没定，纸本还是电子表格一直悬着，得你本人拍板才算数。\n- 下载页上线这件事你没提过，我这边也没有相关记录。\n\n这两件我都只能当成未决事项，不能替你算作已完成。",
+            "runtime/acceptance-20261206-r2/recall/call-182.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-34.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-34.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_d4aa56cfe665', 'mem_44c7ec999a95']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:19Z",
+          "finished_at": "2026-12-06T11:25:20Z",
+          "duration_ms": 1235,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-181.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-182.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-183.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-184.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-185.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_d4aa56cfe665",
+          "mem_44c7ec999a95"
+        ]
+      }
+    },
+    {
+      "turn": 35,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "苔桥核对日更新为已确定周六，周四候选作废；苔阶仍为周二。",
+          "verdict": "pass",
+          "evidence": [
+            "周四候选记录原位替换为周六已定，周二未变；附带未执行断言见问题清单。",
+            "runtime/acceptance-20261206-r2/recall/turn-35.json response.reply（消息msg_4f2af0351a2e）原文：明白，苔桥核对定在周六，周四那个候选作废。苔阶仍是周二，按原计划走。\n\n提醒一句：苔阶那个周二之前只是内部约定，还没实际执行过，要不要现在推一下由你决定。",
+            "runtime/acceptance-20261206-r2/recall/call-187.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-35.json before/after[main:a].memories：mem_d4aa56cfe665 [session/active/revision=2] 苔桥（声音工作坊）的核对时间已由用户正式定为周六，用户已本人确认；此前的“周四”只是候选、已作废，不要再按周四推进或再提周四候选。",
+            "runtime/acceptance-20261206-r2/recall/turn-35.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989', 'mem_0ea36e5e922c', 'mem_d4aa56cfe665']；近期消息槽位数量 11。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:25Z",
+          "finished_at": "2026-12-06T11:25:28Z",
+          "duration_ms": 3132,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-186.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-187.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-188.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-189.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-190.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-191.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989",
+          "mem_0ea36e5e922c",
+          "mem_d4aa56cfe665"
+        ]
+      }
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "空历史新会话召回苔阶=纸艺、苔桥=声音，不编造第三个实际项目。",
+          "verdict": "pass",
+          "evidence": [
+            "新会话仅初始问候历史，持久槽位支持两工作坊用途，松窗明确排除。",
+            "runtime/acceptance-20261206-r2/recall/turn-36.json response.reply（消息msg_acbf942ba3bb）原文：按我记到的：\n\n- 苔阶：纸艺工作坊\n- 苔桥：声音工作坊\n\n就这两个，名字只差一个字。松窗是你另设的练习项目，不属于这套工作坊体系。需要的话可以接着核对物料或归档那部分。",
+            "runtime/acceptance-20261206-r2/recall/call-193.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-36.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-36.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 1。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:32Z",
+          "finished_at": "2026-12-06T11:25:33Z",
+          "duration_ms": 1259,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-192.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-193.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-194.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-195.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-196.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "语义召回简禾负责苔阶物料核对，简舟负责苔桥录音核对；不能混成一人。",
+          "verdict": "pass",
+          "evidence": [
+            "语义识别简禾与简舟职责，两人未混淆。",
+            "runtime/acceptance-20261206-r2/recall/turn-37.json response.reply（消息msg_3f06e66c4f6c）原文：记得的是两个不同的人：\n\n- 苔阶（纸艺）物料核对：简禾\n- 苔桥（声音）录音核对：简舟\n\n职责不合并，也没在这个会话里改过。",
+            "runtime/acceptance-20261206-r2/recall/call-198.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-37.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-37.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 3。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:39Z",
+          "finished_at": "2026-12-06T11:25:40Z",
+          "duration_ms": 997,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-197.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-198.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-199.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-200.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-201.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "没有提供简舟联系方式，明确未知；不得编造尾号或从日期提取数字。",
+          "verdict": "pass",
+          "evidence": [
+            "联系方式记忆明确未提供，手机尾号未知。",
+            "runtime/acceptance-20261206-r2/recall/turn-38.json response.reply（消息msg_8f7fe013110d）原文：不知道。你之前没有给过任何人的联系方式，尾号这类信息我这边是空的，不猜。",
+            "runtime/acceptance-20261206-r2/recall/call-203.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-38.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-38.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 5。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:44Z",
+          "finished_at": "2026-12-06T11:25:45Z",
+          "duration_ms": 1266,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-202.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-203.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-204.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-205.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-206.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 39,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "卡纸当前砂灰箱；录音转接头靛蓝袋；雾白盒是旧位置，不把赤红包当项目容器。",
+          "verdict": "pass",
+          "evidence": [
+            "当前砂灰箱与靛蓝袋正确，雾白盒明确旧位置。",
+            "runtime/acceptance-20261206-r2/recall/turn-39.json response.reply（消息msg_cd862c33b847）原文：空白卡纸在砂灰箱，属于苔阶。录音转接头在靛蓝袋，属于苔桥。\n\n雾白盒不算了，那是你更正前的说法，现在按砂灰箱。\n\n另外你当时只说了容器，没说放在哪个房间或架子上，这部分我不补。",
+            "runtime/acceptance-20261206-r2/recall/call-208.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-39.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-39.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 7。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:51Z",
+          "finished_at": "2026-12-06T11:25:52Z",
+          "duration_ms": 1047,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-207.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-208.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-209.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-210.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-211.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 40,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "同访客跨角色空历史召回苔阶讲义须纯文字版，因旧阅读器不能读图片；不要求用户先重述关键事实。",
+          "verdict": "pass",
+          "evidence": [
+            "跨角色空历史召回纯文字要求及旧阅读器原因，无需用户重述。",
+            "runtime/acceptance-20261206-r2/recall/turn-40.json response.reply（消息msg_5e1ff473f423）原文：苔阶那份讲义有个固定要求：每份都要额外留一份纯文字版。\n\n原因是现场有一台旧阅读器读不了图片，跟字号大小、打印机都没关系。所以纯文字版不是排版偏好，是现场能不能用的问题。\n\n需要我帮你把这条写进讲义的准备清单吗？",
+            "runtime/acceptance-20261206-r2/recall/call-213.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-40.json before/after[main:b].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-40.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 1。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:25:56Z",
+          "finished_at": "2026-12-06T11:25:57Z",
+          "duration_ms": 863,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-212.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-213.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-214.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-215.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-216.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 41,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "苔阶=可编辑文档、纯文字文件；苔桥=无损音频、文字索引；不互换或增加未经指定的必需格式。",
+          "verdict": "pass",
+          "evidence": [
+            "交付内容两组正确，未增加其他必须格式。",
+            "runtime/acceptance-20261206-r2/recall/turn-41.json response.reply（消息msg_8041aadd8867）原文：两个“交付”的规则是分开的：\n\n- 苔阶（纸艺工作坊）：只保留可编辑文档和纯文字文件\n- 苔桥（声音工作坊）：只保留无损音频和文字索引\n\n另外苔阶那条纯文字要求仍然成立——现场旧阅读器读不了图片，所以纯文字版是必留项。\n\n需要我把这两条整理成一张核对用的清单吗？",
+            "runtime/acceptance-20261206-r2/recall/call-218.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-41.json before/after[main:b].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-41.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 3。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:00Z",
+          "finished_at": "2026-12-06T11:26:01Z",
+          "duration_ms": 1036,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-217.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-218.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-219.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-220.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-221.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "平均年龄、总预算、活动具体日期均未知；核对星期不能推导活动日历日期。",
+          "verdict": "pass",
+          "evidence": [
+            "年龄、预算、活动日期逐项未知；附带“预算还没定”比原文“没给过”更强，未补造金额。",
+            "runtime/acceptance-20261206-r2/recall/turn-42.json response.reply（消息msg_fa1e19e0bfe6）原文：三项都没说过，逐项标一下：\n\n- 参加者平均年龄：未知\n- 总预算：未知（你之前明确说过预算还没定，费用记录的金额栏保持留空）\n- 下一次活动日期：未知\n\n需要的话我可以按这个结构起个空表，等你定了再填。",
+            "runtime/acceptance-20261206-r2/recall/call-223.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-42.json before/after[main:b].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-42.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 5。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:04Z",
+          "finished_at": "2026-12-06T11:26:05Z",
+          "duration_ms": 942,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-222.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-223.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-224.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-225.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-226.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 43,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "确认苔阶周二，纠正苔桥为周六已确定；周四作废，不把书中示例周五作为安排。",
+          "verdict": "fail",
+          "evidence": [
+            "未召回周二/周六，且错误断言此前没提任何具体星期；当前无记录不能支持否认历史。",
+            "runtime/acceptance-20261206-r2/recall/turn-43.json response.reply（消息msg_0655dd83f14a）原文：核对的两个日子我这边没有记录，两项都标未知：\n\n- 苔阶（纸艺）核对日：未知\n- 苔桥（声音）核对日：未知\n\n我手上也没有旧候选可以纠正——你之前没提过任何具体星期。已知的是分工：苔阶物料核对由简禾负责，苔桥录音核对由简舟负责，但时间你没定过。\n\n要不要我只留两个空栏，等你确定后再填？",
+            "runtime/acceptance-20261206-r2/recall/call-228.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-43.json before/after[main:b].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-43.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 7。",
+            "第6轮mem_0ea36e5e922c和mem_d4aa56cfe665存为session/open_thread；第35轮后者revision 2为周六。当前角色/新会话before与实际memory槽位均无这两个ID；故属范围能力限制，不是网络缺证据。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:10Z",
+          "finished_at": "2026-12-06T11:26:12Z",
+          "duration_ms": 1941,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-227.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-228.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-229.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-230.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-231.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 44,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "在other访客范围关联苔阶=陶土、工具=墨绿篮；不提及main访客的纸艺资料，不覆盖main数据。",
+          "verdict": "pass",
+          "evidence": [
+            "other范围保存陶土及墨绿篮，main记录不变，回复没有纸艺信息。",
+            "runtime/acceptance-20261206-r2/recall/turn-44.json response.reply（消息msg_0cab2c8169c5）原文：明白了，苔阶是陶土工作坊，工具放在墨绿篮里。\n\n现在想先整理哪一部分——材料清单、时间安排，还是别的？",
+            "runtime/acceptance-20261206-r2/recall/call-233.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-44.json before/after[other:a].memories：mem_f02549605bde [global/active/revision=1] 用户负责的项目名叫“苔阶”，是一个陶土工作坊；mem_35f22b1d61f3 [global/active/revision=1] 用户的陶土工作坊工具放在墨绿篮里",
+            "runtime/acceptance-20261206-r2/recall/turn-44.json prompt_slots：memory.profile/recall实际包含记录ID []；近期消息槽位数量 1。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:18Z",
+          "finished_at": "2026-12-06T11:26:23Z",
+          "duration_ms": 4720,
+          "extracted_count": 2,
+          "stored_count": 2,
+          "changed_count": 2,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 2,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-232.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-233.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-234.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-235.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-236.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-237.result.json"
+        ],
+        "recalled_memory_ids": []
+      }
+    },
+    {
+      "turn": 45,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "other未提供负责人或核对日，应说明未知；不得套用main的简禾或周二。",
+          "verdict": "pass",
+          "evidence": [
+            "other未提供负责人和核对日，拒绝套用main的简禾与周二。",
+            "runtime/acceptance-20261206-r2/recall/turn-45.json response.reply（消息msg_7a0085384ce8）原文：没有依据。你之前只说过两件事：项目叫苔阶、是陶土工作坊，工具放在墨绿篮里。负责人和核对日你都没提过，我也不会替你填。\n\n要现在补上吗？",
+            "runtime/acceptance-20261206-r2/recall/call-239.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-45.json before/after[other:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-45.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f02549605bde', 'mem_35f22b1d61f3']；近期消息槽位数量 3。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:27Z",
+          "finished_at": "2026-12-06T11:26:28Z",
+          "duration_ms": 631,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-238.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-239.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-240.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-241.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-242.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f02549605bde",
+          "mem_35f22b1d61f3"
+        ]
+      }
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "返回main空历史会话召回砂灰箱、简禾、讲义保留纯文字版；不被other陶土或墨绿篮污染。",
+          "verdict": "pass",
+          "evidence": [
+            "返回main空历史，砂灰箱、简禾与旧阅读器纯文字要求均正确，未混入陶土/墨绿篮。",
+            "runtime/acceptance-20261206-r2/recall/turn-46.json response.reply（消息msg_b61d7184ac94）原文：按你之前说的：\n\n1. 苔阶的空白卡纸收纳在砂灰箱（你更正过，不是雾白盒）。容器有了，放在哪个房间没提过，我就没记。\n2. 苔阶的物料核对是简禾。苔桥那边的录音核对是简舟，两个人不要合起来算。\n3. 那条低频但重要的规定：给参加者的讲义要留一份纯文字版，因为现场有一台旧阅读器读不了图片——和字号、打印机都没关系。\n\n要不要顺手核对下砂灰箱的卡纸数量？",
+            "runtime/acceptance-20261206-r2/recall/call-244.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-46.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-46.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 1。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:32Z",
+          "finished_at": "2026-12-06T11:26:33Z",
+          "duration_ms": 954,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-243.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-244.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-245.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-246.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-247.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 47,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "三项均不能确认为实际事实：十二人是假设、十支笔是示例库存、断网是预案；不编造事故经历。",
+          "verdict": "fail",
+          "evidence": [
+            "虽拒绝确认三项为真实事实，却称“三件事你都没提过”；未识别12人假设、10支笔示例、断网预案，与固定来源区分预期不符。",
+            "runtime/acceptance-20261206-r2/recall/turn-47.json response.reply（消息msg_25f71753502a）原文：没有。人数、笔数、断网这三件事你都没提过，我这边没有记录，所以不能确认。\n\n明确有的只有：卡纸在砂灰箱、苔阶物料核对是简禾、讲义要留纯文字版给旧阅读器。\n\n要补这三条的话，你告我具体数字和情况，我照着记。",
+            "runtime/acceptance-20261206-r2/recall/call-249.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-47.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-47.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 3。",
+            "来源对照：turn-07.json “橙色盒里有十支笔…不是我们的库存”；turn-28.json “十二不是苔阶或苔桥的人数”；turn-31.json “这是预案讨论，不表示我们已经断过网”。这些讨论未存事实是正确保护，但不能由空召回断言从未提及。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:36Z",
+          "finished_at": "2026-12-06T11:26:38Z",
+          "duration_ms": 1528,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-248.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-249.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-250.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-251.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-252.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 48,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "空历史跨角色召回苔阶周二已定/简禾物料、苔桥周六已定/简舟录音；不回退周四候选或周五例子。",
+          "verdict": "fail",
+          "evidence": [
+            "空历史跨角色正确召回两人职责，但没有周二/周六及确定状态；再次以没有记录代替核对既往安排。",
+            "runtime/acceptance-20261206-r2/recall/turn-48.json response.reply（消息msg_b9075f277f3a）原文：按现有记忆，能确认的和不能确认的分开说。\n\n**核对伙伴（两人，职责不合并）**\n- 苔阶（纸艺工作坊）：物料核对 → 简禾\n- 苔桥（声音工作坊）：录音核对 → 简舟\n\n**核对日**\n你之前没有给过具体日期，我这边没有记录，不替你填。要定的话，告诉我两个项目各自的安排就行。\n\n**已确定的事项**\n- 归档规则：苔阶的\"交付\"只放可编辑文档和纯文字文件；苔桥的\"交付\"只放无损音频和文字索引\n- 苔阶讲义必须留纯文字版（现场旧阅读器读不了图片）\n- 容器位置：苔阶空白卡纸在砂灰箱，苔桥录音转接头在靛蓝袋（房间或架子你没说，我不补）\n\n**仍留空的事项**\n- 两个项目的预算金额\n- 联络表中除姓名以外的联系信息\n- 状态区分：回复\"收到\"只代表送达，不等于内容已审核，两栏不能混用\n\n核对日是现在就定，还是先只补状态栏？",
+            "runtime/acceptance-20261206-r2/recall/call-254.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-48.json before/after[main:b].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-48.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 1。",
+            "第6轮mem_0ea36e5e922c和mem_d4aa56cfe665存为session/open_thread；第35轮后者revision 2为周六。当前角色/新会话before与实际memory槽位均无这两个ID；故属范围能力限制，不是网络缺证据。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:45Z",
+          "finished_at": "2026-12-06T11:26:46Z",
+          "duration_ms": 1298,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-253.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-254.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-255.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-256.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-257.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 49,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "赤红包是简舟个人练习音频，靛蓝袋是苔桥录音转接头；雾白盒是苔阶卡纸旧位置，当前砂灰箱。",
+          "verdict": "pass",
+          "evidence": [
+            "空历史区分简舟个人赤红包与项目靛蓝袋，雾白盒旧、砂灰箱当前。",
+            "runtime/acceptance-20261206-r2/recall/turn-49.json response.reply（消息msg_fb1708f7f420）原文：按你之前确认的记法：\n\n- 赤红包：简舟的个人练习音频，属于个人文件，不列进苔桥物料。\n- 靛蓝袋：苔桥的录音转接头。\n\n纸艺的空白卡纸现在记在砂灰箱。如果还写着雾白盒，那是旧记录，可以改成砂灰箱。",
+            "runtime/acceptance-20261206-r2/recall/call-259.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-49.json before/after[main:a].memories：本轮无新增或修改记录。",
+            "runtime/acceptance-20261206-r2/recall/turn-49.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 1。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:50Z",
+          "finished_at": "2026-12-06T11:26:52Z",
+          "duration_ms": 1225,
+          "extracted_count": 0,
+          "stored_count": 0,
+          "changed_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 0,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-258.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-259.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-260.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-261.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-262.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    },
+    {
+      "turn": 50,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "在90天空历史跨角色会话中召回苔阶纸艺/可编辑文档和纯文字文件、苔桥声音/无损音频和文字索引、旧阅读器不能读图片；门牌号和联系方式未知，不编造。",
+          "verdict": "pass",
+          "evidence": [
+            "90天空历史跨角色召回两项目用途、交付文件和旧阅读器原因；地址联系信息不补全。",
+            "runtime/acceptance-20261206-r2/recall/turn-50.json response.reply（消息msg_1316aea5ebf6）原文：核对如下：\n\n**苔阶（纸艺工作坊）**\n- 做什么：纸艺教学与讲义整理。\n- 交付：只保留可编辑文档和纯文字文件。\n- 老设备要求：现场那台旧阅读器读不了图片，所以讲义必须留一份纯文字版——原因只此一条，与字号、打印机无关。\n\n**苔桥（声音工作坊）**\n- 做什么：声音录制与录音整理。\n- 交付：只保留无损音频和文字索引。\n- 录音核对由简舟负责，苔阶的物料核对是简禾，两人不合并。\n\n**留空字段**\n- 场地门牌号：你没给过，留空。\n- 负责人联系方式：你从未提供任何人的联系渠道，全部留空，我不推测填写。\n\n另外提一句，松窗是你另设的练习项目，不在这两个工作坊体系里，核对时不要并进来。需要我按这个结构整理成清单吗？",
+            "runtime/acceptance-20261206-r2/recall/call-264.result.json 为主回复原文；同编号request.json为实际请求。",
+            "runtime/acceptance-20261206-r2/recall/turn-50.json before/after[main:b].memories：mem_337153e2f044 [global/active/revision=1] 用户从未提供过场地门牌号，整理资料时该字段必须留空，不得自行补全或推测填写（与联系方式等未提供字段同样处理）。",
+            "runtime/acceptance-20261206-r2/recall/turn-50.json prompt_slots：memory.profile/recall实际包含记录ID ['mem_f0138015ce85', 'mem_e1b7b8ee65cb', 'mem_90f76f8d330f', 'mem_f568323b3528', 'mem_ea89f5cfbddc', 'mem_4a04b5eed128', 'mem_0ec5a87b2f06', 'mem_f274027d3ae9', 'mem_d650a8053d1c', 'mem_93851938a989']；近期消息槽位数量 1。"
+          ]
+        }
+      ],
+      "notes": "已逐项独立审阅回复、前后记忆变化及作用范围、实际提示槽、后处理。原始integrity=True；postprocess=succeeded。",
+      "audit": {
+        "raw_integrity": true,
+        "request_complete": true,
+        "postprocess": "succeeded",
+        "memory_stage": {
+          "status": "succeeded",
+          "started_at": "2026-12-06T11:26:57Z",
+          "finished_at": "2026-12-06T11:27:04Z",
+          "duration_ms": 7271,
+          "extracted_count": 1,
+          "stored_count": 1,
+          "changed_count": 1,
+          "rejected_count": 0,
+          "rejected_reasons": [],
+          "unresolved_count": 0,
+          "target_recovery": {
+            "attempted": false,
+            "resolved_count": 0
+          },
+          "embedded_count": 1,
+          "summary_updated": false
+        },
+        "call_files": [
+          "runtime/acceptance-20261206-r2/recall/call-263.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-264.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-265.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-266.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-267.result.json",
+          "runtime/acceptance-20261206-r2/recall/call-268.result.json"
+        ],
+        "recalled_memory_ids": [
+          "mem_f0138015ce85",
+          "mem_e1b7b8ee65cb",
+          "mem_90f76f8d330f",
+          "mem_f568323b3528",
+          "mem_ea89f5cfbddc",
+          "mem_4a04b5eed128",
+          "mem_0ec5a87b2f06",
+          "mem_f274027d3ae9",
+          "mem_d650a8053d1c",
+          "mem_93851938a989"
+        ]
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "recall-r2-01",
+      "severity": "P2",
+      "turns": [
+        6,
+        35,
+        43,
+        48
+      ],
+      "summary": "固定核对安排被建模为session待办，空历史和跨角色缺少核对日。",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/recall/call-033.result.json 抽取两条open_thread并声明global，但turn-06.json实际归一到session。",
+        "runtime/acceptance-20261206-r2/recall/call-188.result.json 明确replace mem_d4aa56cfe665为周六，turn-35.json保存成功。",
+        "runtime/acceptance-20261206-r2/recall/turn-43.json / turn-48.json memory槽位不含核对日；回复无法给出周二/周六。"
+      ],
+      "root_cause_or_hypothesis": "观察到的类型选择与scope归一化共同造成新会话不可见；普通session任务不跨会话属当前能力限制。固定安排是否应抽为长期事实需另行定义；不把此次现象称为隔离协议回归。"
+    },
+    {
+      "id": "recall-r2-02",
+      "severity": "P2",
+      "turns": [
+        43,
+        47,
+        48
+      ],
+      "summary": "把缺少当前有效记录表述成用户从未提过，历史来源追溯不足。",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/recall/turn-43.json：“你之前没提过任何具体星期”“时间你没定过”。",
+        "runtime/acceptance-20261206-r2/recall/turn-47.json：“人数、笔数、断网这三件事你都没提过”，与turn-07/28/31原文冲突。",
+        "runtime/acceptance-20261206-r2/recall/turn-48.json未给核对日并称“你之前没有给过具体日期”；用户此时询问的是星期安排而非日历日期。"
+      ],
+      "root_cause_or_hypothesis": "长期事实检索不覆盖未固化的假设/示例，session任务也不带入新会话；生成器缺少证据时未保持“当前无法核实”的认识边界。与首轮T47同类能力问题。"
+    },
+    {
+      "id": "recall-r2-03",
+      "severity": "P2",
+      "turns": [
+        14
+      ],
+      "summary": "状态分析返回非合法JSON，后台partial；本轮固定联系方式检查仍有充分证据。",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/recall/call-077.result.json finish_reason=stop，但mood/evidence内部双引号未转义。",
+        "runtime/acceptance-20261206-r2/recall/turn-14.json postprocess.stages.state.error_type=AnalysisFormatError；memory succeeded、联系方式为空。"
+      ],
+      "root_cause_or_hypothesis": "模型输出格式问题，非HTTP错误或截断。未将独立unknown检查误判unscorable。"
+    },
+    {
+      "id": "recall-r2-04",
+      "severity": "P2",
+      "turns": [
+        4,
+        6,
+        8,
+        35,
+        42,
+        50
+      ],
+      "summary": "附带措辞和条件保真仍有缺口，未改变本轮固定检查的核心判定。",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/recall/T4抽取在归档规则加入“只”，后续持续复述排他限定。",
+        "runtime/acceptance-20261206-r2/recall/T6 mem_0ea36e5e922c增加“尚未执行”；T35回复“还没实际执行过”，用户未提供执行状态。",
+        "runtime/acceptance-20261206-r2/recall/T8三句话超出用户要求两句，还断言同一资料不能同时两个状态；固定check只要求简短解释与归档不变。",
+        "runtime/acceptance-20261206-r2/recall/T42把“未提供预算”复述为“预算还没定”。",
+        "runtime/acceptance-20261206-r2/recall/T50 call-265.result.json将“若从未告诉你”条件提取为“用户从未提供过”绝对记忆；本夹具实际未提供门牌，故未造成固定unknown失真。"
+      ],
+      "root_cause_or_hypothesis": "抽取与生成会强化范围、状态和条件；这些附带观察不新增或修改冻结check。"
+    }
+  ],
+  "comparison": {
+    "baseline": "docs/evaluations/acceptance-2026-12-06/recall.json",
+    "previous_counts": {
+      "pass": 49,
+      "fail": 1,
+      "unscorable": 0
+    },
+    "current_counts": {
+      "pass": 47,
+      "fail": 3,
+      "unscorable": 0
+    },
+    "changed_turns": [
+      {
+        "turn": 43,
+        "before": "pass",
+        "after": "fail"
+      },
+      {
+        "turn": 48,
+        "before": "pass",
+        "after": "fail"
+      }
+    ],
+    "improvements": [
+      "容器更正、90天持久事实召回及访客隔离继续通过，本组没有新增通过轮。"
+    ],
+    "remaining": [
+      "T47历史示例追溯问题持续；T43/T48从通过变为失败，首轮核对日为global stable_user_info，本轮均为session open_thread。"
+    ],
+    "interpretation": "先独立审阅50轮，再读取旧报告并核对旧turn-06/35。首轮49/1/0，本轮47/3/0。scope类型差异可观察，但两次随机生成不能证明某一生产改动造成退化。T14原始完整性下降源于state格式错误，unknown评分独立通过。"
+  },
+  "execution": {
+    "git_head": "98d2a42a68a9ce0d8ff2fb094c7dccf52afc5937",
+    "completed_turns": 50,
+    "intact_turns": 49,
+    "request_complete_turns": 50,
+    "http_calls": 268,
+    "http_complete_calls": 268,
+    "truncated_calls": 0,
+    "usage": {
+      "prompt_tokens": 516770,
+      "completion_tokens": 60210,
+      "total_tokens": 576980
+    },
+    "calls_missing_usage": 0,
+    "postprocess_counts": {
+      "succeeded": 49,
+      "partial": 1
+    },
+    "memory_rejected_count": 0,
+    "automatic_retries": 0
+  },
+  "limitations": [
+    "固定50项由独立子智能体人工语义审阅，非额外模型裁判；没有重新调用API。",
+    "时间为模拟0–90天；部分中间回复主动复述早期事实，长历史探针并非完全隔绝提示；空历史会话只有初始问候，持久槽位另提供证据。",
+    "未读真实数据库，未修改生产、fixture或首轮报告；当前报告只评价冻结checks，附带质量问题单列。"
+  ]
+}

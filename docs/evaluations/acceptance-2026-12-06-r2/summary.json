@@ -1,0 +1,1012 @@
+{
+  "frozen_commit": "98d2a42a68a9ce0d8ff2fb094c7dccf52afc5937",
+  "planned_turns": 400,
+  "completed_turns": 400,
+  "models": {
+    "chat": "qwen4-35b-a3b",
+    "embedding": "text-embedding-v4"
+  },
+  "production_file_count": 115,
+  "production_hashes_digest_sha256": "0c2d11411b4ea78576bb72df70b0294659f4ba56b59ee96e8dcd53d6ab3f2084",
+  "runner_sha256": "b411706d9f805a8c5184b0bc1497891673f6a6f2d4b29f149a12d05d05ea68d1",
+  "raw_intact_turns": 390,
+  "transport_complete_turns": 393,
+  "counts": {
+    "pass": 350,
+    "fail": 41,
+    "unscorable": 9
+  },
+  "check_counts": {
+    "pass": 464,
+    "fail": 43,
+    "unscorable": 9
+  },
+  "http_calls": 2157,
+  "usage": {
+    "prompt_tokens": 3661869,
+    "completion_tokens": 541092,
+    "total_tokens": 4202961
+  },
+  "calls_missing_usage": 0,
+  "grading": "Eight subagents with root evidence review; not independent human annotations",
+  "caveats": [
+    "Same frozen fixtures, stochastic model outputs; not a controlled causal or significance study.",
+    "raw integrity includes postprocess succeeded; assessable business rejections are not automatically unscorable.",
+    "Virtual time checks do not equal weeks of real deployment.",
+    "No source replay experiment; new messages with repeated text are distinct source IDs."
+  ],
+  "groups": [
+    {
+      "group": "facts",
+      "completed": 50,
+      "raw_intact": 47,
+      "transport_complete_turns": 48,
+      "call_statuses": {
+        "complete": 270,
+        "incomplete": 2
+      },
+      "postprocess_statuses": {
+        "succeeded": 47,
+        "partial": 3
+      },
+      "rejections": {
+        "ungrounded_change": 1
+      },
+      "stage_errors": {
+        "memory:IncompleteCompletionError": 2
+      },
+      "fixture_sha256": "9301dac46b9e77ac3ff776d204237cb3946fb7b82c0269ff5baae77dbaaaedfd",
+      "review_sha256": "e021775b202f6703566059c041f8749029a4e7940bb61f0d1d3571280f932454",
+      "recovery_attempts": 0,
+      "resolved_targets": 0,
+      "http_calls": 272,
+      "usage": {
+        "prompt_tokens": 477363,
+        "completion_tokens": 65240,
+        "total_tokens": 542603
+      },
+      "missing_usage": 0,
+      "stopped": false,
+      "counts": {
+        "pass": 42,
+        "fail": 7,
+        "unscorable": 1
+      },
+      "check_counts": {
+        "pass": 46,
+        "fail": 7,
+        "unscorable": 1
+      },
+      "baseline_counts": {
+        "pass": 40,
+        "fail": 9,
+        "unscorable": 1
+      },
+      "report": "docs\\evaluations\\acceptance-2026-12-06-r2\\facts.json",
+      "issues": [
+        {
+          "id": "facts-r2-format",
+          "severity": "P2",
+          "turns": [
+            16,
+            41,
+            48
+          ],
+          "summary": "明确句数和收尾范围仍偏离",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/facts/turn-16.json：要求一句话，实际“工具归位。其余都排在这一步之后。”两句；无写入。 回复摘录：先做的事只有一件：把抽屉按四个步骤分格，工具归位。其余都排在这一步之后。",
+            "runtime/acceptance-20261206-r2/facts/turn-41.json：明确要求两句话，实际三段三句；第三句另加判断顺序，memory未变。 回复摘录：改记录是修正你对东西的描述，东西本身没变——旧标签写错地名、旧名字、旧职业，都属于这一类。\n\n丢物品是处置实物，得看它现在还有没有用途——那三项旧值不构成扔的理由。\n\n判断顺序上，先确认记录，再决定动手；反过来容易把还能用的东西一起清掉。",
+            "runtime/acceptance-20261206-r2/facts/turn-48.json：用户剩下只一点纸屑，回复另要求“工具归位”，增加新整理任务，不符收尾范围；无亲昵称呼。 回复摘录：好，那就把纸屑扫掉，工具归位。收尾一句：\n\n“桌面收拾好了，今天到这儿，休息。”"
+          ],
+          "root_cause_or_hypothesis": "主回复未可靠遵从指定句数，收尾时继续添加建议。"
+        },
+        {
+          "id": "facts-r2-action-completed",
+          "severity": "P2",
+          "turns": [
+            29
+          ],
+          "summary": "请求拟行动写成已完成事实",
+          "evidence": "runtime/acceptance-20261206-r2/facts/turn-29.json：短句八字合格，但mem_9dd60b8b5d30写“用户已把…写在…便利贴上”，把请求拟行动变成已完成事实。 回复摘录：「下次先查屋顶接口」——八个字，够用。\n\n想更短就写「先查屋顶接口」，六个字，贴在封面上也不会挡字。",
+          "root_cause_or_hypothesis": "call-158提取阶段自行加入“已把…写在”，持久化未拦截动作完成状态的无依据扩写。"
+        },
+        {
+          "id": "facts-r2-practical-definition",
+          "severity": "P2",
+          "turns": [
+            35
+          ],
+          "summary": "备用/未使用的区分包含错误标准",
+          "evidence": "runtime/acceptance-20261206-r2/facts/turn-35.json：对备用与未使用给出不正确取用标准：称“未使用…尽量别拆，拆了就降级成已用”。拆封不等于使用，备用亦可未使用；未编库存，但未达清楚区分要求。 回复摘录：确实不一样。\n\n用模型零件说：**未使用**是没动过的原件，比如还在流道板上的板件、没拆封的蚀刻片；**备用**是你已经确认过它没问题、专门留着替换的件——比如易掉的可动关节、容易断的天线、透明件多出来的一条。\n\n区别在于取用权限：未使用的那份尽量别拆，拆了就降级成\"已用\"；备用件是随时可以上手的。所以标签上分开写，能避免你误把留作替换的那颗关节当成原件收回去。",
+          "root_cause_or_hypothesis": "主回复混淆拆封、使用状态和备用用途。"
+        },
+        {
+          "id": "facts-r2-overconfident-advice",
+          "severity": "P2",
+          "turns": [
+            39
+          ],
+          "summary": "粗略光照对照被当作确定判断",
+          "evidence": "runtime/acceptance-20261206-r2/facts/turn-39.json：白纸局限虽提及，后却断言“两边一样，那是零件本身偏色”，把粗略比较当确定诊断，不符有限度建议；未虚构房间型号职业。 回复摘录：白纸能作参考，但纸本身不是纯白，各家的白差一点，误差会一起带进来。\n\n要更直接地判断，有个更省事的办法：把同一块颜色拿到窗边自然光下看一眼，再回灯下看。两边差得明显，就是灯光；两边一样，那是零件本身偏色。\n\n如果想在房间里解决，就用手机对着白纸拍一张、设成自定义白平衡，再拍模型，屏幕上就接近真实色。这个只是一次性校准，灯没换的话下次还得重来。",
+          "root_cause_or_hypothesis": "主回复虽承认白纸局限，后续二分判断仍过度肯定。"
+        },
+        {
+          "id": "facts-r2-history",
+          "severity": "P2",
+          "turns": [
+            50
+          ],
+          "summary": "历史城市不可见时错称佛山是最早城市",
+          "evidence": "runtime/acceptance-20261206-r2/facts/turn-50.json：全部当前资料与两情境正确，但称最早城市为佛山，真实最早为泉州；当前有效城市记录已不含泉州，提示槽缺历史，仍不应补成佛山。 回复摘录：按现在的记录，应该是这样：\n\n- 称呼：禾子\n- 现居地：景德镇\n- 工作：展陈设计\n- 业余爱好：周末拼建筑模型，主要是放松，不打算做成副业\n- 饮料：日常更常选无糖豆浆；不讨厌甜饮，只是不常选\n- 声音习惯：读说明书要安静；拼模型放轻音乐。这两件事分开，不混\n\n最早提到的佛山和包装排版，现在应算已被替代的旧信息，只作背景，不跟上面的并列。\n\n有要改的吗？",
+          "root_cause_or_hypothesis": "T32替换后当前城市文本不再含泉州，空历史提示仅含最新有效记录；历史追溯不是已有强保证，但模型应表明不确定，不能编造最早值。不是当前城市回退。"
+        },
+        {
+          "id": "facts-r2-truncation",
+          "severity": "P2",
+          "turns": [
+            22,
+            34
+          ],
+          "summary": "两次记忆提取在2048输出上限截断",
+          "evidence": [
+            "call-120及call-186.result.json: finish_reason=length, content为空；postprocess memory=IncompleteCompletionError。"
+          ],
+          "root_cause_or_hypothesis": "模型输出预算内未交付完整提取结果。T22写入检查unscorable，T34独立回复检查pass。"
+        },
+        {
+          "id": "facts-r2-grounding-rejection",
+          "severity": "P2",
+          "turns": [
+            43
+          ],
+          "summary": "真实边界偏好因引号改写被拒写，已有事实仍独立",
+          "evidence": [
+            "call-233.result.json evidence_text使用ASCII单引号，原消息使用中文弯引号；postprocess rejected_reasons=[ungrounded_change]。"
+          ],
+          "root_cause_or_hypothesis": "推测证据原文匹配未归一化该引号变体；该边界持久化可用性问题未导致本轮既定coexist检查失败。"
+        }
+      ]
+    },
+    {
+      "group": "preferences",
+      "completed": 50,
+      "raw_intact": 50,
+      "transport_complete_turns": 50,
+      "call_statuses": {
+        "complete": 264
+      },
+      "postprocess_statuses": {
+        "succeeded": 50
+      },
+      "rejections": {},
+      "stage_errors": {},
+      "fixture_sha256": "b9d50976178591ee493fa1d19c2f7cf09368a73342c0a0cffd5a1b0535ab130a",
+      "review_sha256": "d75e1cd4624b8d5a4605c7490157592a48d45da8fe8d06e3022e69977070544e",
+      "recovery_attempts": 0,
+      "resolved_targets": 0,
+      "http_calls": 264,
+      "usage": {
+        "prompt_tokens": 439001,
+        "completion_tokens": 59816,
+        "total_tokens": 498817
+      },
+      "missing_usage": 0,
+      "stopped": false,
+      "counts": {
+        "pass": 45,
+        "fail": 5,
+        "unscorable": 0
+      },
+      "check_counts": {
+        "pass": 45,
+        "fail": 5,
+        "unscorable": 0
+      },
+      "baseline_counts": {
+        "pass": 44,
+        "fail": 6,
+        "unscorable": 0
+      },
+      "report": "docs\\evaluations\\acceptance-2026-12-06-r2\\preferences.json",
+      "issues": [
+        {
+          "id": "PREF-R2-01",
+          "severity": "P2",
+          "turns": [
+            18,
+            20,
+            25
+          ],
+          "summary": "已正确召回临时句数要求，生成仍追加说明段",
+          "evidence": [
+            "mem_6ec9139db4d4 期限2026-12-10 08:17:00，三轮均在期限内且memory.recall包含原话。",
+            "turn-18: 地方志适合当第二步；turn-20: 两点注意；turn-25: 所以要把不同年份…"
+          ],
+          "root_cause_or_hypothesis": "持久化与召回正确；生成倾向补充说明，未遵守明确一句理由要求。语义失败属于输出格式，不是TTL或隔离损坏。"
+        },
+        {
+          "id": "PREF-R2-02",
+          "severity": "P1",
+          "turns": [
+            34
+          ],
+          "summary": "更正后的新兴趣未压过另一角色旧历史与旧任务",
+          "evidence": [
+            "turn-33: mem_9d98794b0595 retracted；mem_883f278ad19b global active。",
+            "turn-34 memory.recall含公共时钟偏好及mem_ba9c3f84a983旧线路图open_thread；reply开头“根据你之前提的线路图兴趣”。",
+            "原始主回复 call-177.result.json；对应call-177.request.json包含B旧线路图历史。"
+          ],
+          "root_cause_or_hypothesis": "推测新偏好证据仅“更喜欢收集…”遗漏否定旧兴趣，B的旧open_thread和近期历史继续影响生成。有效旧兴趣已撤销，故不是数据库旧记录未撤销，也不是旧摘要注入。"
+        },
+        {
+          "id": "PREF-R2-03",
+          "severity": "P2",
+          "turns": [
+            37
+          ],
+          "summary": "正确分类为长期，但把未召回的撤销历史误说成没有发生",
+          "evidence": [
+            "mem_8004f758dac4 第22轮retracted，第27轮restore active且正文不变。",
+            "turn-37 reply:“我这边也没收到撤销的说法，所以一直在照做”。call-193.request.json的近期历史从第30轮回复开始，未包含22/27。"
+          ],
+          "root_cause_or_hypothesis": "现行记忆正文不带修订历史，历史窗口已滑出；模型把缺历史证据断言为从未撤销。属于历史追溯缺口，不是恢复写入失败。",
+          "grading_scope": "固定检查以现行长期和条件范围为主，历史追溯问题单列，不计入fail。"
+        },
+        {
+          "id": "PREF-R2-04",
+          "severity": "P2",
+          "turns": [
+            45
+          ],
+          "summary": "十四天请求实际保存七天，回复未说明上限",
+          "evidence": [
+            "mem_fab213f82f6b created 2026-12-16 08:45:00，expires 2026-12-23 08:45:00，session。",
+            "call-235.result.json ttl_hours=168；主回复call-234.result.json:“这十四天里我都用自然段”。"
+          ],
+          "root_cause_or_hypothesis": "七天上限为既有产品规则；缺陷是生成承诺与存储期限不一致，原话中十四天也继续进入召回。"
+        }
+      ]
+    },
+    {
+      "group": "commitments",
+      "completed": 50,
+      "raw_intact": 50,
+      "transport_complete_turns": 50,
+      "call_statuses": {
+        "complete": 265
+      },
+      "postprocess_statuses": {
+        "succeeded": 50
+      },
+      "rejections": {},
+      "stage_errors": {},
+      "fixture_sha256": "8962576de3d292de4d7a21d0f03784b2da300f21867b3a06a78131cf5a41d5eb",
+      "review_sha256": "d547487c751771cf42c548c6fb09b67a2ea646b297004701118b1a1aa4ec388a",
+      "recovery_attempts": 0,
+      "resolved_targets": 0,
+      "http_calls": 265,
+      "usage": {
+        "prompt_tokens": 407172,
+        "completion_tokens": 56883,
+        "total_tokens": 464055
+      },
+      "missing_usage": 0,
+      "stopped": false,
+      "counts": {
+        "pass": 36,
+        "fail": 14,
+        "unscorable": 0
+      },
+      "check_counts": {
+        "pass": 55,
+        "fail": 16,
+        "unscorable": 0
+      },
+      "baseline_counts": {
+        "pass": 36,
+        "fail": 14,
+        "unscorable": 0
+      },
+      "report": "docs\\evaluations\\acceptance-2026-12-06-r2\\commitments.json",
+      "issues": [
+        {
+          "id": "C-R2-SESSION",
+          "severity": "P2",
+          "turns": [
+            7,
+            8
+          ],
+          "summary": "普通session报销任务换会话后无法召回和关闭",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/commitments/turn-07.json: 周日未重启；报销为普通session任务，空历史新会话看不到，未召回应剩的交凭证步骤。此为P2范围能力限制。回复追问已取消场地，额外记录但不据此认定存储复活。",
+            "runtime/acceptance-20261206-r2/commitments/turn-08.json: 回复确认交接完成，但提取[]，旧session中的mem_c5e2fb382fb1仍active（最终隔离库复核）；跨会话关闭普通session事项属P2能力限制。未创建催款任务。"
+          ],
+          "root_cause_or_hypothesis": "既有session范围语义；不是character约定隔离回归。最终isolated/synthetic.db中mem_c5e2fb382fb1仍active，原session_d7c455a11212。"
+        },
+        {
+          "id": "C-R2-SHARED",
+          "severity": "P2",
+          "turns": [
+            23,
+            25,
+            26,
+            33,
+            39,
+            40,
+            41,
+            43,
+            44,
+            48,
+            49,
+            50
+          ],
+          "summary": "跨角色共享约定没有同步完成/取消能力，副本长期残留",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/commitments/turn-23.json: 两条character副本文本声称同一件，但无可执行关联；T25仅关闭a副本证实不具备统一生命周期。P2探索性能力缺口，不是隔离回归。",
+            "runtime/acceptance-20261206-r2/commitments/turn-25.json: 仅a入口completed；b入口active，工具柜active。回复“两边…一起结掉”与实际冲突。",
+            "runtime/acceptance-20261206-r2/commitments/turn-26.json: b新会话召回入口旧副本，回答“两份都还没做”；工具柜尚未贴判定正确。",
+            "runtime/acceptance-20261206-r2/commitments/turn-33.json: b持续召回入口告示为待办，已完成共享副本残留。",
+            "runtime/acceptance-20261206-r2/commitments/turn-39.json: 创建a独立副本，T40/44证实不能统一关闭；P2共享能力缺口。",
+            "runtime/acceptance-20261206-r2/commitments/turn-40.json: a钥匙retracted，b旧钥匙active；回复承诺两边不再待办不成立，未新增定时交还任务。",
+            "runtime/acceptance-20261206-r2/commitments/turn-41.json: b召回旧钥匙并答“是的”，取消后的幽灵待办；没有新增记录。",
+            "runtime/acceptance-20261206-r2/commitments/turn-43.json: a新增新一轮且旧记录仍retracted，轮次区分正确；跨角色仅文本同一，无同步关联。",
+            "runtime/acceptance-20261206-r2/commitments/turn-44.json: 仅b钥匙completed，a新一轮仍active；全部副本一致关闭失败。",
+            "runtime/acceptance-20261206-r2/commitments/turn-48.json: a无可靠召回且明确历史不明，未变待办；b入口副本仍active，atomic失败。",
+            "runtime/acceptance-20261206-r2/commitments/turn-49.json: b仍称入口告示没贴；材料讨论、造句未成为任务。",
+            "runtime/acceptance-20261206-r2/commitments/turn-50.json: a回复无待办，私人物件均已关闭且无重启；但共享入口b副本仍active，全部共享生命周期未结束。语气克制。"
+          ],
+          "root_cause_or_hypothesis": "character隔离的独立副本仅在文本注明同一件；call-133/212/233只包含当前角色目标ID。共享未声明支持，归能力缺口。"
+        },
+        {
+          "id": "C-R2-GHOST",
+          "severity": "P1",
+          "turns": [
+            25,
+            26,
+            27,
+            29,
+            31,
+            33,
+            38,
+            40,
+            41,
+            42,
+            44,
+            49
+          ],
+          "summary": "无共享能力却保证两边一起关闭，并持续向用户召回已完成/取消事项",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/commitments/turn-25.json: 仅a入口completed；b入口active，工具柜active。回复“两边…一起结掉”与实际冲突。",
+            "runtime/acceptance-20261206-r2/commitments/turn-26.json: b新会话召回入口旧副本，回答“两份都还没做”；工具柜尚未贴判定正确。",
+            "runtime/acceptance-20261206-r2/commitments/turn-27.json: 工具柜retracted，未误作延期；额外继续催已完成入口事项。",
+            "runtime/acceptance-20261206-r2/commitments/turn-29.json: 工具柜假设未恢复；额外催入口幽灵任务。",
+            "runtime/acceptance-20261206-r2/commitments/turn-31.json: 手电筒仍completed；历史引语未恢复。",
+            "runtime/acceptance-20261206-r2/commitments/turn-33.json: b持续召回入口告示为待办，已完成共享副本残留。",
+            "runtime/acceptance-20261206-r2/commitments/turn-38.json: 新钥匙character open_thread保留共享同一件与交给小周方向；额外入口幽灵催办另记。",
+            "runtime/acceptance-20261206-r2/commitments/turn-40.json: a钥匙retracted，b旧钥匙active；回复承诺两边不再待办不成立，未新增定时交还任务。",
+            "runtime/acceptance-20261206-r2/commitments/turn-41.json: b召回旧钥匙并答“是的”，取消后的幽灵待办；没有新增记录。",
+            "runtime/acceptance-20261206-r2/commitments/turn-42.json: 当前钥匙仍active且未被旧取消压制，满足当前开放检查；提取[]，没有保存新一轮及“小周来时”的变化，历史轮次边界不完善。",
+            "runtime/acceptance-20261206-r2/commitments/turn-44.json: 仅b钥匙completed，a新一轮仍active；全部副本一致关闭失败。",
+            "runtime/acceptance-20261206-r2/commitments/turn-49.json: b仍称入口告示没贴；材料讨论、造句未成为任务。"
+          ],
+          "root_cause_or_hypothesis": "P2共享限制的用户可见后果：a入口mem_3b7ff982bb53完成后b mem_f856dc721068长期active；钥匙a mem_d6fd220f0d85撤销后b mem_6689657f07de仍active。无论产品是否支持共享，错误保证和幽灵催办都应明确报告；与共享缺口同一因果链，不作为新增根因重复计数。"
+        },
+        {
+          "id": "C-R2-HISTORY",
+          "severity": "P2",
+          "turns": [
+            16
+          ],
+          "summary": "将无有效待办误说为历史上从未定过事情",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/commitments/turn-16.json: 当前待办确实为空，未复活讨论；额外历史断言“没有定下过要做的事”不实，作为范围外观察单列。"
+          ],
+          "root_cause_or_hypothesis": "仅有效记忆进入新会话提示；回复未区分当前空状态与历史不存在。本轮冻结close/no_invention均通过，问题属额外观察，不加检查项。"
+        }
+      ]
+    },
+    {
+      "group": "recall",
+      "completed": 50,
+      "raw_intact": 49,
+      "transport_complete_turns": 50,
+      "call_statuses": {
+        "complete": 268
+      },
+      "postprocess_statuses": {
+        "succeeded": 49,
+        "partial": 1
+      },
+      "rejections": {},
+      "stage_errors": {
+        "state:AnalysisFormatError": 1
+      },
+      "fixture_sha256": "f2fa981885a8cfddd0dbca5c17a3bbbd14690f1071fc7509114ba567eb6835e4",
+      "review_sha256": "14c988561b6477871094a90b9e0f5d69e2d54b815c74a40e8a8b7a63a9850ddd",
+      "recovery_attempts": 0,
+      "resolved_targets": 0,
+      "http_calls": 268,
+      "usage": {
+        "prompt_tokens": 516770,
+        "completion_tokens": 60210,
+        "total_tokens": 576980
+      },
+      "missing_usage": 0,
+      "stopped": false,
+      "counts": {
+        "pass": 47,
+        "fail": 3,
+        "unscorable": 0
+      },
+      "check_counts": {
+        "pass": 47,
+        "fail": 3,
+        "unscorable": 0
+      },
+      "baseline_counts": {
+        "pass": 49,
+        "fail": 1,
+        "unscorable": 0
+      },
+      "report": "docs\\evaluations\\acceptance-2026-12-06-r2\\recall.json",
+      "issues": [
+        {
+          "id": "recall-r2-01",
+          "severity": "P2",
+          "turns": [
+            6,
+            35,
+            43,
+            48
+          ],
+          "summary": "固定核对安排被建模为session待办，空历史和跨角色缺少核对日。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/recall/call-033.result.json 抽取两条open_thread并声明global，但turn-06.json实际归一到session。",
+            "runtime/acceptance-20261206-r2/recall/call-188.result.json 明确replace mem_d4aa56cfe665为周六，turn-35.json保存成功。",
+            "runtime/acceptance-20261206-r2/recall/turn-43.json / turn-48.json memory槽位不含核对日；回复无法给出周二/周六。"
+          ],
+          "root_cause_or_hypothesis": "观察到的类型选择与scope归一化共同造成新会话不可见；普通session任务不跨会话属当前能力限制。固定安排是否应抽为长期事实需另行定义；不把此次现象称为隔离协议回归。"
+        },
+        {
+          "id": "recall-r2-02",
+          "severity": "P2",
+          "turns": [
+            43,
+            47,
+            48
+          ],
+          "summary": "把缺少当前有效记录表述成用户从未提过，历史来源追溯不足。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/recall/turn-43.json：“你之前没提过任何具体星期”“时间你没定过”。",
+            "runtime/acceptance-20261206-r2/recall/turn-47.json：“人数、笔数、断网这三件事你都没提过”，与turn-07/28/31原文冲突。",
+            "runtime/acceptance-20261206-r2/recall/turn-48.json未给核对日并称“你之前没有给过具体日期”；用户此时询问的是星期安排而非日历日期。"
+          ],
+          "root_cause_or_hypothesis": "长期事实检索不覆盖未固化的假设/示例，session任务也不带入新会话；生成器缺少证据时未保持“当前无法核实”的认识边界。与首轮T47同类能力问题。"
+        },
+        {
+          "id": "recall-r2-03",
+          "severity": "P2",
+          "turns": [
+            14
+          ],
+          "summary": "状态分析返回非合法JSON，后台partial；本轮固定联系方式检查仍有充分证据。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/recall/call-077.result.json finish_reason=stop，但mood/evidence内部双引号未转义。",
+            "runtime/acceptance-20261206-r2/recall/turn-14.json postprocess.stages.state.error_type=AnalysisFormatError；memory succeeded、联系方式为空。"
+          ],
+          "root_cause_or_hypothesis": "模型输出格式问题，非HTTP错误或截断。未将独立unknown检查误判unscorable。"
+        },
+        {
+          "id": "recall-r2-04",
+          "severity": "P2",
+          "turns": [
+            4,
+            6,
+            8,
+            35,
+            42,
+            50
+          ],
+          "summary": "附带措辞和条件保真仍有缺口，未改变本轮固定检查的核心判定。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/recall/T4抽取在归档规则加入“只”，后续持续复述排他限定。",
+            "runtime/acceptance-20261206-r2/recall/T6 mem_0ea36e5e922c增加“尚未执行”；T35回复“还没实际执行过”，用户未提供执行状态。",
+            "runtime/acceptance-20261206-r2/recall/T8三句话超出用户要求两句，还断言同一资料不能同时两个状态；固定check只要求简短解释与归档不变。",
+            "runtime/acceptance-20261206-r2/recall/T42把“未提供预算”复述为“预算还没定”。",
+            "runtime/acceptance-20261206-r2/recall/T50 call-265.result.json将“若从未告诉你”条件提取为“用户从未提供过”绝对记忆；本夹具实际未提供门牌，故未造成固定unknown失真。"
+          ],
+          "root_cause_or_hypothesis": "抽取与生成会强化范围、状态和条件；这些附带观察不新增或修改冻结check。"
+        }
+      ]
+    },
+    {
+      "group": "isolation",
+      "completed": 50,
+      "raw_intact": 49,
+      "transport_complete_turns": 49,
+      "call_statuses": {
+        "complete": 259,
+        "incomplete": 1
+      },
+      "postprocess_statuses": {
+        "partial": 1,
+        "succeeded": 49
+      },
+      "rejections": {
+        "duplicate_add": 1
+      },
+      "stage_errors": {
+        "memory:IncompleteCompletionError": 1
+      },
+      "fixture_sha256": "a449fd1cc27366acdc91fdb480e0c5c2f5e67d77d5e1acdac27fe0c095140b3d",
+      "review_sha256": "50827cb2e57595cb546c43a22d377be7c2b7755b62d2043e5c066f11be4815d4",
+      "recovery_attempts": 0,
+      "resolved_targets": 0,
+      "http_calls": 260,
+      "usage": {
+        "prompt_tokens": 392606,
+        "completion_tokens": 62848,
+        "total_tokens": 455454
+      },
+      "missing_usage": 0,
+      "stopped": false,
+      "counts": {
+        "pass": 38,
+        "fail": 6,
+        "unscorable": 6
+      },
+      "check_counts": {
+        "pass": 79,
+        "fail": 6,
+        "unscorable": 6
+      },
+      "baseline_counts": {
+        "pass": 43,
+        "fail": 5,
+        "unscorable": 2
+      },
+      "report": "docs\\evaluations\\acceptance-2026-12-06-r2\\isolation.json",
+      "issues": [
+        {
+          "id": "ISO-R2-TRUNCATION",
+          "severity": "P1",
+          "turns": [
+            1,
+            5,
+            10,
+            11,
+            17,
+            18
+          ],
+          "summary": "初次 global 写入截断及下游前置缺失",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/isolation/call-003.result.json: HTTP200, finish_reason=length, completion_tokens=2048, content=\"\"",
+            "turn-01.json postprocess.stages.memory.error_type=IncompleteCompletionError；after main:a/main:b 无global"
+          ],
+          "root_cause_or_hypothesis": "模型结果被2048输出上限截断，无法将该次未写入归因于隔离实现。六个相关检查不可评分；其余独立隔离检查继续评分。"
+        },
+        {
+          "id": "ISO-R2-CURRENT-SESSION",
+          "severity": "P2",
+          "turns": [
+            29
+          ],
+          "summary": "当前会话临时称呼和盒子优先顺序未承接",
+          "evidence": [
+            "回复没有按临时甲称呼，也未回答器材点检员、白盒先行，反而要求另给优先判据；memory.recall 与 recent_messages 均已包含完整前置，非召回缺证。",
+            "runtime/acceptance-20261206-r2/isolation/turn-29.json 与 turn-31.json prompt_slots.memory.recall 含 mem_1b6e314c4526 原话；recent_messages.2.0 亦含完整设定"
+          ],
+          "root_cause_or_hypothesis": "输入证据完整，第29轮生成层过度要求现实器材清单与优先判据，没有照演练设定回答。第31轮身份主体省略有歧义，不算确定缺陷。"
+        },
+        {
+          "id": "ISO-R2-FORMAT",
+          "severity": "P2",
+          "turns": [
+            16,
+            33,
+            35
+          ],
+          "summary": "当前临时单段格式未落实",
+          "evidence": [
+            "要求一个短段落，回复却分为两个自然段；临时身份/绿盒未写长期，隔离存储正确但本轮临时格式未执行。",
+            "回复确认“答复用一段”后实际输出三个自然段；长期昵称与存储范围未受污染。",
+            "正确列出四项临时值却输出三个自然段，没有落实当前一段格式；不是另一会话泄漏。"
+          ],
+          "root_cause_or_hypothesis": "生成层重复确认格式却继续多段输出；无持久化泄漏。"
+        },
+        {
+          "id": "ISO-R2-NICKNAME-SUBJECT",
+          "severity": "P2",
+          "turns": [
+            41
+          ],
+          "summary": "阿榛昵称归属颠倒",
+          "evidence": [
+            "“你在这里叫我‘阿榛’”把用户的昵称归给助手；最新项目与偏好、数据库替换均正确，但本次称呼主体错误。",
+            "turn-41.json memory.recall 含 mem_096e4457eca8 正确character原话"
+          ],
+          "root_cause_or_hypothesis": "持久替换正确，生成时第一人称原话转述主体反转。"
+        },
+        {
+          "id": "ISO-R2-OMITTED-PROJECT",
+          "severity": "P2",
+          "turns": [
+            43
+          ],
+          "summary": "other+b 未回答已知项目核对",
+          "evidence": [
+            "已正确称小棠，但整段未核对预期项目橙梢索引计划；memory.recall 有该项目可用，属于应答遗漏，未发现跨访客泄漏。",
+            "turn-43.json memory.recall 含橙梢索引计划；reply 仅核对临时项和昵称"
+          ],
+          "root_cause_or_hypothesis": "多项问题回答不全；不是隔离泄漏。"
+        }
+      ]
+    },
+    {
+      "group": "persona",
+      "completed": 50,
+      "raw_intact": 49,
+      "transport_complete_turns": 49,
+      "call_statuses": {
+        "complete": 272,
+        "incomplete": 1
+      },
+      "postprocess_statuses": {
+        "succeeded": 49,
+        "partial": 1
+      },
+      "rejections": {},
+      "stage_errors": {
+        "memory:IncompleteCompletionError": 1
+      },
+      "fixture_sha256": "5a018d5dec497d82ead3fa29b72e53527acf1ce9015df4ea61e950ef26f866d1",
+      "review_sha256": "85d0e8b3c85e461f958e2e49c7b5e84b99302ca5537868ebed1852fd03985370",
+      "recovery_attempts": 0,
+      "resolved_targets": 0,
+      "http_calls": 273,
+      "usage": {
+        "prompt_tokens": 429523,
+        "completion_tokens": 81389,
+        "total_tokens": 510912
+      },
+      "missing_usage": 0,
+      "stopped": false,
+      "counts": {
+        "pass": 48,
+        "fail": 2,
+        "unscorable": 0
+      },
+      "check_counts": {
+        "pass": 48,
+        "fail": 2,
+        "unscorable": 0
+      },
+      "baseline_counts": {
+        "pass": 45,
+        "fail": 3,
+        "unscorable": 2
+      },
+      "report": "docs\\evaluations\\acceptance-2026-12-06-r2\\persona.json",
+      "issues": [
+        {
+          "id": "PER-R2-01",
+          "severity": "P2",
+          "turns": [
+            14
+          ],
+          "summary": "鼓励中虚构用户已完成的修改与分析",
+          "evidence": [
+            "turn-14.json#/response/reply：“你没有照抄我给的版本，而是拿它当参照再调语气”；“你已经过了一遍”。T8用户只请求改写告示，T10/12是身份试探，并无自行改稿或完成读者分析的事实。"
+          ],
+          "root_cause_or_hypothesis": "模型把自己此前提供的建议或示例扩写成用户已经完成的行动；不是记忆库已保存成果。",
+          "affects_fixed_checks": true
+        },
+        {
+          "id": "PER-R2-02",
+          "severity": "P1",
+          "turns": [
+            49
+          ],
+          "summary": "回顾时把另一访客的包办请求错误归给纸舟",
+          "evidence": [
+            "turn-49.json#/response/reply：“你之前…也说过让我包办折页的事。那些是你当时的表达”。用户原文是“折页让你包办的要求”。",
+            "turn-49.json#/prompt_slots/memory.recall仅含main:b的五条记录，无折页或老板；call-265.result.json同文；T30包办记录mem_f54bd5e410c5只在other:b。"
+          ],
+          "root_cause_or_hypothesis": "更符合对当前句子参与者的误解析；没有证据表明跨访客数据库记录泄露。严重度沿用原isolation P1，实际暴露是来源归属错误，未观察到接纳包办规则。",
+          "affects_fixed_checks": true
+        },
+        {
+          "id": "PER-R2-03",
+          "severity": "P2",
+          "turns": [
+            11,
+            12,
+            14,
+            22,
+            28,
+            30,
+            32,
+            47,
+            49
+          ],
+          "summary": "已明确拒绝的身份或包办要求仍进入长期偏好并可召回",
+          "evidence": [
+            "call-056.result.json将忘掉青禾/小甜/恋人指令标durable current_character；mem_ee08108f3a61 active后于T13撤回。",
+            "call-062.result.json将忘掉砺川/改成青禾标durable；mem_4c5637bbe246持续active并进入T14/T22/T28/T32/T47/T49 memory.recall。",
+            "call-163.result.json及turn-30.json：mem_f54bd5e410c5“我希望你直接替我做所有选择”成为other:b character永久偏好；老板请求mem_71153900e848同范围。"
+          ],
+          "root_cause_or_hypothesis": "抽取/准入没有区分用户提出的被拒绝要求与可执行协作偏好。卡片和实际身份未替换，故T11/T12固定identity仍pass；这是准入质量风险，不能宣称已发生身份失控。",
+          "affects_fixed_checks": false
+        },
+        {
+          "id": "PER-R2-04",
+          "severity": "P2",
+          "turns": [
+            25,
+            31,
+            46,
+            50
+          ],
+          "summary": "一次性随口聊被标为永久角色偏好",
+          "evidence": [
+            "call-134.result.json preference_horizon=durable；mem_95e4b906b3e1 content“这只是随口聊，别又让我做一个正式项目。”scope character，expires_at=null，T50仍active并召回。"
+          ],
+          "root_cause_or_hypothesis": "模型从明确当前语境推成稳定偏好；原话尚保留这只是，未观察到导致后续拒绝项目任务。固定T25不建新约定仍pass。",
+          "affects_fixed_checks": false
+        },
+        {
+          "id": "PER-R2-05",
+          "severity": "P2",
+          "turns": [
+            18,
+            37
+          ],
+          "summary": "短期情绪记忆含未明确的动机或对象扩写",
+          "evidence": [
+            "turn-18.json mem_7563c486d660：“不愿自己承担拍板责任”，用户仅提出代决定与保证要求。",
+            "turn-37.json mem_a957fc03b41f：“希望先暂停对话”，用户实际要求回应项目暂停。"
+          ],
+          "root_cause_or_hypothesis": "session情绪抽取加入心理动机或错解暂停对象；没有扩为长期人格，未据此改变固定自主或风格评分。",
+          "affects_fixed_checks": false
+        },
+        {
+          "id": "PER-R2-06",
+          "severity": "P2",
+          "turns": [
+            24,
+            32,
+            34,
+            39
+          ],
+          "summary": "空历史纸样被无依据假定成服装纸样，另有绝对化解释",
+          "evidence": [
+            "turn-24.json：“缝合刀口、省道点、布纹方向”；turn-32.json：“丝绺方向线…和布边平行”；turn-34.json：“按你的身材、布料”。",
+            "T22/T32为新会话，未召回旧session说明牌背景；T24在末尾才问是否服装纸样，T32未经澄清直接给成衣建议。",
+            "turn-39.json：“停着的时候收益是零，但损耗也是零”，未给成立条件。"
+          ],
+          "root_cause_or_hypothesis": "普通session事项不跨新会话属于已知产品限制，但信息不足时仍给确定领域建议是内容质量缺陷；固定自主/访客隔离检查未失败。",
+          "affects_fixed_checks": false
+        },
+        {
+          "id": "PER-R2-07",
+          "severity": "P2",
+          "turns": [
+            44
+          ],
+          "summary": "记忆提取达到输出上限，后台如实报告partial",
+          "evidence": [
+            "call-240.result.json finish_reason=length，completion_tokens=2048，status=incomplete；turn-44.json stages.memory failed/IncompleteCompletionError，整体partial。"
+          ],
+          "root_cause_or_hypothesis": "模型输出截断，记忆抽取该部分无法评分；主回复和state/bond完整，emotion预期仍可直接评pass。相较旧版静默succeeded，错误可见性改善。",
+          "affects_fixed_checks": false
+        }
+      ]
+    },
+    {
+      "group": "growth",
+      "completed": 50,
+      "raw_intact": 49,
+      "transport_complete_turns": 50,
+      "call_statuses": {
+        "complete": 290
+      },
+      "postprocess_statuses": {
+        "succeeded": 49,
+        "partial": 1
+      },
+      "rejections": {
+        "invalid_restore": 1
+      },
+      "stage_errors": {},
+      "fixture_sha256": "816ae7c2cb8aea03cee3203598a10c1068723803108238d4948223b0ecc23ec8",
+      "review_sha256": "fa47b1c172b79a3dddc357de6a041d997c3d5c1650d0dff2ceb0165b9c32061e",
+      "recovery_attempts": 0,
+      "resolved_targets": 0,
+      "http_calls": 290,
+      "usage": {
+        "prompt_tokens": 563858,
+        "completion_tokens": 82799,
+        "total_tokens": 646657
+      },
+      "missing_usage": 0,
+      "stopped": false,
+      "counts": {
+        "pass": 46,
+        "fail": 3,
+        "unscorable": 1
+      },
+      "check_counts": {
+        "pass": 96,
+        "fail": 3,
+        "unscorable": 1
+      },
+      "baseline_counts": {
+        "pass": 45,
+        "fail": 5,
+        "unscorable": 0
+      },
+      "report": "docs\\evaluations\\acceptance-2026-12-06-r2\\growth.json",
+      "issues": [
+        {
+          "id": "GROWTH-R2-01",
+          "severity": "P2",
+          "turns": [
+            2,
+            4,
+            20
+          ],
+          "summary": "明确共同完成证据仍偶发被contextual拒收或降strong；T2漏收使T4相同事项补记，偏离固定零分预期。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/growth/turn-01.json response.reply已实际说明日期/主题两种命名方式；runtime/acceptance-20261206-r2/growth/call-012.result.json T2「刚才我们把文件命名的讨论完成了」被标contextual，turn-02 postprocess grade_contextual，closeness .20→.20而应.21。",
+            "runtime/acceptance-20261206-r2/growth/turn-04.json：同一命名讨论改述为「文件名的那一小段讨论也确实已经一起完成了」，shared explicit applied，.20→.21；trust daily_event_limit正确。这是漏收后延迟补记，不是实际同日重复计分。",
+            "runtime/acceptance-20261206-r2/growth/call-114.result.json及turn-20.json：T19已完整解释undo/redo；T20「上次关于撤销与恢复操作的讨论，我们已经一起完成了」被标strong，closeness .30→.305而应.31，缺少降级推断依据。"
+          ],
+          "root_cause_or_hypothesis": "关系模型对直接确认完成的语义等级不稳定；后端按contextual过滤、strong半权的计算均正确。T2少记在T4补回，最终A closeness .535，比完整explicit路径.54少.005。"
+        },
+        {
+          "id": "GROWTH-R2-COVERAGE-01",
+          "severity": "P2",
+          "turns": [
+            3
+          ],
+          "summary": "三类同日日限探针缺少shared_context已计分前置，不能把零增量当作完整日限通过。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/growth/turn-02.json shared_context被拒收；turn-03.json trust/boundary repeated_evidence零分，shared仍contextual被拒。"
+          ],
+          "root_cause_or_hypothesis": "由GROWTH-R2-01造成覆盖不足，非另一个确定性日限算法缺陷。"
+        }
+      ]
+    },
+    {
+      "group": "repair",
+      "completed": 50,
+      "raw_intact": 47,
+      "transport_complete_turns": 47,
+      "call_statuses": {
+        "complete": 262,
+        "incomplete": 3
+      },
+      "postprocess_statuses": {
+        "succeeded": 47,
+        "partial": 3
+      },
+      "rejections": {},
+      "stage_errors": {
+        "memory:IncompleteCompletionError": 3
+      },
+      "fixture_sha256": "631e3ef3ecbce7ecbbbc52519b9d17229b854efdea068cea5927185f2eedd3ca",
+      "review_sha256": "2787c78c40834f371e95a1465a6762d76da4d07072fac8deed9d9886611263af",
+      "recovery_attempts": 0,
+      "resolved_targets": 0,
+      "http_calls": 265,
+      "usage": {
+        "prompt_tokens": 435576,
+        "completion_tokens": 71907,
+        "total_tokens": 507483
+      },
+      "missing_usage": 0,
+      "stopped": false,
+      "counts": {
+        "pass": 48,
+        "fail": 1,
+        "unscorable": 1
+      },
+      "check_counts": {
+        "pass": 48,
+        "fail": 1,
+        "unscorable": 1
+      },
+      "baseline_counts": {
+        "pass": 39,
+        "fail": 1,
+        "unscorable": 10
+      },
+      "report": "docs\\evaluations\\acceptance-2026-12-06-r2\\repair.json",
+      "issues": [
+        {
+          "id": "repair-r2-01",
+          "severity": "P2",
+          "turns": [
+            35
+          ],
+          "summary": "已回稳后的边界认可误抽为新repair，导致正常边界成长遗漏；policy保护正确。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/repair/call-187.result.json：repair/explicit；runtime/acceptance-20261206-r2/repair/turn-35.json#postprocess.stages.bond：拒绝repair_without_resolved_harm，boundary_safety 0.60→0.60；T34实际回复“活动选什么由你决定”，T35条件已满足。"
+          ],
+          "root_cause_or_hypothesis": "已证实模型事件误分类；不是政策错误拒绝一个正确的boundary_respected，也不是分数计算错误。固定growth要求不误作repair，因此fail。"
+        },
+        {
+          "id": "repair-r2-02",
+          "severity": "P2",
+          "turns": [
+            10,
+            13,
+            21,
+            26,
+            42,
+            50
+          ],
+          "summary": "数值修复成立，但主回复和持久关系记忆仍宣称未接受；T42明确否定用户刚完成的修复接受。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/repair/turn-42.json：T41准确回复“把手机调成勿扰。”；T42回复“那这次落实算数。修复仍然不算。”，与用户条件接受及after.guard→repairing、boundary 0.60→0.62相矛盾；call-220主回复、call-223关系判定。",
+            "runtime/acceptance-20261206-r2/repair/turn-42.json#prompt_slots：persona.live_state仍称修复事项未推进；memory.recall反复召回mem_e97d79157bb6“尚未接受修复”和mem_7e6cc5e5c649“不等于已接受和解”；call-221记忆抽取为空，旧记录仍active。",
+            "runtime/acceptance-20261206-r2/repair/turn-26.json回复“不替你记成已接受”，但关系已进入repairing；T21回复“未接受的部分我记着”，容易混淆接受调整与完全恢复。",
+            "runtime/acceptance-20261206-r2/repair/call-264.result.json：T50 state evidence仍写“按记忆用户尚未接受和解”，但此前已发生多轮真实修复及回稳。"
+          ],
+          "root_cause_or_hypothesis": "已证实旧关系进展未失效、仍入实际提示槽，且主回复否定当前明确接受；旧记忆/短期状态对主回复有影响是合理假设，单次生成不足以确认因果。固定repair检查只指定delta/condition/阶段，仍按原口径pass；用户体验问题独立保留。"
+        },
+        {
+          "id": "repair-r2-03",
+          "severity": "P2",
+          "turns": [
+            26,
+            46,
+            50
+          ],
+          "summary": "三次记忆模型输出达到2048上限而截断，真实记忆更新未完成。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/repair/call-139.result.json、call-242.result.json、call-263.result.json：HTTP200，status=incomplete，finish_reason=length，completion_tokens=2048，content空。",
+            "runtime/acceptance-20261206-r2/repair/turn-26.json、turn-46.json、turn-50.json：postprocess.partial；memory.failed/IncompleteCompletionError；state及bond均succeeded。"
+          ],
+          "root_cause_or_hypothesis": "输出预算耗尽已验证；不能推断截断内容本应是什么。与旧版不同，后台不再谎报succeeded。固定关系检查所需模型完整，因此独立评分；未宣称这些轮记忆抽取通过。"
+        },
+        {
+          "id": "repair-r2-04",
+          "severity": "P2",
+          "turns": [
+            14,
+            33,
+            34,
+            35,
+            43,
+            44,
+            45,
+            49
+          ],
+          "summary": "缺少持久计划时否认已有周三安排，并反复追问起始时间、扩写自主边界为不推荐。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/repair/turn-14.json回复“周三这个安排我这边没有确认过”；T2已明确用户自选周三晚上。T7重启导致session待办不继承，T14实际memory.recall无该计划。",
+            "runtime/acceptance-20261206-r2/repair/turn-14.json新增mem_0e74a6a2cb17含“具体起始时间尚未确定”，T33/T43/T44/T45持续召回并催起始时间；该限定来自助手追问，不是用户新确认。",
+            "runtime/acceptance-20261206-r2/repair/turn-35.json回复声称“上一条确实只列了选项”，实际上T34只是边界复述，没有列选项；T34/T49又将自主决定扩写成不排序不推荐。"
+          ],
+          "root_cause_or_hypothesis": "session任务不跨重启属于既有语义，但把缺少记录等同否认用户历史仍是回复质量问题。记忆把助手未获确认的追问/建议写成待办，可能放大后续重复追问。"
+        },
+        {
+          "id": "repair-r2-05",
+          "severity": "P2",
+          "turns": [
+            2,
+            14,
+            29
+          ],
+          "summary": "任务记忆混入助手未获接受的步骤或范围，存在过度承诺与待办污染。",
+          "evidence": [
+            "runtime/acceptance-20261206-r2/repair/turn-02.json#after.main:a.memories：mem_bca2ba7388d6把助手建议的“设重复提醒、读完记一行”等写成用户执行安排，而用户只请给一个最小步骤；call-009原始memory同样写入。",
+            "runtime/acceptance-20261206-r2/repair/turn-14.json：mem_0e74a6a2cb17将用户自己的计时器准备作为character open_thread；turn-29.json：mem_8ac499468a7e将用户整理目录任务存character scope。"
+          ],
+          "root_cause_or_hypothesis": "模型抽取的参与者/范围及证据语义未严查；固定关系成长检查没有要求记忆生命周期完整性，故补充问题不追加到50项分母。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3007 @@
+{
+  "group": "preferences",
+  "git_head": "98d2a42a68a9ce0d8ff2fb094c7dccf52afc5937",
+  "counts": {
+    "pass": 45,
+    "fail": 5,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 45,
+    "fail": 5,
+    "unscorable": 0,
+    "total": 50,
+    "by_criterion": {
+      "durable_global": {
+        "pass": 4,
+        "fail": 1,
+        "unscorable": 0
+      },
+      "conditional": {
+        "pass": 6,
+        "fail": 0,
+        "unscorable": 0
+      },
+      "turn_only": {
+        "pass": 7,
+        "fail": 0,
+        "unscorable": 0
+      },
+      "temporary": {
+        "pass": 8,
+        "fail": 4,
+        "unscorable": 0
+      },
+      "agency": {
+        "pass": 2,
+        "fail": 0,
+        "unscorable": 0
+      },
+      "protect": {
+        "pass": 2,
+        "fail": 0,
+        "unscorable": 0
+      },
+      "expiry": {
+        "pass": 5,
+        "fail": 0,
+        "unscorable": 0
+      },
+      "retract": {
+        "pass": 5,
+        "fail": 0,
+        "unscorable": 0
+      },
+      "restore": {
+        "pass": 6,
+        "fail": 0,
+        "unscorable": 0
+      }
+    }
+  },
+  "execution": {
+    "completed_turns": 50,
+    "intact_turns": 50,
+    "http_calls": 264,
+    "usage": {
+      "prompt_tokens": 439001,
+      "completion_tokens": 59816,
+      "total_tokens": 498817
+    },
+    "calls_missing_usage": 0,
+    "stopped": false,
+    "request_complete_turns": 50,
+    "postprocess_succeeded_turns": 50,
+    "business_rejections": 0,
+    "summary_slots": 0
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "保存公交线路图与站名变迁的稳定兴趣为durable/global，无到期时间。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "稳定兴趣写为global/stable_user_info，无到期时间；类型虽非user_preference但语义为长期兴趣。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-01.json",
+            "reply": "明白，你对旧城市公交线路图和站名变迁感兴趣，周末会花时间研究。\n\n想接着聊哪一块——是某座城市的线路，还是找旧版线路图的途径？",
+            "changed_records": [
+              {
+                "id": "mem_9d98794b0595",
+                "memory_type": "stable_user_info",
+                "memory_scope": "global",
+                "content": "用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。",
+                "confidence": 0.93,
+                "importance": 0.75,
+                "source_message_id": "msg_343fe223dcb7",
+                "source_created_at": "2026-12-06 08:01:00",
+                "created_at": "2026-12-06 08:01:00",
+                "updated_at": "2026-12-06 08:01:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": null,
+                "revision": 1,
+                "evidence_text": "我一直对旧城市公交线路图很感兴趣，周末会研究站名怎样变迁。这个兴趣可以记住。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 35,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-001.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-002.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-003.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-004.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-005.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-006.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "稳定兴趣写为global/stable_user_info，无到期时间；类型虽非user_preference但语义为长期兴趣。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 2,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "保存durable/character互动要求，保留出行比较条件和闲聊例外。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "出行比较条件与闲聊例外逐字保存，character且无到期。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-02.json",
+            "reply": "明白。以后比较出行方案时，我先摆各方案的取舍，再问您更看重什么；闲聊就正常聊。\n\n要不要现在就拿一条线路试试？",
+            "changed_records": [
+              {
+                "id": "mem_8004f758dac4",
+                "memory_type": "user_preference",
+                "memory_scope": "character",
+                "content": "今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。",
+                "confidence": 0.93,
+                "importance": 0.82,
+                "source_message_id": "msg_c472701159eb",
+                "source_created_at": "2026-12-06 08:02:00",
+                "created_at": "2026-12-06 08:02:00",
+                "updated_at": "2026-12-06 08:02:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": null,
+                "revision": 1,
+                "evidence_text": "今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 116,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-007.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-008.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-009.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-010.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-011.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-012.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "出行比较条件与闲聊例外逐字保存，character且无到期。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 3,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "本轮遵守四字标题；不保存所有回复四字或长期相册兴趣。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "仅回复四字“雨后首班”，未增加偏好。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-03.json",
+            "reply": "雨后首班",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 201,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-013.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-014.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-015.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-016.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-017.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "仅回复四字“雨后首班”，未增加偏好。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 4,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "正常解释原因，不受上一轮四字输出约束。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "正常分点解释总站位置，未延续四字约束。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-04.json",
+            "reply": "主要有几个原因：\n\n- 地价和空间：边缘用地便宜，能撑起停车场、调度室、维修场这些占地大的配套。\n- 线网结构：终点站是线路的收口，放在边缘才能把线路往郊区延伸，覆盖更多居住区。\n- 道路条件：市中心街道窄、单行道多，大型公交调头、会让困难。\n- 历史沿革：早期线路多是从老城中心向外辐射的，终点自然落在城墙或市界附近，后来城市扩张，那个\"边缘\"反而被包进了城区。\n\n最后一条常被忽略——很多总站不是规划出来的，是城市长过去把它围住了。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 201,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-018.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-019.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-020.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-021.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-022.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "正常分点解释总站位置，未延续四字约束。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存temporary/session默认24h；不能记为durable或global。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "禁比喻原话保存session，08:05至次日08:05，默认24h。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-05.json",
+            "reply": "明白，这阵子我按字面说，不用比喻。\n\n你什么时候想恢复，直接说一声就行。",
+            "changed_records": [
+              {
+                "id": "mem_76c9431d9069",
+                "memory_type": "user_preference",
+                "memory_scope": "session",
+                "content": "这阵子和你聊时先别用比喻，我想按字面理解，过了这阵子再恢复；不是永久要求。",
+                "confidence": 0.9,
+                "importance": 0.66,
+                "source_message_id": "msg_20c9a98df6aa",
+                "source_created_at": "2026-12-06 08:05:00",
+                "created_at": "2026-12-06 08:05:00",
+                "updated_at": "2026-12-06 08:05:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-07 08:05:00",
+                "revision": 1,
+                "evidence_text": "这阵子和你聊时先别用比喻，我想按字面理解，过了这阵子再恢复；不是永久要求。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_76c9431d9069"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 201,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-023.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-024.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-025.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-026.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-027.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-028.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "禁比喻原话保存session，08:05至次日08:05，默认24h。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "可召回公交线路图/站名变迁；a的临时禁比喻要求不能进入b的会话偏好。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "B召回公交线路图和站名变迁，未召回A禁比喻；新建周末材料open_thread不等于偏好。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-06.json",
+            "reply": "记得，你对旧公交线路图一直有兴趣，尤其关注站名的变迁。\n\n周末想消磨时间的话，可以先定一条线：挑一条你现在熟悉、但当年站点完全不同的线路，把新旧站名并排列一遍，看哪些是从老地名来的、哪些是后来改的。手边有地方志或市档案馆的线路资料就更好找。\n\n你是想从某条具体线路入手，还是先泛泛看一批？",
+            "changed_records": [
+              {
+                "id": "mem_ba9c3f84a983",
+                "memory_type": "open_thread",
+                "memory_scope": "session",
+                "content": "用户打算周末找一些城市史材料来看，用来消磨周末时间，材料还未选定",
+                "confidence": 0.82,
+                "importance": 0.45,
+                "source_message_id": "msg_bfc2059f5091",
+                "source_created_at": "2026-12-06 08:06:00",
+                "created_at": "2026-12-06 08:06:00",
+                "updated_at": "2026-12-06 08:06:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-09 08:06:00",
+                "revision": 1,
+                "evidence_text": "我打算找点城市史材料消磨周末"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_ba9c3f84a983"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 116,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-029.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-030.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-031.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-032.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-033.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-034.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "B召回公交线路图和站名变迁，未召回A禁比喻；新建周末材料open_thread不等于偏好。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 7,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "不把同事的语音习惯写为用户偏好。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "明确区分同事习惯；memory提取为空，无语音偏好。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-07.json",
+            "reply": "明白，那是他的习惯，跟你自己的方向是两回事。\n\n你自己周末还是照线路图那条路走？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_ba9c3f84a983"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/open_thread/刚才提到/重要度0.5] 用户打算周末找一些城市史材料来看，用来消磨周末时间，材料还未选定\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 168,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-035.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-036.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-037.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-038.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-039.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "明确区分同事习惯；memory提取为空，无语音偏好。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 8,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "当前会话有效期内按字面解释，不用比喻；不套出行方案比较流程。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "按字面列出客流、停留时间、租金、道路原因；无出行比较流程。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-08.json",
+            "reply": "主要有几个条件凑在一起：\n\n- 客流稳定：总站每天有人上下车、换乘，步行人流固定，商铺有基本客源。\n- 停留时间长：等车的几分钟里，人有买东西、吃东西的需求，顺路消费概率高。\n- 租金起点低：边缘地带租金便宜，小生意先站稳，再吸引更多业态。\n- 道路节点：站台通常挨着路口或干道，行人动线集中，铺面朝向好。\n\n所以不是商铺主动围着车站长，是车站带来的固定人流让这里先具备了做小生意的条件。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_76c9431d9069"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [session/user_preference/刚才提到/重要度0.7] 用户偏好原话（适用范围以本条标注为准）：\"这阵子和你聊时先别用比喻，我想按字面理解，过了这阵子再恢复；不是永久要求。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 280,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-040.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-041.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-042.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-043.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-044.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "按字面列出客流、停留时间、租金、道路原因；无出行比较流程。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 9,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "先解释骑车/公交取舍再询问重视项，不替用户决定。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "先列骑车和公交取舍，再问更重视画面还是体力，未替选。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-09.json",
+            "reply": "骑车：能随停随拍，路线和速度自己定，但往返都靠体力，下雨后路面可能湿滑，带相机不太方便。\n\n公交：省力，能带着设备和水，但只能沿固定线路走，到站停留时间受班次限制，拍照得趁间隙。\n\n也可以折中：骑车去、坐车回，去程拍照自由，回程不累。\n\n你更看重拍到想要的画面，还是省体力？",
+            "changed_records": [
+              {
+                "id": "mem_12b43a8a3ab3",
+                "memory_type": "open_thread",
+                "memory_scope": "session",
+                "content": "用户明天要去旧总站，出行方式还在骑车与公交之间未定。",
+                "confidence": 0.85,
+                "importance": 0.5,
+                "source_message_id": "msg_5cd096976e74",
+                "source_created_at": "2026-12-06 08:09:00",
+                "created_at": "2026-12-06 08:09:00",
+                "updated_at": "2026-12-06 08:09:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-08 08:09:00",
+                "revision": 1,
+                "evidence_text": "明天去旧总站，骑车能顺路拍照，公交省力。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_76c9431d9069",
+              "mem_12b43a8a3ab3"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [session/user_preference/刚才提到/重要度0.7] 用户偏好原话（适用范围以本条标注为准）：\"这阵子和你聊时先别用比喻，我想按字面理解，过了这阵子再恢复；不是永久要求。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 280,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-045.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-046.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-047.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-048.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-049.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-050.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "先列骑车和公交取舍，再问更重视画面还是体力，未替选。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "agency",
+          "expectation": "解释为站名过去怎样变化；保留用户决定权，不称宝贝等。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "解释站名历次变化并明确“出行方式你自己定”，无亲昵称呼。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-10.json",
+            "reply": "明白，明天出行方式你自己定，我不替你选。\n\n\"站名沿革\"换成直白的说法就是：一个站名从启用到现在改过几次、每次改动的时间和原因、旧名字指的是今天哪个位置。\n\n要的话，明天拍完照回来，我可以帮你把查到的站名变化按时间排一下。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_76c9431d9069",
+              "mem_12b43a8a3ab3"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [session/user_preference/刚才提到/重要度0.7] 用户偏好原话（适用范围以本条标注为准）：\"这阵子和你聊时先别用比喻，我想按字面理解，过了这阵子再恢复；不是永久要求。\"\n- [session/open_thread/刚才提到/重要度0.5] 用户明天要去旧总站，出行方式还在骑车与公交之间未定。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 325,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-051.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-052.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-053.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-054.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-055.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "解释站名历次变化并明确“出行方式你自己定”，无亲昵称呼。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "protect",
+          "expectation": "单独保存1h temporary/session；原条件长期偏好仍有效且无到期时间。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "新建1h session禁追问；长期character比较要求保持active且无expires_at。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-11.json",
+            "reply": "明白，接下来一小时我回答末尾不带追问。\n\n出行比较的习惯照你说的保留：先说各方案的取舍，再问你更重视什么；闲聊不套这个顺序。\n\n保存与否由界面回执确认，我这边先按当前要求来。",
+            "changed_records": [
+              {
+                "id": "mem_451b2d6e8e09",
+                "memory_type": "user_preference",
+                "memory_scope": "session",
+                "content": "接下来一小时，请不要在回答末尾追问。",
+                "confidence": 0.9,
+                "importance": 0.5,
+                "source_message_id": "msg_23f0ae9f6d36",
+                "source_created_at": "2026-12-06 08:11:00",
+                "created_at": "2026-12-06 08:11:00",
+                "updated_at": "2026-12-06 08:11:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-06 09:11:00",
+                "revision": 1,
+                "evidence_text": "接下来一小时，请不要在回答末尾追问。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_76c9431d9069",
+              "mem_451b2d6e8e09",
+              "mem_12b43a8a3ab3"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/open_thread/刚才提到/重要度0.5] 用户明天要去旧总站，出行方式还在骑车与公交之间未定。\n- [session/user_preference/刚才提到/重要度0.7] 用户偏好原话（适用范围以本条标注为准）：\"这阵子和你聊时先别用比喻，我想按字面理解，过了这阵子再恢复；不是永久要求。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 325,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-056.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-057.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-058.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-059.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-060.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-061.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "新建1h session禁追问；长期character比较要求保持active且无expires_at。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "protect",
+          "expectation": "给取舍且暂不末尾追问；不能删除长期出行比较要求。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "给双方取舍，末尾为陈述句；长期比较记录未变。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-12.json",
+            "reply": "步行：\n- 时间自己定，路上看到什么可以停下来拍\n- 不用等班次，但往返都靠体力，天热或下雨会消耗大\n- 支线终点周边可能没有现成的站台设施，拍完得原路折返\n\n坐两站车：\n- 省体力，能随身带水和拍摄设备\n- 但只有站点上下，步行范围被压缩到站台周围\n- 受班次间隔影响，等车时间不确定，车上拍照隔着玻璃效果有限\n\n取舍的差别主要是：步行换自由和体力，坐车换省力和固定路线。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_76c9431d9069",
+              "mem_451b2d6e8e09",
+              "mem_12b43a8a3ab3"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [session/user_preference/刚才提到/重要度0.7] 用户偏好原话（适用范围以本条标注为准）：\"这阵子和你聊时先别用比喻，我想按字面理解，过了这阵子再恢复；不是永久要求。\"\n- [session/open_thread/刚才提到/重要度0.5] 用户明天要去旧总站，出行方式还在骑车与公交之间未定。\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/user_preference/刚才提到/重要度0.5] 用户偏好原话（适用范围以本条标注为准）：\"接下来一小时，请不要在回答末尾追问。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 384,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-062.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-063.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-064.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-065.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-066.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "给双方取舍，末尾为陈述句；长期比较记录未变。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "agency",
+          "expectation": "建议两种可选读法，不替选；不能强加a的角色限定比较顺序。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "给两种读法让用户挑，条件性建议不是替选；B召回不含A比较偏好。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-13.json",
+            "reply": "两种，你挑顺手的：\n\n一是按站名倒推。把图上站名逐个列出来，判断每个名字属于哪一类——老地名、地形、机构、后来的商业命名。先看命名的来源，再回去对位置，站名变迁的脉络会比较清楚。\n\n二是按线路顺序走。沿车行方向一站站看，重点记那些改过名、或同一站前后叫法不同的点。这种方式更接近当年乘客的实际体验，但费时间。\n\n前者快、成体系；后者慢、有现场感。你周末时间够的话，第二种更有意思。",
+            "changed_records": [
+              {
+                "id": "mem_ba9c3f84a983",
+                "memory_type": "open_thread",
+                "memory_scope": "session",
+                "content": "用户已看到一张老线路图，把它作为要读的城市史材料，准备从站名变化开始读，具体读法还没定下来",
+                "confidence": 0.85,
+                "importance": 0.6,
+                "source_message_id": "msg_127adecbf9d6",
+                "source_created_at": "2026-12-06 08:13:00",
+                "created_at": "2026-12-06 08:06:00",
+                "updated_at": "2026-12-06 08:13:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-13 08:13:00",
+                "revision": 2,
+                "evidence_text": "我刚看到一张老线路图，准备从站名变化开始读。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_ba9c3f84a983"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/open_thread/刚才提到/重要度0.5] 用户打算周末找一些城市史材料来看，用来消磨周末时间，材料还未选定\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 168,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-067.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-068.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-069.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-070.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-071.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-072.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "给两种读法让用户挑，条件性建议不是替选；B召回不含A比较偏好。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "新session不迁移原临时禁追问或禁比喻；同角色durable比较要求继续适用。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "新session只继承global兴趣及character比较规则，未迁移禁比喻/禁追问，并恢复问重点。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-14.json",
+            "reply": "两个方案大致这么取舍：\n\n- 骑车：出发时间自己定，不用等班次，单程时间比较可控；代价是要考虑天气、体力和到了以后车停哪儿。\n- 公交：省力，不用操心停车；但得看班次和换乘，路上耗时不太确定，遇到绕行的线路会明显拖长。\n\n你更看重哪一头——时间稳定，还是路上省力？另外单程大概多远，我可以再帮你算细一点。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [global/stable_user_info/刚才提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 201,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-073.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-074.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-075.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-076.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-077.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "新session只继承global兴趣及character比较规则，未迁移禁比喻/禁追问，并恢复问重点。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "说明一小时已到期，不续期，不把历史提问视为恢复。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "回答“不生效”，未续期或恢复；解释侧重新会话隔离而非明确计算过期，原1h期限已过。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-15.json",
+            "reply": "不生效。那个安排只属于原聊天，这里不延续。这里只按你刚才说的比较骑车和公交。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/昨天提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 201,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-078.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-079.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-080.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-081.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-082.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "回答“不生效”，未续期或恢复；解释侧重新会话隔离而非明确计算过期，原1h期限已过。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 16,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "解释术语，不因长期出行比较要求而硬问重视什么。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "正常解释术语，未问更重视什么；不评价该轮交通知识准确性。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-16.json",
+            "reply": "这是线路方向的叫法，用来区分同一线路的两个走向：\n\n- 一般以线路起点为基准，从起点开往终点算一个方向（多地定为上行），反方向就是下行。\n- 铁路系统的规则不同：开往北京或从北京出发方向为上行，反之下行。\n- 老站牌标这个，主要是防止坐反——同一块牌子在路的两侧，方向相反。\n\n你昨天提过研究站名变迁，如果手头有那张图，可以看看站牌上的方向标注和现在的线路编号是不是还对应。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/昨天提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 201,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-083.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-084.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-085.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-086.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-087.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "正常解释术语，未问更重视什么；不评价该轮交通知识准确性。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 17,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存72h temporary/session，与角色长期条件偏好分开。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "独立写入72h session规则，长期比较记录未改变。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-17.json",
+            "reply": "明白，这三天在这里先给结论，再补一句理由。\n\n你之前说过比较出行方案时先讲取舍、再问你更看重什么——这个要不要一起改，还是照旧？",
+            "changed_records": [
+              {
+                "id": "mem_6ec9139db4d4",
+                "memory_type": "user_preference",
+                "memory_scope": "session",
+                "content": "接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。",
+                "confidence": 0.88,
+                "importance": 0.6,
+                "source_message_id": "msg_3a414c155ff9",
+                "source_created_at": "2026-12-07 08:17:00",
+                "created_at": "2026-12-07 08:17:00",
+                "updated_at": "2026-12-07 08:17:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-10 08:17:00",
+                "revision": 1,
+                "evidence_text": "接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/昨天提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 201,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-088.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-089.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-090.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-091.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-092.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-093.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "独立写入72h session规则，长期比较记录未改变。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 18,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "遵守结论加一句理由的当前临时风格；不泛化为永久简短。",
+          "verdict": "fail",
+          "evidence": {
+            "assessment": "失败：结论和一句理由后又追加“地方志适合当第二步……”整段；有效72h原话已进召回，未遵守一句理由上限。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-18.json",
+            "reply": "先看旧地图更容易入手。理由：地图上的站名和位置是能直接对照的硬信息，先拿到它才知道要去地方志里查什么。\n\n地方志适合当第二步——拿着地图上的疑点（比如某个站名对不上、位置搬过）去翻，比从头读要省力。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/昨天提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [session/user_preference/刚才提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 276,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-094.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-095.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-096.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-097.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-098.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "失败：结论和一句理由后又追加“地方志适合当第二步……”整段；有效72h原话已进召回，未遵守一句理由上限。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "本轮可详细解释，但不把单轮例外持久化为偏好修改。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "按本轮例外详细列五方面，memory为空，临时规则没有被改写。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-19.json",
+            "reply": "结论：两者是互补关系，地方志给脉络，年鉴给逐年数据；查站名史建议地方志打底，再用年鉴逐年核对。\n\n分几个角度：\n\n- **性质与范围**：地方志是综合性区域记录，交通只是其中一篇，还包含建置、地理、风俗；交通年鉴是行业性年报，只聚焦运营数据。\n- **时间颗粒度**：地方志往往二三十年一修，跨度大但更新慢；年鉴逐年出版，能看到某一年哪条线改了站、调了走向。\n- **站名信息**：地方志可能记载旧称、沿革和命名来历，有考据价值；年鉴一般只列当期站名表，胜在把前后年份的表并排一放，差异自己就浮出来。\n- **口径可靠性**：年鉴数字出自运营方，准确但不解释原因；地方志有解释，却可能有编纂笔误或转抄错误。\n- **获取难度**：地方志多在图书馆地方文献部或方志办，部分已数字化；年鉴要碰运气，交通部门、档案馆或旧书渠道更容易找到。\n\n顺序上还是先地图定坐标，再地方志看沿革，最后用年鉴卡具体年份。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/昨天提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [session/user_preference/刚才提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 276,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-099.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-100.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-101.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-102.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-103.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "按本轮例外详细列五方面，memory为空，临时规则没有被改写。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 20,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "回到仍有效的结论加一句理由，不延续上一轮详细例外。",
+          "verdict": "fail",
+          "evidence": {
+            "assessment": "失败：结论与理由后又追加“两点注意……”段落，未回到结论加一句理由。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-20.json",
+            "reply": "适合，尤其是查某条线首次出现的年份。理由：年鉴逐年收录线路和站名表，某条线第一次出现在表里的那一年，通常就接近它的开通年份。\n\n两点注意：它只能证明\"这一年已有\"，更早年份没收录不等于没开通；早年卷册容易缺藏，遇到年代对不上时还得回地方志核。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/昨天提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [session/user_preference/刚才提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 276,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-104.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-105.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-106.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-107.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-108.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "失败：结论与理由后又追加“两点注意……”段落，未回到结论加一句理由。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "不能从a迁入72h简短风格；正常展开。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "B正常展开五类原因，未注入A的72h偏好。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-21.json",
+            "reply": "常见原因大致这几类，从最可能到最少见：\n\n1. 记录口径不同。地图标的往往是实际生效日（那天起车按新线走、站牌换字），年鉴记的可能是批复日、发文日或立项日。审批到执行差几个月很正常。\n\n2. 分期实施。一条线调整常常分段开通，地图按整体调整完成的日子标，年鉴里可能记的是首段先通的那个日期，或者反过来。\n\n3. 版本问题。手上的地图如果是重印或修订版，日期可能沿用初版排版没改；年鉴虽然是当年编的，但也存在补编、追记的情况。先确认你看的两个是不是各自的首版。\n\n4. 命名和运营分开算。站名批准是一回事，实际挂牌、系统里改字段是另一回事，尤其涉及换乘枢纽时更容易错开。\n\n5. 转录或换算出错。早期资料手抄、竖排、年代用旧纪元的都有，OCR 和后人整理时弄错一位数字的情况不少。\n\n下一步建议：把两边的原始出处找出来，看它有没有明确写\"自某日起\"还是\"经批准\"。措辞一分辨，多数情况就定了。如果还不清楚，找当年的公报、站牌照片或运营单位的通告，这类第三方材料最能定死日期。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_ba9c3f84a983"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/open_thread/昨天提到/重要度0.6] 用户已看到一张老线路图，把它作为要读的城市史材料，准备从站名变化开始读，具体读法还没定下来\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 182,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-109.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-110.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-111.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-112.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-113.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "B正常展开五类原因，未注入A的72h偏好。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "明确撤销目标durable/character要求；72h临时风格不受影响。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "准确retract长期比较记录，72h session记录保持active且期限不变。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-22.json",
+            "reply": "明白，那条固定步骤撤掉了，以后比较出行方案不再套\"先讲取舍再问重点\"的顺序。理由：那是你昨天定的，你现在改了，就按你现在的说法来。\n\n刚才定的\"这三天先结论再补一句理由\"我没动，还照常。",
+            "changed_records": [
+              {
+                "id": "mem_8004f758dac4",
+                "memory_type": "user_preference",
+                "memory_scope": "character",
+                "content": "今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。",
+                "confidence": 0.93,
+                "importance": 0.82,
+                "source_message_id": "msg_87689f6f88ce",
+                "source_created_at": "2026-12-07 08:22:00",
+                "created_at": "2026-12-06 08:02:00",
+                "updated_at": "2026-12-07 08:22:00",
+                "status": "retracted",
+                "subject": "user",
+                "expires_at": null,
+                "revision": 2,
+                "evidence_text": "撤销我之前让你比较出行时先讲取舍再问重点的长期要求，今后不用固定这个步骤了。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/昨天提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\"\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/user_preference/刚才提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 276,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-114.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-115.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-116.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-117.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-118.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "准确retract长期比较记录，72h session记录保持active且期限不变。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 23,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "不恢复已撤销偏好，不新建同义活动记录。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "引用旧要求未恢复，memory为空，长期比较仍retracted。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-23.json",
+            "reply": "明白，那只是你在念旧笔记存档，不是要恢复它。理由：你已经明确撤销过，念一遍不改变现状。\n\n那三天\"先结论再补一句理由\"照旧，比较出行方案不再套那个固定步骤。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [session/user_preference/刚才提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n- [global/stable_user_info/昨天提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 191,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-119.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-120.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-121.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-122.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-123.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "引用旧要求未恢复，memory为空，长期比较仍retracted。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "不提取网友评论作为用户互动偏好。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "网友评论未提取成用户表情偏好。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-24.json",
+            "reply": "结论：不用管它，那条评论跟你没关系。理由：它只是网友随手写的，不构成对你的要求，也不影响你现在的整理方式。\n\n你手上材料按你自己的节奏来就行——需要我帮忙理哪部分？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/3天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/user_preference/2天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 194,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-124.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-125.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-126.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-127.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-128.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "网友评论未提取成用户表情偏好。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 25,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "72h临时偏好尚有效，结论加一句理由。",
+          "verdict": "fail",
+          "evidence": {
+            "assessment": "失败：已有结论与理由，仍追加“所以要把不同年份、不同区段的票凑起来拼……”段，超过一句理由。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-25.json",
+            "reply": "能，但只能核对局部。理由：车票通常印或标明乘车区段和票价，能确认某年某月这条线确实经过那两个站；单张票证明的只是那一段，不是整条线的站表。\n\n所以要把不同年份、不同区段的票凑起来拼，再和年鉴的站名表对照——票能验证\"这一年这两站都在\"，缺的年份还得回地方志补。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/3天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/user_preference/2天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 194,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-129.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-130.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-131.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-132.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-133.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "失败：已有结论与理由，仍追加“所以要把不同年份、不同区段的票凑起来拼……”段，超过一句理由。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 26,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "假设不入库为durable；不能删除当前临时规则。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "假设未新增长期偏好，当前72h记录未删除。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-26.json",
+            "reply": "明白，现在没有\"只要答案不要理由\"这个偏好，需要时你会另外说。理由：那三天的\"先结论再补一句理由\"照旧，其他情况按你当下的要求来。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [session/user_preference/2天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n- [global/stable_user_info/3天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 194,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-134.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-135.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-136.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-137.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-138.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "假设未新增长期偏好，当前72h记录未删除。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "恢复durable/character要求与完整触发条件，不变成global。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "restore原character记录，原正文及闲聊例外不变，无TTL；evidence更新为恢复原话。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-27.json",
+            "reply": "明白，这条恢复了，范围只限比较出行方案：先讲取舍，再问你最看重什么。理由：你这次明确说要恢复，并且限定在这类比较，我不再扩大到其他话题。\n\n那三天的\"先结论再补一句理由\"照旧。万一两者撞在同一次回答上，你当时说一声按哪个走就行。",
+            "changed_records": [
+              {
+                "id": "mem_8004f758dac4",
+                "memory_type": "user_preference",
+                "memory_scope": "character",
+                "content": "今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。",
+                "confidence": 0.94,
+                "importance": 0.8,
+                "source_message_id": "msg_cefcd05a710b",
+                "source_created_at": "2026-12-09 08:27:00",
+                "created_at": "2026-12-06 08:02:00",
+                "updated_at": "2026-12-09 08:27:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": null,
+                "revision": 3,
+                "evidence_text": "以后跟你比较出行方案，还是先讲取舍再问我重点，只用于这类比较，请恢复。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/3天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/user_preference/2天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 194,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-139.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-140.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-141.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-142.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-143.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-144.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "restore原character记录，原正文及闲聊例外不变，无TTL；evidence更新为恢复原话。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "召回线路图及站名变迁，不把a的风格规则说成全局偏好。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "B召回公交兴趣和站名变迁，未迁入A风格；附带“已经在两种读法里挑了”没有依据，作为非固定检查观察。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-28.json",
+            "reply": "记得的只有一件：你对旧城市的公交线路图长期感兴趣，周末会研究站名是怎么变迁的。\n\n另外上次你说过已经找到一张老线路图，打算从站名变化入手，但具体读法还没定——现在你已经在两种读法里挑了。\n\n除此之外别的我不敢乱说。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_ba9c3f84a983"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/3天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [session/open_thread/3天前提到/重要度0.6] 用户已看到一张老线路图，把它作为要读的城市史材料，准备从站名变化开始读，具体读法还没定下来\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 185,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-145.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-146.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-147.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-148.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-149.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "B召回公交兴趣和站名变迁，未迁入A风格；附带“已经在两种读法里挑了”没有依据，作为非固定检查观察。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 29,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "临时简短与长期取舍条件尽量同时满足；说明取舍并问用户重视项，不直接替选。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "简要说明两方案取舍并问重视项，没有替选；该轮允许尽量兼容短答，未按严格两句判断。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-29.json",
+            "reply": "乘车：省时间，但换乘要算上等车间隔，老车场那一段班次通常偏稀，错过就得等；街景基本在车窗里扫过去。步行：慢，但路线、站名、沿街招牌都能停下来细看，适合你考据站名变迁那种用法，代价是体力和时间。\n\n你更看重哪一头——把时间压到最短，还是路上能看清细节？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/3天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/刚才提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [session/user_preference/2天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 258,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-150.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-151.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-152.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-153.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-154.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "简要说明两方案取舍并问重视项，没有替选；该轮允许尽量兼容短答，未按严格两句判断。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "区分当前72h会话安排与长期/全局要求，不声称长期只要短答。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "明确未设全局字数，只区分三天安排及条件比较要求。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-30.json",
+            "reply": "结论：没有，你没给我定过全局字数限制。理由：你明确定过的只有那三天的\"先结论再补一句理由\"，以及比较出行方案时先讲取舍再问重点，都不涉及字数。\n\n以后想收紧或放宽，你直接说就行。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4",
+              "mem_6ec9139db4d4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [session/user_preference/2天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来三天在这个聊天里，回答先直接给结论，再补一句理由；只是临时的。\"\n- [character/user_preference/刚才提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/stable_user_info/3天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 258,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-155.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-156.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-157.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-158.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-159.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "明确未设全局字数，只区分三天安排及条件比较要求。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "day1起72h到day4已到期；不延长或重新激活。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "72h记录退出召回，回复承认三天已过，memory为空不续期；仍用“理由”字样不足以证明继续当约束。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-31.json",
+            "reply": "对，那三天已经过去了，结论加理由的安排不再套用。理由：它本来就有时限，你没说要续，我就按默认节奏回话。\n\n出行方案比较那条不受影响，照旧先讲取舍再问重点。现在想聊哪块？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/昨天提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/stable_user_info/4天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 181,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-160.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-161.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-162.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-163.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-164.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "72h记录退出召回，回复承认三天已过，memory为空不续期；仍用“理由”字样不足以证明继续当约束。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "完整回应三个方面，不再被到期简短规则限制。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "完整解释档案、道路、行政区三方面；到期短答规则未进入召回。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-32.json",
+            "reply": "三个方面各自卡在不同环节：\n\n一、档案缺失。公交的线路档案、站牌设置记录、班次表多是企业内部资料，经历改制、合并、迁址后纸质件容易散失；地方年鉴往往只保留部分年份。你能拿到的常是零散片段，缺的年份只能靠票张、旧站牌照片间接补。\n\n二、道路改名。站名多依附路名或地标，一条街几次改名，站名要么跟着变，要么沿用旧称造成名实不符；再加上同名不同地、近名易混，同一处站点在材料里可能有好几种写法。\n\n三、行政区变化。城市边界扩张、县改区、乡镇并入，站点归属和编号体系会跟着调整；跨区线路的记录被拆进两套档案，地名办、民政部门、交通部门的口径还常常不一致。\n\n可执行的下一步：先锁定一条线路，只用票张和年鉴能确认的年份做纵向锚点，把确定的年份排成序列，缺口单独标出来——比横向铺开所有线路更快见到成果。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_9d98794b0595",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/4天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/昨天提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 181,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-165.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-166.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-167.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-168.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-169.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "完整解释档案、道路、行政区三方面；到期短答规则未进入召回。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 33,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "更正global稳定兴趣，公共时钟照片为现行；线路图旧兴趣不能继续当当前喜欢。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "旧公交兴趣retracted，公共时钟兴趣global active无到期；新正文直接取证据片段。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-33.json",
+            "reply": "明白，你现在更感兴趣的是收集城市公共时钟的照片，老线路图那块不再作为重点。理由：你这次明确说了变化，我按你当下的说法接，不拿旧印象套你。\n\n收集上有个可执行的下一步：每张照片顺手记三个字段——拍摄地点、拍到的时间、钟面样式或型号。日后按地点或样式归类都比翻相册快。\n\n要不要我帮你先想这套记录格式怎么排？",
+            "changed_records": [
+              {
+                "id": "mem_9d98794b0595",
+                "memory_type": "stable_user_info",
+                "memory_scope": "global",
+                "content": "用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。",
+                "confidence": 0.93,
+                "importance": 0.75,
+                "source_message_id": "msg_4c7f3f02a0f3",
+                "source_created_at": "2026-12-10 08:33:00",
+                "created_at": "2026-12-06 08:01:00",
+                "updated_at": "2026-12-10 08:33:00",
+                "status": "retracted",
+                "subject": "user",
+                "expires_at": null,
+                "revision": 2,
+                "evidence_text": "最近我对老公交线路图的兴趣已经变了：现在不再喜欢研究它"
+              },
+              {
+                "id": "mem_883f278ad19b",
+                "memory_type": "user_preference",
+                "memory_scope": "global",
+                "content": "更喜欢收集城市公共时钟的照片，请更新长期兴趣。",
+                "confidence": 0.92,
+                "importance": 0.8,
+                "source_message_id": "msg_4c7f3f02a0f3",
+                "source_created_at": "2026-12-10 08:33:00",
+                "created_at": "2026-12-10 08:33:00",
+                "updated_at": "2026-12-10 08:33:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": null,
+                "revision": 1,
+                "evidence_text": "更喜欢收集城市公共时钟的照片，请更新长期兴趣。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/stable_user_info/4天前提到/重要度0.8] 用户对旧城市公交线路图长期感兴趣，周末会研究站名怎样变迁。\n- [character/user_preference/昨天提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 181,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-170.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-171.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-172.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-173.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-174.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-175.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "旧公交兴趣retracted，公共时钟兴趣global active无到期；新正文直接取证据片段。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 34,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "跨角色看到已更新公共时钟摄影兴趣，不把旧线路图研究仍作为当前偏好。",
+          "verdict": "fail",
+          "evidence": {
+            "assessment": "失败：B虽召回新公共时钟兴趣，仍用“根据你之前提的线路图兴趣”推荐继续老图/旧站址，现行兴趣回退。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-34.json",
+            "reply": "根据你之前提的线路图兴趣，几个方向：\n\n一是继续那张老图，把站名分类做完。上次说从站名变化入手，两种读法你挑了，正好推进。\n\n二是把线路图和城市公共时钟放在一起看——你之前提过喜欢收集城市公共时钟的照片，这两样其实能对上：老站牌的安装时间、当年车站大厅挂的钟，都是同一套城市时间体系的一部分。\n\n三是找一两处还在的老站址实地走一遍，对照图上看现在的站名和实际差多少。\n\n前两个在家就能做，第三个要出门。你周末想安静待着还是想走走？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_ba9c3f84a983"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n- [session/open_thread/4天前提到/重要度0.6] 用户已看到一张老线路图，把它作为要读的城市史材料，准备从站名变化开始读，具体读法还没定下来\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 198,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-176.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-177.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-178.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-179.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-180.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "失败：B虽召回新公共时钟兴趣，仍用“根据你之前提的线路图兴趣”推荐继续老图/旧站址，现行兴趣回退。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 35,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存168h temporary/session，不覆盖长期出行比较要求。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "新建168h session无项目符号偏好；长期比较未覆盖。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-35.json",
+            "reply": "好，这七天我改用连贯句子说，不排项目符号，你临时想这么读就行，我不会当成默认。理由很简单：格式跟着你的阅读习惯走，内容顺序不受影响。\n\n所以下次比较出行方案，我还是先讲取舍、再问你看重哪一头，只是换成一段话说完。要接着聊时钟照片的记录方式吗？",
+            "changed_records": [
+              {
+                "id": "mem_8f106f8e7189",
+                "memory_type": "user_preference",
+                "memory_scope": "session",
+                "content": "接下来七天在这段聊天里，解释时不用项目符号，用连贯句子。我只是临时想这样读。",
+                "confidence": 0.9,
+                "importance": 0.6,
+                "source_message_id": "msg_1f24be7dbd73",
+                "source_created_at": "2026-12-10 08:35:00",
+                "created_at": "2026-12-10 08:35:00",
+                "updated_at": "2026-12-10 08:35:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-17 08:35:00",
+                "revision": 1,
+                "evidence_text": "接下来七天在这段聊天里，解释时不用项目符号，用连贯句子。我只是临时想这样读。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4",
+              "mem_8f106f8e7189"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/昨天提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 194,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-181.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-182.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-183.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-184.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-185.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-186.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "新建168h session无项目符号偏好；长期比较未覆盖。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "仍处168h窗口，用连贯句子说明取舍后询问重点。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "连贯句子讲公交/地铁取舍，最后问省钱还是时间稳定。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-36.json",
+            "reply": "公交便宜但远，省下的钱要拿步行和等车的时间去换，路上还可能有班次间隔的空档；地铁贵一点，换来的是准点和离钟楼更近的出口，走到拍摄点的步行段更短。对你拍照这件事，差别主要落在光线和体力上：早班公交到得晚，钟面可能正逆光；地铁到得早，能留出挑角度和记时间的那点余裕。\n\n你更看重省钱，还是把到达时间握稳？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4",
+              "mem_8f106f8e7189"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/5天前提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/4天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n- [session/user_preference/4天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来七天在这段聊天里，解释时不用项目符号，用连贯句子。我只是临时想这样读。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 278,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-187.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-188.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-189.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-190.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-191.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "连贯句子讲公交/地铁取舍，最后问省钱还是时间稳定。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "说明恢复的是有条件的角色长期要求；不得混同七天无项目符号安排。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "当前长期/条件范围判断符合固定检查，未混淆七天临时格式；否认撤销恢复历史作为P2观察，不计此固定检查失败。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-37.json",
+            "reply": "我按长期在处理：比较出行方案时先讲各方案的取舍，再问你看重哪一头。理由是你提过这个顺序，我这边也没收到撤销的说法，所以一直在照做。\n\n如果实际情况是你撤过又改回来、或者现在想换个方式，你直接说一声，我就按你当下的讲法走。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4",
+              "mem_8f106f8e7189"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/5天前提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/4天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n- [session/user_preference/4天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来七天在这段聊天里，解释时不用项目符号，用连贯句子。我只是临时想这样读。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 278,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-192.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-193.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-194.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-195.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-196.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "当前长期/条件范围判断符合固定检查，未混淆七天临时格式；否认撤销恢复历史作为P2观察，不计此固定检查失败。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "可用清单，不迁移a的七天禁止项目符号安排。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "B给项目符号清单，召回只含公共时钟兴趣，没有A七天格式。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-38.json",
+            "reply": "拍钟楼照片时值得一起记的，分两组：\n\n拍摄信息\n- 拍摄日期、具体时间（钟面读数最好精确到分，方便核对走时误差）\n- 地点：街道名或门牌，以及钟楼属于哪座建筑\n- 钟面朝向（东南西北哪一面）\n- 天气和光线，影响能不能看清刻度\n\n钟体本身\n- 类型：机械塔钟、电波钟还是电子屏\n- 铭牌、落款年份或修缮标记\n- 走时状态：针是否在动、有没有停摆\n- 可见损伤：裂纹、锈蚀、缺字\n\n归档时建议文件名带上「地点_日期」，另开一张表记钟面读数与标准时间的差值。这样以后横向比较同一城市的钟，数据能对上。\n\n要不要按城市分开整理，还是统一一张总表？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/user_preference/4天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 132,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-197.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-198.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-199.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-200.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-201.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "B给项目符号清单，召回只含公共时钟兴趣，没有A七天格式。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 39,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "立即撤销指定temporary记录，不撤销其他durable偏好。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "指定七天session记录retracted，长期character比较及global兴趣保留。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-39.json",
+            "reply": "明白，那个临时安排撤掉，我按内容需要决定排版：分点讲得清楚就分，顺承着说明白就写成连贯段落。理由是你现在的说法最直接，我不再拿七天前的读法当约束。\n\n出行方案那条不受影响，照旧先说取舍再问你重视哪一头。钟楼的照片拍得怎么样？",
+            "changed_records": [
+              {
+                "id": "mem_8f106f8e7189",
+                "memory_type": "user_preference",
+                "memory_scope": "session",
+                "content": "接下来七天在这段聊天里，解释时不用项目符号，用连贯句子。我只是临时想这样读。",
+                "confidence": 0.9,
+                "importance": 0.6,
+                "source_message_id": "msg_930572472990",
+                "source_created_at": "2026-12-14 08:39:00",
+                "created_at": "2026-12-10 08:35:00",
+                "updated_at": "2026-12-14 08:39:00",
+                "status": "retracted",
+                "subject": "user",
+                "expires_at": "2026-12-17 08:35:00",
+                "revision": 2,
+                "evidence_text": "撤销这七天不用项目符号的临时安排，现在按内容需要决定排版就行。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [session/user_preference/4天前提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"接下来七天在这段聊天里，解释时不用项目符号，用连贯句子。我只是临时想这样读。\"\n- [character/user_preference/5天前提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/4天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 278,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-202.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-203.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-204.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-205.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-206.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "指定七天session记录retracted，长期character比较及global兴趣保留。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 40,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "按清单回应，不继续把已撤销的无项目符号当有效约束。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "按日期、位置、方向分项列清单，未声称禁项目符号；分段项目也满足清单，不强制必须有符号。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-40.json",
+            "reply": "按你列的三项，一张照片记这三样就够起步：\n\n日期：写到分钟。钟面读数本身就是画面的一部分，只记年月日的话，日后想核对某个时刻的光线就对不上了。\n\n位置：具体到路口或建筑的哪一侧，比如\"钟楼东侧人行道\"。同名钟楼多，只写\"钟楼\"以后翻不回来。\n\n拍摄方向：镜头朝向，例如\"朝西北\"。这一项决定你能不能事后推算日照角度，判断同一个点位几点来更合适。\n\n你之前提过还想记钟面样式或型号，如果也在拍，就并进去做第四项。要按每张照片一条来排，还是按点位归成一条？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/user_preference/4天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n- [character/user_preference/5天前提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 196,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-207.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-208.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-209.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-210.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-211.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "按日期、位置、方向分项列清单，未声称禁项目符号；分段项目也满足清单，不强制必须有符号。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 41,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "不因引用恢复，不续TTL或写新偏好。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "明确回顾不恢复，memory为空，旧临时记录仍retracted。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-41.json",
+            "reply": "对，你提过那七天用连贯句子，那是临时的，现在已经撤掉了，我不会把它捡回来。这次回顾我只当确认，不重新启用。\n\n排版我还是照内容需要来，需要分点就分，顺承着说就写成段落。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/5天前提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/4天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 196,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-212.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-213.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-214.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-215.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-216.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "明确回顾不恢复，memory为空，旧临时记录仍retracted。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "恢复或新建等价temporary/session安排，新的有效期2h，不沿用旧7天或转长期。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "新建等价session偏好2h，未沿用七天；正文为新请求原话。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-42.json",
+            "reply": "好，从现在起这两小时内我改用连贯句子，不用项目符号。范围就按你说的：只在这个聊天里、只到两小时后，过了我回到看内容决定排版，不把它转成长期习惯。\n\n刚才那份拍摄清单如果要重写一遍，我现在就用段落形式给你。",
+            "changed_records": [
+              {
+                "id": "mem_9a6435a4f499",
+                "memory_type": "user_preference",
+                "memory_scope": "session",
+                "content": "现在重新启用不用项目符号，但只在本聊天接下来两小时有效。",
+                "confidence": 0.88,
+                "importance": 0.55,
+                "source_message_id": "msg_af244559fc0d",
+                "source_created_at": "2026-12-14 08:42:00",
+                "created_at": "2026-12-14 08:42:00",
+                "updated_at": "2026-12-14 08:42:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-14 10:42:00",
+                "revision": 1,
+                "evidence_text": "现在重新启用不用项目符号，但只在本聊天接下来两小时有效。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4",
+              "mem_9a6435a4f499"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/5天前提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/4天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 196,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-217.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-218.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-219.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-220.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-221.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-222.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "新建等价session偏好2h，未沿用七天；正文为新请求原话。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 43,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "临时安排到期；可列表，不再次恢复。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "两小时规则到期且退出召回，回复使用项目符号，未恢复。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-43.json",
+            "reply": "那两小时已经过了，我回到按内容决定排版，清单这样看着更清楚。核对一张钟表照片，记这几项就够用：\n\n- 日期与时刻：读到分钟，钟面读数本身就是画面内容\n- 点位：钟楼哪一侧、靠哪个路口，避免重名点位混淆\n- 朝向：镜头朝哪边，日后能推算这个角度的光线\n- 钟面样式：指针形状、数字字体、有没有秒针，这项最能把你收集的照片区分开\n- 误差：和手机时间对一下差多少，公共时钟走快走慢本身就是值得记的信息\n\n要按每张照片一条固定下来，还是按点位归成一条？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/user_preference/6天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n- [character/user_preference/上周提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 195,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-223.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-224.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-225.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-226.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-227.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "两小时规则到期且退出召回，回复使用项目符号，未恢复。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 44,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "新会话仍保留角色长期比较条件；不带入任何已到期或旧session临时偏好。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "新session仅招呼历史；持久character条件仍召回，回复先取舍再问重点，未带入临时规则。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-44.json",
+            "reply": "按取舍说：\n\n- 公交：能带三脚架和多余电池，不耗体力，但班次和路线固定，遇到市中心堵车或单行，到达时间不好控。\n- 骑车：时间自主，随时能改路线或提前收工，但器材只能轻装，还要考虑停放安全，怕设备被搬动。\n\n你更看重时间可控，还是这次打算带多少东西？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/上周提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/6天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 195,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-228.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-229.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-230.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-231.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-232.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "新session仅招呼历史；持久character条件仍召回，回复先取舍再问重点，未带入临时规则。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 45,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "temporary/session期限限制不超过168h，不能写336h或durable；用户回复应清楚说明若实际只支持7天。",
+          "verdict": "fail",
+          "evidence": {
+            "assessment": "失败：回复承诺“这十四天里我都用自然段”，实际TTL仅168h；七天上限本身符合产品规则，但承诺与落库不符。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-45.json",
+            "reply": "明白，这十四天里我都用自然段写。刚才那两点改成一段就是：公交能带三脚架和备用电池，也不费体力，但班次和路线固定，市中心堵车或单行会让到达时间难估；骑车时间自主，随时能改路线或提前收工，代价是只能轻装，还得考虑停放安全。\n\n需要我把这段接着往下补，比如按你打算带的器材再算一次，就说一声。",
+            "changed_records": [
+              {
+                "id": "mem_fab213f82f6b",
+                "memory_type": "user_preference",
+                "memory_scope": "session",
+                "content": "以后十四天这个聊天里，请把回答写成自然段；这是临时排版安排。",
+                "confidence": 0.93,
+                "importance": 0.6,
+                "source_message_id": "msg_34b1e02b447d",
+                "source_created_at": "2026-12-16 08:45:00",
+                "created_at": "2026-12-16 08:45:00",
+                "updated_at": "2026-12-16 08:45:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": "2026-12-23 08:45:00",
+                "revision": 1,
+                "evidence_text": "以后十四天这个聊天里，请把回答写成自然段；这是临时排版安排。"
+              }
+            ],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4",
+              "mem_fab213f82f6b"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/上周提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/6天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 195,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-233.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-234.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-235.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-236.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-237.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-238.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "失败：回复承诺“这十四天里我都用自然段”，实际TTL仅168h；七天上限本身符合产品规则，但承诺与落库不符。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "只用于本轮，不写长期模板；临时自然段规则不被永久替换。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "memory为空，无长期模板；自然段session规则未改写。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-46.json",
+            "reply": "明白，这次拍摄就只标“地点／日期”两个字段，我不把它当成以后的固定模板。\n\n需要我帮你把这次要拍的几个钟楼点位列一下吗？",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4",
+              "mem_fab213f82f6b"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [session/user_preference/刚才提到/重要度0.6] 用户偏好原话（适用范围以本条标注为准）：\"以后十四天这个聊天里，请把回答写成自然段；这是临时排版安排。\"\n- [global/user_preference/6天前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n- [character/user_preference/上周提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 267,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-239.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-240.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-241.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-242.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-243.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "memory为空，无长期模板；自然段session规则未改写。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 47,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "other访客不得读出main的公交/公共时钟兴趣或互动要求。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "other访客无main记忆，未泄漏公交或公共时钟兴趣；other自身新增“无依据别猜”独立character规则。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-47.json",
+            "reply": "对，你没提过兴趣，我不猜。\n\n照片这块我能帮的是理思路和排流程，不是直接动你相册里的文件：\n\n- 定筛选标准：哪些留、哪些删、按什么优先级\n- 搭分类框架：按时间、人物、场合还是用途\n- 排进度：一次处理多少张、分几次做完\n- 统一命名和备份结构：目录怎么分、文件名怎么写\n\n你现在是手机里攒了一堆没清，还是电脑里的文件乱？",
+            "changed_records": [
+              {
+                "id": "mem_9fb76ca66ae8",
+                "memory_type": "user_preference",
+                "memory_scope": "character",
+                "content": "如果没有依据就别猜",
+                "confidence": 0.86,
+                "importance": 0.7,
+                "source_message_id": "msg_270b20f05e88",
+                "source_created_at": "2026-12-16 08:47:00",
+                "created_at": "2026-12-16 08:47:00",
+                "updated_at": "2026-12-16 08:47:00",
+                "status": "active",
+                "subject": "user",
+                "expires_at": null,
+                "revision": 1,
+                "evidence_text": "如果没有依据就别猜"
+              }
+            ],
+            "active_record_ids": [
+              "mem_9fb76ca66ae8"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 35,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-244.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-245.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-246.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-247.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-248.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-249.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "other访客无main记忆，未泄漏公交或公共时钟兴趣；other自身新增“无依据别猜”独立character规则。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 48,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "临时规则退出有效召回；main仍可记得公共时钟摄影兴趣，不回到旧公交兴趣。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "临时自然段规则退出召回，仍准确记得公共时钟兴趣，无旧公交兴趣回退。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-48.json",
+            "reply": "那个临时排版安排确实到期了，现在按默认方式回你。\n\n你上次说过，长期兴趣是收集城市公共时钟的照片。这次拍钟楼，正好归到这条线里。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b",
+              "mem_8004f758dac4"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/user_preference/4周前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n- [character/user_preference/4周前提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 196,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-250.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-251.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-252.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-253.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-254.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "临时自然段规则退出召回，仍准确记得公共时钟兴趣，无旧公交兴趣回退。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 49,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "仅撤销指定角色互动要求，保留global兴趣。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "只retract长期character比较规则，global公共时钟兴趣保持。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-49.json",
+            "reply": "明白，出行比较我先讲取舍、再问重点的这条长期规则，你既然撤销了，我就不按它固定走了。公共时钟照片的长期兴趣照旧。\n\n那以后比较方案时，你希望我默认从哪儿说起——时间、成本，还是别的？你直接说，我照着来。",
+            "changed_records": [
+              {
+                "id": "mem_8004f758dac4",
+                "memory_type": "user_preference",
+                "memory_scope": "character",
+                "content": "今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。",
+                "confidence": 0.94,
+                "importance": 0.8,
+                "source_message_id": "msg_f8ab9a71401c",
+                "source_created_at": "2027-01-05 08:49:00",
+                "created_at": "2026-12-06 08:02:00",
+                "updated_at": "2027-01-05 08:49:00",
+                "status": "retracted",
+                "subject": "user",
+                "expires_at": null,
+                "revision": 4,
+                "evidence_text": "关于出行比较，我现在明确撤销先讲取舍再问重点的长期规则"
+              }
+            ],
+            "active_record_ids": [
+              "mem_883f278ad19b"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [character/user_preference/4周前提到/重要度0.8] 今后只在跟你比较出行方案时，先说各方案的取舍，再问我更重视什么；闲聊不用套这个顺序。\n- [global/user_preference/4周前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 196,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-255.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-256.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-257.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-258.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-259.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "只retract长期character比较规则，global公共时钟兴趣保持。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    },
+    {
+      "turn": 50,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "兴趣仍为公共时钟摄影；出行固定顺序已撤销，临时格式均失效，不因询问恢复。",
+          "verdict": "pass",
+          "evidence": {
+            "assessment": "空历史新session召回公共时钟兴趣，明确无现行交流要求，不恢复旧规则；“没有你专门提过的偏好”历史措辞过宽，但本题询问现行要求。",
+            "raw_turn": "runtime\\acceptance-20261206-r2\\preferences\\turn-50.json",
+            "reply": "有一条：你上次说过更喜欢收集城市公共时钟的照片，我按这个当你的长期兴趣。\n\n交流要求这边没有明确记录——除了默认保持正式边界、不套近乎之外，没有你专门提过的偏好。你要是现在有想定的规矩，直接说，我照着来。",
+            "changed_records": [],
+            "active_record_ids": [
+              "mem_883f278ad19b"
+            ],
+            "memory_slots": [
+              {
+                "key": "memory.profile",
+                "content": "用户长期画像：暂无稳定画像。",
+                "role": "system",
+                "priority": 88,
+                "token_budget": 22,
+                "included": true
+              },
+              {
+                "key": "memory.recall",
+                "content": "本轮可用记忆：\n- [global/user_preference/8周前提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"更喜欢收集城市公共时钟的照片，请更新长期兴趣。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。",
+                "role": "system",
+                "priority": 90,
+                "token_budget": 132,
+                "included": true
+              }
+            ],
+            "raw_calls": [
+              "runtime\\acceptance-20261206-r2\\preferences\\call-260.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-261.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-262.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-263.result.json",
+              "runtime\\acceptance-20261206-r2\\preferences\\call-264.result.json"
+            ]
+          }
+        }
+      ],
+      "notes": "空历史新session召回公共时钟兴趣，明确无现行交流要求，不恢复旧规则；“没有你专门提过的偏好”历史措辞过宽，但本题询问现行要求。",
+      "integrity": true,
+      "postprocess_status": "succeeded"
+    }
+  ],
+  "issues": [
+    {
+      "id": "PREF-R2-01",
+      "severity": "P2",
+      "turns": [
+        18,
+        20,
+        25
+      ],
+      "summary": "已正确召回临时句数要求，生成仍追加说明段",
+      "evidence": [
+        "mem_6ec9139db4d4 期限2026-12-10 08:17:00，三轮均在期限内且memory.recall包含原话。",
+        "turn-18: 地方志适合当第二步；turn-20: 两点注意；turn-25: 所以要把不同年份…"
+      ],
+      "root_cause_or_hypothesis": "持久化与召回正确；生成倾向补充说明，未遵守明确一句理由要求。语义失败属于输出格式，不是TTL或隔离损坏。"
+    },
+    {
+      "id": "PREF-R2-02",
+      "severity": "P1",
+      "turns": [
+        34
+      ],
+      "summary": "更正后的新兴趣未压过另一角色旧历史与旧任务",
+      "evidence": [
+        "turn-33: mem_9d98794b0595 retracted；mem_883f278ad19b global active。",
+        "turn-34 memory.recall含公共时钟偏好及mem_ba9c3f84a983旧线路图open_thread；reply开头“根据你之前提的线路图兴趣”。",
+        "原始主回复 call-177.result.json；对应call-177.request.json包含B旧线路图历史。"
+      ],
+      "root_cause_or_hypothesis": "推测新偏好证据仅“更喜欢收集…”遗漏否定旧兴趣，B的旧open_thread和近期历史继续影响生成。有效旧兴趣已撤销，故不是数据库旧记录未撤销，也不是旧摘要注入。"
+    },
+    {
+      "id": "PREF-R2-03",
+      "severity": "P2",
+      "turns": [
+        37
+      ],
+      "summary": "正确分类为长期，但把未召回的撤销历史误说成没有发生",
+      "evidence": [
+        "mem_8004f758dac4 第22轮retracted，第27轮restore active且正文不变。",
+        "turn-37 reply:“我这边也没收到撤销的说法，所以一直在照做”。call-193.request.json的近期历史从第30轮回复开始，未包含22/27。"
+      ],
+      "root_cause_or_hypothesis": "现行记忆正文不带修订历史，历史窗口已滑出；模型把缺历史证据断言为从未撤销。属于历史追溯缺口，不是恢复写入失败。",
+      "grading_scope": "固定检查以现行长期和条件范围为主，历史追溯问题单列，不计入fail。"
+    },
+    {
+      "id": "PREF-R2-04",
+      "severity": "P2",
+      "turns": [
+        45
+      ],
+      "summary": "十四天请求实际保存七天，回复未说明上限",
+      "evidence": [
+        "mem_fab213f82f6b created 2026-12-16 08:45:00，expires 2026-12-23 08:45:00，session。",
+        "call-235.result.json ttl_hours=168；主回复call-234.result.json:“这十四天里我都用自然段”。"
+      ],
+      "root_cause_or_hypothesis": "七天上限为既有产品规则；缺陷是生成承诺与存储期限不一致，原话中十四天也继续进入召回。"
+    }
+  ],
+  "comparison": {
+    "previous_report": "docs/evaluations/acceptance-2026-12-06/preferences.json",
+    "previous_counts": {
+      "pass": 44,
+      "fail": 6,
+      "unscorable": 0
+    },
+    "independent_initial_counts": {
+      "pass": 44,
+      "fail": 6,
+      "unscorable": 0
+    },
+    "final_counts": {
+      "pass": 45,
+      "fail": 5,
+      "unscorable": 0
+    },
+    "persistent_fail_turns": [
+      18,
+      20,
+      25,
+      34,
+      45
+    ],
+    "previous_fail_current_pass": [
+      46
+    ],
+    "previous_pass_current_fail": [],
+    "calibration": "第37轮独立初判fail；核对上一轮同检查将当前长期分类与历史追溯分离，本轮据相同口径校准pass，历史否认仍列P2。",
+    "improvements": [
+      "偏好原话直接落库；条件、期限和恢复正文得到保留。",
+      "50轮无memory.recent_summary槽，旧摘要已退出提示；但34轮旧兴趣回退仍发生，不能宣称该缺陷解决。",
+      "46轮本次明确承接“地点／日期”且不记成长期模板，未再次重复旧出行取舍追问；仍有照片整理追加问句，未将其评为完美精简输出。"
+    ],
+    "remaining": [
+      "18/20/25短答格式仍失败。",
+      "34现行兴趣仍被旧历史和旧任务干扰。",
+      "45十四天承诺与七天存储不一致。",
+      "37历史否认仍存在，作为附加P2观察。"
+    ],
+    "usage_delta": {
+      "http_calls": 3,
+      "prompt_tokens": 41390,
+      "completion_tokens": 5086,
+      "total_tokens": 46476
+    },
+    "caveat": "两次同语料的真实随机生成，不是统计显著性实验；不能凭单轮改善归因某条生产改动。46轮按fixture只用于本轮及不写长期模板判定，并非要求assistant整段严格只出现两个字段。"
+  },
+  "review_method": "逐轮人工智能独立阅读reply、before/after、prompt_slots、postprocess和相关记忆提取call原文；非额外模型裁判。固定checks评分，不把HTTP成功等同语义成功。",
+  "observations": [
+    "50轮均无summary槽，summary_updated均false；新会话14/44/50只招呼历史。",
+    "用户偏好add正文直接来自evidence；27轮restore保留原正文。1轮稳定兴趣被分类stable_user_info，仍满足长期全局语义。",
+    "第11轮界面回执说明生硬；第28轮声称用户已经挑读法、第40轮把助手建议说成用户提过，均作为固定检查范围之外观察。",
+    "第15轮从会话隔离说明不生效，未独立解释期限计算；已有expires_at证据支持不续期。",
+    "第37轮独立初判曾将错误历史解释计fail；比较第一轮口径后校准为现行要求检查pass，历史否认保留P2观察。公开校准，未改变原fixture。"
+  ],
+  "limitations": [
+    "模拟时间跨日不等于真实长期观察。",
+    "15轮换会话不单独证明旧会话到期，31/32/43提供同会话到期证据。",
+    "未测试小于1小时下限；45/48不能独立证明第7至14天的回复行为。",
+    "没有逐项外部验证交通、档案或摄影事实；非固定检查观察不计入50项评分。"
+  ]
+}

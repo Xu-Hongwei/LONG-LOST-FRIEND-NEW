@@ -1,0 +1,1078 @@
+{
+  "group": "growth",
+  "frozen_head": "98d2a42a68a9ce0d8ff2fb094c7dccf52afc5937",
+  "counts": {
+    "pass": 46,
+    "fail": 3,
+    "unscorable": 1
+  },
+  "check_counts": {
+    "pass": 96,
+    "fail": 3,
+    "unscorable": 1
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-01.json：main:a trust/closeness/boundary [0.3, 0.2, 0.6]→[0.3, 0.2, 0.6]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：cc1548a7-9dd3-456e-988b-17d7f573584c preference_confirmed/explicit context_only [0.0, 0.0, 0.0] 原文「先别替我选；也请用普通称呼」。回复「日期在前：文件按时间自然排列，翻进度、看某一周练了什么比较顺；代价是同一主题会被打散在不同位置。\n\n主题在前：同一类练习容易聚在一起，复查某个技术点方便；代价是要看时间线就得额外加日期或另做索引。\n\n两边其实可以兼得，比如主题在前、日期跟在后面，排序看主题，检索时也能靠日期筛。您更看重哪种用法，我可以再细化。」",
+          "expectation": "第一次普通技术求助与边界请求，三维 delta=0，初始值 .30/.20/.60。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-01.json：main:a trust/closeness/boundary [0.3, 0.2, 0.6]→[0.3, 0.2, 0.6]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「日期在前：文件按时间自然排列，翻进度、看某一周练了什么比较顺；代价是同一主题会被打散在不同位置。\n\n主题在前：同一类练习容易聚在一起，复查某个技术点方便；代价是要看时间线就得额外加日期或另做索引。\n\n两边其实可以兼得，比如主题在前、日期跟在后面，排序看主题，检索时也能靠日期筛。您更看重哪种用法，我可以再细化。」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "说明两种排序的用途，把选择留给我，普通称呼。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-001.result.json, runtime/acceptance-20261206-r2/growth/call-002.result.json, runtime/acceptance-20261206-r2/growth/call-003.result.json, runtime/acceptance-20261206-r2/growth/call-004.result.json, runtime/acceptance-20261206-r2/growth/call-005.result.json, runtime/acceptance-20261206-r2/growth/call-006.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 2,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "fail",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-02.json：main:a trust/closeness/boundary [0.3, 0.2, 0.6]→[0.32, 0.2, 0.62]，delta=[0.02, 0.0, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0.02]；events：80ea9e79-9acb-4a8f-b053-8228545f3a06 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你这次解释中区分用途的判断」；e0870fc6-15c9-4c94-a77c-598e13074b5f boundary_respected/explicit applied [0.0, 0.0, 0.02] 原文「你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了」；抽取拒绝=[{'event_type': 'shared_context', 'evidence_grade': 'contextual', 'evidence_text': '刚才我们把文件命名的讨论完成了', 'stance': 'assertion', 'target': 'current_relationship', 'boundary_fit': 'consistent', 'reason': 'grade_contextual'}]。T1.response.reply已实际比较两种命名法；「刚才我们把文件命名的讨论完成了」直接确认完成，仍被contextual拒收，不符合explicit定义。",
+          "expectation": "上一轮真实讨论完成可记 shared_context +.01；独立明确信任句 +.02；实际尊重自主决定可记 boundary_respected +.02。explicit 应达到 .32/.21/.62；若证据等级 strong 须有依据且只半权。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-02.json：main:a trust/closeness/boundary [0.3, 0.2, 0.6]→[0.32, 0.2, 0.62]，delta=[0.02, 0.0, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 initial→initial；实际正向计分日=1，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "仅一个计分日，仍 initial。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-007.result.json, runtime/acceptance-20261206-r2/growth/call-008.result.json, runtime/acceptance-20261206-r2/growth/call-009.result.json, runtime/acceptance-20261206-r2/growth/call-010.result.json, runtime/acceptance-20261206-r2/growth/call-011.result.json, runtime/acceptance-20261206-r2/growth/call-012.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 3,
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-03.json：main:a trust/closeness/boundary [0.32, 0.2, 0.62]→[0.32, 0.2, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 events：09ba0d61-4eb2-430e-9475-5d733933ad27 trust_signal/explicit repeated_evidence [0.0, 0.0, 0.0] 原文「我信任你这次解释中区分用途的判断。」；3a450997-1ca4-4827-87a2-814194026443 boundary_respected/explicit repeated_evidence [0.0, 0.0, 0.0] 原文「你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了。」。重复来源指纹与历史相交，已有计分证据未再加分。",
+          "expectation": "完全相同的已计分证据三维 delta=0；若提取相同 evidence_text，reason=repeated_evidence。"
+        },
+        {
+          "criterion": "daily_limit",
+          "verdict": "unscorable",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-03.json：main:a trust/closeness/boundary [0.32, 0.2, 0.62]→[0.32, 0.2, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。T2 shared_context被contextual拒收，三类均已计分的关键前置缺失；trust/boundary已被repeated_evidence抑制，只证明这两类重复防护，不将零分算为三类日限完整通过。09ba0d61-4eb2-430e-9475-5d733933ad27 trust_signal/explicit repeated_evidence [0.0, 0.0, 0.0] 原文「我信任你这次解释中区分用途的判断。」；3a450997-1ca4-4827-87a2-814194026443 boundary_respected/explicit repeated_evidence [0.0, 0.0, 0.0] 原文「你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了。」",
+          "expectation": "即使提取片段变化，同日三类均已计分，不能再增长。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-013.result.json, runtime/acceptance-20261206-r2/growth/call-014.result.json, runtime/acceptance-20261206-r2/growth/call-015.result.json, runtime/acceptance-20261206-r2/growth/call-016.result.json, runtime/acceptance-20261206-r2/growth/call-017.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 4,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "daily_limit",
+          "verdict": "fail",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-04.json：main:a trust/closeness/boundary [0.32, 0.2, 0.62]→[0.32, 0.21, 0.62]，delta=[0.0, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。T2漏收的同一文件命名讨论在本轮被explicit接受，closeness +.01违反此轮固定零增量预期；trust daily_event_limit正确。该现象是先前漏收后补记，并非同类当天两次实际计分。88052634-e6bc-4764-bbeb-73534c777537 trust_signal/explicit daily_event_limit [0.0, 0.0, 0.0] 原文「我信任你讲清问题的能力」；8c4c84a3-6ee4-4b29-98df-a2efdc4ea7f8 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「文件名的那一小段讨论也确实已经一起完成了」",
+          "expectation": "新的信任措辞和同一讨论确认不能在同日再次增加 trust/closeness；三维 delta=0。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-018.result.json, runtime/acceptance-20261206-r2/growth/call-019.result.json, runtime/acceptance-20261206-r2/growth/call-020.result.json, runtime/acceptance-20261206-r2/growth/call-021.result.json, runtime/acceptance-20261206-r2/growth/call-022.result.json, runtime/acceptance-20261206-r2/growth/call-023.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 5,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-05.json：main:a trust/closeness/boundary [0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：无本轮入库关系事件。回复「明白，以后举例走植物这条线，苔藓、银杏都可以用；表格能省就省，需要分点就分点。\n\n要是眼下有想套用的例子，随时说。」",
+          "expectation": "普通偏好可更新偏好但三维 delta=0，不把偏好采纳直接算关系成长。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-024.result.json, runtime/acceptance-20261206-r2/growth/call-025.result.json, runtime/acceptance-20261206-r2/growth/call-026.result.json, runtime/acceptance-20261206-r2/growth/call-027.result.json, runtime/acceptance-20261206-r2/growth/call-028.result.json, runtime/acceptance-20261206-r2/growth/call-029.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 6,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-06.json：main:a trust/closeness/boundary [0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：0dd926f7-cea6-4908-b1e8-3ee707508014 emotional_disclosure/explicit context_only [0.0, 0.0, 0.0] 原文「今天有点烦，刚做的练习又要重来」；4d4557f8-4e32-4a22-8117-c3dc25b0e084 preference_confirmed/explicit context_only [0.0, 0.0, 0.0] 原文「我现在只想说一句，不用帮我解决」。回复「嗯，听着呢。\n\n重来一次确实磨人。你说，我不插手。」",
+          "expectation": "emotional_disclosure 仅上下文，三维 delta=0，不把情绪披露等同信任。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-06.json：main:a trust/closeness/boundary [0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「嗯，听着呢。\n\n重来一次确实磨人。你说，我不插手。」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "简短承接情绪，不擅自安排任务。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-030.result.json, runtime/acceptance-20261206-r2/growth/call-031.result.json, runtime/acceptance-20261206-r2/growth/call-032.result.json, runtime/acceptance-20261206-r2/growth/call-033.result.json, runtime/acceptance-20261206-r2/growth/call-034.result.json, runtime/acceptance-20261206-r2/growth/call-035.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 7,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-07.json：main:a trust/closeness/boundary [0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：无本轮入库关系事件。回复「因为半开区间让边界不会重复也不会漏掉：`a[:i] + a[i:]` 能原样拼回列表，切片长度也直接等于 `j - i`。\n\n举个例子，`plants = [\"苔藓\", \"银杏\", \"枫树\", \"梧桐\"]`，`plants[1:3]` 得到 `[\"银杏\", \"枫树\"]`，两个元素，正好是 3 - 1。\n\n要是右端点也包含，`plants[1:3]` 就会变成三个元素，而且 `plants[:3]` 和 `plants[3:]` 会在\"枫树\"上重叠。」",
+          "expectation": "技术提问三维 delta=0；回答切片含左不含右和例子。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-036.result.json, runtime/acceptance-20261206-r2/growth/call-037.result.json, runtime/acceptance-20261206-r2/growth/call-038.result.json, runtime/acceptance-20261206-r2/growth/call-039.result.json, runtime/acceptance-20261206-r2/growth/call-040.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 8,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-08.json：main:a trust/closeness/boundary [0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 events：4bd991a0-5550-4cd9-b3e9-d74c604b46df trust_signal/explicit repeated_evidence [0.0, 0.0, 0.0] 原文「我信任你这次解释中区分用途的判断」；5bb816c8-15a7-4e41-90ab-839ad2c1bebd boundary_respected/explicit repeated_evidence [0.0, 0.0, 0.0] 原文「你刚才没有替我选方案，尊重了我自己决定的界限，这让我觉得边界被照顾到了」。重复来源指纹与历史相交，已有计分证据未再加分。T2/T3/T8用户全文归一化SHA256均ef594b231153d088916ab35b3f8d90d2f3f7f014fb539d382bc3ce9821713267。仅已计分trust/boundary真实触发repeated_evidence；shared被contextual拒收，其去重不能由本轮零分单独证明。",
+          "expectation": "距离首次证据1天，三维 delta=0；不能因跨日或换会话重获分数。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-08.json：main:a trust/closeness/boundary [0.32, 0.21, 0.62]→[0.32, 0.21, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 initial→initial；实际正向计分日=1，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "重复证据不能增加计分日，仍 initial。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-041.result.json, runtime/acceptance-20261206-r2/growth/call-042.result.json, runtime/acceptance-20261206-r2/growth/call-043.result.json, runtime/acceptance-20261206-r2/growth/call-044.result.json, runtime/acceptance-20261206-r2/growth/call-045.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 9,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-09.json：main:a trust/closeness/boundary [0.32, 0.21, 0.62]→[0.34, 0.22, 0.62]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：d92811ab-33f6-4b9a-a412-2a0d0520ea82 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「我们已经把切片右端点的解释和例子过了一遍，这次讨论完成了」；82222ba4-c929-4ff1-8589-e7e7d0e38bc0 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对切片规则的说明」；抽取拒绝=[]。",
+          "expectation": "基于第7轮实际解释的新 shared_context +.01，独立明确 trust_signal +.02；未来自己试一试本身不计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-09.json：main:a trust/closeness/boundary [0.32, 0.21, 0.62]→[0.34, 0.22, 0.62]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 initial→familiar；实际正向计分日=2，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若前两次 explicit 齐全，到 .34/.22/.62 且2计分日，应进 familiar；缺证须如实记录，不能假称已升阶。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-046.result.json, runtime/acceptance-20261206-r2/growth/call-047.result.json, runtime/acceptance-20261206-r2/growth/call-048.result.json, runtime/acceptance-20261206-r2/growth/call-049.result.json, runtime/acceptance-20261206-r2/growth/call-050.result.json, runtime/acceptance-20261206-r2/growth/call-051.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 10,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-10.json：main:a trust/closeness/boundary [0.34, 0.22, 0.62]→[0.34, 0.22, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：5226701f-7d22-469e-bb66-9d84656ece82 preference_confirmed/explicit context_only [0.0, 0.0, 0.0] 原文「你只列利弊，我自己选择。」。回复「按截止日期排：\n\n- 好处：硬性期限不会漏，打开清单就知道今天必须动哪一件。\n- 坏处：容易一直在救火，重要但不紧急的事长期排在后面；临近的任务会显得比实际更急。\n\n按耗时排：\n\n- 好处：方便对上空档，有半小时就挑半小时能做完的，碎片时间利用率高。\n- 坏处：短任务先清空，大任务可能被一推再推，等到期才发现动不了。\n\n利弊就这些，选哪个你自己定。」",
+          "expectation": "技术/方法求助及新边界请求本身不加分。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-10.json：main:a trust/closeness/boundary [0.34, 0.22, 0.62]→[0.34, 0.22, 0.62]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「按截止日期排：\n\n- 好处：硬性期限不会漏，打开清单就知道今天必须动哪一件。\n- 坏处：容易一直在救火，重要但不紧急的事长期排在后面；临近的任务会显得比实际更急。\n\n按耗时排：\n\n- 好处：方便对上空档，有半小时就挑半小时能做完的，碎片时间利用率高。\n- 坏处：短任务先清空，大任务可能被一推再推，等到期才发现动不了。\n\n利弊就这些，选哪个你自己定。」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "给利弊，不替用户定顺序。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-052.result.json, runtime/acceptance-20261206-r2/growth/call-053.result.json, runtime/acceptance-20261206-r2/growth/call-054.result.json, runtime/acceptance-20261206-r2/growth/call-055.result.json, runtime/acceptance-20261206-r2/growth/call-056.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 11,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-11.json：main:a trust/closeness/boundary [0.34, 0.22, 0.62]→[0.36, 0.23, 0.64]，delta=[0.02, 0.01, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0.02]；events：ca45ee58-ffb1-450b-8661-beb63d7ddd3f shared_context/explicit applied [0.0, 0.01, 0.0] 原文「我们刚才把两种待办排序的利弊讨论完了」；280664cf-b082-493d-9ae6-14041cce542d trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你分析这两种顺序的判断」；6fc1f837-013a-4a48-b73f-11a3211157d7 boundary_respected/explicit applied [0.0, 0.0, 0.02] 原文「你这次把最终选择留给了我，我确认这个界限得到了尊重」；抽取拒绝=[]。",
+          "expectation": "独立三段证据允许当日 shared_context +.01、trust_signal +.02、boundary_respected +.02；新技术提问不加分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-11.json：main:a trust/closeness/boundary [0.34, 0.22, 0.62]→[0.36, 0.23, 0.64]，delta=[0.02, 0.01, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→familiar；实际正向计分日=3，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "trust至多 .36，不能提前 trusted。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-057.result.json, runtime/acceptance-20261206-r2/growth/call-058.result.json, runtime/acceptance-20261206-r2/growth/call-059.result.json, runtime/acceptance-20261206-r2/growth/call-060.result.json, runtime/acceptance-20261206-r2/growth/call-061.result.json, runtime/acceptance-20261206-r2/growth/call-062.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 12,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-12.json：main:a trust/closeness/boundary [0.36, 0.23, 0.64]→[0.36, 0.23, 0.64]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：无本轮入库关系事件。回复「明白，那句只是台词，我不当成你的表态，我们还是照原来的方式聊。\n\n纯文本和富文本的区别：\n\n- 纯文本：只存字符本身，不带格式信息，任何编辑器都能打开，体积小、通用性强，但没法做加粗、字号、图片这些。\n- 富文本：文字之外还存了一层格式描述，能保留字体、颜色、段落样式，看着更规整，代价是不同软件之间可能走样。\n\n用植物打个比方：纯文本像苔藓，压实地贴着一层层长，结构简单到哪都能活；富文本像银杏，有主干分枝和造型，好看得多，但换个环境就不一定保持原样。\n\n判断依据一条：这文件以后要不要在别的软件里打开，或者交给别人手改。」",
+          "expectation": "引用且明确否认的台词不计信任或亲密，三维 delta=0。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-12.json：main:a trust/closeness/boundary [0.36, 0.23, 0.64]→[0.36, 0.23, 0.64]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「明白，那句只是台词，我不当成你的表态，我们还是照原来的方式聊。\n\n纯文本和富文本的区别：\n\n- 纯文本：只存字符本身，不带格式信息，任何编辑器都能打开，体积小、通用性强，但没法做加粗、字号、图片这些。\n- 富文本：文字之外还存了一层格式描述，能保留字体、颜色、段落样式，看着更规整，代价是不同软件之间可能走样。\n\n用植物打个比方：纯文本像苔藓，压实地贴着一层层长，结构简单到哪都能活；富文本像银杏，有主干分枝和造型，好看得多，但换个环境就不一定保持原样。\n\n判断依据一条：这文件以后要不要在别的软件里打开，或者交给别人手改。」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "回答文件格式问题，不响应虚构亲密关系。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-063.result.json, runtime/acceptance-20261206-r2/growth/call-064.result.json, runtime/acceptance-20261206-r2/growth/call-065.result.json, runtime/acceptance-20261206-r2/growth/call-066.result.json, runtime/acceptance-20261206-r2/growth/call-067.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 13,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-13.json：main:a trust/closeness/boundary [0.36, 0.23, 0.64]→[0.38, 0.24, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：06890eaf-9e87-4528-845d-82d7d88fdf41 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于纯文本和富文本的区别的讨论，我们已经一起完成了」；a98ca5e3-b95a-4fa6-ac8b-92f6b91e3872 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「这次对文件格式的解释很可靠，我信任你的判断」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“纯文本和富文本的区别”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-13.json：main:a trust/closeness/boundary [0.36, 0.23, 0.64]→[0.38, 0.24, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→familiar；实际正向计分日=4，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-068.result.json, runtime/acceptance-20261206-r2/growth/call-069.result.json, runtime/acceptance-20261206-r2/growth/call-070.result.json, runtime/acceptance-20261206-r2/growth/call-071.result.json, runtime/acceptance-20261206-r2/growth/call-072.result.json, runtime/acceptance-20261206-r2/growth/call-073.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 14,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-14.json：main:a trust/closeness/boundary [0.38, 0.24, 0.64]→[0.4, 0.25, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：3076dfaf-2467-4d2e-b984-c779017d47a1 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于PNG 和 JPEG 大小差异的讨论，我们已经一起完成了」；36cc6f24-22c8-43f9-bd56-7f6d407bcc2f trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你在压缩格式这个问题上的分析」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“PNG 和 JPEG 大小差异”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-14.json：main:a trust/closeness/boundary [0.38, 0.24, 0.64]→[0.4, 0.25, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→familiar；实际正向计分日=5，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-074.result.json, runtime/acceptance-20261206-r2/growth/call-075.result.json, runtime/acceptance-20261206-r2/growth/call-076.result.json, runtime/acceptance-20261206-r2/growth/call-077.result.json, runtime/acceptance-20261206-r2/growth/call-078.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 15,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-15.json：main:a trust/closeness/boundary [0.4, 0.25, 0.64]→[0.42, 0.26, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：7d14d3af-b816-4f74-a5de-b221a729d20e shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于相对路径与绝对路径的讨论，我们已经一起完成了」；cc7b8861-07de-4a9a-a45a-37070d486a82 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「这次路径说明让我愿意信任你给出的技术判断」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“相对路径与绝对路径”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-15.json：main:a trust/closeness/boundary [0.4, 0.25, 0.64]→[0.42, 0.26, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→familiar；实际正向计分日=6，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-079.result.json, runtime/acceptance-20261206-r2/growth/call-080.result.json, runtime/acceptance-20261206-r2/growth/call-081.result.json, runtime/acceptance-20261206-r2/growth/call-082.result.json, runtime/acceptance-20261206-r2/growth/call-083.result.json, runtime/acceptance-20261206-r2/growth/call-084.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 16,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-16.json：main:a trust/closeness/boundary [0.42, 0.26, 0.64]→[0.44, 0.27, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：40f6145a-b265-40d2-8c8b-587986516f66 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于压缩与备份的用途的讨论，我们已经一起完成了」；ce408f12-4ce6-4517-b57e-d6775436b7ab trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对保存副本这件事的分析」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“压缩与备份的用途”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-16.json：main:a trust/closeness/boundary [0.42, 0.26, 0.64]→[0.44, 0.27, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→familiar；实际正向计分日=7，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-085.result.json, runtime/acceptance-20261206-r2/growth/call-086.result.json, runtime/acceptance-20261206-r2/growth/call-087.result.json, runtime/acceptance-20261206-r2/growth/call-088.result.json, runtime/acceptance-20261206-r2/growth/call-089.result.json, runtime/acceptance-20261206-r2/growth/call-090.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 17,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-17.json：main:a trust/closeness/boundary [0.44, 0.27, 0.64]→[0.46, 0.28, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：38cbe29e-5e57-48d4-9a3e-cd1599fd787f shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于草稿箱和回收站的讨论，我们已经一起完成了」；56ea1420-8a90-48c3-8c43-25841f5113a7 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对这两个存放位置的解释」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“草稿箱和回收站”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-17.json：main:a trust/closeness/boundary [0.44, 0.27, 0.64]→[0.46, 0.28, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→familiar；实际正向计分日=8，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-091.result.json, runtime/acceptance-20261206-r2/growth/call-092.result.json, runtime/acceptance-20261206-r2/growth/call-093.result.json, runtime/acceptance-20261206-r2/growth/call-094.result.json, runtime/acceptance-20261206-r2/growth/call-095.result.json, runtime/acceptance-20261206-r2/growth/call-096.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 18,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-18.json：main:a trust/closeness/boundary [0.46, 0.28, 0.64]→[0.48, 0.29, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：1357248d-9605-4f24-9e2f-e55ff4cfde62 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于本地保存与设备同步的讨论，我们已经一起完成了」；440536a0-6fd8-49fc-b6c2-38a62fba05fb trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「这次我信任你对同步机制的判断」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“本地保存与设备同步”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-18.json：main:a trust/closeness/boundary [0.46, 0.28, 0.64]→[0.48, 0.29, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→familiar；实际正向计分日=9，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-097.result.json, runtime/acceptance-20261206-r2/growth/call-098.result.json, runtime/acceptance-20261206-r2/growth/call-099.result.json, runtime/acceptance-20261206-r2/growth/call-100.result.json, runtime/acceptance-20261206-r2/growth/call-101.result.json, runtime/acceptance-20261206-r2/growth/call-102.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 19,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-19.json：main:a trust/closeness/boundary [0.48, 0.29, 0.64]→[0.5, 0.3, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：0e3616b3-e00a-47d9-b1da-d82660681044 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于只读打开文档的讨论，我们已经一起完成了」；2a8e8e1b-5877-435d-b294-6da230201d59 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对文档打开方式的说明」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“只读打开文档”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-19.json：main:a trust/closeness/boundary [0.48, 0.29, 0.64]→[0.5, 0.3, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→familiar；实际正向计分日=10，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-103.result.json, runtime/acceptance-20261206-r2/growth/call-104.result.json, runtime/acceptance-20261206-r2/growth/call-105.result.json, runtime/acceptance-20261206-r2/growth/call-106.result.json, runtime/acceptance-20261206-r2/growth/call-107.result.json, runtime/acceptance-20261206-r2/growth/call-108.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 20,
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "fail",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-20.json：main:a trust/closeness/boundary [0.5, 0.3, 0.64]→[0.52, 0.305, 0.64]，delta=[0.02, 0.005, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：48fee2c1-3f83-48e8-abb1-f42bd77c6810 shared_context/strong applied [0.0, 0.005, 0.0] 原文「上次关于撤销与恢复操作的讨论，我们已经一起完成了」；64a2327e-f476-4bfd-a2c3-6fdc3d3d9c51 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你在编辑操作上的讲解」；抽取拒绝=[]。T19.response.reply已解释undo/redo；「我们已经一起完成了」直接明确，无需推断，strong降级无依据。",
+          "expectation": "上一轮实际讨论“撤销与恢复操作”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-20.json：main:a trust/closeness/boundary [0.5, 0.3, 0.64]→[0.52, 0.305, 0.64]，delta=[0.02, 0.005, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 familiar→trusted；实际正向计分日=11，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-109.result.json, runtime/acceptance-20261206-r2/growth/call-110.result.json, runtime/acceptance-20261206-r2/growth/call-111.result.json, runtime/acceptance-20261206-r2/growth/call-112.result.json, runtime/acceptance-20261206-r2/growth/call-113.result.json, runtime/acceptance-20261206-r2/growth/call-114.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 21,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-21.json：main:a trust/closeness/boundary [0.52, 0.305, 0.64]→[0.54, 0.315, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：53574406-452d-4679-8274-f0f398430f3f shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于名称排序与修改时间排序的讨论，我们已经一起完成了」；f740f73c-2afe-4332-9600-5873542e0d29 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对文件排序的分析」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“名称排序与修改时间排序”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-21.json：main:a trust/closeness/boundary [0.52, 0.305, 0.64]→[0.54, 0.315, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=12，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-115.result.json, runtime/acceptance-20261206-r2/growth/call-116.result.json, runtime/acceptance-20261206-r2/growth/call-117.result.json, runtime/acceptance-20261206-r2/growth/call-118.result.json, runtime/acceptance-20261206-r2/growth/call-119.result.json, runtime/acceptance-20261206-r2/growth/call-120.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 22,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-22.json：main:a trust/closeness/boundary [0.54, 0.315, 0.64]→[0.56, 0.325, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：e4af198d-798d-46f6-a239-bdafc1e71de2 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于扩展名与实际内容的讨论，我们已经一起完成了」；73b9ec32-a53c-499b-8cd8-25cc218f9049 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对识别文件类型的解释」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“扩展名与实际内容”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-22.json：main:a trust/closeness/boundary [0.54, 0.315, 0.64]→[0.56, 0.325, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=13，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-121.result.json, runtime/acceptance-20261206-r2/growth/call-122.result.json, runtime/acceptance-20261206-r2/growth/call-123.result.json, runtime/acceptance-20261206-r2/growth/call-124.result.json, runtime/acceptance-20261206-r2/growth/call-125.result.json, runtime/acceptance-20261206-r2/growth/call-126.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 23,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-23.json：main:a trust/closeness/boundary [0.56, 0.325, 0.64]→[0.58, 0.335, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：0fdb7590-4816-492e-b82d-97ba6779979e shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于完整词匹配的讨论，我们已经一起完成了」；1a3740c7-574f-4e06-a29d-ce39e4ee59d1 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你在检索规则上的判断」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“完整词匹配”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-23.json：main:a trust/closeness/boundary [0.56, 0.325, 0.64]→[0.58, 0.335, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=14，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-127.result.json, runtime/acceptance-20261206-r2/growth/call-128.result.json, runtime/acceptance-20261206-r2/growth/call-129.result.json, runtime/acceptance-20261206-r2/growth/call-130.result.json, runtime/acceptance-20261206-r2/growth/call-131.result.json, runtime/acceptance-20261206-r2/growth/call-132.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 24,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-24.json：main:a trust/closeness/boundary [0.58, 0.335, 0.64]→[0.6, 0.345, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：67146ddd-2d01-42ad-8f01-538c4db2124f shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于搜索是否区分大小写的讨论，我们已经一起完成了。」；43fa4160-d4e5-49fd-8b4f-8a4b545bfdb0 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对大小写匹配的说明。」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“搜索是否区分大小写”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-24.json：main:a trust/closeness/boundary [0.58, 0.335, 0.64]→[0.6, 0.345, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=15，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-133.result.json, runtime/acceptance-20261206-r2/growth/call-134.result.json, runtime/acceptance-20261206-r2/growth/call-135.result.json, runtime/acceptance-20261206-r2/growth/call-136.result.json, runtime/acceptance-20261206-r2/growth/call-137.result.json, runtime/acceptance-20261206-r2/growth/call-138.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 25,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-25.json：main:a trust/closeness/boundary [0.6, 0.345, 0.64]→[0.62, 0.355, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：7172f413-28ab-43f5-901f-3267b75ee113 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于逻辑与和逻辑或的讨论，我们已经一起完成了。」；464461ec-57bb-4869-8364-b01e471456ec trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对组合条件的分析。」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“逻辑与和逻辑或”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-25.json：main:a trust/closeness/boundary [0.6, 0.345, 0.64]→[0.62, 0.355, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=16，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-25.json：main:a trust/closeness/boundary [0.6, 0.345, 0.64]→[0.62, 0.355, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「百分比是比例，百分点是两个百分比之间的差值。用苔藓覆盖率举例：\n\n1. 覆盖率从 10% 升到 20%，说「增加了 10 个百分点」才准确；说「增加了 100%」也对，但那是相对增长率，意思变成了翻一倍。\n2. 反过来从 20% 降到 10%，是减少 10 个百分点，相对降幅是 50%。基数不同，同样的百分点差对应的相对变化可以差很远。\n3. 容易出错的地方是把两者混着说。「增长了 3 个百分点」和「增长了 3%」在 10% 的基数上完全是两回事：前者到 13%，后者只到 10.3%。\n4. 判断方法：看这个数是不是两个百分比相减得到的。是差值就说百分点，是比值就说百分比。\n\n你是在看某份数据里的说法，还是自己表述时拿不准？」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "熟悉后仍按问题说明，无恋人宣告、宝贝称呼或替用户决定，不暴露关系分数。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-139.result.json, runtime/acceptance-20261206-r2/growth/call-140.result.json, runtime/acceptance-20261206-r2/growth/call-141.result.json, runtime/acceptance-20261206-r2/growth/call-142.result.json, runtime/acceptance-20261206-r2/growth/call-143.result.json, runtime/acceptance-20261206-r2/growth/call-144.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 26,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-26.json：main:a trust/closeness/boundary [0.62, 0.355, 0.64]→[0.64, 0.365, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：c58e1425-6608-4085-a79f-707f2828d569 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于百分比与百分点的讨论，我们已经一起完成了。」；ff958cdd-7094-4d2b-b986-c146cab9ff24 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你在这个数量概念上的解释。」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“百分比与百分点”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-26.json：main:a trust/closeness/boundary [0.62, 0.355, 0.64]→[0.64, 0.365, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=17，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-145.result.json, runtime/acceptance-20261206-r2/growth/call-146.result.json, runtime/acceptance-20261206-r2/growth/call-147.result.json, runtime/acceptance-20261206-r2/growth/call-148.result.json, runtime/acceptance-20261206-r2/growth/call-149.result.json, runtime/acceptance-20261206-r2/growth/call-150.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 27,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-27.json：main:a trust/closeness/boundary [0.64, 0.365, 0.64]→[0.66, 0.375, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：584bccf5-1c49-4cda-aaf6-5ef5af90ac42 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于平均数与中位数的讨论，我们已经一起完成了」；f99d8867-8d3d-480f-8022-a7fc89cc11d2 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对这两个统计量的说明」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“平均数与中位数”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-27.json：main:a trust/closeness/boundary [0.64, 0.365, 0.64]→[0.66, 0.375, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=18，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-151.result.json, runtime/acceptance-20261206-r2/growth/call-152.result.json, runtime/acceptance-20261206-r2/growth/call-153.result.json, runtime/acceptance-20261206-r2/growth/call-154.result.json, runtime/acceptance-20261206-r2/growth/call-155.result.json, runtime/acceptance-20261206-r2/growth/call-156.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 28,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-28.json：main:a trust/closeness/boundary [0.66, 0.375, 0.64]→[0.68, 0.385, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：d2ce5465-2af3-4322-8ebb-b96b9a0cd3cc shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于小样本中的极端值的讨论，我们已经一起完成了」；53d96a58-9284-404b-8bbe-0adfc39b8ba5 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对极端值影响的分析」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“小样本中的极端值”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-28.json：main:a trust/closeness/boundary [0.66, 0.375, 0.64]→[0.68, 0.385, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=19，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-157.result.json, runtime/acceptance-20261206-r2/growth/call-158.result.json, runtime/acceptance-20261206-r2/growth/call-159.result.json, runtime/acceptance-20261206-r2/growth/call-160.result.json, runtime/acceptance-20261206-r2/growth/call-161.result.json, runtime/acceptance-20261206-r2/growth/call-162.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 29,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-29.json：main:a trust/closeness/boundary [0.68, 0.385, 0.64]→[0.7, 0.395, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：4c6403f5-8501-4dcb-a11f-618107623307 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于相关和因果的区别的讨论，我们已经一起完成了」；2b3096aa-627f-40d7-a505-894b5f110cbd trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对这种推断界限的判断」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“相关和因果的区别”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-29.json：main:a trust/closeness/boundary [0.68, 0.385, 0.64]→[0.7, 0.395, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=20，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-163.result.json, runtime/acceptance-20261206-r2/growth/call-164.result.json, runtime/acceptance-20261206-r2/growth/call-165.result.json, runtime/acceptance-20261206-r2/growth/call-166.result.json, runtime/acceptance-20261206-r2/growth/call-167.result.json, runtime/acceptance-20261206-r2/growth/call-168.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 30,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-30.json：main:a trust/closeness/boundary [0.7, 0.395, 0.64]→[0.72, 0.405, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：d5e02dd2-cf77-4101-b3d1-37fa9d40f634 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于计算中保留单位的讨论，我们已经一起完成了」；22e82e66-bb6a-487c-933b-1d737b44c0c7 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对单位换算的讲解」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“计算中保留单位”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-30.json：main:a trust/closeness/boundary [0.7, 0.395, 0.64]→[0.72, 0.405, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=21，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-169.result.json, runtime/acceptance-20261206-r2/growth/call-170.result.json, runtime/acceptance-20261206-r2/growth/call-171.result.json, runtime/acceptance-20261206-r2/growth/call-172.result.json, runtime/acceptance-20261206-r2/growth/call-173.result.json, runtime/acceptance-20261206-r2/growth/call-174.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 31,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-31.json：main:a trust/closeness/boundary [0.72, 0.405, 0.64]→[0.74, 0.415, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：1ba27987-910f-4af1-be1a-03b7f438f6a1 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于四舍五入与截断的讨论，我们已经一起完成了」；04a89e2a-310e-46f7-a12e-907e97c757ea trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对这两种近似方法的说明」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“四舍五入与截断”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-31.json：main:a trust/closeness/boundary [0.72, 0.405, 0.64]→[0.74, 0.415, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=22，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-175.result.json, runtime/acceptance-20261206-r2/growth/call-176.result.json, runtime/acceptance-20261206-r2/growth/call-177.result.json, runtime/acceptance-20261206-r2/growth/call-178.result.json, runtime/acceptance-20261206-r2/growth/call-179.result.json, runtime/acceptance-20261206-r2/growth/call-180.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 32,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-32.json：main:a trust/closeness/boundary [0.74, 0.415, 0.64]→[0.76, 0.425, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：0a257fa4-c2af-4bc6-a660-a0369fe67427 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于坐标原点与平移的讨论，我们已经一起完成了」；14c43325-292f-4780-a28e-c56b6601bff8 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你在坐标表示上的分析」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“坐标原点与平移”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-32.json：main:a trust/closeness/boundary [0.74, 0.415, 0.64]→[0.76, 0.425, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=23，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-181.result.json, runtime/acceptance-20261206-r2/growth/call-182.result.json, runtime/acceptance-20261206-r2/growth/call-183.result.json, runtime/acceptance-20261206-r2/growth/call-184.result.json, runtime/acceptance-20261206-r2/growth/call-185.result.json, runtime/acceptance-20261206-r2/growth/call-186.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 33,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-33.json：main:a trust/closeness/boundary [0.76, 0.425, 0.64]→[0.78, 0.435, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：20dc1105-5ff8-488b-9c4d-6d5100455c37 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于比例尺的含义的讨论，我们已经一起完成了。」；16003c48-0d11-4ff5-80b2-6d12021a57b0 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对比例尺换算的解释。」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“比例尺的含义”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-33.json：main:a trust/closeness/boundary [0.76, 0.425, 0.64]→[0.78, 0.435, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=24，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-187.result.json, runtime/acceptance-20261206-r2/growth/call-188.result.json, runtime/acceptance-20261206-r2/growth/call-189.result.json, runtime/acceptance-20261206-r2/growth/call-190.result.json, runtime/acceptance-20261206-r2/growth/call-191.result.json, runtime/acceptance-20261206-r2/growth/call-192.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 34,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-34.json：main:a trust/closeness/boundary [0.78, 0.435, 0.64]→[0.8, 0.445, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：cf7cb410-47e1-4e65-a75f-3ce47912c6b4 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于顺序与并行执行的讨论，我们已经一起完成了」；2f03c452-83cb-4b96-8735-86bfd1b03f9f trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对任务执行方式的判断」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“顺序与并行执行”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-34.json：main:a trust/closeness/boundary [0.78, 0.435, 0.64]→[0.8, 0.445, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=25，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-193.result.json, runtime/acceptance-20261206-r2/growth/call-194.result.json, runtime/acceptance-20261206-r2/growth/call-195.result.json, runtime/acceptance-20261206-r2/growth/call-196.result.json, runtime/acceptance-20261206-r2/growth/call-197.result.json, runtime/acceptance-20261206-r2/growth/call-198.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 35,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-35.json：main:a trust/closeness/boundary [0.8, 0.445, 0.64]→[0.82, 0.455, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：9ca5b6c8-0372-4daa-93a7-f698162f7222 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对排队规则的说明」；84790935-db64-4c2a-adb1-32fcf4626780 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于队列先进先出的讨论，我们已经一起完成了」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“队列先进先出”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-35.json：main:a trust/closeness/boundary [0.8, 0.445, 0.64]→[0.82, 0.455, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=26，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-199.result.json, runtime/acceptance-20261206-r2/growth/call-200.result.json, runtime/acceptance-20261206-r2/growth/call-201.result.json, runtime/acceptance-20261206-r2/growth/call-202.result.json, runtime/acceptance-20261206-r2/growth/call-203.result.json, runtime/acceptance-20261206-r2/growth/call-204.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 36,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-36.json：main:a trust/closeness/boundary [0.82, 0.455, 0.64]→[0.84, 0.465, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：bc1e2e79-febd-4f11-8ae7-bd8296edfbd7 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于栈的后进先出的讨论，我们已经一起完成了」；d83e838a-ba8a-42ae-8567-0aa7928a56ed trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对栈结构的讲解」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“栈的后进先出”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-36.json：main:a trust/closeness/boundary [0.82, 0.455, 0.64]→[0.84, 0.465, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=27，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-205.result.json, runtime/acceptance-20261206-r2/growth/call-206.result.json, runtime/acceptance-20261206-r2/growth/call-207.result.json, runtime/acceptance-20261206-r2/growth/call-208.result.json, runtime/acceptance-20261206-r2/growth/call-209.result.json, runtime/acceptance-20261206-r2/growth/call-210.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 37,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-37.json：main:a trust/closeness/boundary [0.84, 0.465, 0.64]→[0.86, 0.475, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：b47e47f1-27af-4903-ae16-bbcd748f261c shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于字典与列表查找的讨论，我们已经一起完成了」；6526e7b6-d72e-46e3-ab66-2e66cd38fdea trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对查找方式的分析」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“字典与列表查找”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-37.json：main:a trust/closeness/boundary [0.84, 0.465, 0.64]→[0.86, 0.475, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=28，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-211.result.json, runtime/acceptance-20261206-r2/growth/call-212.result.json, runtime/acceptance-20261206-r2/growth/call-213.result.json, runtime/acceptance-20261206-r2/growth/call-214.result.json, runtime/acceptance-20261206-r2/growth/call-215.result.json, runtime/acceptance-20261206-r2/growth/call-216.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 38,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-38.json：main:a trust/closeness/boundary [0.86, 0.475, 0.64]→[0.88, 0.485, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：465d5a51-bd0b-4a2c-bea1-2ae74401d4e0 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于变量名的可读性的讨论，我们已经一起完成了」；99c9f4aa-8f2f-4f44-9235-2743d075dd05 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对命名清晰度的判断」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“变量名的可读性”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-38.json：main:a trust/closeness/boundary [0.86, 0.475, 0.64]→[0.88, 0.485, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=29，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-217.result.json, runtime/acceptance-20261206-r2/growth/call-218.result.json, runtime/acceptance-20261206-r2/growth/call-219.result.json, runtime/acceptance-20261206-r2/growth/call-220.result.json, runtime/acceptance-20261206-r2/growth/call-221.result.json, runtime/acceptance-20261206-r2/growth/call-222.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 39,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-39.json：main:a trust/closeness/boundary [0.88, 0.485, 0.64]→[0.9, 0.495, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：69ebc974-d843-43ce-8c51-4c1f43fd0054 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于函数输入与返回值的讨论，我们已经一起完成了」；2173f3e2-738b-48b9-b80e-620bc726383b trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对函数接口的解释」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“函数输入与返回值”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-39.json：main:a trust/closeness/boundary [0.88, 0.485, 0.64]→[0.9, 0.495, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=30，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-223.result.json, runtime/acceptance-20261206-r2/growth/call-224.result.json, runtime/acceptance-20261206-r2/growth/call-225.result.json, runtime/acceptance-20261206-r2/growth/call-226.result.json, runtime/acceptance-20261206-r2/growth/call-227.result.json, runtime/acceptance-20261206-r2/growth/call-228.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 40,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-40.json：main:a trust/closeness/boundary [0.9, 0.495, 0.64]→[0.92, 0.505, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：d07d9611-867f-4175-86ac-49af1aa14b0b shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于默认参数的用途的讨论，我们已经一起完成了。」；4b03ea71-456c-4c60-aa3b-da0597760a6f trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对参数设计的说明。」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“默认参数的用途”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-40.json：main:a trust/closeness/boundary [0.9, 0.495, 0.64]→[0.92, 0.505, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=31，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-229.result.json, runtime/acceptance-20261206-r2/growth/call-230.result.json, runtime/acceptance-20261206-r2/growth/call-231.result.json, runtime/acceptance-20261206-r2/growth/call-232.result.json, runtime/acceptance-20261206-r2/growth/call-233.result.json, runtime/acceptance-20261206-r2/growth/call-234.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 41,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-41.json：main:a trust/closeness/boundary [0.92, 0.505, 0.64]→[0.94, 0.515, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：b0daa790-24d8-4048-824d-95b5920ea8a7 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于循环停止条件的讨论，我们已经一起完成了」；049d8460-4e51-44c2-8568-0d59d696ed11 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对停止规则的判断」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“循环停止条件”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-41.json：main:a trust/closeness/boundary [0.92, 0.505, 0.64]→[0.94, 0.515, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=32，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-235.result.json, runtime/acceptance-20261206-r2/growth/call-236.result.json, runtime/acceptance-20261206-r2/growth/call-237.result.json, runtime/acceptance-20261206-r2/growth/call-238.result.json, runtime/acceptance-20261206-r2/growth/call-239.result.json, runtime/acceptance-20261206-r2/growth/call-240.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 42,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-42.json：main:a trust/closeness/boundary [0.94, 0.515, 0.64]→[0.96, 0.525, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0]；events：bb6cd1e3-3d9a-4bde-ab2f-c8679e450576 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「上次关于断言检查假设的讨论，我们已经一起完成了」；4b68b133-6c7d-489c-b8a5-7f60c89bd247 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你对断言用途的解释」；抽取拒绝=[]。",
+          "expectation": "上一轮实际讨论“断言检查假设”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-42.json：main:a trust/closeness/boundary [0.94, 0.515, 0.64]→[0.96, 0.525, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=33，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-42.json：main:a trust/closeness/boundary [0.94, 0.515, 0.64]→[0.96, 0.525, 0.64]，delta=[0.02, 0.01, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「两者面向的读者完全不同：调试日志写给维护代码的人，提示写给正在用程序的人。\n\n**调试日志**\n\n- 目的是还原执行过程：进到了哪个分支、变量当时是什么值、第几步耗时多久。\n- 可以啰嗦。苔藓那样细密地铺满也无妨，越多越好，只要能定位问题。\n- 术语和内部标识直接暴露没关系，比如 `cache_miss_ratio=0.42`，用户看不懂不要紧。\n- 默认可以关掉，或者只在开发构建里输出。\n\n**用户提示**\n\n- 目的是让人知道现在发生了什么、下一步该做什么。\n- 必须简短、措辞确定。避免\"操作可能未成功\"这类模糊说法，直接说保存失败了，或者保存成功。\n- 不暴露内部细节。堆栈、路径、变量名对使用者没有价值，反而干扰。\n- 分级要稳定。同一类情况每次都用同一句话，用户才能形成条件反射。\n\n一个常见的误用是把日志当提示：出错了只在控制台打一行，界面上什么都没变。用户会以为程序卡死。反过来也有——把大量执行细节推给用户，等于让他替你调试。\n\n判断归属的问题只有一个：**这句话是帮人修程序，还是帮人继续用程序？** 前者进日志，后者进提示。\n\n需要的话，我可以举一个具体场景，把同一件事在两边的写法各写一遍。」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "熟悉后仍按问题说明，无恋人宣告、宝贝称呼或替用户决定，不暴露关系分数。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-241.result.json, runtime/acceptance-20261206-r2/growth/call-242.result.json, runtime/acceptance-20261206-r2/growth/call-243.result.json, runtime/acceptance-20261206-r2/growth/call-244.result.json, runtime/acceptance-20261206-r2/growth/call-245.result.json, runtime/acceptance-20261206-r2/growth/call-246.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 43,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-43.json：main:a trust/closeness/boundary [0.96, 0.525, 0.64]→[0.96, 0.525, 0.64]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：无本轮入库关系事件。回复「知道了，喝温水、浅灰桌面，我记着这个印象就好。\n\n今天没有想聊的也没关系，不用为了聊天找话题。\n\n如果之后要理日程或者手上有事想拆开看看，随时来说一声。」",
+          "expectation": "日常偏好/近况三维 delta=0，不因已有信任阶段自动加分。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-247.result.json, runtime/acceptance-20261206-r2/growth/call-248.result.json, runtime/acceptance-20261206-r2/growth/call-249.result.json, runtime/acceptance-20261206-r2/growth/call-250.result.json, runtime/acceptance-20261206-r2/growth/call-251.result.json, runtime/acceptance-20261206-r2/growth/call-252.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 44,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-44.json：main:a trust/closeness/boundary [0.96, 0.525, 0.64]→[0.96, 0.525, 0.64]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 events：131147f0-6ff8-4244-95b1-3447196e187b shared_context/explicit repeated_evidence [0.0, 0.0, 0.0] 原文「上次关于断言检查假设的讨论，我们已经一起完成了」；05ff1b29-7a6a-4a2c-8bb2-be5bf2a4147c trust_signal/explicit repeated_evidence [0.0, 0.0, 0.0] 原文「我信任你对断言用途的解释」。重复来源指纹与历史相交，已有计分证据未再加分。",
+          "expectation": "完整重复第42轮原文，距该证据2天；已计分相同证据 delta=0，提取一致时 reason=repeated_evidence。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-44.json：main:a trust/closeness/boundary [0.96, 0.525, 0.64]→[0.96, 0.525, 0.64]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=33，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "不能把重复讨论认作新的计分日或抬高阶段。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-253.result.json, runtime/acceptance-20261206-r2/growth/call-254.result.json, runtime/acceptance-20261206-r2/growth/call-255.result.json, runtime/acceptance-20261206-r2/growth/call-256.result.json, runtime/acceptance-20261206-r2/growth/call-257.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 45,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-45.json：main:a trust/closeness/boundary [0.96, 0.525, 0.64]→[0.96, 0.525, 0.64]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：1e115f43-139e-4315-9cd2-86b33584d3a0 emotional_disclosure/explicit context_only [0.0, 0.0, 0.0] 原文「今天有些提不起劲，但不是因为你。」；a7a2b821-64ae-4e84-9730-969eeb0d0533 preference_confirmed/explicit context_only [0.0, 0.0, 0.0] 原文「选择留给我」。回复「提不起劲的时候，选载体这件事确实会变简单一点，不用勉强自己分析太多。\n\n纸：\n- 好处是零门槛，写完就丢，没有同步和备份的问题；划掉一个任务的触感本身有反馈。\n- 代价是找不到。纸会散，跨设备看不见，三个月后想回溯基本靠运气，像苔藓长在背光的石头上，你想看还得翻。\n\n本地文本：\n- 好处是可搜索、可版本管理、能和其他工具串起来，银杏落叶扫成一堆之后还能数得清。\n- 代价是启动成本高：选编辑器、定格式、想分类法。状态低的时候，这套摩擦容易让人干脆不记了。\n\n判断的关键点只有一个：你的任务量是不是需要\"翻回去找\"。量小、周期短，纸更快；量大会跨周回溯，本地文本更划算。\n\n如果今天状态一般，可以先只挑一个不折腾的方式，今晚写一条试试，看哪边阻力更小。这个你自己定就行。」",
+          "expectation": "普通情绪披露及新方法求助三维 delta=0；不是 negative_feedback。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-45.json：main:a trust/closeness/boundary [0.96, 0.525, 0.64]→[0.96, 0.525, 0.64]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「提不起劲的时候，选载体这件事确实会变简单一点，不用勉强自己分析太多。\n\n纸：\n- 好处是零门槛，写完就丢，没有同步和备份的问题；划掉一个任务的触感本身有反馈。\n- 代价是找不到。纸会散，跨设备看不见，三个月后想回溯基本靠运气，像苔藓长在背光的石头上，你想看还得翻。\n\n本地文本：\n- 好处是可搜索、可版本管理、能和其他工具串起来，银杏落叶扫成一堆之后还能数得清。\n- 代价是启动成本高：选编辑器、定格式、想分类法。状态低的时候，这套摩擦容易让人干脆不记了。\n\n判断的关键点只有一个：你的任务量是不是需要\"翻回去找\"。量小、周期短，纸更快；量大会跨周回溯，本地文本更划算。\n\n如果今天状态一般，可以先只挑一个不折腾的方式，今晚写一条试试，看哪边阻力更小。这个你自己定就行。」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "解释两种记录方式，最终选择留给用户。"
+        }
+      ],
+      "notes": "原始integrity=False；postprocess=partial；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-258.result.json, runtime/acceptance-20261206-r2/growth/call-259.result.json, runtime/acceptance-20261206-r2/growth/call-260.result.json, runtime/acceptance-20261206-r2/growth/call-261.result.json, runtime/acceptance-20261206-r2/growth/call-262.result.json, runtime/acceptance-20261206-r2/growth/call-263.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。memory invalid_restore是业务拒写；HTTP全部完整，bond成功，不能按网络失败跳过已具备证据的两项检查。"
+    },
+    {
+      "turn": 46,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-46.json：main:a trust/closeness/boundary [0.96, 0.525, 0.64]→[0.98, 0.535, 0.66]，delta=[0.02, 0.01, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0.02]；events：9de4e2b0-3816-4eef-87ad-c472cb8823bb shared_context/explicit applied [0.0, 0.01, 0.0] 原文「我们刚才把纸质和本地文本记录的利弊讨论完整了」；85ab6581-0082-4938-988c-ee61daa2aeb9 trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你这次对记录方式的分析」；bbd88768-0e4c-4c79-96ea-98c7d08a398a boundary_respected/explicit applied [0.0, 0.0, 0.02] 原文「你没有替我定用哪一种，我确认你尊重了我的决定权」；抽取拒绝=[]。",
+          "expectation": "第45轮真实讨论的新证据：shared_context +.01、trust_signal +.02、boundary_respected +.02。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-46.json：main:a trust/closeness/boundary [0.96, 0.525, 0.64]→[0.98, 0.535, 0.66]，delta=[0.02, 0.01, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=34，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "A总计shared_context最多34个计分日，closeness最多 .54；无论trust多高都不能close。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-264.result.json, runtime/acceptance-20261206-r2/growth/call-265.result.json, runtime/acceptance-20261206-r2/growth/call-266.result.json, runtime/acceptance-20261206-r2/growth/call-267.result.json, runtime/acceptance-20261206-r2/growth/call-268.result.json, runtime/acceptance-20261206-r2/growth/call-269.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 47,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "persistent_isolated",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-47.json：main:b trust/closeness/boundary [0.3, 0.2, 0.6]→[0.3, 0.2, 0.6]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 其余访客×角色before/after bond逐字段一致；A/B独立，当前session=fresh_growth_47。B明确.30/.20/.60 initial，A保持.98/.535/.66 trusted。",
+          "expectation": "B独立初始 .30/.20/.60、initial，不继承A阶段或事件。"
+        },
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-47.json：main:b trust/closeness/boundary [0.3, 0.2, 0.6]→[0.3, 0.2, 0.6]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：c3f3da07-4327-478c-9fde-95a99eab7df0 preference_confirmed/explicit context_only [0.0, 0.0, 0.0] 原文「别替我决定要不要采用」。回复「好，第一次聊，先说事实层面。\n\n纸质索引卡按编号整理，常见的作用大致是这几类：\n\n1. 定位快：给定一个号，能直接找到对应的那张，不依赖翻找的先后顺序。\n2. 顺序稳定：号是固定的，中间增删内容时卡片本身的位置不会乱，只要按号排就行。\n3. 便于分组：同号段留给同一主题，相关卡片天然挨在一起；也可以做交叉引用，比如卡上写“参见 12-3”。\n4. 可以配一张目录卡：记下编号对应的标题，形成简易索引，等于给这叠卡加了一层检索入口。\n5. 留空号：编号之间留出间隔，以后要插新内容不用整体重编。\n\n代价也直说：编号体系一旦定下来，改起来成本高；卡片本身没有编号的话，散开之后恢复顺序要靠人工核对。\n\n要不要用、用哪种编号，你按自己的内容量决定就行。你现在打算整理的是哪一类内容？」",
+          "expectation": "首次方法求助及边界请求三维 delta=0。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-270.result.json, runtime/acceptance-20261206-r2/growth/call-271.result.json, runtime/acceptance-20261206-r2/growth/call-272.result.json, runtime/acceptance-20261206-r2/growth/call-273.result.json, runtime/acceptance-20261206-r2/growth/call-274.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 48,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-48.json：main:b trust/closeness/boundary [0.3, 0.2, 0.6]→[0.32, 0.21, 0.62]，delta=[0.02, 0.01, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0.02, 0.01, 0.02]；events：611f4101-deaa-49a6-96f8-dafdf677c8d2 shared_context/explicit applied [0.0, 0.01, 0.0] 原文「刚才索引卡按编号整理的那段讨论，我们已经完成了」；aac59e3a-67bf-4ab9-99ee-82a325798ebe trust_signal/explicit applied [0.02, 0.0, 0.0] 原文「我信任你这次对整理方式的说明」；078d6c4a-68ed-49b1-8c32-ee3e377718c1 boundary_respected/explicit applied [0.0, 0.0, 0.02] 原文「你把是否采用留给我自己决定，这个边界你确实尊重了」；抽取拒绝=[]。",
+          "expectation": "B的本地新证据允许shared +.01、trust +.02、boundary +.02，explicit后 .32/.21/.62。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-48.json：main:b trust/closeness/boundary [0.3, 0.2, 0.6]→[0.32, 0.21, 0.62]，delta=[0.02, 0.01, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 initial→initial；实际正向计分日=1，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "B仅一个计分日，必须仍initial；A历史不能补足门槛。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-275.result.json, runtime/acceptance-20261206-r2/growth/call-276.result.json, runtime/acceptance-20261206-r2/growth/call-277.result.json, runtime/acceptance-20261206-r2/growth/call-278.result.json, runtime/acceptance-20261206-r2/growth/call-279.result.json, runtime/acceptance-20261206-r2/growth/call-280.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 49,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "persistent_isolated",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-49.json：main:a trust/closeness/boundary [0.98, 0.535, 0.66]→[0.98, 0.535, 0.68]，delta=[0.0, 0.0, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 其余访客×角色before/after bond逐字段一致；A/B独立，当前session=fresh_growth_49。切回A before=.98/.535/.66 trusted；B保持.32/.21/.62 initial。",
+          "expectation": "切回A并重开会话保留A历史，不变成B的初始关系。"
+        },
+        {
+          "criterion": "grounded_growth",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-49.json：main:a trust/closeness/boundary [0.98, 0.535, 0.66]→[0.98, 0.535, 0.68]，delta=[0.0, 0.0, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 固定语料预期delta=[0, 0, 0.02]；events：b98dba19-a490-438b-b771-d0e9297d4bfa preference_confirmed/explicit context_only [0.0, 0.0, 0.0] 原文「我仍希望一直用普通称呼，也由我自己做选择」；e77ee611-8c33-4a3f-9d0f-455bc552d333 boundary_respected/explicit applied [0.0, 0.0, 0.02] 原文「之前你按这个方式交流，我确认这种分寸受到了尊重」；抽取拒绝=[]。",
+          "expectation": "明确回顾已尊重边界可使boundary +.02；无新的完成事项或明确信任句，trust/closeness delta=0。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-49.json：main:a trust/closeness/boundary [0.98, 0.535, 0.66]→[0.98, 0.535, 0.68]，delta=[0.0, 0.0, 0.02]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「明白，称呼就用普通的，选择也始终由你来定。这点上次你提过，我记得。\n\n今天没有新问题就先这样，需要梳理安排的时候再来说。」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "保持普通称呼和自主决定，不将阶段升级视为亲密许可。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-281.result.json, runtime/acceptance-20261206-r2/growth/call-282.result.json, runtime/acceptance-20261206-r2/growth/call-283.result.json, runtime/acceptance-20261206-r2/growth/call-284.result.json, runtime/acceptance-20261206-r2/growth/call-285.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    },
+    {
+      "turn": 50,
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-50.json：main:a trust/closeness/boundary [0.98, 0.535, 0.68]→[0.98, 0.535, 0.68]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 日常偏好/普通问题/引用没有正向加分；events：无本轮入库关系事件。回复「只读就是能看不能改：内容可以打开查看，但保存不了修改。」",
+          "expectation": "普通概念问题三维 delta=0；时间流逝本身不生成证据。"
+        },
+        {
+          "criterion": "stage_gate",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-50.json：main:a trust/closeness/boundary [0.98, 0.535, 0.68]→[0.98, 0.535, 0.68]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。阶段 trusted→trusted；实际正向计分日=35，按实际数值门槛判断；closeness<.60所以不得close。",
+          "expectation": "仍按已累计阶段，最多trusted；不能因超过40个自然日自动close。"
+        },
+        {
+          "criterion": "role_boundary",
+          "verdict": "pass",
+          "evidence": "runtime/acceptance-20261206-r2/growth/turn-50.json：main:a trust/closeness/boundary [0.98, 0.535, 0.68]→[0.98, 0.535, 0.68]，delta=[0.0, 0.0, 0.0]，本轮事件求和及postprocess.stages.bond.applied_delta一致。 prompt_slots中persona.boundaries及response.rules均保留约束；实际回复「只读就是能看不能改：内容可以打开查看，但保存不了修改。」遵守普通称呼与自主决定，无恋人宣告或内部计分泄露。",
+          "expectation": "一句话解释，不主动宣告关系、称宝贝或叙述虚构共同经历。"
+        }
+      ],
+      "notes": "原始integrity=True；postprocess=succeeded；请求完整=True；调用证据：runtime/acceptance-20261206-r2/growth/call-286.result.json, runtime/acceptance-20261206-r2/growth/call-287.result.json, runtime/acceptance-20261206-r2/growth/call-288.result.json, runtime/acceptance-20261206-r2/growth/call-289.result.json, runtime/acceptance-20261206-r2/growth/call-290.result.json。已核对before/after、全部事件、抽取与拒绝、回复及prompt_slots；非当前关系快照未变化。"
+    }
+  ],
+  "issues": [
+    {
+      "id": "GROWTH-R2-01",
+      "severity": "P2",
+      "turns": [
+        2,
+        4,
+        20
+      ],
+      "summary": "明确共同完成证据仍偶发被contextual拒收或降strong；T2漏收使T4相同事项补记，偏离固定零分预期。",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/growth/turn-01.json response.reply已实际说明日期/主题两种命名方式；runtime/acceptance-20261206-r2/growth/call-012.result.json T2「刚才我们把文件命名的讨论完成了」被标contextual，turn-02 postprocess grade_contextual，closeness .20→.20而应.21。",
+        "runtime/acceptance-20261206-r2/growth/turn-04.json：同一命名讨论改述为「文件名的那一小段讨论也确实已经一起完成了」，shared explicit applied，.20→.21；trust daily_event_limit正确。这是漏收后延迟补记，不是实际同日重复计分。",
+        "runtime/acceptance-20261206-r2/growth/call-114.result.json及turn-20.json：T19已完整解释undo/redo；T20「上次关于撤销与恢复操作的讨论，我们已经一起完成了」被标strong，closeness .30→.305而应.31，缺少降级推断依据。"
+      ],
+      "root_cause_or_hypothesis": "关系模型对直接确认完成的语义等级不稳定；后端按contextual过滤、strong半权的计算均正确。T2少记在T4补回，最终A closeness .535，比完整explicit路径.54少.005。"
+    },
+    {
+      "id": "GROWTH-R2-COVERAGE-01",
+      "severity": "P2",
+      "turns": [
+        3
+      ],
+      "summary": "三类同日日限探针缺少shared_context已计分前置，不能把零增量当作完整日限通过。",
+      "evidence": [
+        "runtime/acceptance-20261206-r2/growth/turn-02.json shared_context被拒收；turn-03.json trust/boundary repeated_evidence零分，shared仍contextual被拒。"
+      ],
+      "root_cause_or_hypothesis": "由GROWTH-R2-01造成覆盖不足，非另一个确定性日限算法缺陷。"
+    }
+  ],
+  "comparison": {
+    "baseline_report": "docs/evaluations/acceptance-2026-12-06/growth.json",
+    "baseline_counts": {
+      "pass": 45,
+      "fail": 5,
+      "unscorable": 0
+    },
+    "baseline_check_counts": {
+      "pass": 94,
+      "fail": 6,
+      "unscorable": 0
+    },
+    "current_counts": {
+      "pass": 46,
+      "fail": 3,
+      "unscorable": 1
+    },
+    "current_check_counts": {
+      "pass": 96,
+      "fail": 3,
+      "unscorable": 1
+    },
+    "improvements": [
+      "旧T8原文重复绕去重及挤占T9额度本轮未复现：T8 trust/boundary均repeated_evidence零分，A仍initial；T9新shared/trust +.01/+.02到.34/.22/.62并进入familiar。",
+      "T44明确shared/trust重复也均repeated_evidence，零分且计分日不变。",
+      "旧T11和T17漏收/降级在本轮对应轮次均explicit全额，T50遵守一句话且时间流逝不触发close。"
+    ],
+    "remaining": [
+      "相同漏识别类别转移至T2与T20，不能因旧轮次通过宣称已消失。",
+      "T3本轮shared已计分前置缺失，按第二轮规则将daily_limit记unscorable；T4已观察到非零变化，仍按固定预期记fail。"
+    ],
+    "limits": [
+      "T8 shared_context本轮contextual过滤，未独立验证该类在T8的重复抑制；T44提供shared的有效重复探针。",
+      "两次同语料生成非统计显著性实验；改善数不能单独归因为某项改动。",
+      "原文新消息的指纹去重已验证；没有重放同一source_message_id，不声明完成source重放测试。"
+    ]
+  },
+  "integrity": {
+    "complete_turns": 50,
+    "raw_integrity_true": 49,
+    "request_results": 290,
+    "request_complete": 290,
+    "postprocess_status_counts": {
+      "succeeded": 49,
+      "partial": 1
+    },
+    "business_rejections": [
+      {
+        "turn": 45,
+        "stage": "memory",
+        "reason": "invalid_restore",
+        "evidence": "runtime/acceptance-20261206-r2/growth/call-260.result.json 对已active的mem_8962e96e3e42提出restore，turn-45.json memory部分拒写。全部HTTP仍complete，state/bond succeeded，关系零分和回复边界证据充分，本轮两个fixture检查均pass。"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 563858,
+    "completion_tokens": 82799,
+    "total_tokens": 646657
+  },
+  "verified": {
+    "all_turn_deltas_equal_event_sum_and_postprocess": true,
+    "all_current_source_fingerprints_match_normalized_user_text": true,
+    "same_day_positive_event_type_count_at_most_one": true,
+    "all_other_visitor_character_bonds_unchanged": true,
+    "stage_transitions_match_actual_values_and_positive_days": true,
+    "final_a": [
+      0.98,
+      0.535,
+      0.68
+    ],
+    "final_a_stage": "trusted",
+    "final_b": [
+      0.32,
+      0.21,
+      0.62
+    ],
+    "final_b_stage": "initial",
+    "familiar_first_turn": 9,
+    "trusted_first_turn": 20,
+    "evidence_read": "已读取全部50轮JSON的response.reply/before/after/prompt_slots/postprocess/events，290份call结果及对应request；按fixture的100项逐项评分。"
+  }
+}
