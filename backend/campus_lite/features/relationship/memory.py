@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import math
-import re
+from contextlib import closing
 from typing import Any
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -10,11 +10,10 @@ from datetime import datetime, timezone
 from ...schemas import MemoryItem
 from ...storage import Storage
 from .memory_policy import MEMORY_TYPES, PROFILE_TYPES, MemoryConflict, effective_status, expiration, extraction_scope
+from .memory_retrieval import MemoryRanker, select_memories
 
 
 PROFILE_MEMORY_TYPES = PROFILE_TYPES
-SEMANTIC_RECALL_THRESHOLD = 0.28
-KEYWORD_RECALL_THRESHOLD = 0.25
 
 
 @dataclass
@@ -77,29 +76,16 @@ class MemoryService:
         query_vector: list[float] | None = None,
         embedding_provider: str | None = None,
     ) -> list[MemoryItem]:
+        if limit <= 0:
+            return []
         session = self.storage.get_session(session_id)
         if not session:
             return []
-        recall_rows = self.storage.search_memories(
-            session["visitor_id"],
-            session["character_id"],
-            session_id,
-            user_message,
-            limit,
-        )
-        semantic_rows = []
-        semantic_scores: dict[str, float] = {}
-        if query_vector and embedding_provider:
-            semantic_rows = self.storage.vector_memory_candidates(
-                session["visitor_id"],
-                session["character_id"],
-                session_id,
-                embedding_provider,
-            )
-            semantic_scores = self._semantic_scores(semantic_rows, query_vector)
-            semantic_rows = [row for row in semantic_rows if semantic_scores.get(row["id"], 0) >= 0.18]
-        memories = self._dedupe([self.row_to_memory(row) for row in [*recall_rows, *semantic_rows]])
-        return self._rank_hybrid(memories, user_message, semantic_scores)[:limit]
+        with closing(self.storage.iter_recall_memories(
+            session['visitor_id'], session['character_id'], session_id, embedding_provider,
+        )) as rows:
+            selected = select_memories(rows, user_message, limit, query_vector if embedding_provider else None)
+        return [self.row_to_memory(row) for row in selected]
 
     def extraction_context(self, session_id: str, user_text: str, character) -> dict:
         # Prioritize relevant candidates, then recent records so short corrections can resolve a target.
@@ -275,74 +261,15 @@ class MemoryService:
         return summary
 
     def _rank_hybrid(
-        self,
-        memories: list[MemoryItem],
-        query: str,
+        self, memories: list[MemoryItem], query: str,
         semantic_scores: dict[str, float] | None = None,
     ) -> list[MemoryItem]:
-        query_terms = set(self._terms(query))
-        query_compact = self._compact_text(query)
+        ranker = MemoryRanker(query)
         semantic_scores = semantic_scores or {}
-        has_semantic = bool(semantic_scores)
-
-        def score(item: MemoryItem) -> tuple[float, float, float, str]:
-            content_terms = set(self._terms(item.content))
-            keyword_score = self._keyword_score(query_terms, query_compact, content_terms, item.content)
-            semantic_score = max(0.0, min(1.0, semantic_scores.get(item.id, 0.0)))
-            is_profile = item.memory_type in PROFILE_MEMORY_TYPES
-            if not is_profile and semantic_score < SEMANTIC_RECALL_THRESHOLD and keyword_score < KEYWORD_RECALL_THRESHOLD:
-                return (-1.0, item.importance, item.confidence, item.updated_at)
-            type_score = {
-                "stable_user_info": 1.0,
-                "user_preference": 0.85,
-                "relationship_progress": 0.7,
-                "open_thread": 0.6,
-                "recent_emotion": 0.4,
-            }.get(item.memory_type, 0)
-            scope_score = {"global": 1.0, "character": 0.75, "session": 0.5}.get(item.memory_scope, 0)
-            if has_semantic:
-                final_score = (
-                    semantic_score * 0.42
-                    + keyword_score * 0.32
-                    + item.importance * 0.14
-                    + item.confidence * 0.07
-                    + type_score * 0.03
-                    + scope_score * 0.02
-                )
-            else:
-                final_score = (
-                    keyword_score * 0.55
-                    + item.importance * 0.22
-                    + item.confidence * 0.10
-                    + type_score * 0.08
-                    + scope_score * 0.05
-                )
-            return (final_score, item.importance, item.confidence, item.updated_at)
-
-        ranked = sorted(memories, key=score, reverse=True)
-        return [item for item in ranked if score(item)[0] >= 0]
-
-    def _semantic_scores(self, rows: list[Any], query_vector: list[float]) -> dict[str, float]:
-        scores: dict[str, float] = {}
-        for row in rows:
-            try:
-                vector = json.loads(row["vector_json"])
-            except (TypeError, json.JSONDecodeError):
-                continue
-            score = self._cosine(query_vector, vector)
-            if score > 0:
-                scores[row["id"]] = score
-        return scores
-
-    def _cosine(self, left: list[float], right: list[float]) -> float:
-        if not left or not right or len(left) != len(right):
-            return 0.0
-        dot = sum(a * b for a, b in zip(left, right))
-        left_norm = math.sqrt(sum(a * a for a in left))
-        right_norm = math.sqrt(sum(b * b for b in right))
-        if not left_norm or not right_norm:
-            return 0.0
-        return dot / (left_norm * right_norm)
+        scored = [(ranker.score(item.model_dump(), ranker.keyword_score(item.content),
+                    max(0., min(1., semantic_scores.get(item.id, 0.))), has_semantic=bool(semantic_scores)), item)
+                  for item in memories]
+        return [item for score, item in sorted(scored, key=lambda pair: pair[0], reverse=True) if score[0] >= 0]
 
     def _dedupe(self, memories: list[MemoryItem]) -> list[MemoryItem]:
         seen: set[str] = set()
@@ -354,34 +281,3 @@ class MemoryService:
             seen.add(key)
             result.append(item)
         return result
-
-    def _terms(self, text: str) -> list[str]:
-        value = (text or "").lower()
-        terms: list[str] = []
-        for chunk in re.findall(r"[a-z0-9_]+|[\u4e00-\u9fff]+", value):
-            if len(chunk) < 2:
-                continue
-            if re.fullmatch(r"[\u4e00-\u9fff]+", chunk):
-                terms.append(chunk)
-                terms.extend(chunk[index : index + 2] for index in range(len(chunk) - 1))
-            else:
-                terms.append(chunk)
-        return [term for term in terms if len(term) >= 2]
-
-    def _keyword_score(
-        self,
-        query_terms: set[str],
-        query_compact: str,
-        content_terms: set[str],
-        content: str,
-    ) -> float:
-        if not query_terms or not content_terms:
-            return 0.0
-        overlap = len(query_terms & content_terms)
-        overlap_score = min(overlap / 3.0, 1.0)
-        content_compact = self._compact_text(content)
-        phrase_score = 0.35 if query_compact and content_compact and (query_compact in content_compact or content_compact in query_compact) else 0.0
-        return min(overlap_score + phrase_score, 1.0)
-
-    def _compact_text(self, text: str) -> str:
-        return re.sub(r"[^\w\u4e00-\u9fff]+", "", (text or "").lower())

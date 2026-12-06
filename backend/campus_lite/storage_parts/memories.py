@@ -158,7 +158,7 @@ class MemoryStorageMixin:
         character_id: str,
         session_id: str,
         provider: str,
-        limit: int = 200,
+        limit: int | None = None,
     ) -> list[sqlite3.Row]:
         with self.connect() as conn:
             return conn.execute(
@@ -176,8 +176,27 @@ class MemoryStorageMixin:
                 ORDER BY memories.importance DESC, memories.confidence DESC, memories.updated_at DESC
                 LIMIT ?
                 """,
-                (provider, visitor_id, character_id, session_id, session_id, limit),
+                (provider, visitor_id, character_id, session_id, session_id, -1 if limit is None else max(0, limit)),
             ).fetchall()
+
+    def iter_recall_memories(self, visitor_id: str, character_id: str, session_id: str, provider: str | None):
+        """Stream visible active rows; ranking, deduplication and limits belong to recall."""
+        with self.connect() as conn:
+            cursor = conn.execute(
+                f"""SELECT {self._memory_select_with_source_time('memories.*')}, embeddings.vector_json
+                    FROM memories
+                    LEFT JOIN embeddings ON embeddings.owner_type = 'memory'
+                      AND embeddings.owner_id = memories.id AND embeddings.provider = ?
+                    LEFT JOIN messages AS source_messages ON source_messages.id = memories.source_message_id
+                    WHERE {self._memory_scope_where('memories')}
+                      AND {self._memory_active_where('memories')}""",
+                (provider, visitor_id, character_id, session_id, session_id),
+            )
+            try:
+                while batch := cursor.fetchmany(128):
+                    yield from batch
+            finally:
+                cursor.close()
 
     def update_memory_item(
         self,
@@ -381,81 +400,3 @@ class MemoryStorageMixin:
                 """,
                 (visitor_id, character_id, session_id, session_id, limit),
             ).fetchall()
-
-    def search_memories(self, visitor_id: str, character_id: str, session_id: str, query: str, limit: int = 8) -> list[sqlite3.Row]:
-        cleaned = re.sub(r"[^\w\u4e00-\u9fff]+", " ", query)
-        terms = " ".join(part for part in cleaned.split() if len(part) >= 2)
-        with self.connect() as conn:
-            if terms:
-                try:
-                    rows = conn.execute(
-                        f"""
-                        SELECT {self._memory_select_with_source_time("memories.*")}
-                        FROM memory_fts
-                        JOIN memories ON memories.id = memory_fts.memory_id
-                        LEFT JOIN messages AS source_messages
-                          ON source_messages.id = memories.source_message_id
-                        WHERE memory_fts MATCH ?
-                          AND {self._memory_active_where('memories')}
-                          AND memories.visitor_id = ? AND (
-                            memories.memory_scope = 'global'
-                            OR (memories.memory_scope = 'character' AND memories.character_id = ?)
-                            OR (memories.memory_scope = 'session' AND memories.session_id = ?)
-                            OR (memories.memory_scope = '' AND memories.session_id = ?)
-                          )
-                        ORDER BY memories.importance DESC, memories.confidence DESC, memories.updated_at DESC
-                        LIMIT ?
-                        """,
-                        (terms, visitor_id, character_id, session_id, session_id, limit),
-                    ).fetchall()
-                    if rows:
-                        return rows
-                except sqlite3.Error:
-                    pass
-            candidates = conn.execute(
-                f"""
-                SELECT {self._memory_select_with_source_time("memories.*")}
-                FROM memories
-                LEFT JOIN messages AS source_messages
-                  ON source_messages.id = memories.source_message_id
-                WHERE {self._memory_scope_where("memories")}
-                  AND {self._memory_active_where('memories')}
-                ORDER BY importance DESC, confidence DESC, updated_at DESC
-                """,
-                (visitor_id, character_id, session_id, session_id),
-            ).fetchall()
-        return self._rank_text_memory_candidates(query, candidates, limit)
-
-    def _rank_text_memory_candidates(self, query: str, rows: list[sqlite3.Row], limit: int) -> list[sqlite3.Row]:
-        query_terms = set(self._memory_relevance_terms(query))
-        if not query_terms:
-            return []
-        scored: list[tuple[float, sqlite3.Row]] = []
-        query_compact = self._normalize_memory_key(query)
-        for row in rows:
-            content = str(row["content"] or "")
-            content_terms = set(self._memory_relevance_terms(content))
-            overlap = len(query_terms & content_terms)
-            compact = self._normalize_memory_key(content)
-            substring_boost = 2 if query_compact and (query_compact in compact or compact in query_compact) else 0
-            score = overlap + substring_boost
-            if score <= 0:
-                continue
-            score += float(row["importance"] or 0) * 0.4 + float(row["confidence"] or 0) * 0.2
-            scored.append((score, row))
-        scored.sort(key=lambda item: (item[0], float(item[1]["importance"] or 0), float(item[1]["confidence"] or 0), str(item[1]["updated_at"] or "")), reverse=True)
-        return [row for _, row in scored[:limit]]
-
-    def _memory_relevance_terms(self, text: str) -> list[str]:
-        stop_terms = {"用户", "角色", "当前", "会话", "询问", "是否", "什么", "一个", "这个", "那个"}
-        value = (text or "").lower()
-        terms: list[str] = []
-        for chunk in re.findall(r"[a-z0-9_]+|[\u4e00-\u9fff]+", value):
-            if len(chunk) < 2:
-                continue
-            if re.fullmatch(r"[\u4e00-\u9fff]+", chunk):
-                terms.append(chunk)
-                terms.extend(chunk[index : index + 2] for index in range(len(chunk) - 1))
-            else:
-                terms.append(chunk)
-        return [term for term in terms if len(term) >= 2 and term not in stop_terms]
