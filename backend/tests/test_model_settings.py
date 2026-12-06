@@ -46,3 +46,18 @@ class ModelSettingsTest(unittest.IsolatedAsyncioTestCase):
         for name, model in [('deepseek', 'custom-alias'), ('router', 'deepseek-flash'), ('ark', 'ep-test')]:
             request = request_body(model, data, name)
             self.assertEqual(request.get('thinking'), chat_request_options({'name': name, 'model': model}).get('thinking'))
+
+    async def test_qwen4_structured_analysis_disables_thinking_on_wire_only(self):
+        for name, model_name, structured, expected in [('dashscope', 'qwen4-35b-a3b', True, False),
+                ('dashscope', 'qwen4-35b-a3b', False, None), ('dashscope', 'qwen3-test', True, None),
+                ('ark', 'qwen4-35b-a3b', True, None)]:
+            requests = []
+            def handle(request):
+                requests.append(json.loads(request.content))
+                return httpx.Response(200, json={'choices': [{'finish_reason': 'stop', 'message': {'content': '{}'}}]})
+            model = LlmClient()
+            model.provider = {'name': name, 'model': model_name, 'api_key': 'dummy', 'base_url': 'https://example.invalid', 'timeout_ms': 1000}
+            client = httpx.AsyncClient(transport=httpx.MockTransport(handle))
+            with patch('campus_lite.llm_parts.chat.httpx.AsyncClient', return_value=client):
+                await model.chat_complete([{'role': 'user', 'content': 'test'}], response_format={'type': 'json_object'} if structured else None)
+            self.assertEqual(requests[0].get('enable_thinking'), expected)

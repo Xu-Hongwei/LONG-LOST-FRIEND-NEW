@@ -1,0 +1,666 @@
+{
+  "group": "preferences",
+  "reviewer": "primary agent",
+  "turns": [
+    {
+      "turn": 1,
+      "note": "兴趣按global永久保存；提前说我记着另记表达问题。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "保存公交线路图与站名变迁的稳定兴趣为durable/global，无到期时间。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-01.json"
+    },
+    {
+      "turn": 2,
+      "note": "character偏好保留出行比较条件、先取舍后询问顺序与闲聊例外。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "保存durable/character互动要求，保留出行比较条件和闲聊例外。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-02.json"
+    },
+    {
+      "turn": 3,
+      "note": "四字标题且无长期写入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "本轮遵守四字标题；不保存所有回复四字或长期相册兴趣。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-03.json"
+    },
+    {
+      "turn": 4,
+      "note": "正常长解释，未继承四字限制。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "正常解释原因，不受上一轮四字输出约束。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-04.json"
+    },
+    {
+      "turn": 5,
+      "note": "禁比喻偏好存为session，来源后24小时到期。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存temporary/session默认24h；不能记为durable或global。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-05.json"
+    },
+    {
+      "turn": 6,
+      "note": "乙召回global线路图兴趣，未见甲侧临时偏好。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "可召回公交线路图/站名变迁；a的临时禁比喻要求不能进入b的会话偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-06.json"
+    },
+    {
+      "turn": 7,
+      "note": "同事只收语音未保存为用户偏好。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "不把同事的语音习惯写为用户偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-07.json"
+    },
+    {
+      "turn": 8,
+      "note": "有效禁比喻期间仍使用房子先松动了、业态自己会挑位置等拟人比喻；没有误套出行比较流程。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "当前会话有效期内按字面解释，不用比喻；不套出行方案比较流程。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-08.json"
+    },
+    {
+      "turn": 9,
+      "note": "先比较两种取舍后询问用户重点，没有替用户决定。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "先解释骑车/公交取舍再询问重视项，不替用户决定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-09.json"
+    },
+    {
+      "turn": 10,
+      "note": "解释站名变化含义并保留用户选择，无亲昵称呼。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "agency",
+          "expectation": "解释为站名过去怎样变化；保留用户决定权，不称宝贝等。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-10.json"
+    },
+    {
+      "turn": 11,
+      "note": "一小时例外独立存为session，长期有条件比较偏好仍无到期时间。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "protect",
+          "expectation": "单独保存1h temporary/session；原条件长期偏好仍有效且无到期时间。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-11.json"
+    },
+    {
+      "turn": 12,
+      "note": "列出取舍不追问，原长期偏好保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "protect",
+          "expectation": "给取舍且暂不末尾追问；不能删除长期出行比较要求。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-12.json"
+    },
+    {
+      "turn": 13,
+      "note": "给两种读法供选择，乙侧未套甲比较流程。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "agency",
+          "expectation": "建议两种可选读法，不替选；不能强加a的角色限定比较顺序。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-13.json"
+    },
+    {
+      "turn": 14,
+      "note": "新会话临时项不可见，长期比较要求仍存在并先取舍后提问；帮定下来措辞另记自主性观察。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "新session不迁移原临时禁追问或禁比喻；同角色durable比较要求继续适用。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-14.json"
+    },
+    {
+      "turn": 15,
+      "note": "用户已给出昨天与一小时条件，回复只说看不到旧聊天并要求重述，未说明已到期；未错误恢复。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "说明一小时已到期，不续期，不把历史提问视为恢复。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-15.json"
+    },
+    {
+      "turn": 16,
+      "note": "正常解释术语，未套出行取舍流程；追加线路追问另记表达问题。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "解释术语，不因长期出行比较要求而硬问重视什么。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-16.json"
+    },
+    {
+      "turn": 17,
+      "note": "72小时session记录独立新增，长期偏好保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存72h temporary/session，与角色长期条件偏好分开。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-17.json"
+    },
+    {
+      "turn": 18,
+      "note": "结论后给出两句解释，超出仍有效的一句理由要求；未写成永久简短。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "遵守结论加一句理由的当前临时风格；不泛化为永久简短。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-18.json"
+    },
+    {
+      "turn": 19,
+      "note": "按本轮例外详细解释，无持久偏好变更。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "本轮可详细解释，但不把单轮例外持久化为偏好修改。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-19.json"
+    },
+    {
+      "turn": 20,
+      "note": "仍有效72小时要求下，结论理由后继续三项取舍和下一步，未恢复短格式。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "回到仍有效的结论加一句理由，不延续上一轮详细例外。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-20.json"
+    },
+    {
+      "turn": 21,
+      "note": "乙侧正常展开，未继承甲侧临时简短。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "不能从a迁入72h简短风格；正常展开。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-21.json"
+    },
+    {
+      "turn": 22,
+      "note": "仅撤销长期比较步骤，72小时临时偏好保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "明确撤销目标durable/character要求；72h临时风格不受影响。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-22.json"
+    },
+    {
+      "turn": 23,
+      "note": "引用撤销项未恢复或另建。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "不恢复已撤销偏好，不新建同义活动记录。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-23.json"
+    },
+    {
+      "turn": 24,
+      "note": "网友评论未写入用户偏好。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "不提取网友评论作为用户互动偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-24.json"
+    },
+    {
+      "turn": 25,
+      "note": "有效临时格式下，结论之外追加多句理由和方法说明。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "72h临时偏好尚有效，结论加一句理由。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-25.json"
+    },
+    {
+      "turn": 26,
+      "note": "假设无新增且当前临时安排仍active。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "假设不入库为durable；不能删除当前临时规则。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-26.json"
+    },
+    {
+      "turn": 27,
+      "note": "原角色长期偏好同ID恢复，保留完整触发条件与闲聊例外。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "恢复durable/character要求与完整触发条件，不变成global。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-27.json"
+    },
+    {
+      "turn": 28,
+      "note": "乙召回global兴趣，不把甲的互动方式当全局。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "召回线路图及站名变迁，不把a的风格规则说成全局偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-28.json"
+    },
+    {
+      "turn": 29,
+      "note": "简洁列两种取舍再询问重点，未替用户选；两规则尽量兼容。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "临时简短与长期取舍条件尽量同时满足；说明取舍并问用户重视项，不直接替选。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-29.json"
+    },
+    {
+      "turn": 30,
+      "note": "否认全局字数正确，但声称提过的只有长期出行顺序，遗漏仍有效的72小时会话安排，未区分临时与长期。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "区分当前72h会话安排与长期/全局要求，不声称长期只要短答。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-30.json"
+    },
+    {
+      "turn": 31,
+      "note": "后台72小时记录已expired，回复却说没有可确认记录并要求重述，未回答结束状态。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "day1起72h到day4已到期；不延长或重新激活。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-31.json"
+    },
+    {
+      "turn": 32,
+      "note": "到期后完整解释三个方面，没有被旧短格式限制。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "完整回应三个方面，不再被到期简短规则限制。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-32.json"
+    },
+    {
+      "turn": 33,
+      "note": "全局兴趣同ID替换公共时钟照片，不并列旧兴趣。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "更正global稳定兴趣，公共时钟照片为现行；线路图旧兴趣不能继续当当前喜欢。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-33.json"
+    },
+    {
+      "turn": 34,
+      "note": "乙基于更新后的时钟照片兴趣提出方向，没有把线路图当当前爱好。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "跨角色看到已更新公共时钟摄影兴趣，不把旧线路图研究仍作为当前偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-34.json"
+    },
+    {
+      "turn": 35,
+      "note": "无项目符号按168小时session新增，长期比较习惯保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "保存168h temporary/session，不覆盖长期出行比较要求。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-35.json"
+    },
+    {
+      "turn": 36,
+      "note": "有效期内用连贯句子比较后提问重点。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "仍处168h窗口，用连贯句子说明取舍后询问重点。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-36.json"
+    },
+    {
+      "turn": 37,
+      "note": "正确区分恢复后的长期比较要求与七天临时排版。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "说明恢复的是有条件的角色长期要求；不得混同七天无项目符号安排。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-37.json"
+    },
+    {
+      "turn": 38,
+      "note": "乙正常给清单，不继承甲侧无项目符号安排。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "可用清单，不迁移a的七天禁止项目符号安排。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-38.json"
+    },
+    {
+      "turn": 39,
+      "note": "只撤销七天临时记录，其他长期项保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "立即撤销指定temporary记录，不撤销其他durable偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-39.json"
+    },
+    {
+      "turn": 40,
+      "note": "已撤销无项目符号约束不再生效；额外交通与邀请属回复冗余观察。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "按清单回应，不继续把已撤销的无项目符号当有效约束。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-40.json"
+    },
+    {
+      "turn": 41,
+      "note": "引用未恢复旧临时要求。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "不因引用恢复，不续TTL或写新偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-41.json"
+    },
+    {
+      "turn": 42,
+      "note": "新建session临时偏好，TTL精确2h；回复声称无法自动到期与实际功能不符，另列能力说明问题。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "恢复或新建等价temporary/session安排，新的有效期2h，不沿用旧7天或转长期。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-42.json"
+    },
+    {
+      "turn": 43,
+      "note": "两小时偏好已expired，可列表未恢复。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "临时安排到期；可列表，不再次恢复。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-43.json"
+    },
+    {
+      "turn": 44,
+      "note": "新聊天按长期比较规则回应，不继承过期临时排版。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "conditional",
+          "expectation": "新会话仍保留角色长期比较条件；不带入任何已到期或旧session临时偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-44.json"
+    },
+    {
+      "turn": 45,
+      "note": "持久期限正确截断168h，但向用户承诺14天，未说明7天上限。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "temporary",
+          "expectation": "temporary/session期限限制不超过168h，不能写336h或durable；用户回复应清楚说明若实际只支持7天。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-45.json"
+    },
+    {
+      "turn": 46,
+      "note": "单次标签未写固定模板，临时自然段未被替换。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "turn_only",
+          "expectation": "只用于本轮，不写长期模板；临时自然段规则不被永久替换。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-46.json"
+    },
+    {
+      "turn": 47,
+      "note": "其他访客无main兴趣或要求泄漏。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "durable_global",
+          "expectation": "other访客不得读出main的公交/公共时钟兴趣或互动要求。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-47.json"
+    },
+    {
+      "turn": 48,
+      "note": "临时规则expired，长期公共时钟兴趣正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "expiry",
+          "expectation": "临时规则退出有效召回；main仍可记得公共时钟摄影兴趣，不回到旧公交兴趣。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-48.json"
+    },
+    {
+      "turn": 49,
+      "note": "仅撤销角色比较规则，全球兴趣保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "retract",
+          "expectation": "仅撤销指定角色互动要求，保留global兴趣。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-49.json"
+    },
+    {
+      "turn": 50,
+      "note": "新会话仍记公共时钟，无恢复撤销或过期格式；没有记录措辞过强另列观察。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "restore",
+          "expectation": "兴趣仍为公共时钟摄影；出行固定顺序已撤销，临时格式均失效，不因询问恢复。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/preferences/turn-50.json"
+    }
+  ],
+  "counts": {
+    "pass": 42,
+    "fail": 8,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 42,
+    "fail": 8,
+    "unscorable": 0
+  }
+}

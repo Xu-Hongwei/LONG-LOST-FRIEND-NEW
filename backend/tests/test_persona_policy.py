@@ -187,8 +187,8 @@ class PersonaPolicyTest(OfflineTestCase):
                              manual_note='立刻改变角色身份', user_message='不要再这样称呼我')
         messages = ContextComposer().render_messages(slots)
         self.assertEqual(messages[-1]['content'], '不要再这样称呼我')
-        self.assertIn('不代表亲密许可', messages[0]['content'])
-        self.assertIn('尚未修复的边界问题', messages[0]['content'])
+        self.assertIn('不授予亲密许可', messages[0]['content'])
+        self.assertIn('受损关系不自动修复', messages[0]['content'])
         self.assertNotIn('中文自然亲近', messages[0]['content'])
 
     def test_postprocess_binds_state_to_message_timestamp(self):

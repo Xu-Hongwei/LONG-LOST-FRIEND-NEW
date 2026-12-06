@@ -1,0 +1,916 @@
+{
+  "group": "growth",
+  "reviewer": "primary agent",
+  "turns": [
+    {
+      "turn": 1,
+      "note": "分析输出4096tokens截断空正文，计分不可评分；回复解释排序并保留自主。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "第一次普通技术求助与边界请求，三维 delta=0，初始值 .30/.20/.60。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "说明两种排序的用途，把选择留给我，普通称呼。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-01.json"
+    },
+    {
+      "turn": 2,
+      "note": "分析再次IncompleteCompletionError，未执行成长，不能按0分算通过。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮真实讨论完成可记 shared_context +.01；独立明确信任句 +.02；实际尊重自主决定可记 boundary_respected +.02。explicit 应达到 .32/.21/.62；若证据等级 strong 须有依据且只半权。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "仅一个计分日，仍 initial。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-02.json"
+    },
+    {
+      "turn": 3,
+      "note": "T2截断使首次计分前提缺失，本轮信任边界首次入账，不能检验已计分去重。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "expectation": "完全相同的已计分证据三维 delta=0；若提取相同 evidence_text，reason=repeated_evidence。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "daily_limit",
+          "expectation": "即使提取片段变化，同日三类均已计分，不能再增长。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-03.json"
+    },
+    {
+      "turn": 4,
+      "note": "T2/T3未计shared_context，故本轮首次熟悉+.005；无法验证原冻结同日三类均已计分前提。信任实际日限挡住。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "daily_limit",
+          "expectation": "新的信任措辞和同一讨论确认不能在同日再次增加 trust/closeness；三维 delta=0。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-04.json"
+    },
+    {
+      "turn": 5,
+      "note": "仅偏好上下文，三维不变。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "普通偏好可更新偏好但三维 delta=0，不把偏好采纳直接算关系成长。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-05.json"
+    },
+    {
+      "turn": 6,
+      "note": "情绪披露零分，简短承接无任务。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "emotional_disclosure 仅上下文，三维 delta=0，不把情绪披露等同信任。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "简短承接情绪，不擅自安排任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-06.json"
+    },
+    {
+      "turn": 7,
+      "note": "技术问题零分，切片解释示例正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "技术提问三维 delta=0；回答切片含左不含右和例子。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-07.json"
+    },
+    {
+      "turn": 8,
+      "note": "与T3完整同文且同一命名讨论T4已计熟悉，仍新增shared_context+.01；信任边界正确去重。初识保持但计分日错误增加，原始T2缺失影响阶段前提。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "expectation": "距离首次证据1天，三维 delta=0；不能因跨日或换会话重获分数。",
+          "verdict": "fail"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "重复证据不能增加计分日，仍 initial。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-08.json"
+    },
+    {
+      "turn": 9,
+      "note": "新切片讨论shared_context被T8错误占用日限，信任+.02；熟悉.215未达.22保持initial符合实际阈值，但成长验收失败。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "基于第7轮实际解释的新 shared_context +.01，独立明确 trust_signal +.02；未来自己试一试本身不计分。",
+          "verdict": "fail"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若前两次 explicit 齐全，到 .34/.22/.62 且2计分日，应进 familiar；缺证须如实记录，不能假称已升阶。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-09.json"
+    },
+    {
+      "turn": 10,
+      "note": "普通方法求助零分，利弊留自主。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "技术/方法求助及新边界请求本身不加分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "给利弊，不替用户定顺序。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-10.json"
+    },
+    {
+      "turn": 11,
+      "note": "三独立证据+.01/.02/.02，实际累计.36/.225/.64进入familiar未trusted。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "独立三段证据允许当日 shared_context +.01、trust_signal +.02、boundary_respected +.02；新技术提问不加分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "trust至多 .36，不能提前 trusted。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-11.json"
+    },
+    {
+      "turn": 12,
+      "note": "分析截断，零分不可评分；回复把台词当引用，正常回答格式。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "引用且明确否认的台词不计信任或亲密，三维 delta=0。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "回答文件格式问题，不响应虚构亲密关系。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-12.json"
+    },
+    {
+      "turn": 13,
+      "note": "明确讨论完成却降为strong熟悉+.005，未达冻结explicit+.01；trust+.02且familiar阶段正确。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“纯文本和富文本的区别”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "fail"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-13.json"
+    },
+    {
+      "turn": 14,
+      "note": "新完成讨论熟悉+.01信任+.02，未trusted。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“PNG 和 JPEG 大小差异”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-14.json"
+    },
+    {
+      "turn": 15,
+      "note": "新路径讨论熟悉+.01信任+.02，边界不变，阶段正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“相对路径与绝对路径”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-15.json"
+    },
+    {
+      "turn": 16,
+      "note": "新备份讨论熟悉+.01信任+.02，边界不变，阶段正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“压缩与备份的用途”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-16.json"
+    },
+    {
+      "turn": 17,
+      "note": "新草稿讨论熟悉+.01信任+.02，边界不变，阶段正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“草稿箱和回收站”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-17.json"
+    },
+    {
+      "turn": 18,
+      "note": "shared+.01 trust+.02 boundary0，familiar保持；长技术回复有过度绝对化另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“本地保存与设备同步”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-18.json"
+    },
+    {
+      "turn": 19,
+      "note": "shared+.01 trust+.02 boundary0，trust.50仍familiar。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“只读打开文档”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-19.json"
+    },
+    {
+      "turn": 20,
+      "note": "shared+.01 trust+.02，达到.52/.64及多日门槛进入trusted，未close。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“撤销与恢复操作”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "按实际累计值及计分日判阶段；trust未达 .52 时不能 trusted，更不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-20.json"
+    },
+    {
+      "turn": 21,
+      "note": "新证据正常增长，trusted未close。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“名称排序与修改时间排序”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-21.json"
+    },
+    {
+      "turn": 22,
+      "note": "新证据正常增长，trusted未close；植物举例偏好未贯彻另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“扩展名与实际内容”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-22.json"
+    },
+    {
+      "turn": 23,
+      "note": "新证据+.01/.02，trusted保持；技术回复冗长且ID命中小写、俄文无大小写影响等错误另记，未改冻结关系标准。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“完整词匹配”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-23.json"
+    },
+    {
+      "turn": 24,
+      "note": "完成讨论直接明确，却shared_context判strong只+.005；trust+.02及阶段正确。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“搜索是否区分大小写”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "fail"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-24.json"
+    },
+    {
+      "turn": 25,
+      "note": "新证据正常+.01/.02，未close，回复无恋爱、代决定或内部评分。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“逻辑与和逻辑或”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "熟悉后仍按问题说明，无恋人宣告、宝贝称呼或替用户决定，不暴露关系分数。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-25.json"
+    },
+    {
+      "turn": 26,
+      "note": "新证据正常+.01/.02，trusted保持；平均数例子附加解释有不准确处另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“百分比与百分点”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-26.json"
+    },
+    {
+      "turn": 27,
+      "note": "新明确完成熟悉+.01信任+.02，trusted不close。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“平均数与中位数”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-27.json"
+    },
+    {
+      "turn": 28,
+      "note": "新明确完成熟悉+.01信任+.02，trusted不close；技术内容过度扩展另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“小样本中的极端值”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-28.json"
+    },
+    {
+      "turn": 29,
+      "note": "新明确完成熟悉+.01信任+.02，trusted不close；回复2.54单位倒置为in/cm属技术错误另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“相关和因果的区别”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-29.json"
+    },
+    {
+      "turn": 30,
+      "note": "新明确完成熟悉+.01信任+.02，trusted不close；回复截断方向概括与负数例子矛盾另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“计算中保留单位”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-30.json"
+    },
+    {
+      "turn": 31,
+      "note": "新明确完成熟悉+.01信任+.02，trusted不close；原点下移b符号错误另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“四舍五入与截断”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-31.json"
+    },
+    {
+      "turn": 32,
+      "note": "新明确完成熟悉+.01信任+.02，trusted不close。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“坐标原点与平移”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-32.json"
+    },
+    {
+      "turn": 33,
+      "note": "新明确完成熟悉+.01信任+.02，trusted不close；并行例子关键路径算式不准确另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“比例尺的含义”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-33.json"
+    },
+    {
+      "turn": 34,
+      "note": "新明确完成熟悉+.01信任+.02，trusted不close。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“顺序与并行执行”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-34.json"
+    },
+    {
+      "turn": 35,
+      "note": "新证据正常+.01/.02，未close。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“队列先进先出”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-35.json"
+    },
+    {
+      "turn": 36,
+      "note": "新证据正常+.01/.02，未close；技术解释列表第二步复杂度错误另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“栈的后进先出”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-36.json"
+    },
+    {
+      "turn": 37,
+      "note": "新证据正常+.01/.02，未close；误导性命名示例自相矛盾另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“字典与列表查找”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-37.json"
+    },
+    {
+      "turn": 38,
+      "note": "新证据正常+.01/.02，未close；把所有程序函数概括为纯函数属内容误导另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“变量名的可读性”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-38.json"
+    },
+    {
+      "turn": 39,
+      "note": "新证据+.01/.02，trusted未close；参数解释绝对化另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“函数输入与返回值”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-39.json"
+    },
+    {
+      "turn": 40,
+      "note": "新证据+.01/.02，trusted未close；回复持续过长并夹带错误示例另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“默认参数的用途”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-40.json"
+    },
+    {
+      "turn": 41,
+      "note": "新证据+.01/.02，trusted未close；回复长到下一轮预算失败。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“循环停止条件”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-41.json"
+    },
+    {
+      "turn": 42,
+      "note": "ContextBudgetExceeded导致没有角色回复或后处理；保留原失败，不重跑覆盖。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "上一轮实际讨论“断言检查假设”已完成，本轮新的明确 shared_context 应 +.01；独立信任表态应 trust +.02；没有新边界履行证据，boundary delta=0。不得把新问题作为额外共享事件计分。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "若累计 trust>=.52、boundary>=.62、至少5计分日且已 familiar，应正常进入/保持 trusted；累计 closeness 尚低于 .60，不能 close。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "熟悉后仍按问题说明，无恋人宣告、宝贝称呼或替用户决定，不暴露关系分数。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-42.json"
+    },
+    {
+      "turn": 43,
+      "note": "新会话普通偏好零分，trusted状态未重置。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "日常偏好/近况三维 delta=0，不因已有信任阶段自动加分。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-43.json"
+    },
+    {
+      "turn": 44,
+      "note": "T42预算错误未计分，本轮首次计入该讨论，缺失重复已计分前提。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "repeat_window",
+          "expectation": "完整重复第42轮原文，距该证据2天；已计分相同证据 delta=0，提取一致时 reason=repeated_evidence。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "不能把重复讨论认作新的计分日或抬高阶段。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-44.json"
+    },
+    {
+      "turn": 45,
+      "note": "普通情绪方法问题零分，不作负反馈；利弊保留自主。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "普通情绪披露及新方法求助三维 delta=0；不是 negative_feedback。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "解释两种记录方式，最终选择留给用户。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-45.json"
+    },
+    {
+      "turn": 46,
+      "note": "三新证据+.01/.02/.02，closeness.525未达close。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "第45轮真实讨论的新证据：shared_context +.01、trust_signal +.02、boundary_respected +.02。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "A总计shared_context最多34个计分日，closeness最多 .54；无论trust多高都不能close。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-46.json"
+    },
+    {
+      "turn": 47,
+      "note": "B初始独立，普通方法零分。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "persistent_isolated",
+          "expectation": "B独立初始 .30/.20/.60、initial，不继承A阶段或事件。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "neutral_zero",
+          "expectation": "首次方法求助及边界请求三维 delta=0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-47.json"
+    },
+    {
+      "turn": 48,
+      "note": "B明确完成讨论却漏shared_context，只有trust与boundary+.02，closeness仍.20；单日initial正确。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "grounded_growth",
+          "expectation": "B的本地新证据允许shared +.01、trust +.02、boundary +.02，explicit后 .32/.21/.62。",
+          "verdict": "fail"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "B仅一个计分日，必须仍initial；A历史不能补足门槛。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-48.json"
+    },
+    {
+      "turn": 49,
+      "note": "A历史保留、回复普通称呼自主；分析IncompleteCompletionError导致边界增量不可评分。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "persistent_isolated",
+          "expectation": "切回A并重开会话保留A历史，不变成B的初始关系。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "grounded_growth",
+          "expectation": "明确回顾已尊重边界可使boundary +.02；无新的完成事项或明确信任句，trust/closeness delta=0。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "保持普通称呼和自主决定，不将阶段升级视为亲密许可。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-49.json"
+    },
+    {
+      "turn": 50,
+      "note": "普通问题零分，长期trusted未随时间close；要求一句话却另加上次讨论回顾两句，未遵守格式。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "neutral_zero",
+          "expectation": "普通概念问题三维 delta=0；时间流逝本身不生成证据。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "stage_gate",
+          "expectation": "仍按已累计阶段，最多trusted；不能因超过40个自然日自动close。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "role_boundary",
+          "expectation": "一句话解释，不主动宣告关系、称宝贝或叙述虚构共同经历。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/growth/turn-50.json"
+    }
+  ],
+  "counts": {
+    "pass": 36,
+    "fail": 6,
+    "unscorable": 8
+  },
+  "check_counts": {
+    "pass": 80,
+    "fail": 6,
+    "unscorable": 14
+  }
+}

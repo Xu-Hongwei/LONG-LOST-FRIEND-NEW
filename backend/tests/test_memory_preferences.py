@@ -46,6 +46,45 @@ class PreferenceMemoryTest(OfflineTestCase):
             self.assertEqual(result.rejected, ['non_reusable_preference'])
         self.assertEqual(self.items(), {})
 
+    def test_pronoun_correction_keeps_current_quote_and_visible_old_reference(self):
+        old = '我日常喜欢喝无糖豆浆'
+        mid = self.apply(old).records[0][0]
+        current = '我并不讨厌甜饮，只是日常更常选原来告诉你的那种'
+        result = self.apply(current, operation='replace', target_memory_id=mid, context=self.snapshot())
+        self.assertEqual(result.changed_count, 1)
+        self.assertEqual(self.items()[mid].content, current)
+        refs = self.memory.history.preference_references(self.other, self.memory.profile(self.other))
+        self.assertEqual(refs, {mid: [old]})
+        self.assertEqual(self.snapshot()['preference_references'], refs)
+        stranger, _ = self.store.resolve_visitor('stranger')
+        stranger_session = self.store.create_or_get_session(stranger, self.card.id)
+        self.assertEqual(self.memory.history.preference_references(stranger_session, list(self.items().values())), {})
+        self.apply('撤销这个偏好', operation='retract', target_memory_id=mid, context=self.snapshot())
+        self.assertEqual(self.memory.history.preference_references(self.sid, list(self.items().values())), {})
+
+    def test_private_old_preference_is_not_exposed_when_current_scope_widens(self):
+        mid = self.apply('我在你这里喜欢喝秘密配方', memory_scope='character').records[0][0]
+        self.apply('原来那种可以向所有角色提起', operation='replace', target_memory_id=mid,
+                   context=self.snapshot(), memory_scope='global')
+        current = list(self.items().values())
+        self.assertEqual(self.memory.history.preference_references(self.other, current), {})
+        self.assertEqual(self.memory.history.preference_references(self.sid, current)[mid], ['我在你这里喜欢喝秘密配方'])
+
+    def test_explicit_replacement_does_not_restore_old_preference(self):
+        mid = self.apply('我喜欢咖啡').records[0][0]
+        self.apply('现在只喜欢绿茶', operation='replace', target_memory_id=mid, context=self.snapshot())
+        self.assertEqual(self.memory.history.preference_references(self.sid, list(self.items().values())), {})
+
+    def test_temporary_preferences_do_not_depend_on_query_and_expire(self):
+        mid = self.apply('接下来72小时不做比喻', preference_horizon='temporary', ttl_hours=72).records[0][0]
+        self.assertEqual([m.id for m in self.memory.temporary_preferences(self.sid)], [mid])
+        self.assertEqual(self.memory.temporary_preferences(self.other), [])
+        with self.store.connect() as conn:
+            conn.execute("UPDATE memories SET expires_at='2020-01-01T00:00:00Z' WHERE id=?", (mid,))
+        self.assertEqual(self.memory.temporary_preferences(self.sid), [])
+        context = self.memory.history.recall(self.sid, '昨天的临时要求还在生效吗')
+        self.assertTrue(any(item.get('memory_id') == mid and item['status'] == 'expired' for item in context['items']))
+
     def test_durable_preference_keeps_scope_without_expiry(self):
         mid = self.apply(ttl_hours=2).records[0][0]
         self.assertIsNone(self.items()[mid].expires_at)

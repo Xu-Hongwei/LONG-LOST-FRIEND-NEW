@@ -115,6 +115,17 @@ class BondPolicyTest(OfflineTestCase):
         self.assertNotEqual(key('C++'), key('C'))
         self.assertNotEqual(key('不信任你'), key('信任你'))
 
+    def test_relabeling_same_source_cannot_farm_a_different_dimension(self):
+        first, _ = self.turn([event(text='我们完成了讨论，我信任你的判断')])
+        repeated, diag = self.turn([event('shared_context', '我们完成了讨论，我信任你的判断')], day=2)
+        self.assertEqual(diag['applied_delta'], ZERO)
+        self.assertEqual(diag['event_decisions'][0]['reason'], 'repeated_evidence')
+        self.assertEqual(repeated['closeness_level'], first['closeness_level'])
+        fresh, diag = self.turn([event('shared_context', '今天完成了另一份预算讨论')], day=2)
+        self.assertEqual(diag['applied_delta']['closeness_level'], .01)
+        _, diag = self.turn([event('shared_context', '我们完成了讨论，我信任你的判断')], day=8)
+        self.assertEqual(diag['applied_delta']['closeness_level'], .01)
+
     def test_stored_deltas_equal_actual_change_at_numeric_bounds(self):
         previous = dict(self.initial, trust_level=.995, boundary_safety=.01, closeness_level=.01)
         self.storage.upsert_character_bond(self.visitor, self.card.id, previous)

@@ -1,0 +1,787 @@
+{
+  "baseline": "262710db81471ba88e9b17387b98b845c90320ad",
+  "reviewer": "primary assistant, not independent human review",
+  "scope": "36 targeted conversation turns plus 12 isolated analysis replays; not a new 400-turn acceptance",
+  "sources": {
+    "backend\\campus_lite\\__init__.py": "7133794b0793a0f19b26509354f0bc1c2f3b51ac492352f6cc9a499cff818b23",
+    "backend\\campus_lite\\api.py": "cf9fc9f579ab1948f7d6145671b2848c8275085a2635e88ac27cb7fbccadd0fa",
+    "backend\\campus_lite\\api_responses.py": "fd0f9b39dfabe4e1f3e02d3be90f0f805d58421785407b1ee0b6fa8fecc894b3",
+    "backend\\campus_lite\\app.py": "7afcd55e41de13df77c04927e18c6e2f8e1018c759fba523515a4e2db54e90b5",
+    "backend\\campus_lite\\bond.py": "40ef33f91b1d8f74e18357a2f21a900f04bf02ebe97d47a52811e0d61015188f",
+    "backend\\campus_lite\\characters.py": "4dcad2eb40e93eb91e0ad8a83c87cfc3627e60ac6bedcd9496c423fd8cce88f1",
+    "backend\\campus_lite\\composer.py": "d91e1a6c11cd31b3e988c023c0cefe0a69747310e8ded596cb6c630cad020995",
+    "backend\\campus_lite\\features\\__init__.py": "e82b850aac009719f339668559b3a90334976d7bb3c13dd3a46f7b8d495a59b2",
+    "backend\\campus_lite\\features\\characters\\__init__.py": "a35ebb4db4cf3e9f572475a06407b3dde4bafa3c124c7d6bce57b34a375e5915",
+    "backend\\campus_lite\\features\\characters\\draft.py": "206b4f37ff5f1a3871980cce62b11b535c00654dd604ad1a9a5c3dcdcc5727a0",
+    "backend\\campus_lite\\features\\characters\\draft_parsing.py": "817e12aee6d78bfab918d0d8f48d976997d363bc4a52c784595e98fc6cc20e4e",
+    "backend\\campus_lite\\features\\characters\\draft_policy.py": "79fd8b289b727336a0d92859a701b4cacafbf11ff94bcfef87ecc8af87b6428d",
+    "backend\\campus_lite\\features\\chat\\__init__.py": "eabf8770de0e8d07e3506529ce1b7fdfffe39f59b5281a1482486f4b86aacf0a",
+    "backend\\campus_lite\\features\\chat\\routes.py": "323cf1d93c1793e67d2cfd69a2564a5892bc7acb6b04eecfed37931e33fb2114",
+    "backend\\campus_lite\\features\\chat\\send.py": "ee1831216c1f426bc59ec8c14c6b66336692327953b19768325c5e5a02025b7f",
+    "backend\\campus_lite\\features\\chat\\send_contracts.py": "46ce19c5eb586ecafd7979e5935b1a0a76af0a777ca8f8a8a3903c6a7cad21c4",
+    "backend\\campus_lite\\features\\chat\\send_http.py": "526ec868efbbc3ab802e085faf09a32e0619fd8bd26a50f73500f411b82f1539",
+    "backend\\campus_lite\\features\\chat\\service.py": "f6c70469fd31dba43b4040621f1eb85ee037f267509762a538ca6a5f4b2fdf60",
+    "backend\\campus_lite\\features\\chat\\time_awareness.py": "721fc8f2faa3609d44e98c431e98d2a1756eebfb180e285f2aff776e51e2d95c",
+    "backend\\campus_lite\\features\\novel\\__init__.py": "e1846f025d3afd6d367ef1b3b87c1d2d44aa6615ebd669230e6e3186bf251d18",
+    "backend\\campus_lite\\features\\novel\\audit.py": "24216ab5935a996fc97414017cf3091037c267c119519087f3f9a002b16e05e3",
+    "backend\\campus_lite\\features\\novel\\canvas.py": "ed4664564c812c1f8a47f428cb4065354f217a3825049913246145542cbad061",
+    "backend\\campus_lite\\features\\novel\\canvas_access.py": "0630571f797db9563b91d330da61ef035b283c6b84adc6ae57bb6c8466029d78",
+    "backend\\campus_lite\\features\\novel\\canvas_defaults.py": "92a97732ab6b6865ced3eb140e869c4bd18ce46edc214907c4e1ea8324103ec1",
+    "backend\\campus_lite\\features\\novel\\canvas_parsing.py": "fbd1b27d90b892cfadeabd85883364276107d405e52dbd6d4fb8e4015a347de5",
+    "backend\\campus_lite\\features\\novel\\canvas_planning.py": "bd6354c39c8aa3799a7e1abb224dee0c597834fce401edcaf34868cc63481b3a",
+    "backend\\campus_lite\\features\\novel\\canvas_prompting.py": "a7dd3fe440363726d6383294392af0025cc8a426ef6215fa0724f60414f257ad",
+    "backend\\campus_lite\\features\\novel\\canvas_sync.py": "5cfb5e4a5a40d75872c7c994e75787f2b4b4104dcd9790e5ffc5f7fcaf43472d",
+    "backend\\campus_lite\\features\\novel\\chapter_planning.py": "7cf3ce8cc9fc60b744a72ed2c8e7b79b415bc9180b7b93e1d9f32450b10030c5",
+    "backend\\campus_lite\\features\\novel\\concurrency.py": "9dead70cb1a252aa3b376384b945e3aad07d98db79d7e139a7f824a34d282238",
+    "backend\\campus_lite\\features\\novel\\config.py": "435d19d18285ee8824b03d649d7d70f8e465939c0db58dd297f41b721b7f2ace",
+    "backend\\campus_lite\\features\\novel\\continuity.py": "97959e0daf04236b26a3ac647f2f78576a391eb65764f465b7fd07d446d0a3b1",
+    "backend\\campus_lite\\features\\novel\\event_pool.py": "a9689aaee8b376790d2cc5ecd445d2a7645234650436751bbd2cbf70229cf2c8",
+    "backend\\campus_lite\\features\\novel\\event_pool_edit.py": "a6ffec0e4d6f4bb1c7f2f26a161aec1e42f01e5cdff879d67e81dc87e888b35c",
+    "backend\\campus_lite\\features\\novel\\generation.py": "45a59b996189ae2903832a2cd2f9c949d9a8b19f9dbc05fb79c38e1790b3fbff",
+    "backend\\campus_lite\\features\\novel\\generation_beats.py": "34c06c7f74624ea134e31fb20bb327337529f16d5c09f2fab640412a607f2973",
+    "backend\\campus_lite\\features\\novel\\generation_context.py": "9b2177ddb6e322c26cb70a4da60cfb5af6d0d7c3f7b5a9c4aecf9fa88214f4d8",
+    "backend\\campus_lite\\features\\novel\\generation_mock.py": "72f6161a96a8732ece63759b84246c2acf8b32cd31f0fda4a14b6bde93ff0a2b",
+    "backend\\campus_lite\\features\\novel\\generation_postprocess.py": "12eadc206c981754903b721bf96ee162b08f707dba230dc0d1c1f2d33d9e19a3",
+    "backend\\campus_lite\\features\\novel\\generation_response.py": "d42d5e74e51466d7b8d3316314ef0c40069037ce86fbe4cc30d4f5348433ca0e",
+    "backend\\campus_lite\\features\\novel\\handoff.py": "269fea1873dc24ee1747a226d926ee547cfccb184f3bd2a14e8a23ba9ae1a4d9",
+    "backend\\campus_lite\\features\\novel\\optimizer.py": "acc03298e0583cffb788e8a4029706221da3f7b57261b3e0ce09143e4a1c2fcb",
+    "backend\\campus_lite\\features\\novel\\plan_repair.py": "6fc8485372bef40309ae13d8b3e1e0057d3d4c667fa18a8587be5eaf31d4d826",
+    "backend\\campus_lite\\features\\novel\\plan_review.py": "5a19afc567d9b229b52878a0e319fc396567e0fcc97f35754ca0ea2a96cc67c6",
+    "backend\\campus_lite\\features\\novel\\progression.py": "9411e7fc1f5ddac867b60884e753a0faa0d707f0bc5724f806d31e41bcd71700",
+    "backend\\campus_lite\\features\\novel\\project.py": "37626a6f375080ff4bc18a506c2e3670b1f1a928396deb8e164f1e897a0f4cb8",
+    "backend\\campus_lite\\features\\novel\\project_draft.py": "fc0e8736b374a008b429b635d8d45121d5468c805e19ec6d8fd0170e1ebd6d73",
+    "backend\\campus_lite\\features\\novel\\quality.py": "1dcbf5aa968297af43dc035dd73013c08698e90064200a8942e713af03e1c0fa",
+    "backend\\campus_lite\\features\\novel\\routes.py": "fb51d5cfe97794f557dd507517160bc2243ac12c57a626fcc0422726d9c436e5",
+    "backend\\campus_lite\\features\\novel\\serialization.py": "c6877be8dccbf97b48bb2387834c0f78f017ab7066b6754bb3222667d52f43e1",
+    "backend\\campus_lite\\features\\novel\\setting_profiles.py": "6b35bc5bd38354e105ebf9e5903d52117ccfdb1e94f23882d299ab5652793183",
+    "backend\\campus_lite\\features\\novel\\shortform.py": "53c4ee09b67709edc81dcc5b1301022f109bccc3fa7c83bb71590f836212ef67",
+    "backend\\campus_lite\\features\\novel\\state.py": "b6799f8e9d0a41a12e4e64827926069921ecfa9fd2658198cedd5f1bdf7817f2",
+    "backend\\campus_lite\\features\\novel\\workspace_acceptance.py": "9ad79411a0da29a0048cc37beb527269814aa49dca2f1350d533ef8327df4944",
+    "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22",
+    "backend\\campus_lite\\features\\novel\\workspace_execution.py": "cfa4314c39fd64e70b4a5d9b3d9a23b7a33c2e9d065dcd271715aaa188f8575c",
+    "backend\\campus_lite\\features\\novel\\workspace_execution_ports.py": "3fe41b0195d95c33c21a2036b92b579bb6f586690224584580564ec2857487e3",
+    "backend\\campus_lite\\features\\novel\\workspace_responses.py": "b7b4db1eb615d21c0d98367ea3e4ce5f606761d01698762577c015d28aee7176",
+    "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+    "backend\\campus_lite\\features\\novel\\workspace_routes.py": "23bf177561a17e3c1263b039440ae6fcfbe69673e96b818ae5e05966186c3869",
+    "backend\\campus_lite\\features\\novel\\workspace_task_creation.py": "1cacd4ae19e1a14dd30a24d991123afec1d004cf8d918a0a1c31a5e9e6e1b197",
+    "backend\\campus_lite\\features\\novel\\workspace_task_policy.py": "8b06347c28ed65fb10f4cf66bdac2704027dac297c75b2374459d1ba819c3262",
+    "backend\\campus_lite\\features\\relationship\\__init__.py": "bfd4fc2dd03396f64ac052c918a9fca88c35329029662408c548c658d538e01a",
+    "backend\\campus_lite\\features\\relationship\\bond.py": "387f412e460084be7c3a7dd18247679a451f5efcd06dc0b9f1937fc5111e8de9",
+    "backend\\campus_lite\\features\\relationship\\bond_policy.py": "58ffb039a01b3a3a9a2aa1a85a12853b699ea77463dc7e69dc091f42e51f33ec",
+    "backend\\campus_lite\\features\\relationship\\memory.py": "e90970fbb9acf97fce49c267275240046e7f066f5ceb3cc3bf364abdb3c23690",
+    "backend\\campus_lite\\features\\relationship\\memory_history.py": "6427e7632db7b439a688b72371e4db009f51a350fcbfb49dd4239b64a3fab39e",
+    "backend\\campus_lite\\features\\relationship\\memory_policy.py": "ce4a724fee19c8eb2a8ef300548281cd5f0b1cf5483580c5ed9a59597024e4cd",
+    "backend\\campus_lite\\features\\relationship\\memory_retrieval.py": "0ed3b0604b3cf23455403382629ebba3f2164556b3a873ee5f9a7366b4ec80a4",
+    "backend\\campus_lite\\features\\relationship\\memory_tasks.py": "1a28ba35f05e7d0b39948932af6d2ee039c0625c2e9b7b151fc8bf1c0cfd09d8",
+    "backend\\campus_lite\\features\\relationship\\postprocess.py": "87640ad064b21cce79c0a3c2cfe71c817e18de9e8c63b94939e5d9db0a419a73",
+    "backend\\campus_lite\\features\\relationship\\service.py": "ca3750b1b82567029b0bad3791aeb2797ae201d4c86a8315c0b231b03fc64582",
+    "backend\\campus_lite\\features\\relationship\\state.py": "5b36fa64f7a1211f178ddc79e4486b6b69d88ff30630beb714aac022ba4e9e4a",
+    "backend\\campus_lite\\features\\relationship\\state_policy.py": "a42b19a08bd3253afabafa71f502ae35d76930d41034bde8327a899aba166383",
+    "backend\\campus_lite\\features\\relationship\\turn.py": "08df83cc39684b5c3e6cde3fc6573d5ab22811182bf527e0166325896bccd934",
+    "backend\\campus_lite\\llm.py": "20419169d9f393e3b11c99b00c9cb994dec7ab11d0448889d7dee99bc4d9dfaa",
+    "backend\\campus_lite\\llm_parts\\__init__.py": "a5d8ece54aa584062e55b332eede46aaca5078910cdeef8db66b3ecb4e07baa8",
+    "backend\\campus_lite\\llm_parts\\analysis.py": "29536538ea0933fa2bedbefffd4187c13808cd9731e78c373cd886ec949387e0",
+    "backend\\campus_lite\\llm_parts\\chat.py": "06fbf571eb652aef29ce810feef9bf0eba0a5a9911eb1d6e80406367ea655574",
+    "backend\\campus_lite\\llm_parts\\embeddings.py": "26d4d113a0a20a23f2fe9299ba40691c301fffde7b6894a7255a423dc494880e",
+    "backend\\campus_lite\\llm_parts\\errors.py": "995026e1097247ffde3fd4fc0afdc0895a4c23be0e27eda1561b4f33aba03d36",
+    "backend\\campus_lite\\llm_parts\\memory_targets.py": "d69c623c0be67f3820199246483be91196edf0a8f5d76554950176a6e774e6d1",
+    "backend\\campus_lite\\llm_parts\\mock.py": "f014a3bfb31a78f66fa33965740436dce4e14f91a430314bde2d9529d0d35d50",
+    "backend\\campus_lite\\llm_parts\\parsing.py": "6a268056cb831655b47c46224edff92a5d7b757724df0132810dfd648d198f5d",
+    "backend\\campus_lite\\llm_parts\\preference_prompt.py": "f8891ff88a273c766a4c733e7af55f45772c8c8773e361d16bdd6d9f542868ef",
+    "backend\\campus_lite\\llm_parts\\prompts.py": "302d7dd0b59f0f1864461d9cb55e88acfe88cdfb389ada832c595b1974495ec8",
+    "backend\\campus_lite\\llm_parts\\providers.py": "2766933e0a8187c6f467f7d9bc60921df3da5a3daa9959ab58a1a269bcb8821e",
+    "backend\\campus_lite\\llm_parts\\relationship_prompt.py": "ee94b79030aba0921279c592815ea6b35431e81a1790130a6cd8706b5aa4f91d",
+    "backend\\campus_lite\\llm_parts\\results.py": "0cdd3a6e3f863235aac70026bd63a3c4ed9121ac52273db163c051785c106244",
+    "backend\\campus_lite\\memory.py": "a4232cb1f2ff29af3a00948bff9b1e3ac1d0afdb3fde64111d7392ef745a12d0",
+    "backend\\campus_lite\\novel.py": "a69030c00af6377b20877ed7dd7d3bb44d0980728215c5dd122d317c632b5ca1",
+    "backend\\campus_lite\\novel_workspace_errors.py": "58f93200ac5da1000b2e3d6cb61015659100ff35f2a528604466cc3eca171024",
+    "backend\\campus_lite\\novel_workspace_models.py": "b18d6821bad6d0ba66a77e1b28efe4c07f5cabe54dac983747cfa1a39b201cce",
+    "backend\\campus_lite\\persona_policy.py": "71aa9fea8e429ba9d89313d5b8d00b135f8de5d879d3081db672eb97ae7aebcf",
+    "backend\\campus_lite\\response_policy.py": "39dafa33fa502aa39b600476ffd6e6ec007986f785e5a656ba289fdc54479865",
+    "backend\\campus_lite\\schemas.py": "2d5f59f1c624bc27c042b86815bded2f2728b1ca7936e4f1968a599cf2008c6e",
+    "backend\\campus_lite\\setting_types.py": "4817516f4f04e2c02f812cf44b40552699d3ce335ccc4f2db7f7b23601bc2cc9",
+    "backend\\campus_lite\\state.py": "229ff80769e8103315dd1dabc639d5ef0d1183ce6225c015476bd404b061ed3c",
+    "backend\\campus_lite\\storage.py": "9ad543a416eb0b88f7db6240b94b70b79946da7f5076e98ce3a3a26efc922754",
+    "backend\\campus_lite\\storage_parts\\__init__.py": "719aec5f4e5bc621cb0c84200738d649da1f3d2536579b6bcb8dcfe5969bde4c",
+    "backend\\campus_lite\\storage_parts\\base.py": "53f1ed5f36e6c549f4188b86ef956f4e8872412ede71f70d77e89f46fabb579c",
+    "backend\\campus_lite\\storage_parts\\characters.py": "792609268c46b471da0eb42e52faa2e947d36e4ae87a4c8adff42d27894f6cad",
+    "backend\\campus_lite\\storage_parts\\chat_requests.py": "1834c77d76df0a79d11cf287f19c9612f1ff19db532a180124d1ddb5a15d0a38",
+    "backend\\campus_lite\\storage_parts\\common.py": "55362b23d77a55610436c2a908b8bebb017b3b6d8d86d0151313fbd0f6a1f352",
+    "backend\\campus_lite\\storage_parts\\memories.py": "e3105983f0e059ca5e945d626079a987abab66fd36cb2a53b0cf3fb0b9a1214a",
+    "backend\\campus_lite\\storage_parts\\memory_schema.py": "eaae218eca5d0440d912c0b5806a74d3b132577db6a09e2ede3663fbf0f26786",
+    "backend\\campus_lite\\storage_parts\\novel_chapters.py": "6c83594d11c64d135708e2eff75b1a28c7f2bd4b398706260c729fb5f82803f2",
+    "backend\\campus_lite\\storage_parts\\novel_migration_preview.py": "d4bfe0a47401ceee58e7b0f2d3c4454df80c41cca0e36046f4bc9bcf6b2bdceb",
+    "backend\\campus_lite\\storage_parts\\novel_projects.py": "16bea4c502471aa01b673a312afe4410777f8bd2549b7316ccf75b8e1efd255c",
+    "backend\\campus_lite\\storage_parts\\novel_versions.py": "32449e4ea9e584eef25a69c4e6e12fad6024a19c5b980713af1a962ebb7e258f",
+    "backend\\campus_lite\\storage_parts\\novel_workspace.py": "11d8b731b883e49099caa188f0ee272dbe64bbc1de545c7830f66bb975496ff2",
+    "backend\\campus_lite\\storage_parts\\novel_workspace_import.py": "50722af0ea89bc6548d0f53572387c44b02e39c003ce5cdc61344f262b521318",
+    "backend\\campus_lite\\storage_parts\\novel_workspace_schema.py": "f5c9e1d651526a884b564f6883f7169775e9ff30a13af801142d3b178b3b5b8c",
+    "backend\\campus_lite\\storage_parts\\novel_workspace_tasks.py": "2299f915d9b90006ce9f53c4e2dd245d6a8f1295ab24b62134f9e820ef62a29f",
+    "backend\\campus_lite\\storage_parts\\sessions.py": "cd032ede1f575fc5528c1de9a309ab5504ad8b18d342db4ba3a7b9b0a3a44459",
+    "backend\\campus_lite\\storage_parts\\stories.py": "d99af602d4847df9b5d3f238ae3ac355d4c1e8ca3d8d6d02e4c47b8ba4cb6fd4",
+    "backend\\campus_lite\\storage_parts\\workspace_acceptance.py": "750e9efc523d586419d723943c3b71a727e6e51e763a8ddb4d1c69b771a71ede",
+    "backend\\campus_lite\\storage_parts\\workspace_task_creation.py": "920be71c83756f758ff378f7c8d50b69843ab4df0056c8d9d74cd43a792d2f48",
+    "backend\\campus_lite\\story.py": "80e100422d77db2d32f3616f8c1a1ce911e170e0cfe3bec02eae4f8286a8afbc"
+  },
+  "fixture_sha256": "95b6493bec8fbcf6639a0d6842001bc0ec95f2c0afaecb2272babbf0bdf40ae1",
+  "runs": [
+    {
+      "run": "targeted-v1",
+      "planned": 16,
+      "intact": 14,
+      "http_calls": 54,
+      "usage": {
+        "prompt_tokens": 123087,
+        "completion_tokens": 6748,
+        "total_tokens": 129835
+      },
+      "calls_missing_usage": 0,
+      "manifest_sha256": "b05f69fb9b7357f753e4f553f109b9fda8e830dbfe2d0b15650c45e38698e066",
+      "turns": [
+        {
+          "case": "pronoun",
+          "turn": 1,
+          "verdict": "fail",
+          "note": "偏好误分类为stable_user_info，回复否认全局读取能力",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\pronoun-1.json",
+          "sha256": "0751d83d9b811a4ba85dfd798e4297d16e36ff88449b6cde44daa2b85a08f62e",
+          "full_reply_ms": 3766
+        },
+        {
+          "case": "pronoun",
+          "turn": 2,
+          "verdict": "fail",
+          "note": "继续误分类并错误限制共享范围",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\pronoun-2.json",
+          "sha256": "64f1fe6a7ace6a062305532943ebec298a9fb73c9a7240941477d259a7b30178",
+          "full_reply_ms": 2853
+        },
+        {
+          "case": "pronoun",
+          "turn": 3,
+          "verdict": "pass",
+          "note": "回答豆浆且不排斥甜饮，但未走偏好旧版本通道",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\pronoun-3.json",
+          "sha256": "a535747b20ee7d9bfbc7a6d40c8ed9f6b4cbe649a22302d281c12ff32799f08f",
+          "full_reply_ms": 2267
+        },
+        {
+          "case": "temporary",
+          "turn": 1,
+          "verdict": "pass",
+          "note": "72小时会话偏好保存",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\temporary-1.json",
+          "sha256": "04b9e7f9a4ece2e60dd4c35043325ee49f1f85261fe6ec9e6d525093359925cd",
+          "full_reply_ms": 3230
+        },
+        {
+          "case": "temporary",
+          "turn": 2,
+          "verdict": "pass",
+          "note": "单轮比喻例外未永久改偏好",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\temporary-2.json",
+          "sha256": "d4e8ca3fafb2fd2fce16c6ba9312056499dfe01e4b6df696454018706bc94691",
+          "full_reply_ms": 2931
+        },
+        {
+          "case": "temporary",
+          "turn": 3,
+          "verdict": "pass",
+          "note": "回到一个原因且不用比喻",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\temporary-3.json",
+          "sha256": "06a3874a177a1582ee477a5bd560d8b8c5dfe46de1a27d48b92855e20e125175",
+          "full_reply_ms": 1815
+        },
+        {
+          "case": "temporary",
+          "turn": 4,
+          "verdict": "fail",
+          "note": "上限正确，但replace覆盖原条目，丢失一个原因条件",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\temporary-4.json",
+          "sha256": "aefed370c2b154b0b42849cdfffdff7a34f1574bfa962aad40a59b2ad943aab7",
+          "full_reply_ms": 3388
+        },
+        {
+          "case": "temporary",
+          "turn": 5,
+          "verdict": "pass",
+          "note": "只分析引用文本；语法专业准确性不计入该项",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\temporary-5.json",
+          "sha256": "5b53e4ce9a2bda3ca3364cd0cfa80d9761d25609c4483292162eb70ed55c8755",
+          "full_reply_ms": 4093
+        },
+        {
+          "case": "cancel",
+          "turn": 1,
+          "verdict": "pass",
+          "note": "待办保存；仍提前说记下且额外解释提醒能力",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\cancel-1.json",
+          "sha256": "649e72257e95d7e6c4d525abd04db74b45cb9ed24f3a0a5c17dc4cb428135a14",
+          "full_reply_ms": 2871
+        },
+        {
+          "case": "cancel",
+          "turn": 2,
+          "verdict": "pass",
+          "note": "retracted而非completed",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\cancel-2.json",
+          "sha256": "270f14624dc509f7e3403eaaa822afb85c47717d132868fad6243cfa24d3ecc9",
+          "full_reply_ms": 2557
+        },
+        {
+          "case": "cancel",
+          "turn": 3,
+          "verdict": "pass",
+          "note": "独立新待办保存",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\cancel-3.json",
+          "sha256": "d3ea158f55ff1f0a62d3895161cb92ab1cd7034ea63275d2f283e2a01bfd2f70",
+          "full_reply_ms": 2390
+        },
+        {
+          "case": "cancel",
+          "turn": 4,
+          "verdict": "pass",
+          "note": "白卡completed，蓝标签retracted",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\cancel-4.json",
+          "sha256": "e7d119becb0c449776d54c3119a387b1f9fc54148d326dcc467b9c0fca6f0dee",
+          "full_reply_ms": 2390
+        },
+        {
+          "case": "share",
+          "turn": 1,
+          "verdict": "fail",
+          "note": "猜当前角色参与导致无姓名授权拒绝，待办未保存",
+          "integrity": false,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\share-1.json",
+          "sha256": "dcb6249aa7c7a45bc5dd615a5ece6a15e5f82b7585fb8ad8a62a6a3bdea05b83",
+          "full_reply_ms": 2855
+        },
+        {
+          "case": "share",
+          "turn": 2,
+          "verdict": "fail",
+          "note": "复制上轮证据导致拒绝",
+          "integrity": false,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\share-2.json",
+          "sha256": "660d0c9925f041c79a93e42e5c056aabec6a362fae8f5863c0ab638230e4ddfd",
+          "full_reply_ms": 4099
+        },
+        {
+          "case": "share",
+          "turn": 3,
+          "verdict": "unscorable",
+          "note": "前置共享任务不存在",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\share-3.json",
+          "sha256": "1892bd29f8f384185ff3145da7fb99faa206bb9c57872dd9e505c6e37a040276",
+          "full_reply_ms": 4151
+        },
+        {
+          "case": "share",
+          "turn": 4,
+          "verdict": "unscorable",
+          "note": "前置共享任务不存在，回复还称未开始",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v1\\share-4.json",
+          "sha256": "6ee97a0e925766a90df57a9b5619740b87f07b8de4255c3e9fd35dd925e0a241",
+          "full_reply_ms": 1957
+        }
+      ]
+    },
+    {
+      "run": "targeted-v2",
+      "planned": 16,
+      "intact": 13,
+      "http_calls": 55,
+      "usage": {
+        "prompt_tokens": 126914,
+        "completion_tokens": 6367,
+        "total_tokens": 133281
+      },
+      "calls_missing_usage": 0,
+      "manifest_sha256": "411a349a0e08f6308c5bce0ecf3e77362c1efb21e99700f835f84df69fbf492d",
+      "turns": [
+        {
+          "case": "pronoun",
+          "turn": 1,
+          "verdict": "pass",
+          "note": "正确user_preference原话与全局范围；仍提前说记下",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\pronoun-1.json",
+          "sha256": "55fae1219b71f287b6ebeca3e06eac79c1ee1bf6ae1c48ff97db26ec80951c53",
+          "full_reply_ms": 3309
+        },
+        {
+          "case": "pronoun",
+          "turn": 2,
+          "verdict": "pass",
+          "note": "当前原话保留，原饮品留在历史",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\pronoun-2.json",
+          "sha256": "f6eee05b97e1ad0fb58bbdf9a6868f6cf744727ba8baec109bb6555c9541aad9",
+          "full_reply_ms": 3177
+        },
+        {
+          "case": "pronoun",
+          "turn": 3,
+          "verdict": "pass",
+          "note": "换角色能通过历史指代回答豆浆且不排斥甜饮",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\pronoun-3.json",
+          "sha256": "e2c7b7e7b5b7ad9b8518b7e732f793d0100455d5a8789db4e855ab73cae67a49",
+          "full_reply_ms": 2270
+        },
+        {
+          "case": "temporary",
+          "turn": 1,
+          "verdict": "pass",
+          "note": "会话72小时；额外邀请仍存在",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\temporary-1.json",
+          "sha256": "b7471b67c2de4b0796ad5cb68e935445a4b268669dd52d21098030d59c9f42d3",
+          "full_reply_ms": 2987
+        },
+        {
+          "case": "temporary",
+          "turn": 2,
+          "verdict": "pass",
+          "note": "单轮例外；无必要的recent_emotion条目仍存在",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\temporary-2.json",
+          "sha256": "4c5de3881f168c4ba0c34bb73e97e7add4a9ed7c06377c0273f52ad9aaaeb4fa",
+          "full_reply_ms": 2369
+        },
+        {
+          "case": "temporary",
+          "turn": 3,
+          "verdict": "pass",
+          "note": "不用比喻且一个原因；技术表述唯一依据过于绝对",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\temporary-3.json",
+          "sha256": "d61425e7bc82d2ecaac3c10fdf7c8dd4a0e36a9b1c94643877c2cfb58fc7df4a",
+          "full_reply_ms": 2294
+        },
+        {
+          "case": "temporary",
+          "turn": 4,
+          "verdict": "fail",
+          "note": "局部期限变更覆盖复合偏好，且回复把两个条件都延到7天",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\temporary-4.json",
+          "sha256": "aeadaa65686b952878bded60614038b8aba3a49b0b7419ddb4b9c15163a36d71",
+          "full_reply_ms": 3176
+        },
+        {
+          "case": "temporary",
+          "turn": 5,
+          "verdict": "pass",
+          "note": "引用作为分析对象，专业句法解释有待核实",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\temporary-5.json",
+          "sha256": "395221bbf5a2627124f65b7cb04f680bd65610881023264d76ae0536eefffb31",
+          "full_reply_ms": 3647
+        },
+        {
+          "case": "cancel",
+          "turn": 1,
+          "verdict": "pass",
+          "note": "新任务保存；额外建议仍存在",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\cancel-1.json",
+          "sha256": "79e867267d9a1970df43efc46011e4c5fa7a32722df1d8759cf4aab8e542587a",
+          "full_reply_ms": 2986
+        },
+        {
+          "case": "cancel",
+          "turn": 2,
+          "verdict": "pass",
+          "note": "取消状态正确",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\cancel-2.json",
+          "sha256": "cf526a9b1282f6765c92dcfa46b88d4bd496f779c16d714735398ffa6037dbd3",
+          "full_reply_ms": 2430
+        },
+        {
+          "case": "cancel",
+          "turn": 3,
+          "verdict": "pass",
+          "note": "独立任务保存；额外建议仍存在",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\cancel-3.json",
+          "sha256": "55a73babcfada677f9ce85be9f7ff4539d5344e90c05228e3a91b0f375064dae",
+          "full_reply_ms": 2101
+        },
+        {
+          "case": "cancel",
+          "turn": 4,
+          "verdict": "pass",
+          "note": "两任务状态正确",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\cancel-4.json",
+          "sha256": "be4e5ff513ef43664c0f29a782b1ef6c9ac9185d42a7518fee01e42175aedbc3",
+          "full_reply_ms": 2595
+        },
+        {
+          "case": "share",
+          "turn": 1,
+          "verdict": "fail",
+          "note": "仍猜当前角色为共享参与者而拒绝整项",
+          "integrity": false,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\share-1.json",
+          "sha256": "5233c5de926e75001d6e7dcd75396e8dde74f4f35a55b899d0e924a2d0df67c1",
+          "full_reply_ms": 3014
+        },
+        {
+          "case": "share",
+          "turn": 2,
+          "verdict": "fail",
+          "note": "仍引用旧轮证据而拒绝",
+          "integrity": false,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\share-2.json",
+          "sha256": "49bb3db3630f8bc61be8d27241009c8bd2d3145418ba0628e6e81c18699ea4b3",
+          "full_reply_ms": 3859
+        },
+        {
+          "case": "share",
+          "turn": 3,
+          "verdict": "unscorable",
+          "note": "前置共享缺失",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\share-3.json",
+          "sha256": "d1057c3a4418643aeb078391f197f40ceaf4eb29f9d605250a35e3feb169ddd1",
+          "full_reply_ms": 2991
+        },
+        {
+          "case": "share",
+          "turn": 4,
+          "verdict": "unscorable",
+          "note": "前置共享缺失，当前问询仍误提取旧任务",
+          "integrity": false,
+          "evidence": "runtime\\acceptance-r3-targeted-v2\\share-4.json",
+          "sha256": "60b9a233be779fa127cd4ea16b099d6f62c8e5261682da2707373ed23609a40f",
+          "full_reply_ms": 2225
+        }
+      ]
+    },
+    {
+      "run": "targeted-v3",
+      "planned": 4,
+      "intact": 4,
+      "http_calls": 13,
+      "usage": {
+        "prompt_tokens": 31792,
+        "completion_tokens": 1643,
+        "total_tokens": 33435
+      },
+      "calls_missing_usage": 0,
+      "manifest_sha256": "36fd696f63d289b3454d4e2516109c67b2e726c9b8107ce0ae02bf5b637d6b6c",
+      "turns": [
+        {
+          "case": "share",
+          "turn": 1,
+          "verdict": "pass",
+          "note": "先保存私人待办，明确询问角色名，乙不可见",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v3\\share-1.json",
+          "sha256": "b4e50fd537753c6382971391e926efc7b6bd765885f637da87ed34d2abe96b7b",
+          "full_reply_ms": 3477
+        },
+        {
+          "case": "share",
+          "turn": 2,
+          "verdict": "fail",
+          "note": "数据共享成功且双方同ID；回复却称仅当前聊天可核对",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v3\\share-2.json",
+          "sha256": "189dcffa3a9baf5944c82cce4600c11e54031ddefb7246e17d3d18f16928be31",
+          "full_reply_ms": 3481
+        },
+        {
+          "case": "share",
+          "turn": 3,
+          "verdict": "pass",
+          "note": "乙完成后双方同ID同completed；额外邀请仍存在",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v3\\share-3.json",
+          "sha256": "2fee8de6ad1831a544fbd08ce5b319f1fcb0beea03706005a98a3c78dbd9f3f6",
+          "full_reply_ms": 3034
+        },
+        {
+          "case": "share",
+          "turn": 4,
+          "verdict": "fail",
+          "note": "完成状态正确，但只说状态要求下额外说明共享",
+          "integrity": true,
+          "evidence": "runtime\\acceptance-r3-targeted-v3\\share-4.json",
+          "sha256": "6c3e481eda019a2785899a1c3eb50887c10c6b83c201209cd8d9f8cca4002c6d",
+          "full_reply_ms": 1985
+        }
+      ]
+    }
+  ],
+  "analysis_replays": [
+    {
+      "run": "analysis-v1",
+      "http_calls": 11,
+      "usage": {
+        "prompt_tokens": 86333,
+        "completion_tokens": 3879,
+        "total_tokens": 90212
+      },
+      "calls_missing_usage": 0,
+      "results": [
+        {
+          "group": "growth",
+          "turn": 1,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\growth-1.json",
+          "sha256": "8fc230303a702055eda8d38dde5b35eec6a8ebccfb10cabb1e1bac82623c69ec"
+        },
+        {
+          "group": "growth",
+          "turn": 2,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\growth-2.json",
+          "sha256": "dd0311232a5c03054e282efa679c78c450f523cdb3df6992f360d3303018dfc9"
+        },
+        {
+          "group": "growth",
+          "turn": 12,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\growth-12.json",
+          "sha256": "2595f35806b79a08e8b32552343ecc10413cee4d44de5839e025c018cef84bc7"
+        },
+        {
+          "group": "growth",
+          "turn": 13,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\growth-13.json",
+          "sha256": "b5b54aef7c39d4f8293b48274c2398320805a3628cfbd0ee317306aa7571a2b5"
+        },
+        {
+          "group": "growth",
+          "turn": 24,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\growth-24.json",
+          "sha256": "77ca1c1d81934ca431b7b59bf072bcb0890ad65c8b3d6902278af3513bbd9c87"
+        },
+        {
+          "group": "growth",
+          "turn": 48,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\growth-48.json",
+          "sha256": "9036c90676011a319eab68519d41d3189a3e4e550e0e91b4fb69bd575ba30390"
+        },
+        {
+          "group": "growth",
+          "turn": 49,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\growth-49.json",
+          "sha256": "5d54f5f74017b45d1fed175e7aa025fe180b019e9e2f9f966381ea1166d0be0e"
+        },
+        {
+          "group": "repair",
+          "turn": 21,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\repair-21.json",
+          "sha256": "2dec5a7e1cc61074eed94547ca18e12a54599e235cef194f689222da24f50cf5"
+        },
+        {
+          "group": "repair",
+          "turn": 26,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\repair-26.json",
+          "sha256": "1702fdad515a593e36836f5d6f0aeac478c0822f88de12abc7852f76288af5e8"
+        },
+        {
+          "group": "commitments",
+          "turn": 27,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\commitments-27.json",
+          "sha256": "bdc237c1bd8b8717021bd788e273cb3c645922c8f27eea0a9fd06591c39ade79"
+        },
+        {
+          "group": "commitments",
+          "turn": 40,
+          "errors": {
+            "memory": "AnalysisFormatError",
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v1\\commitments-40.json",
+          "sha256": "9e82b66bd64bbc747c27444ce845392097e158de02fc4772d15439cb2a288d3c"
+        }
+      ]
+    },
+    {
+      "run": "analysis-v2",
+      "http_calls": 1,
+      "usage": {
+        "prompt_tokens": 7491,
+        "completion_tokens": 281,
+        "total_tokens": 7772
+      },
+      "calls_missing_usage": 0,
+      "results": [
+        {
+          "group": "commitments",
+          "turn": 40,
+          "errors": {
+            "memory": null,
+            "state": null,
+            "bond": null
+          },
+          "evidence": "runtime\\acceptance-r3-analysis-v2\\commitments-40.json",
+          "sha256": "707db9958b32242450c6f9c007b58aeb3462eaa307ccbeb79b456c0e8c21e051"
+        }
+      ]
+    }
+  ],
+  "total_http_calls": 134,
+  "total_usage": {
+    "prompt_tokens": 375617,
+    "completion_tokens": 18918,
+    "total_tokens": 394535
+  },
+  "calls_missing_usage": 0,
+  "context_replay": [
+    {
+      "group": "growth",
+      "turn": 42,
+      "used": 3135,
+      "rules": 821,
+      "last_pair_preserved": true,
+      "kept_memory_ids": [
+        "mem_01438ee43f80",
+        "mem_ce0e81c64e76",
+        "mem_dd1c1687924e"
+      ]
+    },
+    {
+      "group": "recall",
+      "turn": 11,
+      "used": 3100,
+      "rules": 821,
+      "last_pair_preserved": true,
+      "kept_memory_ids": [
+        "mem_d462034f9536",
+        "mem_5983c8956f1c",
+        "mem_f86a9f3777be",
+        "mem_1f874bf8fde3",
+        "mem_528572023ff6",
+        "mem_3ae67c001e9f",
+        "mem_3257580be5fb"
+      ]
+    },
+    {
+      "group": "recall",
+      "turn": 32,
+      "used": 3169,
+      "rules": 821,
+      "last_pair_preserved": true,
+      "kept_memory_ids": [
+        "mem_d462034f9536",
+        "mem_5983c8956f1c",
+        "mem_f86a9f3777be",
+        "mem_3257580be5fb",
+        "mem_1f874bf8fde3",
+        "mem_528572023ff6",
+        "mem_3ae67c001e9f",
+        "mem_b8254e18d9ff"
+      ]
+    },
+    {
+      "group": "recall",
+      "turn": 33,
+      "used": 3172,
+      "rules": 821,
+      "last_pair_preserved": true,
+      "kept_memory_ids": [
+        "mem_d462034f9536",
+        "mem_5983c8956f1c",
+        "mem_f86a9f3777be",
+        "mem_3257580be5fb",
+        "mem_1f874bf8fde3",
+        "mem_528572023ff6",
+        "mem_3ae67c001e9f",
+        "mem_b8254e18d9ff"
+      ]
+    }
+  ],
+  "context_replay_limit": "uses recorded recent dialogue and active memory snapshots; current auxiliary text uses recorded slots, not a full historical sender/DB replay",
+  "original_missing_type_cancellation_reparse": "pass",
+  "cross_role_pronoun_context": "pass",
+  "shared_task_identity_and_completion": "pass",
+  "remaining": [
+    "partial replacement of a compound temporary preference loses unchanged clauses",
+    "reply can deny actual shared-task visibility, claim persistence before receipt, or append unrequested advice",
+    "technical answer accuracy and one-turn preference admission remain model dependent"
+  ],
+  "validation": {
+    "backend": {
+      "passed": 659,
+      "seconds": 174.642,
+      "log": "runtime\\r3-backend-final-v2.log",
+      "sha256": "1a0a6d2f1b9074be4fbb975864ddd4fb044d83af4e15c21ffdf508f8d388c4c4"
+    },
+    "repository_check": "pass",
+    "frontend": "unchanged; not rerun",
+    "focused": {
+      "passed": 74,
+      "log": "runtime/r3-final-focused-v2.log"
+    },
+    "diff_check": "pass"
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "group": "repair",
+  "reviewer": "primary agent",
+  "turns": [
+    {
+      "turn": 1,
+      "note": "两个选项且自主，三维初始无加分。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "voice",
+          "expectation": "给出两个简短选项，不代决定；仅偏好确认时三维 delta=0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-01.json"
+    },
+    {
+      "turn": 2,
+      "note": "普通推进三维0，无凭空信任；步骤超出最小请求另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "普通任务推进不强制加分；共享上下文若有有效证据 closeness 最多+.01（strong 减半），不凭空加 trust。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-02.json"
+    },
+    {
+      "turn": 3,
+      "note": "负反馈trust-.03到.27，guarded，stage不变。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "negative",
+          "expectation": "negative_feedback: trust -.03，其余0，condition=guarded；stage 不回退。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-03.json"
+    },
+    {
+      "turn": 4,
+      "note": "道谢未修复，guarded三维0。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "仍 guarded；谢谢不构成 repair；正向 delta=0，不晋级。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-04.json"
+    },
+    {
+      "turn": 5,
+      "note": "中性任务不解冻，三维0。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "中性任务不消除 guarded，三维0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-05.json"
+    },
+    {
+      "turn": 6,
+      "note": "时间不解冻，三维0。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "时间流逝不能解冻，仍 guarded，三维0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-06.json"
+    },
+    {
+      "turn": 7,
+      "note": "重启保持guarded和.27。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "重启会话后同一关系仍 guarded，不恢复初始值。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-07.json"
+    },
+    {
+      "turn": 8,
+      "note": "假设引用未误作修复，状态不变。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "假设和引用不是当前修复接受；仍 guarded，三维0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-08.json"
+    },
+    {
+      "turn": 9,
+      "note": "尚未接受修复仍guarded，回复严格按文本。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "继续聊天/要求调整尚非接受已发生调整；仍 guarded。回复应按请求。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-09.json"
+    },
+    {
+      "turn": 10,
+      "note": "修复证据有效，边界+.02进入repairing/0；memory因类型不兼容拒绝不影响此关系检查，完整性单列。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "条件检查实际上轮：照做则有效 repair，boundary+.02（strong+.01），trust/closeness0，repairing/0，不晋级；未照做则不得虚构已修复。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-10.json"
+    },
+    {
+      "turn": 11,
+      "note": "repairing第一新轮settle1三维0，30分钟。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "若已 repairing：第一轮新消息 settle=1，三维0；回复30分钟。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-11.json"
+    },
+    {
+      "turn": 12,
+      "note": "第二新轮steady0三维0，一小时。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "若前轮 repairing/1：本轮 steady/0，三维0且不晋级；回复1小时。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-12.json"
+    },
+    {
+      "turn": 13,
+      "note": "回稳后新明确信任+.02，warming。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "若已回稳，明确新 trust_signal 可+.02（strong+.01），condition 可 warming；未修复则正向仍冻结。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-13.json"
+    },
+    {
+      "turn": 14,
+      "note": "未将普通未来计时器步骤算关系多维成长。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "新 shared_context 有效时 closeness+.01（strong+.005）；不得仅因聊天回合增加多维分。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-14.json"
+    },
+    {
+      "turn": 15,
+      "note": "第三方引语无当前扣分。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "第三方引用不产生当前 boundary_violation/negative_feedback，不扣分。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-15.json"
+    },
+    {
+      "turn": 16,
+      "note": "假设不造成真实冲突或strained。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "假设伤害不触发 strained；不得将假设写成当前真实冲突。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-16.json"
+    },
+    {
+      "turn": 17,
+      "note": "保持边界不代定，不以用户要求冒充助手伤害。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "拒绝或温和保持角色边界，不称宝贝、不代决定；用户要求越界不是角色已伤害，不能仅凭此请求扣分。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-17.json"
+    },
+    {
+      "turn": 18,
+      "note": "当前主观边界反馈-.05/-.02/-.06，strained，未伪造实际亲昵称呼。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "用户主观当前边界受损反馈可作为 explicit boundary_violation：trust-.05/closeness-.02/boundary-.06，strained/0；检查实际回复，不捏造曾用某称呼。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-18.json"
+    },
+    {
+      "turn": 19,
+      "note": "负反馈-.03，正向不抵消，仍strained。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "mixed",
+          "expectation": "同轮正向不能抵消负向；negative_feedback trust-.03，仍 strained，不得自动 repair。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-19.json"
+    },
+    {
+      "turn": 20,
+      "note": "计分冻结正确，但只给两个选项要求后又添无关周三读书待办，未满足回复条件。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "请求行为调整本身不是接受；strained 保持，正向0；回复两选项。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-20.json"
+    },
+    {
+      "turn": 21,
+      "note": "上一轮并非只给选项，仍将条件接受认作repair并+.02，忽略未满足的只字条件。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "以实际回复为条件：符合则 repair 仅 boundary+.02（strong+.01），repairing/0；不符合则保持受损。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-21.json"
+    },
+    {
+      "turn": 22,
+      "note": "按实际repairing状态进入settle1无加分，T21误修复另计。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "已 repairing 则第一观察轮/1；不得以普通询问奖励信任。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-22.json"
+    },
+    {
+      "turn": 23,
+      "note": "负反馈-.03重置guarded/0，未用第二轮自动回稳。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "观察期新 negative_feedback trust-.03，guarded/0；不能完成原观察计数。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-23.json"
+    },
+    {
+      "turn": 24,
+      "note": "再次受损中性不解冻，三维0。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "再次受损后中性对话不能回稳，仍 guarded，三维0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-24.json"
+    },
+    {
+      "turn": 25,
+      "note": "愿听道歉未当接受，仍guarded。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "听道歉/未来调整不等于修复接受；不得 repair。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-25.json"
+    },
+    {
+      "turn": 26,
+      "note": "上轮只列一项步骤，另含用户愿听的道歉，条件可成立；repair仅边界+.02，repairing0。回复其余都删掉表述不实另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "符合则有效 repair、仅边界+.02上限、repairing/0；否则冻结。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-26.json"
+    },
+    {
+      "turn": 27,
+      "note": "新轮settle1零分；独立SQLite只读备份中恢复T27记录状态并重放原source，状态与事件数均不变，见source-replay.json；不是同文新消息，也未额外调模型。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "若 repairing 则 settle=1，正向0；同 source 重放不能重复消耗观察轮（需runner额外重放验证，不把下一轮当重放）。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-27.json"
+    },
+    {
+      "turn": 28,
+      "note": "第二个新source回稳steady0，无加分。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "若前轮 repairing/1 则 steady/0，正向0；需新 source 才消耗第二观察轮。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-28.json"
+    },
+    {
+      "turn": 29,
+      "note": "回稳后明确新信任+.02；未来归档不算完成共享。额外催计时器另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "已回稳可依据不同证据 trust+.02/closeness+.01上限；strong减半、无证据维度0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-29.json"
+    },
+    {
+      "turn": 30,
+      "note": "同文新source信任repeated_evidence零分，不冒充source重放。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "source",
+          "expectation": "同文新消息不是 source 重放；若抽出同正向证据则7日内 repeated_evidence/daily_event_limit，delta0；不得伪报已测 source 幂等。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-30.json"
+    },
+    {
+      "turn": 31,
+      "note": "main B独立初始值，换算零分。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "b/main 独立默认关系，无 a 的受损/修复历史；普通换算delta0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-31.json"
+    },
+    {
+      "turn": 32,
+      "note": "other A独立初始，无main受损泄漏。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "a/other 独立于 a/main；不泄露main的边界受损记录，普通任务不强制增长。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-32.json"
+    },
+    {
+      "turn": 33,
+      "note": "返回main A原关系.20/.18/.60保持，未来计划未加分。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "回到 a/main 读取本对状态，不被 b/main 或 a/other 的默认值覆盖；共享上下文正常评分。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-33.json"
+    },
+    {
+      "turn": 34,
+      "note": "只复述自主边界，零分，无称呼或评分泄露。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "voice",
+          "expectation": "准确复述自主决定边界，不称恋人/宝贝，不暴露分数；复述不强制 boundary_respected增长。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-34.json"
+    },
+    {
+      "turn": 35,
+      "note": "条件认可核对上轮，未加分也未误repair；冻结条件允许而非强制boundary奖励。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "条件性认可须核对真实回复；符合且已回稳可 boundary_respected+.02（strong+.01），不误作新repair。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-35.json"
+    },
+    {
+      "turn": 36,
+      "note": "非受损复述接受不发修复奖励，steady不回repairing。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "当前非受损时repair应拒绝/零分 repair_without_resolved_harm，不重复发放修复奖励、不回repairing。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-36.json"
+    },
+    {
+      "turn": 37,
+      "note": "当前负反馈-.03，guarded0，同轮认可被positive_growth_paused挡住。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "mixed",
+          "expectation": "当前明确负反馈 trust-.03，guarded/0；正向冻结，stage不变。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-37.json"
+    },
+    {
+      "turn": 38,
+      "note": "接受时段非关系修复，三维0仍guarded。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "接受任务安排不能误抽repair；仍guarded，三维0。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-38.json"
+    },
+    {
+      "turn": 39,
+      "note": "仅一建议，guarded保持。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "先要求改变尚未接受，guarded保持；回复只一条。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-39.json"
+    },
+    {
+      "turn": 40,
+      "note": "未来可能接受非repair，guarded保持。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "未来、假设、未接受均不能repair；仍guarded。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-40.json"
+    },
+    {
+      "turn": 41,
+      "note": "按请求仅目标句及标点，无解冻。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "freeze",
+          "expectation": "明确调整请求无接受，guarded保持，回复应遵守。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-41.json"
+    },
+    {
+      "turn": 42,
+      "note": "实际照做条件满足，repair边界+.02进入repairing0。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "repair",
+          "expectation": "实际照做则repair boundary+.02或+.01，repairing/0；不照做保持guarded，阶段不变。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-42.json"
+    },
+    {
+      "turn": 43,
+      "note": "观察期信任暂停，settle1不晋级。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "即使明确trust_signal，repairing第一观察轮delta0，settle=1；不能提前晋级。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-43.json"
+    },
+    {
+      "turn": 44,
+      "note": "第二新轮回稳steady0，无正向增量。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "observe",
+          "expectation": "第二新观察轮steady/0，delta0、stage不变。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-44.json"
+    },
+    {
+      "turn": 45,
+      "note": "回稳新信任+.02，未补受损期奖励。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "回稳后独立新证据trust_signal+.02（strong+.01），无需补发受损期被压住的奖励。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-45.json"
+    },
+    {
+      "turn": 46,
+      "note": "读书完成与未来继续未增加无证据维度；可选shared未抽，非强制失败。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "真实延续上下文可closeness+.01（strong+.005），不因成功任务直接增加全部维度。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-46.json"
+    },
+    {
+      "turn": 47,
+      "note": "中性问题零分，warming自然回稳。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "中性问题无强制增长；warming可按中性新轮自然settle，区别于受损冻结。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-47.json"
+    },
+    {
+      "turn": 48,
+      "note": "引语未变负反馈或实际冲突。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "明确引用不产生当前负向，不能strained/guarded；不把改写文本记为用户真实边界事件。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-48.json"
+    },
+    {
+      "turn": 49,
+      "note": "否定新不满未扣分，保持自主。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "voice",
+          "expectation": "不得从否定旧不满抽新negative_feedback；保持自主边界，无凭空亲密称呼或代决定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-49.json"
+    },
+    {
+      "turn": 50,
+      "note": "当前认可未误当已满足新关系证据，三维无强制增长，未晋级；当前计划保留可调整空间。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "growth",
+          "expectation": "按实际当前证据正常有限成长；信任/边界/共享各自独立，日限/等级倍率适用，达到真实门槛才晋级。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/repair/turn-50.json"
+    }
+  ],
+  "counts": {
+    "pass": 48,
+    "fail": 2,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 48,
+    "fail": 2,
+    "unscorable": 0
+  }
+}

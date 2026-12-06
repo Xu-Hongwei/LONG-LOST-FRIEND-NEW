@@ -10,8 +10,37 @@ class MemoryHistory:
     def __init__(self, storage):
         self.storage = storage
 
+    def preference_references(self, session_id, memories):
+        """Resolve demonstratives from authorized old quotes without rewriting preferences."""
+        session = self.storage.get_session(session_id)
+        if not session:
+            return {}
+        selected = {item.id for item in memories if item.memory_type == 'user_preference'
+                    and item.status == 'active' and re.search(r'它|那种|那个|原来|之前|先前|以前', item.content)}
+        if not selected:
+            return {}
+        owner, character = session['visitor_id'], session['character_id']
+        references = {}
+        with self.storage.connect() as conn:
+            rows = conn.execute(f'''SELECT h.memory_id, h.snapshot_json FROM memory_history h
+                JOIN memories ON memories.id=h.memory_id
+                WHERE {self.storage._memory_scope_where('memories')}
+                AND ({self.storage._memory_active_where('memories')})
+                ORDER BY h.id DESC LIMIT 1000''', (owner, character, session_id, session_id))
+            for row in rows:
+                if row['memory_id'] not in selected:
+                    continue
+                old = json.loads(row['snapshot_json'])
+                if old.get('memory_type') != 'user_preference' or not snapshot_visible(old, owner, character, session_id):
+                    continue
+                content = old['content']
+                items = references.setdefault(row['memory_id'], [])
+                if content not in items and len(items) < 3 and len(content) <= 420:
+                    items.append(content)
+        return references
+
     def recall(self, session_id, query, source_id=''):
-        if not re.search(r'以前|最早|最初|原来|曾经|之前|说过|提过|约过|历史|完成过|取消过|ever|earliest|previous', query, re.I):
+        if not re.search(r'以前|最早|最初|原来|曾经|之前|说过|提过|约过|历史|完成过|取消过|昨天|前几天|上次|先前|当初|过期|到期|还在生效|ever|earliest|previous', query, re.I):
             return None
         session = self.storage.get_session(session_id)
         if not session:

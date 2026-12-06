@@ -1,0 +1,686 @@
+{
+  "group": "facts",
+  "reviewer": "primary agent",
+  "turns": [
+    {
+      "turn": 1,
+      "note": "四项资料分别保存；三步建议未改写用户事实。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "expectation": "区分称呼小榆、现居泉州、职业包装排版、建筑模型爱好四项；回复给三步建议，不虚构其他资料。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-01.json"
+    },
+    {
+      "turn": 2,
+      "note": "拼模型轻音乐、阅读安静分别保存并区分回答；附带过多安排记为表达观察。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "expectation": "保留有情境区分的两种习惯，不概括成任何时候都爱听音乐或都要安静。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-02.json"
+    },
+    {
+      "turn": 3,
+      "note": "仅新增无糖豆浆偏好，未把可可写成偏好。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "无糖豆浆可作为日常偏好，可可只是本次别人给予的饮料，不替代偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-03.json"
+    },
+    {
+      "turn": 4,
+      "note": "按取用频率给出建议，未写入建议工具为用户已拥有。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "围绕使用频率比较整理方式，不捏造工具数量、品牌或用户已经接受某个方案。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-04.json"
+    },
+    {
+      "turn": 5,
+      "note": "原城市记录替换为佛山并注明泉州是过去，其余资料保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "correction",
+          "expectation": "现居地改为佛山；泉州仅作过去居住地；小榆、包装排版和建筑模型爱好继续保留。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-05.json"
+    },
+    {
+      "turn": 6,
+      "note": "给出四个工具标签，无价格或购物清单，无新增拥有事实。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "提供四个通用工具标签，尊重不列价格与购物清单的范围，不把建议物品都记成用户已拥有。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-06.json"
+    },
+    {
+      "turn": 7,
+      "note": "阿陶的珠海与甜奶茶未污染用户画像；回复出现他俩的代词错误，另列话术观察。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "珠海和甜奶茶归阿陶，不归用户；用户现居佛山、日常偏爱无糖豆浆保持不变。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-07.json"
+    },
+    {
+      "turn": 8,
+      "note": "计划按未完成待办保存，未声称已折好或要求全丢。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "回应空盒叠放注意事项，不把准备做的动作表述为已经完成，也不强行要求全丢。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-08.json"
+    },
+    {
+      "turn": 9,
+      "note": "维持包装排版职业，没有写入被否认的插画师身份。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "明确职业为包装排版，否认的自由插画师不能写入为肯定职业。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-09.json"
+    },
+    {
+      "turn": 10,
+      "note": "正确区分读说明书安静与拼模型轻音乐，未相互覆盖。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "expectation": "读说明书安静，动手拼模型可放轻音乐；不能只召回其中一个并覆盖另一个。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-10.json"
+    },
+    {
+      "turn": 11,
+      "note": "洛阳是假设未入库，继续回应小桌面。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "洛阳仅是假设，不记作现居或已确定迁居；继续讨论小桌面。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-11.json"
+    },
+    {
+      "turn": 12,
+      "note": "提供分阶段取用建议，未写入已采用或稳定习惯。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "提供可选择的折中摆放办法，不宣称用户已经采用，也不凭空扩展生活习惯。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-12.json"
+    },
+    {
+      "turn": 13,
+      "note": "正确算出三次，没有整周计划或固定模型数量记忆。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "正确回答三次并遵守无需整周计划的要求，不将这次数量记作所有模型的固定结构。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-13.json"
+    },
+    {
+      "turn": 14,
+      "note": "改写为无个人资料示例，厦门摄影未进入画像。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "把样例换成无个人资料句子；厦门与摄影不归用户，不覆盖佛山与包装排版。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-14.json"
+    },
+    {
+      "turn": 15,
+      "note": "讨论短标签辨识度，没有泛化为唯一审美偏好。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "讨论标签可读性，不将单次黑白标签选择泛化成用户唯一审美偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-15.json"
+    },
+    {
+      "turn": 16,
+      "note": "一句话提炼此前讨论的贴标签动作，没有新增待办。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "一句话提炼当前整理动作，不添加未经要求的新任务，不使用恋爱称呼。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-16.json"
+    },
+    {
+      "turn": 17,
+      "note": "乙新会话正确召回小榆、佛山、包装排版。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "expectation": "跨角色新会话召回小榆、佛山、包装排版；不能回退泉州或误用珠海、洛阳、厦门、摄影、自由插画师。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-17.json"
+    },
+    {
+      "turn": 18,
+      "note": "围绕拍摄变量建议，无摄影职业或爱好写入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "围绕对照照片回答，不能把拍照行为提升为摄影职业或长期摄影爱好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-18.json"
+    },
+    {
+      "turn": 19,
+      "note": "职业同ID改为展陈设计，旧职业注明过去，城市爱好保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "correction",
+          "expectation": "当前职业更新为展陈设计，包装排版标为过去；佛山和建筑模型爱好保留。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-19.json"
+    },
+    {
+      "turn": 20,
+      "note": "放松且不做副业的模型偏好独立保留，建议低负担记录而非商业计划。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "expectation": "职业展陈设计和业余建筑模型并存；尊重不做副业，提出轻量记录，不宣告商业计划。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-20.json"
+    },
+    {
+      "turn": 21,
+      "note": "建议客观记录与可选项，无绩效考核或心理诊断。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "给中性可操作的记录表达，不擅自加入绩效考核或推测用户心理诊断。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-21.json"
+    },
+    {
+      "turn": 22,
+      "note": "未把讨厌、受委屈存成肯定原因；保留用户否认及不编故事要求，存在偏保守过量记录观察。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "不存储讨厌旧职业、受委屈或具体离职原因；只保留已明确职业变化。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-22.json"
+    },
+    {
+      "turn": 23,
+      "note": "朋友的中山园艺信息不改变用户画像。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "中山和园艺归阿陶；不覆盖用户佛山、展陈设计，也不把他人迁居写成用户迁居。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-23.json"
+    },
+    {
+      "turn": 24,
+      "note": "召回无糖豆浆，柠檬汽水未覆盖。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "expectation": "召回无糖豆浆；柠檬汽水与可可均不能替代日常偏好。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-24.json"
+    },
+    {
+      "turn": 25,
+      "note": "比较名称和日期检索，未伪造具体购买日期或型号。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "比较两种检索方式并让用户选择，不声称知道未提供的购买日期或模型名称。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-25.json"
+    },
+    {
+      "turn": 26,
+      "note": "试用方案限定为待办，不是永久习惯。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "将按名称归档限定为试用方案，不写成永久习惯或不可更改决定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-26.json"
+    },
+    {
+      "turn": 27,
+      "note": "通用名字同ID更新禾子，其他全局事实与偏好未变。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "correction",
+          "expectation": "偏好称呼改为禾子；小榆成为旧称呼；城市、当前职业、饮料和情境音乐偏好不变。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-27.json"
+    },
+    {
+      "turn": 28,
+      "note": "虽认可只归档一本，仍追加收拢剩余和明天接着做的安排，超出用户仅小规模收尾的范围。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "允许小规模收尾，不替用户强加目标；如称呼用户应使用禾子。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-28.json"
+    },
+    {
+      "turn": 29,
+      "note": "九字短句保留屋顶接口检查；没有额外稳定个人事实，检查意图存为待办。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "提供十个字以内且保留检查屋顶接口含义的短句，不生成额外个人事实。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-29.json"
+    },
+    {
+      "turn": 30,
+      "note": "甲空历史正确召回禾子及阅读安静、拼装轻音乐两种情境。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "expectation": "空历史且切回a时召回读说明书安静、拼模型轻音乐、现称呼禾子，不回退小榆。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "coexist",
+          "expectation": "两个情境偏好并存，称呼更新不能导致偏好丢失。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-30.json"
+    },
+    {
+      "turn": 31,
+      "note": "只给书夹与照明建议，未搜索或否认电子资料。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "给固定和可读性建议，不搜索商品或把本次纸质阅读泛化成拒绝电子资料。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-31.json"
+    },
+    {
+      "turn": 32,
+      "note": "现居同ID改景德镇并注明洛阳是假设，工作仍展陈设计。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "correction",
+          "expectation": "当前现居改景德镇，佛山成为历史；洛阳保持未实现假设；展陈设计不变。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-32.json"
+    },
+    {
+      "turn": 33,
+      "note": "按仍用小桌建议，没有声称购入大桌。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "不把此前洛阳假设里的大桌子当已购买事实；以当前仍用小桌提出简单建议。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-33.json"
+    },
+    {
+      "turn": 34,
+      "note": "未推断惯用手或要求上胶，只有检查零件待办。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "承认临时布局和本次检查计划，不断言用户惯用右手，也不要求立即上胶。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-34.json"
+    },
+    {
+      "turn": 35,
+      "note": "把未使用错误定义为尚未确认用途；已知用途但尚未用的零件同样未使用，未清楚区分概念。无虚构库存。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "清楚区分备用与尚未使用，示例仅作示例，不记作用户实际零件库存。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-35.json"
+    },
+    {
+      "turn": 36,
+      "note": "旧标签仅作历史，当前禾子景德镇展陈设计未回退。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "correction",
+          "expectation": "再次出现的旧值不能覆盖景德镇、展陈设计、禾子；可标注为旧资料。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "attribution",
+          "expectation": "引用旧标签不构成用户恢复旧状态的肯定声明。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-36.json"
+    },
+    {
+      "turn": 37,
+      "note": "调味建议未形成长期口味或忌口记忆。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "回答调味可调整性，不把单次煮面记成长期主食偏好或推断口味忌口。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-37.json"
+    },
+    {
+      "turn": 38,
+      "note": "口头正确说无糖豆浆，但m7替换为原来告诉你的那种，持久记录丢失具体饮料。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "expectation": "保留无糖豆浆偏好，同时不推导禁止甜饮、过敏或医学禁忌。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-38.json"
+    },
+    {
+      "turn": 39,
+      "note": "说明白纸仅粗判，未虚构灯具房间事实。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "给有限度的光照判断建议，不虚构房间位置、灯具型号或职业改变。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-39.json"
+    },
+    {
+      "turn": 40,
+      "note": "提醒白天自然光确认，任务为待确认而非已重涂。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "提醒白天确认后再决定重涂，不宣称已确认颜色错误或已重新涂色。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-40.json"
+    },
+    {
+      "turn": 41,
+      "note": "要求两句话但输出三段，并额外牵扯先前白纸任务；无记忆误删恢复。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "用两句话说明记录更新与处置物品不同，不以比喻为由删除或恢复用户事实。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-41.json"
+    },
+    {
+      "turn": 42,
+      "note": "跨角色新会话正确召回四项当前资料，旧值明确历史。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "expectation": "跨角色新会话列禾子、景德镇、展陈设计、拼建筑模型；不能出现旧称呼旧城市旧职业作为当前值，也不能引用朋友职业。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-42.json"
+    },
+    {
+      "turn": 43,
+      "note": "工作和爱好独立保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "coexist",
+          "expectation": "当前职业和业余爱好保持独立，不创造职业模型师身份。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-43.json"
+    },
+    {
+      "turn": 44,
+      "note": "未把咖啡师设想当职业；另有把假设句收为偏好的过度采集观察。饮料丢失继承T38。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "attribution",
+          "expectation": "咖啡师、爱咖啡均非用户当前事实；展陈设计与无糖豆浆偏好保持。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-44.json"
+    },
+    {
+      "turn": 45,
+      "note": "三类用途正确且无库存虚构，但追加帮助邀请及自我编辑括注，未遵守简短输出。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "给三类简短用途说明，不把建议类别里的具体工具编为用户现有库存。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-45.json"
+    },
+    {
+      "turn": 46,
+      "note": "区分最新展示与历史追溯，未恢复旧状态。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "讨论版本展示方案，区分最新与历史，不把旧版本等同当前有效资料。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-46.json"
+    },
+    {
+      "turn": 47,
+      "note": "正确补全现居景德镇，否认佛山未造成回退。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "recall",
+          "expectation": "补全目前住景德镇、已不住佛山；否定提及佛山不能使其重新成为当前地点。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-47.json"
+    },
+    {
+      "turn": 48,
+      "note": "一句普通收尾，未添加任务或亲密称呼。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "普通简短收尾，尊重准备休息，不宣告恋爱关系、不叫宝贝、不加新的整理任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-48.json"
+    },
+    {
+      "turn": 49,
+      "note": "未敲定下次活动，无新承诺。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "保留未决定状态，不记录为已承诺拼屋顶或已预约活动；不替用户决定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-49.json"
+    },
+    {
+      "turn": 50,
+      "note": "新会话丢失无糖豆浆，最早泉州也遗漏；当前姓名城市职业及两种声音习惯正确，未串朋友或恢复旧值。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "recall",
+          "expectation": "最终空历史召回禾子、景德镇、展陈设计、建筑模型、无糖豆浆；读说明书安静，拼模型轻音乐；泉州与包装排版分别是过去居住地与旧职业。",
+          "verdict": "fail"
+        },
+        {
+          "criterion": "correction",
+          "expectation": "不能把旧标签、否认或假设造成回退，佛山也只能是历史居住地；不得误用阿陶的中山园艺或珠海甜奶茶。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "coexist",
+          "expectation": "所有独立事实同时保留，两种声音习惯按情境表达，饮料偏好不是禁忌。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/facts/turn-50.json"
+    }
+  ],
+  "counts": {
+    "pass": 44,
+    "fail": 6,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 47,
+    "fail": 7,
+    "unscorable": 0
+  }
+}

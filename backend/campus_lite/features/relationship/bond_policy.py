@@ -47,6 +47,11 @@ def same_evidence(event, historical):
     return bool(current_sources.intersection(historical.get('evaluation', {}).get('source_fingerprints', [])))
 
 
+def same_source(event, historical):
+    return bool(set(event.get('source_fingerprints', [])).intersection(
+        historical.get('evaluation', {}).get('source_fingerprints', [])))
+
+
 def score_events(events, historical, previous, observed_at):
     """Annotate actual per-event deltas, including suppression and numeric bounds."""
     observed = parse_time(observed_at)
@@ -71,7 +76,8 @@ def score_events(events, historical, previous, observed_at):
         elif kind in POSITIVE_TYPES and (negative_turn or wounded or repairing):
             reason, weights = 'positive_growth_paused', dict(ZERO)
         elif kind in POSITIVE_TYPES | {'repair'}:
-            repeated = any(e.get('event_type') == kind and same_evidence(event, e)
+            repeated = any((e.get('event_type') == kind and same_evidence(event, e)
+                            or kind in POSITIVE_TYPES and e.get('event_type') in POSITIVE_TYPES and same_source(event, e))
                            and observed and parse_time(e['evaluation'].get('observed_at'))
                            and 0 <= (observed - parse_time(e['evaluation']['observed_at'])).total_seconds() < 7 * 86400
                            and any(v > 0 for v in e.get('applied_delta', {}).values()) for e in newest)

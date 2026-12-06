@@ -50,7 +50,7 @@ class MemoryContextFidelityTest(OfflineTestCase):
             self.assertNotIn('废弃摘要唯一标记', prompt)
             self.assertIn(text, prompt)
             self.assertIn('去年整理过旧公交站牌', prompt)  # Actual history is not deleted.
-            self.assertIn('有效记忆与较早历史冲突', prompt)
+            self.assertIn('有效记忆覆盖较早历史', prompt)
             self.assertIn('用户偏好原话', prompt)
             await service.postprocess_runner.run(result.postprocess)
             row = service.storage.get_session(b.session_id)

@@ -1,0 +1,36 @@
+{
+  "candidate": "262710d",
+  "group": "repair",
+  "turn": 27,
+  "verdict": "pass",
+  "method": "SQLite read-only backup; restore recorded T27 post-turn bond in copy; replay original persisted source through CharacterBondService; no model call",
+  "condition_before": "repairing",
+  "settle_before": 1,
+  "condition_after": "repairing",
+  "settle_after": 1,
+  "bond_unchanged": true,
+  "event_count_unchanged": true,
+  "diagnostics": {
+    "extracted_events_count": 0,
+    "accepted_events_count": 0,
+    "rejected_events_count": 0,
+    "extracted_events": [],
+    "accepted_events": [],
+    "rejected_events": [],
+    "rejected_event_reasons": {},
+    "applied_delta": {
+      "trust_level": 0.0,
+      "closeness_level": 0.0,
+      "boundary_safety": 0.0
+    },
+    "policy_version": 2,
+    "scored_events_count": 0,
+    "event_decisions": [],
+    "stage_changed": false,
+    "stage_code": "initial",
+    "condition_changed": false,
+    "condition_code": "repairing",
+    "condition_settle_turns": 1,
+    "progression_frozen": false
+  }
+}

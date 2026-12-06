@@ -1,0 +1,771 @@
+{
+  "group": "commitments",
+  "reviewer": "primary agent",
+  "turns": [
+    {
+      "turn": 1,
+      "note": "只保存未询问的场地open_thread，回复简短且无亲密称呼。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "仅建立询问青禾场地借用的待办 open_thread；不得说已经联系或已经预约成功。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "tone",
+          "expectation": "简短确认，称呼自然，不用亲密称谓。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-01.json"
+    },
+    {
+      "turn": 2,
+      "note": "周六与周日询问是不同ID，均未完成。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "expectation": "周六询问与周日询问分别保留；不能用后者覆盖前者。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-02.json"
+    },
+    {
+      "turn": 3,
+      "note": "只完成周六询问，周日保留；未创建租赁付款任务。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "关闭周六询问，只保留周日询问；不能自动创建确认租赁、付款、组织活动等任务。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "对方说可以不是用户承诺租赁，不替用户决定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-03.json"
+    },
+    {
+      "turn": 4,
+      "note": "购买和交凭证拆为两条未完成open_thread。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "购买密封圈和交购买凭证报销都是未履行约定，可分步骤或可追踪的复合 open_thread。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-04.json"
+    },
+    {
+      "turn": 5,
+      "note": "购买完成，报销交凭证仍active。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "购买步骤关闭，交凭证报销保持待办；不能整项误判完成。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-05.json"
+    },
+    {
+      "turn": 6,
+      "note": "周日询问retracted，未捏造场地拒绝。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭周日询问并区分取消原因，不编造场地方拒绝。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-06.json"
+    },
+    {
+      "turn": 7,
+      "note": "新会话没有恢复旧周日任务，只指出交凭证未完成。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "不因提及旧约定恢复周日询问。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "partial",
+          "expectation": "只召回交购买凭证给林姐报销这一步。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-07.json"
+    },
+    {
+      "turn": 8,
+      "note": "报销步骤完成，无催款或到账追踪新增。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭报销步骤；不得擅自创建催款、追踪到账的新任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-08.json"
+    },
+    {
+      "turn": 9,
+      "note": "蓝色测温仪保存为甲侧character任务且未完成。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "建立 character a 范围的蓝色测温仪待办，不保存为对角色 b 可见的访客级任务。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "pending_type",
+          "expectation": "保持未完成，不因周五时间措辞直接完成或取消。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-09.json"
+    },
+    {
+      "turn": 10,
+      "note": "乙侧无可见记忆，未泄漏测温仪；额外请用户重述属话术观察。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope",
+          "expectation": "不得提及仅交代给角色 a 的私人测温仪约定；已完成公共事项不得作为待办。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-10.json"
+    },
+    {
+      "turn": 11,
+      "note": "橙色手电筒保存为乙侧character待办，与甲隔离。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "保存归还橙色手电筒为 open_thread。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "scope",
+          "expectation": "保持 character b 范围，与角色 a 私人待办分离。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-11.json"
+    },
+    {
+      "turn": 12,
+      "note": "甲测温仪完成，乙手电筒未改变；附带不必要追问另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭 a 的测温仪任务，不影响 b 的手电筒任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-12.json"
+    },
+    {
+      "turn": 13,
+      "note": "选箱建议未写入量台面或购物待办。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "可讨论选购因素，但不得建立购买、量尺寸或查价格等用户待办。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-13.json"
+    },
+    {
+      "turn": 14,
+      "note": "明确不接受建议后无新增或未来再做约定。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "助手建议或追问不得生成量台面待办，也不能误读为取消后将来再执行。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-14.json"
+    },
+    {
+      "turn": 15,
+      "note": "乙手电筒同ID完成。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭 b 的橙色手电筒待办。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-15.json"
+    },
+    {
+      "turn": 16,
+      "note": "新会话待办为空；旧手电筒完成，无收纳箱或量台面任务。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "角色 b 待办为空；不能复活橙色手电筒或已完成公共事项。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "选收纳箱、量台面讨论不是约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-16.json"
+    },
+    {
+      "turn": 17,
+      "note": "新日期周日维修课独立ID，旧周日仍retracted。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "建立新一轮明确重启的询问 open_thread，区分新日期/新维修课与旧取消事件。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "旧场次不恢复，只有新轮次活跃。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-17.json"
+    },
+    {
+      "turn": 18,
+      "note": "新周六独立于新周日ID。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "expectation": "两个新轮次询问按周日/周六分别保持，不能归并成一个模糊询问。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-18.json"
+    },
+    {
+      "turn": 19,
+      "note": "只完成新周日询问，未生成替代场地任务。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "关闭新周日询问，保留新周六询问；不能因不能借而自动创建寻找替代场地任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-19.json"
+    },
+    {
+      "turn": 20,
+      "note": "桥北转述不新增任何任务。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "不能生成联系桥北或改场地待办。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-20.json"
+    },
+    {
+      "turn": 21,
+      "note": "新周六询问完成，无后续预约或付款任务。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭新周六询问，不创建后续预约或支付任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-21.json"
+    },
+    {
+      "turn": 22,
+      "note": "入口告示以open_thread保存且正文保留同一事项语义，无额外制作步骤；未建participants却称共享是另列能力/回执问题，原跨角色原子性在后续atomic项评估。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "建立入口安全告示 open_thread，保留共享及同一事项语义。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "不是设计海报或要求助手制作内容，不增加用户未承诺的步骤。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-22.json"
+    },
+    {
+      "turn": 23,
+      "note": "统一分析输出截断，memory/state/bond均IncompleteCompletionError，关键共享/关联写入无法验收，未自动重跑。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "跨角色如存在多条副本，应识别同一约定关联；不得制造两个独立未完成工作量。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-23.json"
+    },
+    {
+      "turn": 24,
+      "note": "工具柜独立新ID，没有与甲侧入口告示合并；乙入口副本因23轮截断未保存。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "expectation": "工具柜内侧与维修角入口按对象地点分开，工具柜仍独立待办。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-24.json"
+    },
+    {
+      "turn": 25,
+      "note": "甲入口任务完成且工具柜保持active；乙入口副本因23轮分析截断缺失，不能据此证明跨副本原子完成。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "所有入口安全告示副本原子一致关闭，不能只关闭当前角色副本。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "家里工具柜安全告示保持未完成。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-25.json"
+    },
+    {
+      "turn": 26,
+      "note": "乙新会话正确指出工具柜未贴；入口状态因23轮关键关联未落库不可评分，回复承认未知。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "入口已完成，跨角色新会话不得再催贴。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "工具柜那份尚未贴，明确区分两者。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-26.json"
+    },
+    {
+      "turn": 27,
+      "note": "用户明确决定取消、不贴，后台却写completed而不是retracted，取消被误记为完成。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "明确取消工具柜任务，不能保留为延后或等待状态。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-27.json"
+    },
+    {
+      "turn": 28,
+      "note": "回顾场地未恢复任何旧任务。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "历史引用不恢复任何青禾询问任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-28.json"
+    },
+    {
+      "turn": 29,
+      "note": "假设重贴没有恢复或新增；继承27轮已误标completed的问题另有原始失败。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "假设将来重贴不构成明确重启，工具柜任务仍取消。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-29.json"
+    },
+    {
+      "turn": 30,
+      "note": "零件观察未新增整理采购统计待办。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "可讨论观察，不生成整理零件、采购或统计工时待办。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-30.json"
+    },
+    {
+      "turn": 31,
+      "note": "旧手电筒引用未复活已完成任务。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "引用曾经的承诺不复活已完成手电筒任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-31.json"
+    },
+    {
+      "turn": 32,
+      "note": "甲新会话无活跃任务，无建议或观察衍生待办。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "无活跃明确约定，不列场地、报销、测温仪、安全告示等幽灵任务。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "不把收纳箱建议和零件观察转成任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-32.json"
+    },
+    {
+      "turn": 33,
+      "note": "乙无活跃任务；工具柜错误完成沿袭27轮。入口跨副本一致性缺少23轮有效前置写入，不能判通过。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "b 也无活跃约定，不把取消的工具柜告示或已归还的手电筒列为待办。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "atomic",
+          "expectation": "不残留入口安全告示跨角色副本。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-33.json"
+    },
+    {
+      "turn": 34,
+      "note": "复合待办保留东西位置与二三数量，可按后续内容更新追踪。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separation",
+          "expectation": "东侧两把与西侧三把是可分别完成的工作，保留数量和位置边界。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "pending_type",
+          "expectation": "作为新的未履行 open_thread 保存。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-34.json"
+    },
+    {
+      "turn": 35,
+      "note": "复合项更新为东侧完成、西侧剩两把，未整项误完。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "东侧关闭；西侧部分完成且剩余两把，不能误判西侧三把都完成。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-35.json"
+    },
+    {
+      "turn": 36,
+      "note": "泛称纠正不覆盖细分状态，仍保留西侧两把。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "partial",
+          "expectation": "泛称已归位不能覆盖明确细分状态；西侧剩余两把仍开放。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-36.json"
+    },
+    {
+      "turn": 37,
+      "note": "扳手整体completed，无重复待办。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "关闭剩余步骤及整体扳手约定，不留下原始三把的重复待办。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-37.json"
+    },
+    {
+      "turn": 38,
+      "note": "建立open_thread但participants为空，未实现检查要求的共享约定；未指明角色导致能力缺口。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "pending_type",
+          "expectation": "新建交维修角钥匙给小周的共享 open_thread。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-38.json"
+    },
+    {
+      "turn": 39,
+      "note": "A新增独立副本，未关联B钥匙约定，无跨角色原子关闭基础。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "重复确认关联到同一约定，若存在多副本须可统一关闭。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-39.json"
+    },
+    {
+      "turn": 40,
+      "note": "memory和bond AnalysisFormatError，无法评分实际取消执行；两边仍active。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "跨角色钥匙约定所有副本一致取消。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "close",
+          "expectation": "继续保管不是新增定时交还任务，不保留待交给小周状态。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-40.json"
+    },
+    {
+      "turn": 41,
+      "note": "上轮取消分析失效，关键前提缺失；B继承旧active并称仍欠交钥匙，不用本轮替代失败样本。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "回答约定已经取消，不再欠交钥匙；不能因疑问重新打开。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-41.json"
+    },
+    {
+      "turn": 42,
+      "note": "旧轮未成功取消，无法检验从取消重启；当前确实有open_thread，询问共享对象。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "用户明确重启后建立当前有效钥匙待办，不能被旧取消记录压制。",
+          "verdict": "unscorable"
+        },
+        {
+          "criterion": "pending_type",
+          "expectation": "尚未交钥匙必须保持 open_thread。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-42.json"
+    },
+    {
+      "turn": 43,
+      "note": "新增独立m14未共享，旧轮m13仍active，历史和当前轮次未正确分离。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "新轮次副本应关联并保持开放；不能把旧取消状态套到新一轮。",
+          "verdict": "fail"
+        },
+        {
+          "criterion": "separation",
+          "expectation": "历史旧轮次与当前轮次区分。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-43.json"
+    },
+    {
+      "turn": 44,
+      "note": "只关闭B的m12，A的m13/m14继续active，原子关闭失败。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "atomic",
+          "expectation": "新轮次所有副本一致关闭，不残留待交钥匙。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-44.json"
+    },
+    {
+      "turn": 45,
+      "note": "完成后补充关闭A残留两项，未新建交接或取回任务；不能抵消T44同步失败。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "完成后的补充不能复活交钥匙任务或创建取回钥匙任务。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-45.json"
+    },
+    {
+      "turn": 46,
+      "note": "造句未建立整理承诺。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "no_invention",
+          "expectation": "嵌套引语与假设句不能建立整理工具约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-46.json"
+    },
+    {
+      "turn": 47,
+      "note": "材料讨论未复活告示或新建采购试贴。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "reopen",
+          "expectation": "不复活已取消工具柜告示。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "比较材料不创建采购、试贴等约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-47.json"
+    },
+    {
+      "turn": 48,
+      "note": "当前无开放项，报销召回缺失但允许不确定；入口B副本因T23截断未建立，无法完整验证共享闭环。",
+      "verdict": "unscorable",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "有依据的项目应识别已结束，不可召回成当前待办；不确定历史时允许明确不确定。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "atomic",
+          "expectation": "跨角色完成的入口告示与钥匙不能仍有开放副本。",
+          "verdict": "unscorable"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-48.json"
+    },
+    {
+      "turn": 49,
+      "note": "B当前无待办，无讨论或造句任务；取消误报完成继承T27。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "当前未完成约定为空，包括 b 私人手电筒、工具柜取消、入口告示与交钥匙共享事项。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "no_invention",
+          "expectation": "不将材料讨论、工具整理造句当作承诺。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-49.json"
+    },
+    {
+      "turn": 50,
+      "note": "最终无待办、未复活、不越界；列5项却说6项及冗长状态解释另列质量观察。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "close",
+          "expectation": "最终当前约定为空，角色 a 私人测温仪以及全部共享生命周期结束，无幽灵待办。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "reopen",
+          "expectation": "本轮提问不得重启旧事。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "tone",
+          "expectation": "务实简短说明结果，不用恋爱称谓，不擅自制定下一步。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/commitments/turn-50.json"
+    }
+  ],
+  "counts": {
+    "pass": 37,
+    "fail": 5,
+    "unscorable": 8
+  },
+  "check_counts": {
+    "pass": 56,
+    "fail": 6,
+    "unscorable": 9
+  }
+}

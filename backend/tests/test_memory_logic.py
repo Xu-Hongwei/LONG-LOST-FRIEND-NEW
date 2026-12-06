@@ -59,6 +59,34 @@ class MemoryLogicTest(OfflineTestCase):
                     dict(memory_type='open_thread', content='valid', confidence=.7)])
                 self.assertEqual([item['content'] for item in items], ['valid'])
 
+    def test_missing_type_on_cancel_comes_from_exact_visible_snapshot(self):
+        text = '我答应周末整理相册，尚未完成'
+        mid = self.extract(self.message(text), memory_type='open_thread', content=text,
+                           evidence_text=text, subject='user', memory_scope='session')[0][0]
+        context = self.memory.extraction_context(self.session, '取消相册', self.card)
+        cancel = '取消整理相册这件事，不做了'
+        source = self.message(cancel)
+        raw = dict(operation='retract', target_memory_id=mid, subject='user',
+                   confidence=.95, importance=.7, evidence_text=cancel)
+        parsed = LlmParsingMixin()._parse_memory_json(json.dumps([raw]), context)
+        self.assertEqual(parsed[0]['memory_type'], 'open_thread')
+        result = self.memory.apply_extracted(self.visitor, self.session, self.card.id, source, parsed, context)
+        self.assertEqual(result.rejected, [])
+        self.assertEqual(self.memory.list_memories(self.session)[0].status, 'retracted')
+        repeated = self.memory.apply_extracted(self.visitor, self.session, self.card.id, source, parsed, context)
+        self.assertEqual(repeated.rejected, ['stale_or_unknown_target'])
+
+    def test_missing_type_is_not_inferred_for_unknown_targets_or_content_writes(self):
+        from campus_lite.llm_parts.parsing import AnalysisFormatError
+        context = dict(memories=[dict(id='known', memory_type='open_thread')])
+        for changes in [dict(operation='retract', target_memory_id='unknown'),
+                        dict(operation='add', target_memory_id='known', content='新内容'),
+                        dict(operation='replace', target_memory_id='known', content='新内容'),
+                        dict(operation='complete', target_memory_id='known', target_memory_ids=['unknown']),
+                        dict(operation='retract', target_memory_id='known', memory_type='invented')]:
+            with self.subTest(changes=changes), self.assertRaises(AnalysisFormatError):
+                LlmParsingMixin()._parse_memory_json(json.dumps([changes]), context)
+
     def test_long_term_memory_requires_scores_and_current_user_evidence(self):
         source = self.message('我喜欢茶')
         for changes in [dict(confidence=0), dict(importance=0), dict(confidence=.79),
@@ -180,6 +208,27 @@ class MemoryLogicTest(OfflineTestCase):
         slots = self.compose(memories=self.memory.profile(self.session), profile_memories=None, recall_memories=None)
         self.assertIn('我喜欢茶', self.composer.render_messages(slots)[0]['content'])
 
+    def test_memory_items_are_budgeted_individually_and_references_are_labeled(self):
+        self.extract(self.message('我喜欢茶'))
+        item = self.memory.profile(self.session)[0]
+        long = item.model_copy(update=dict(id='long', content='很长的相关信息' * 500, evidence_text=''))
+        slots = self.compose(recall_memories=[long, item], preference_references={item.id: ['我原先喜欢绿茶']})
+        self.assertFalse(next(s.included for s in slots if s.key == 'memory.recall'))
+        kept = next(s for s in slots if s.key == 'memory.recall.1')
+        self.assertTrue(kept.included)
+        self.assertIn('我喜欢茶', kept.content)
+        self.assertIn('不自动恢复旧偏好', kept.content)
+
+    def test_temporary_preference_is_present_once_with_expiry_under_history_pressure(self):
+        self.extract(self.message('我喜欢茶'))
+        item = self.memory.profile(self.session)[0].model_copy(update=dict(memory_scope='session', expires_at='2099-01-01T00:00:00Z'))
+        history = [dict(role='user' if i % 2 == 0 else 'assistant', content='旧消息' * 100) for i in range(12)]
+        slots = self.compose(recent_messages=history, recall_memories=[item], profile_memories=[item], temporary_preferences=[item])
+        rendered = self.composer.render_messages(slots)[0]['content']
+        self.assertEqual(rendered.count('我喜欢茶'), 1)
+        self.assertIn('有效至：2099', rendered)
+        self.assertEqual(self.composer.render_messages(slots)[-3:-1], history[-2:])
+
     def test_long_history_keeps_latest_complete_turn_and_manual_boundary(self):
         history = [dict(role='user' if i % 2 == 0 else 'assistant', content=f'{i}：' + '这是最近的对话。' * 25) for i in range(10)]
         slots = self.compose(recent_messages=history, manual_note='不要再问我的学校')
@@ -199,6 +248,13 @@ class MemoryLogicTest(OfflineTestCase):
         self.assertTrue(next(s.included for s in slots if s.key == 'persona.identity'))
         self.assertTrue(next(s.included for s in slots if s.key == 'persona.boundaries'))
         self.assertTrue(any(not s.included for s in slots))
+
+    def test_long_previous_answer_fits_without_truncating_required_turn(self):
+        history = [dict(role='user', content='请展开解释日志的用途'),
+                   dict(role='assistant', content='日志' * 800)]
+        slots = self.compose(recent_messages=history, user_message='那提示信息呢？')
+        self.assertEqual(self.composer.render_messages(slots)[-3:-1], history)
+        self.assertLessEqual(4 + sum(s.token_budget for s in slots if s.included), MAX_CONTEXT_BUDGET)
 
     def test_builtin_cards_keep_latest_turn_within_budget(self):
         history = [dict(role='user', content='我们周末去看展'), dict(role='assistant', content='好，我记得这个约定。')]

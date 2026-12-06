@@ -36,13 +36,18 @@ class ComposeInput:
     turn_context: str = ""
     historical_context: str = ""
     task_context: str = ""
+    temporary_preferences: list[MemoryItem] | None = None
+    preference_references: dict[str, list[str]] | None = None
 
 
 class ContextComposer:
     def compose(self, request: ComposeInput) -> list[ContextSlot]:
         profile_memories = request.memories if request.profile_memories is None else request.profile_memories
         recall_memories = request.memories if request.recall_memories is None else request.recall_memories
-        recalled = {item.id for item in recall_memories[:8]}
+        temporary = (request.temporary_preferences or [])[:8]
+        temporary_ids = {item.id for item in temporary}
+        recall_memories = [item for item in recall_memories if item.id not in temporary_ids][:8]
+        recalled = {item.id for item in recall_memories} | temporary_ids
         profile_memories = [item for item in profile_memories
                             if item.id not in recalled]
         history = self._history_slots(request.recent_messages)
@@ -57,9 +62,10 @@ class ContextComposer:
             self._slot("persona.speech_style", self._persona_voice(request.character), 90),
             self._slot("persona.boundaries", self._persona_boundaries(request.character), 97),
             self._slot("persona.examples", self._persona_examples(request.character), 70),
-            self._slot("memory.profile", self._memory_profile(profile_memories), 88),
-            self._slot("memory.recall", self._memory_recall(recall_memories), 90),
-            self._slot("memory.historical_evidence", request.historical_context, 87),
+            *self._memory_slots("memory.profile", profile_memories, 94, request.preference_references),
+            *self._memory_slots("memory.recall", recall_memories, 96, request.preference_references),
+            *self._memory_slots("memory.temporary", temporary, 98, request.preference_references),
+            self._slot("memory.historical_evidence", request.historical_context, 96),
             self._slot("memory.task_status", request.task_context, 92),
             self._slot("memory.manual_note", request.manual_note, 100),
             *[slot for turn in history for slot in turn],
@@ -249,6 +255,20 @@ class ContextComposer:
             if item.memory_type in {"stable_user_info", "user_preference", "relationship_progress"}
         ]
         return "用户长期画像：" + ("；".join(stable[:8]) if stable else "暂无稳定画像。")
+
+    def _memory_slots(self, key, memories, priority, references):
+        if not memories:
+            return [self._slot(key, self._memory_recall([]), priority)] if key == 'memory.recall' else []
+        slots = []
+        for index, item in enumerate(memories[:8]):
+            content = f'[{item.memory_scope}/{item.memory_type}/{self._memory_time_label(item)}] {self._memory_content(item)}'
+            if item.expires_at:
+                content += f'\n有效至：{item.expires_at}；届时自动失效。'
+            old = (references or {}).get(item.id, [])
+            if old:
+                content += '\n偏好旧版本，仅用于解释本条指代；现状以本次表达为准，不自动恢复旧偏好：' + json.dumps(old, ensure_ascii=False)
+            slots.append(self._slot(key if index == 0 else f'{key}.{index}', content, priority))
+        return slots
 
     def _memory_content(self, item: MemoryItem) -> str:
         subject = {'user': '现实用户', 'roleplay': '扮演身份，不是现实用户资料',

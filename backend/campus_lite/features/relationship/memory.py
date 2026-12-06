@@ -102,13 +102,21 @@ class MemoryService:
         candidates = self._dedupe([*candidates, *relevant, *recent])
         session = self.storage.get_session(session_id)
         return dict(character_id=character.id, character_name=character.name,
+                    preference_references=self.history.preference_references(session_id, candidates[:40]),
                     character_constraints=character_constraints(character),
-                    share_candidates=self.tasks.candidates(session['visitor_id']) if session else [], memories=[
+                    share_candidates=[item for item in self.tasks.candidates(session['visitor_id'])
+                                      if item['id'] != character.id] if session else [], memories=[
             dict(id=item.id, revision=item.revision, content=item.content, memory_type=item.memory_type,
                  memory_scope=item.memory_scope, subject=item.subject, status=item.status, expires_at=item.expires_at,
                  task_participants=item.task_participants)
             for item in candidates
         ][:40])
+
+    def temporary_preferences(self, session_id: str) -> list[MemoryItem]:
+        return sorted((item for item in self.list_memories(session_id)
+                       if item.memory_type == 'user_preference' and item.memory_scope == 'session'
+                       and item.status == 'active' and item.expires_at),
+                      key=lambda item: item.updated_at, reverse=True)[:8]
 
     def add_extracted(
         self,

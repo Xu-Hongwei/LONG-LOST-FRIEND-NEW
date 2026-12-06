@@ -29,8 +29,19 @@ def analysis_json(text: str, expected_type):
 
 
 class LlmParsingMixin:
-    def _parse_memory_json(self, text: str) -> list[dict[str, Any]]:
+    def _parse_memory_json(self, text: str, memory_context: dict | None = None) -> list[dict[str, Any]]:
         raw = analysis_json(text, list)
+        snapshots = {item['id']: item for item in (memory_context or {}).get('memories', [])}
+        for index, item in enumerate(raw):
+            # Status/access operations do not create a new type. Recover an omitted
+            # redundant field only from the exact supplied target; writer still checks
+            # live visibility, revision, evidence, subject and operation eligibility.
+            if (isinstance(item, dict) and item.get('memory_type') is None
+                    and item.get('operation') in {'retract', 'complete', 'restore', 'share', 'unshare'}
+                    and isinstance(item.get('target_memory_id'), str)
+                    and not item.get('target_memory_ids')
+                    and item['target_memory_id'] in snapshots):
+                raw[index] = dict(item, memory_type=snapshots[item['target_memory_id']]['memory_type'])
         cleaned = self._clean_memory_items(raw)
         if raw and not cleaned:
             raise AnalysisFormatError('No valid memory items')

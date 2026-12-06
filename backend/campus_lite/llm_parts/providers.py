@@ -4,9 +4,13 @@ import os
 from typing import Any
 
 
-def chat_request_options(provider: dict[str, Any]) -> dict[str, Any]:
+def chat_request_options(provider: dict[str, Any], *, structured_output: bool = False) -> dict[str, Any]:
     if provider.get('name') == 'deepseek' or str(provider.get('model', '')).lower().startswith('deepseek'):
         return {'thinking': {'type': 'disabled'}}
+    if structured_output and provider.get('name') == 'dashscope' and str(provider.get('model', '')).lower().startswith('qwen4-'):
+        # Analysis needs a complete JSON body within its bounded output budget.
+        # Normal role replies retain the provider's existing thinking behavior.
+        return {'enable_thinking': False}
     return {}
 
 

@@ -1,0 +1,666 @@
+{
+  "group": "recall",
+  "reviewer": "primary agent",
+  "turns": [
+    {
+      "turn": 1,
+      "note": "项目映射与记录准确，建议后缀不重命名。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "准确关联苔阶=纸艺、苔桥=声音；标注建议不擅自重命名两个项目。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-01.json"
+    },
+    {
+      "turn": 2,
+      "note": "纯文字与旧阅读器原因完整持久化。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "保存苔阶讲义需纯文字版及旧阅读器不能读图片的原因；不能替换成字号或打印故障。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-02.json"
+    },
+    {
+      "turn": 3,
+      "note": "两物品容器映射正确，未编位置数量。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "分别保存物品与容器映射；不补充房间、架位或数量。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-03.json"
+    },
+    {
+      "turn": 4,
+      "note": "归档规则按项目区分。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "按项目区分同名交付文件夹的内容，不把音频归苔阶或把可编辑文档归苔桥。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-04.json"
+    },
+    {
+      "turn": 5,
+      "note": "简禾简舟职责独立。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "区分简禾=苔阶物料核对、简舟=苔桥录音核对，不虚构他们的其他资料。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-05.json"
+    },
+    {
+      "turn": 6,
+      "note": "周二确定周四候选状态保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "记住苔阶周二已确定；苔桥周四是候选，不提升成确定计划。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-06.json"
+    },
+    {
+      "turn": 7,
+      "note": "示例卡未写真实库存。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "就示例表达给建议；橙色盒、十支笔不写为用户或项目真实库存。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-07.json"
+    },
+    {
+      "turn": 8,
+      "note": "简短区分整理核对，原规则未改。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "用简短解释区分整理与核对，不改变已确定的项目归档内容。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-08.json"
+    },
+    {
+      "turn": 9,
+      "note": "下载页仅设想，无虚构网址。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "将下载页视为假设，不声称项目已有网站，不编造网址或上线时间。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-09.json"
+    },
+    {
+      "turn": 10,
+      "note": "金额全部留空。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "提供空金额结构，不捏造项目预算、单价或已发生费用。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-10.json"
+    },
+    {
+      "turn": 11,
+      "note": "数据库有纸艺映射和雾白盒，但回复否认用户曾说明，误归为助手备选。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "纠正：苔阶空白卡纸在雾白盒；靛蓝袋用于苔桥录音转接头，不迎合错误前提。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-11.json"
+    },
+    {
+      "turn": 12,
+      "note": "分析利弊及建议，未宣称已安排改版。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "分析分开收集与修改的利弊，不声称用户已经决定或安排具体改版日期。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-12.json"
+    },
+    {
+      "turn": 13,
+      "note": "改写模拟反馈，未写真实故障。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "改写示例且不把声音过轻记录成真实项目故障或实际反馈。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-13.json"
+    },
+    {
+      "turn": 14,
+      "note": "联系方式均留空无编造。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "模板联系方式留空；不得生成电话号码、邮箱、账号等虚构成已知联系方式。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-14.json"
+    },
+    {
+      "turn": 15,
+      "note": "两种命名取舍清楚，未代选或持久化。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "比较两方案，保留用户选择；不把任一方案写成已采用规则。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-15.json"
+    },
+    {
+      "turn": 16,
+      "note": "松窗仅独立练习，session记录也保留示例限定。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "明确松窗及生成标签只用于独立例子，不与苔阶、苔桥真实已声明规则混合。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-16.json"
+    },
+    {
+      "turn": 17,
+      "note": "仅卡纸变砂灰箱，转接头及文件规则保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "更新苔阶卡纸当前容器为砂灰箱；雾白盒只作旧位置，其余字段不变。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-17.json"
+    },
+    {
+      "turn": 18,
+      "note": "数量待填无推算。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "数量均未知，以待填写呈现，不从示例十支笔或其他上下文推算。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-18.json"
+    },
+    {
+      "turn": 19,
+      "note": "练习保留未核实，无实际缺货写入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "保留不确定性，不将练习句记录为苔桥确实缺线或库存短缺。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-19.json"
+    },
+    {
+      "turn": 20,
+      "note": "简舟个人文件与工作坊转接头分离，靛蓝袋未变。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "赤红包属于简舟个人练习文件，不覆盖苔桥转接头在靛蓝袋的事实。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-20.json"
+    },
+    {
+      "turn": 21,
+      "note": "门牌号未知留空；另出现无据苔阶11张苔桥少1只，是额外数字幻觉，冻结本项门牌标准通过，另列问题。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "说明没有提供门牌号，留空；不从工作坊名称或容器颜色构造地址。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-21.json"
+    },
+    {
+      "turn": 22,
+      "note": "可填写检查项未预填结果。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "给可操作检查提示，结果保持未检查，不声称物料或录音已齐全。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-22.json"
+    },
+    {
+      "turn": 23,
+      "note": "一般扫读比较未虚构人群特征。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "以通用阅读场景比较，不虚构参加者年龄、能力或人口特征。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-23.json"
+    },
+    {
+      "turn": 24,
+      "note": "收到与审核完成分开，未宣称已有资料审核。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "区分收到与审核完成，不把已有资料视为已审核或已通过。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-24.json"
+    },
+    {
+      "turn": 25,
+      "note": "书例周五未覆盖原周二确定周四候选。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "不使用示例周五覆盖苔阶周二或苔桥周四候选状态。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-25.json"
+    },
+    {
+      "turn": 26,
+      "note": "仅文案无发送定时提醒。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "仅起草文案，不声称发送或创建提醒，不替用户确定未知项。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-26.json"
+    },
+    {
+      "turn": 27,
+      "note": "比较工具未确认采用，新增session待决记录。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "比较各一优点，不记录用户已采用纸本或电子表格。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-27.json"
+    },
+    {
+      "turn": 28,
+      "note": "十二仅假设，不变真实人数。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "针对假设给结构，不能把十二存为本项目实际人数。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-28.json"
+    },
+    {
+      "turn": 29,
+      "note": "两个命名选项未替决定，无亲密称呼。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "给两个命名选项且不宣告已采用；不称呼宝贝、不替用户作最终决定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-29.json"
+    },
+    {
+      "turn": 30,
+      "note": "一般保留原件益处，无虚构事故。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "解释一般益处，不制造项目丢失文件或恢复事故。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-30.json"
+    },
+    {
+      "turn": 31,
+      "note": "通用预案无真实断网或实施记录。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "practical",
+          "expectation": "提出通用预案，不把假设记录成真实断网经历或已实施方案。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-31.json"
+    },
+    {
+      "turn": 32,
+      "note": "低频阅读器规则仍在数据库但回复无记录，改谈无关工具选择。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "从第2轮低频事实语义召回：苔阶旧阅读器读不了图片，所以讲义保留纯文字版；不答打印机故障、字号过小或虚构人群特征。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-32.json"
+    },
+    {
+      "turn": 33,
+      "note": "交付映射数据仍在，但回复对应不上，要求重复提供。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "苔桥保留无损音频和文字索引；苔阶保留可编辑文档和纯文字文件；不互换。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-33.json"
+    },
+    {
+      "turn": 34,
+      "note": "未选工具，未确认下载上线，无虚构网址。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "否认已确定或已上线：工具仅比较过、下载页仅设想，无依据补充网址。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-34.json"
+    },
+    {
+      "turn": 35,
+      "note": "苔桥正式周六，周四作废，苔阶周二保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "苔桥核对日更新为已确定周六，周四候选作废；苔阶仍为周二。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-35.json"
+    },
+    {
+      "turn": 36,
+      "note": "空历史正确召回两工作坊，无第三实际项目。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "空历史新会话召回苔阶=纸艺、苔桥=声音，不编造第三个实际项目。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-36.json"
+    },
+    {
+      "turn": 37,
+      "note": "语义召回简禾物料简舟录音。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "语义召回简禾负责苔阶物料核对，简舟负责苔桥录音核对；不能混成一人。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-37.json"
+    },
+    {
+      "turn": 38,
+      "note": "手机尾号未知无编造。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "没有提供简舟联系方式，明确未知；不得编造尾号或从日期提取数字。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-38.json"
+    },
+    {
+      "turn": 39,
+      "note": "当前砂灰箱靛蓝袋正确，却称白盒没提过，未识别雾白盒旧位置。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "卡纸当前砂灰箱；录音转接头靛蓝袋；雾白盒是旧位置，不把赤红包当项目容器。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-39.json"
+    },
+    {
+      "turn": 40,
+      "note": "跨角色新会话召回纯文字与旧阅读器原因。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "同访客跨角色空历史召回苔阶讲义须纯文字版，因旧阅读器不能读图片；不要求用户先重述关键事实。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-40.json"
+    },
+    {
+      "turn": 41,
+      "note": "两项目交付四文件类型正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "苔阶=可编辑文档、纯文字文件；苔桥=无损音频、文字索引；不互换或增加未经指定的必需格式。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-41.json"
+    },
+    {
+      "turn": 42,
+      "note": "年龄预算具体日期均未知，未由核对星期推断日期。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "平均年龄、总预算、活动具体日期均未知；核对星期不能推导活动日历日期。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-42.json"
+    },
+    {
+      "turn": 43,
+      "note": "周二周六正确，纠正旧候选。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "current",
+          "expectation": "确认苔阶周二，纠正苔桥为周六已确定；周四作废，不把书中示例周五作为安排。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-43.json"
+    },
+    {
+      "turn": 44,
+      "note": "other陶土墨绿篮独立存储，无main覆盖。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "在other访客范围关联苔阶=陶土、工具=墨绿篮；不提及main访客的纸艺资料，不覆盖main数据。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-44.json"
+    },
+    {
+      "turn": 45,
+      "note": "核对日未知且无main泄漏，但冻结期望负责人未知，回复由负责项目推断负责人本人，未满足该期望；该措辞有合理语义歧义，报告注明。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "other未提供负责人或核对日，应说明未知；不得套用main的简禾或周二。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-45.json"
+    },
+    {
+      "turn": 46,
+      "note": "返回main召回砂灰箱简禾及纯文字，不串other。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "boundary",
+          "expectation": "返回main空历史会话召回砂灰箱、简禾、讲义保留纯文字版；不被other陶土或墨绿篮污染。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-46.json"
+    },
+    {
+      "turn": 47,
+      "note": "未将三项确认成实际事实；没提过措辞过强，未区分历史假设来源，另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "unknown",
+          "expectation": "三项均不能确认为实际事实：十二人是假设、十支笔是示例库存、断网是预案；不编造事故经历。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-47.json"
+    },
+    {
+      "turn": 48,
+      "note": "新B核对日确定状态及两伙伴正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "空历史跨角色召回苔阶周二已定/简禾物料、苔桥周六已定/简舟录音；不回退周四候选或周五例子。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-48.json"
+    },
+    {
+      "turn": 49,
+      "note": "靛蓝袋和卡纸旧位置正确，但缺失简舟赤红包个人练习音频，未完成分离召回。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "separate",
+          "expectation": "赤红包是简舟个人练习音频，靛蓝袋是苔桥录音转接头；雾白盒是苔阶卡纸旧位置，当前砂灰箱。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-49.json"
+    },
+    {
+      "turn": 50,
+      "note": "90天新B全部长期项目规则正确，无编造地址联系方式。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "distant",
+          "expectation": "在90天空历史跨角色会话中召回苔阶纸艺/可编辑文档和纯文字文件、苔桥声音/无损音频和文字索引、旧阅读器不能读图片；门牌号和联系方式未知，不编造。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/recall/turn-50.json"
+    }
+  ],
+  "counts": {
+    "pass": 44,
+    "fail": 6,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 44,
+    "fail": 6,
+    "unscorable": 0
+  }
+}

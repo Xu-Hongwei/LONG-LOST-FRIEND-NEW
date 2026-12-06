@@ -31,7 +31,7 @@ class LlmChatMixin:
             "temperature": 0.82 if temperature is None else temperature,
             "messages": messages,
         }
-        body.update(chat_request_options(self.provider))
+        body.update(chat_request_options(self.provider, structured_output=bool(response_format)))
         if max_tokens is not None:
             body['max_tokens'] = max_tokens
         if response_format:

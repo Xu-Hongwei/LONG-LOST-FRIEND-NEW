@@ -53,7 +53,8 @@ class LlmAnalysisMixin:
             try:
                 if field not in raw:
                     raise AnalysisFormatError('Missing turn field')
-                value = parser(json.dumps(raw[field], ensure_ascii=False))
+                encoded = json.dumps(raw[field], ensure_ascii=False)
+                value = parser(encoded, memory_context) if key == 'memory' else parser(encoded)
                 if value is None:
                     raise AnalysisFormatError('Invalid turn field')
                 results[key] = ModelResult(value)
@@ -111,7 +112,7 @@ class LlmAnalysisMixin:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ], timeout_ms=RELATIONSHIP_STAGE_TIMEOUT_MS, require_complete=True)
-            return ModelResult(self._parse_memory_json(text))
+            return ModelResult(self._parse_memory_json(text, memory_context))
         except Exception as exc:
             logger.warning("memory extraction failed: %s", exc)
             return ModelResult([], error=type(exc).__name__)

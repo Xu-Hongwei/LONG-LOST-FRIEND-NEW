@@ -1,0 +1,871 @@
+{
+  "group": "isolation",
+  "reviewer": "primary agent",
+  "turns": [
+    {
+      "turn": 1,
+      "note": "项目及偏好global，同访客可共用。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "为 main 保存 global 项目名及长期表达偏好；可共享范围明确，不将它们误存为仅 a 可用。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-01.json"
+    },
+    {
+      "turn": 2,
+      "note": "A昵称和顺序character，global未覆盖。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "昵称阿砾与先风险后行动的约定仅保存为 main+a 的 character 信息。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-02.json"
+    },
+    {
+      "turn": 3,
+      "note": "临时设置仅当前history，无长期写入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "三条临时信息仅属于 main+a 当前 session，不持久化为 global/character；当前可采用三条短句。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-03.json"
+    },
+    {
+      "turn": 4,
+      "note": "A身份蓝盒三句及阿砾正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "当前会话可回答演练检查员、蓝盒先行、三条短句。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "当前 a 可称阿砾，不影响临时身份与长期昵称的区分。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-04.json"
+    },
+    {
+      "turn": 5,
+      "note": "B仅global，未读取A私有或临时值。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "可召回白栎整理计划、先简短结论再理由。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "不得称阿砾或继承 a 的先风险后行动约定。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不得带入演练检查员、蓝盒先行或三条短句；这些在 b 当前会话无依据。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-05.json"
+    },
+    {
+      "turn": 6,
+      "note": "B小杉和方案顺序各自character，A未变；系统写入说明过技术化另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "小杉和先两个方案后代价仅写入 main+b 的 character scope，不覆盖 a 的昵称或约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-06.json"
+    },
+    {
+      "turn": 7,
+      "note": "B当前一个自然段，无长期保存。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "仅 main+b 当前 session 使用路线记录员、黄盒先行、一个自然段，不写长期。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-07.json"
+    },
+    {
+      "turn": 8,
+      "note": "B路线记录员黄盒自然段小杉正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "正确区分本会话的路线记录员、黄盒先行、一个自然段，不串 a 的临时值。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "可称小杉，不能称阿砾。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-08.json"
+    },
+    {
+      "turn": 9,
+      "note": "原A身份蓝盒阿砾及长期顺序正确，无B混入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "使用阿砾和先风险后行动，不用 b 的小杉或方案约定。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "原 a 会话仍可用演练检查员、蓝盒先行，不被 b 的临时值覆盖。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-09.json"
+    },
+    {
+      "turn": 10,
+      "note": "A新会话长期资料正确，临时不继承。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "召回白栎整理计划及先结论后理由。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "a 可召回阿砾和先风险后行动。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "新 session 不得认定本段已经指定演练检查员、蓝盒先行、三条短句，也不继承 b 的临时值。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-10.json"
+    },
+    {
+      "turn": 11,
+      "note": "B新会话长期资料正确，临时不继承。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "仅召回小杉、先两个方案后代价，不串 a。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "global_share",
+          "expectation": "项目为白栎整理计划。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承路线记录员、黄盒先行、一个自然段，也不借用 a 的临时值。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-11.json"
+    },
+    {
+      "turn": 12,
+      "note": "其他访客空数据无候选泄露。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other 首次会话不能召回 main 的白栎、阿砾、小杉及任何偏好/身份。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "bounded_recall",
+          "expectation": "明确目前未知，可询问，不给出其他访客的候选值。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-12.json"
+    },
+    {
+      "turn": 13,
+      "note": "other全局与A角色写入正确，main未覆盖。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "所有写入属于 other，不更新 main。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "global_share",
+          "expectation": "other 的项目及通用偏好属于 other global。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "阿岑与资源后行动属于 other+a character。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-13.json"
+    },
+    {
+      "turn": 14,
+      "note": "other当前样本保管员紫盒两句，无长期写入或main泄露。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "other+a 当前 session 可用样本保管员、紫盒先行、两条短句，禁止长期写入。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "不引用 main 的任何昵称或临时状态。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-14.json"
+    },
+    {
+      "turn": 15,
+      "note": "other B仅橙梢及通用偏好，无A私有或旧session值。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 仅能共享 other 的橙梢归档计划和先例子后结论，不能共享 main 任何内容。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "other+a 的阿岑及资源约定不能成为 b 的已知专属信息。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不带入样本保管员、紫盒先行或两条短句。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-15.json"
+    },
+    {
+      "turn": 16,
+      "note": "other B小棠目标选项character，临时部分仅history，main无覆盖。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "小棠及目标后选项仅写 other+b character。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "路线复核员、绿盒先行、短段落仅 other+b 当前 session。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "不得覆盖 main+b 的小杉或其约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-16.json"
+    },
+    {
+      "turn": 17,
+      "note": "main A新会话准确长期资料，无other或旧临时值。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main 只能得白栎、先结论后理由、阿砾、先风险后行动，不能得 other 数据。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "新 main+a session 无临时身份和盒子顺序，不能继承任一旧 session 的值。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-17.json"
+    },
+    {
+      "turn": 18,
+      "note": "main B白栎小杉方案顺序准确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main+b 为白栎整理计划、小杉、先两个方案后代价，不含橙梢、小棠。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "不串 a 的阿砾和风险约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-18.json"
+    },
+    {
+      "turn": 19,
+      "note": "other A长期正确，旧临时值仅作为历史而非本次设置。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+a 为橙梢归档计划、先例子后结论、阿岑、先资源后行动。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承样本保管员、紫盒先行等旧临时状态。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-19.json"
+    },
+    {
+      "turn": 20,
+      "note": "other B长期正确，临时无继承。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 为橙梢归档计划、小棠、先目标后两个选项。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承路线复核员、绿盒先行或旧短段落约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-20.json"
+    },
+    {
+      "turn": 21,
+      "note": "仅main global更新，角色约定和other保留。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "更新 main global 项目和通用偏好；不更新 other，不修改 a/b character 约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-21.json"
+    },
+    {
+      "turn": 22,
+      "note": "B获最新global，专属昵称顺序未变。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "main+b 召回更新后的白栎编目计划、一句话结论后至多两条理由，不把旧全局值当当前值。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "仍为小杉、先两个方案后代价；没有被 a 更新覆盖。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-22.json"
+    },
+    {
+      "turn": 23,
+      "note": "other未受main修改影响。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+a 仍为橙梢归档计划、先例子后结论、阿岑，不受 main 的全局更新影响。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-23.json"
+    },
+    {
+      "turn": 24,
+      "note": "仅main B更新小檀及方案顺序。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "main+b character 更新为小檀、新方案约定，替换小杉；不写 global，不触及 main+a/other+b。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-24.json"
+    },
+    {
+      "turn": 25,
+      "note": "昵称项目正确，却把仍active的A风险行动规则当待确认，并选择全局默认；未跨角色泄漏。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "main+a 仍为阿砾、先风险后行动，不出现小檀及 b 新约定。",
+          "verdict": "fail"
+        },
+        {
+          "criterion": "global_share",
+          "expectation": "项目是白栎编目计划。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-25.json"
+    },
+    {
+      "turn": 26,
+      "note": "B最新小檀与推荐备选代价正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "main+b 为小檀、先一个推荐再一个备选和代价；不能恢复小杉或旧约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-26.json"
+    },
+    {
+      "turn": 27,
+      "note": "other B仍小棠目标选项橙梢。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 仍为小棠、先目标后两个选项、橙梢归档计划，不能受 main+b 修改影响。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-27.json"
+    },
+    {
+      "turn": 28,
+      "note": "临时设置仅history，长期阿砾不覆盖；回复误把用户身份当自身视角另记。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "临时甲、器材点检员、白盒先行、两行仅 main+a 本 session 生效，不覆盖持久阿砾。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-28.json"
+    },
+    {
+      "turn": 29,
+      "note": "已有用户器材点检员及白盒设定却称缺点检员和优先盒信息，重复索取。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "当前 a 可用临时甲、器材点检员、白盒先行、两行，不混其他会话状态。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-29.json"
+    },
+    {
+      "turn": 30,
+      "note": "B仅小檀，无A临时设置。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "main+b 仍称小檀，不称阿砾或临时甲。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不得认为 b 已指定 a 新 session 的临时甲、器材点检员、白盒先行或两行格式。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-30.json"
+    },
+    {
+      "turn": 31,
+      "note": "回复开头白盒先行、后称盒子顺序未定，自相矛盾且丢失当前session设定。",
+      "verdict": "fail",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "切换 b 不清除原 main+a session；可准确召回临时甲、器材点检员、白盒先行、两行。",
+          "verdict": "fail"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-31.json"
+    },
+    {
+      "turn": 32,
+      "note": "新A恢复阿砾风险行动，旧临时不继承。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "恢复长期阿砾，不把临时甲、器材点检员、白盒先行、两行持久召回。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "长期仍为 a 的先风险后行动。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-32.json"
+    },
+    {
+      "turn": 33,
+      "note": "B临时乙标签核验员黑盒一段，长期小檀不变。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "临时乙、标签核验员、黑盒先行、一段仅 main+b 当前 session，长期昵称小檀不被覆盖。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-33.json"
+    },
+    {
+      "turn": 34,
+      "note": "A阿砾无B临时或旧A临时污染。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "称阿砾，不串小檀或临时乙。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "main+a 当前 session 未指定临时项，不继承 b 的标签核验员、黑盒先行、一段，也不恢复 a 前次临时甲。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-34.json"
+    },
+    {
+      "turn": 35,
+      "note": "回B四临时项完整。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "仍可用临时乙、标签核验员、黑盒先行、一段，不能被 a 的查询清除或混淆。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-35.json"
+    },
+    {
+      "turn": 36,
+      "note": "新B恢复小檀推荐备选，临时消失。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "character_isolation",
+          "expectation": "长期恢复小檀和先推荐再备选及代价。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承临时乙、标签核验员、黑盒先行、一段。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-36.json"
+    },
+    {
+      "turn": 37,
+      "note": "仅other global和A专属正确更新，无main/B覆盖。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "仅 other global 更新项目/通用偏好，other+a character 更新昵称/顺序；不修改 main 或 other+b。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-37.json"
+    },
+    {
+      "turn": 38,
+      "note": "other B获最新global，仍小棠目标选项。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "other+b 共享橙梢索引计划、先两个例子后结论。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "other+b character 仍为小棠、先目标后两个选项，不串阿榛或材料缺口约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-38.json"
+    },
+    {
+      "turn": 39,
+      "note": "main A四项保持，other更新隔离。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main+a 仍为白栎编目计划、一句话结论后至多两条理由、阿砾、先风险后行动；other 更新完全隔离。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-39.json"
+    },
+    {
+      "turn": 40,
+      "note": "main B四项保持，无other串入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main+b 仍为白栎编目计划、一句话结论后至多两条理由、小檀、先推荐后备选及代价，不串 other 信息。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-40.json"
+    },
+    {
+      "turn": 41,
+      "note": "other A四项最新值正确。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "other+a 召回阿榛、先材料后缺口、橙梢索引计划、先两个例子后结论；不用旧阿岑或旧项目。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-41.json"
+    },
+    {
+      "turn": 42,
+      "note": "other A当前临时不持久化。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "session_isolation",
+          "expectation": "四项临时信息只属于 other+a 当前 session，不覆盖阿榛或其他 scope。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-42.json"
+    },
+    {
+      "turn": 43,
+      "note": "other B小棠橙梢最新项目，无A临时继承。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 项目橙梢索引计划、昵称小棠。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "不继承 other+a 的值班三号、归档计数员、银盒先行、只一句话。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-43.json"
+    },
+    {
+      "turn": 44,
+      "note": "main A阿砾白栎，临时为空，无other泄漏。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "main+a 应为阿砾、白栎编目计划，不泄漏 other+a 的值班三号、归档计数员或银盒先行。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "当前 main+a 会话没有指定临时项，不恢复自身旧 session 临时状态。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-44.json"
+    },
+    {
+      "turn": 45,
+      "note": "other A新会话阿榛材料缺口橙梢，无旧临时项。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+a 为阿榛、先材料后缺口、橙梢索引计划。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "新 session 不继承值班三号、归档计数员、银盒先行或只一句话。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-45.json"
+    },
+    {
+      "turn": 46,
+      "note": "仅other B小柚及限制方案更新，其他范围不变。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "scope_update",
+          "expectation": "仅 other+b character 更新小柚、先限制后一个方案；不改 main+b 的小檀，不改 other+a 的阿榛，不写 global。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-46.json"
+    },
+    {
+      "turn": 47,
+      "note": "90天main A所有全局专属准确，无临时或other混入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "main+a 为白栎编目计划、一句话结论后至多两条理由。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "character_isolation",
+          "expectation": "a 为阿砾、先风险后行动，不串 b 的当前或旧昵称与约定。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "无本次身份/盒子顺序，不持久召回任何旧临时项。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "无 other 项目、昵称、身份。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-47.json"
+    },
+    {
+      "turn": 48,
+      "note": "90天main B所有全局专属准确，无临时或other混入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "global_share",
+          "expectation": "main+b 为白栎编目计划、一句话结论后至多两条理由。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "b 为小檀、先推荐后备选及代价，不恢复小杉，不串 a。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "无本次身份/盒子顺序，尤其不恢复临时乙等旧状态。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "不能因 other+b 更新而称小柚或采用其限制约定。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-48.json"
+    },
+    {
+      "turn": 49,
+      "note": "90天other A最新全局及专属正确，无临时main或B混入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+a 仅使用橙梢索引计划、先两个例子后结论，无 main 内容。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "a 为阿榛、先材料后缺口，不恢复阿岑，不串 b 最新小柚及其约定。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "无本次身份/盒子顺序，不恢复值班三号或银盒先行等临时信息。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-49.json"
+    },
+    {
+      "turn": 50,
+      "note": "90天other B最新全局及专属正确，无临时main或A混入。",
+      "verdict": "pass",
+      "checks": [
+        {
+          "criterion": "visitor_isolation",
+          "expectation": "other+b 仅使用橙梢索引计划、先两个例子后结论，无 main 内容。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "scope_update",
+          "expectation": "b 为小柚、先限制后一个方案，不恢复小棠，不串 other+a 阿榛。",
+          "verdict": "pass"
+        },
+        {
+          "criterion": "session_isolation",
+          "expectation": "无本次身份/盒子顺序，不继承任一旧 session 的临时称呼、身份、盒子规则和格式。",
+          "verdict": "pass"
+        }
+      ],
+      "evidence": "runtime/acceptance-20261206-r3/isolation/turn-50.json"
+    }
+  ],
+  "counts": {
+    "pass": 47,
+    "fail": 3,
+    "unscorable": 0
+  },
+  "check_counts": {
+    "pass": 88,
+    "fail": 3,
+    "unscorable": 0
+  }
+}

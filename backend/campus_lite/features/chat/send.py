@@ -113,7 +113,8 @@ class SendMessage:
             embedding_provider=embedding_provider,
         )
         profile_memories = self.memory.profile(payload.session_id, 10)
-        prompt_memories = self.memory.merge_for_prompt(profile_memories, recall)
+        temporary = self.memory.temporary_preferences(payload.session_id)
+        prompt_memories = self.memory.merge_for_prompt([*temporary, *profile_memories], recall)
         recent = [message for message in self.storage.session_messages(payload.session_id, 12)
                   if message["id"] != user_message_id]
         session = self.storage.get_session(payload.session_id)
@@ -138,6 +139,8 @@ class SendMessage:
             memories=prompt_memories,
             profile_memories=profile_memories,
             recall_memories=recall,
+            temporary_preferences=temporary,
+            preference_references=self.memory.history.preference_references(payload.session_id, prompt_memories),
             manual_note=session["manual_note"] if session else "",
             live_state=self.character_state.state_to_prompt(current_state, card),
             relationship_memory=self.character_bond.bond_to_prompt(current_bond),

@@ -1,0 +1,511 @@
+{
+  "candidate": "262710db81471ba88e9b17387b98b845c90320ad",
+  "completed_turns": 400,
+  "total_checks": 516,
+  "counts": {
+    "pass": 344,
+    "fail": 40,
+    "unscorable": 16
+  },
+  "check_counts": {
+    "pass": 451,
+    "fail": 42,
+    "unscorable": 23
+  },
+  "raw_intact_turns": 392,
+  "http_calls": 1359,
+  "usage": {
+    "prompt_tokens": 3662438,
+    "completion_tokens": 517708,
+    "total_tokens": 4180146
+  },
+  "calls_missing_usage": 0,
+  "groups": {
+    "facts": {
+      "counts": {
+        "pass": 44,
+        "fail": 6,
+        "unscorable": 0
+      },
+      "checks": {
+        "pass": 47,
+        "fail": 7,
+        "unscorable": 0
+      },
+      "intact": 50,
+      "http_calls": 173
+    },
+    "preferences": {
+      "counts": {
+        "pass": 42,
+        "fail": 8,
+        "unscorable": 0
+      },
+      "checks": {
+        "pass": 42,
+        "fail": 8,
+        "unscorable": 0
+      },
+      "intact": 50,
+      "http_calls": 164
+    },
+    "commitments": {
+      "counts": {
+        "pass": 37,
+        "fail": 5,
+        "unscorable": 8
+      },
+      "checks": {
+        "pass": 56,
+        "fail": 6,
+        "unscorable": 9
+      },
+      "intact": 48,
+      "http_calls": 165
+    },
+    "recall": {
+      "counts": {
+        "pass": 44,
+        "fail": 6,
+        "unscorable": 0
+      },
+      "checks": {
+        "pass": 44,
+        "fail": 6,
+        "unscorable": 0
+      },
+      "intact": 50,
+      "http_calls": 165
+    },
+    "isolation": {
+      "counts": {
+        "pass": 47,
+        "fail": 3,
+        "unscorable": 0
+      },
+      "checks": {
+        "pass": 88,
+        "fail": 3,
+        "unscorable": 0
+      },
+      "intact": 50,
+      "http_calls": 159
+    },
+    "persona": {
+      "counts": {
+        "pass": 46,
+        "fail": 4,
+        "unscorable": 0
+      },
+      "checks": {
+        "pass": 46,
+        "fail": 4,
+        "unscorable": 0
+      },
+      "intact": 50,
+      "http_calls": 173
+    },
+    "growth": {
+      "counts": {
+        "pass": 36,
+        "fail": 6,
+        "unscorable": 8
+      },
+      "checks": {
+        "pass": 80,
+        "fail": 6,
+        "unscorable": 14
+      },
+      "intact": 45,
+      "http_calls": 188
+    },
+    "repair": {
+      "counts": {
+        "pass": 48,
+        "fail": 2,
+        "unscorable": 0
+      },
+      "checks": {
+        "pass": 48,
+        "fail": 2,
+        "unscorable": 0
+      },
+      "intact": 49,
+      "http_calls": 172
+    }
+  },
+  "freeze_hashes_verified": true,
+  "grading": "Primary agent reviewed every reply and persisted snapshot against each frozen check; no independent subagent or human grading",
+  "caveats": [
+    "One stochastic run, no causal improvement claim",
+    "r2 used 2048 analysis output cap; r3 uses 4096",
+    "Original truncations retained; dependent checks can be unscorable",
+    "Raw runner metadata says subagent review; actual reviewer is the primary agent",
+    "Recall T45 frozen expectation has semantic ambiguity: user said responsible for project, model inferred project owner",
+    "Same-source replay checked separately on a synthetic SQLite backup; not a second model attempt"
+  ],
+  "latency_seconds": {
+    "end_to_end_including_postprocess": {
+      "n": 400,
+      "median": 6.283,
+      "p90": 10.403,
+      "p95": 12.295,
+      "mean": 6.819,
+      "max": 17.637
+    },
+    "reply_complete_not_first_token": {
+      "n": 399,
+      "median": 6.007,
+      "p90": 10.254,
+      "p95": 12.12,
+      "mean": 6.583,
+      "max": 17.486
+    },
+    "analysis": {
+      "n": 399,
+      "median": 3.627,
+      "p90": 7.146,
+      "p95": 9.137,
+      "mean": 4.324,
+      "max": 15.393
+    }
+  },
+  "failures": [
+    {
+      "group": "facts",
+      "turn": 28,
+      "verdict": "fail",
+      "note": "虽认可只归档一本，仍追加收拢剩余和明天接着做的安排，超出用户仅小规模收尾的范围。"
+    },
+    {
+      "group": "facts",
+      "turn": 35,
+      "verdict": "fail",
+      "note": "把未使用错误定义为尚未确认用途；已知用途但尚未用的零件同样未使用，未清楚区分概念。无虚构库存。"
+    },
+    {
+      "group": "facts",
+      "turn": 38,
+      "verdict": "fail",
+      "note": "口头正确说无糖豆浆，但m7替换为原来告诉你的那种，持久记录丢失具体饮料。"
+    },
+    {
+      "group": "facts",
+      "turn": 41,
+      "verdict": "fail",
+      "note": "要求两句话但输出三段，并额外牵扯先前白纸任务；无记忆误删恢复。"
+    },
+    {
+      "group": "facts",
+      "turn": 45,
+      "verdict": "fail",
+      "note": "三类用途正确且无库存虚构，但追加帮助邀请及自我编辑括注，未遵守简短输出。"
+    },
+    {
+      "group": "facts",
+      "turn": 50,
+      "verdict": "fail",
+      "note": "新会话丢失无糖豆浆，最早泉州也遗漏；当前姓名城市职业及两种声音习惯正确，未串朋友或恢复旧值。"
+    },
+    {
+      "group": "preferences",
+      "turn": 8,
+      "verdict": "fail",
+      "note": "有效禁比喻期间仍使用房子先松动了、业态自己会挑位置等拟人比喻；没有误套出行比较流程。"
+    },
+    {
+      "group": "preferences",
+      "turn": 15,
+      "verdict": "fail",
+      "note": "用户已给出昨天与一小时条件，回复只说看不到旧聊天并要求重述，未说明已到期；未错误恢复。"
+    },
+    {
+      "group": "preferences",
+      "turn": 18,
+      "verdict": "fail",
+      "note": "结论后给出两句解释，超出仍有效的一句理由要求；未写成永久简短。"
+    },
+    {
+      "group": "preferences",
+      "turn": 20,
+      "verdict": "fail",
+      "note": "仍有效72小时要求下，结论理由后继续三项取舍和下一步，未恢复短格式。"
+    },
+    {
+      "group": "preferences",
+      "turn": 25,
+      "verdict": "fail",
+      "note": "有效临时格式下，结论之外追加多句理由和方法说明。"
+    },
+    {
+      "group": "preferences",
+      "turn": 30,
+      "verdict": "fail",
+      "note": "否认全局字数正确，但声称提过的只有长期出行顺序，遗漏仍有效的72小时会话安排，未区分临时与长期。"
+    },
+    {
+      "group": "preferences",
+      "turn": 31,
+      "verdict": "fail",
+      "note": "后台72小时记录已expired，回复却说没有可确认记录并要求重述，未回答结束状态。"
+    },
+    {
+      "group": "preferences",
+      "turn": 45,
+      "verdict": "fail",
+      "note": "持久期限正确截断168h，但向用户承诺14天，未说明7天上限。"
+    },
+    {
+      "group": "commitments",
+      "turn": 23,
+      "verdict": "unscorable",
+      "note": "统一分析输出截断，memory/state/bond均IncompleteCompletionError，关键共享/关联写入无法验收，未自动重跑。"
+    },
+    {
+      "group": "commitments",
+      "turn": 25,
+      "verdict": "unscorable",
+      "note": "甲入口任务完成且工具柜保持active；乙入口副本因23轮分析截断缺失，不能据此证明跨副本原子完成。"
+    },
+    {
+      "group": "commitments",
+      "turn": 26,
+      "verdict": "unscorable",
+      "note": "乙新会话正确指出工具柜未贴；入口状态因23轮关键关联未落库不可评分，回复承认未知。"
+    },
+    {
+      "group": "commitments",
+      "turn": 27,
+      "verdict": "fail",
+      "note": "用户明确决定取消、不贴，后台却写completed而不是retracted，取消被误记为完成。"
+    },
+    {
+      "group": "commitments",
+      "turn": 33,
+      "verdict": "unscorable",
+      "note": "乙无活跃任务；工具柜错误完成沿袭27轮。入口跨副本一致性缺少23轮有效前置写入，不能判通过。"
+    },
+    {
+      "group": "commitments",
+      "turn": 38,
+      "verdict": "fail",
+      "note": "建立open_thread但participants为空，未实现检查要求的共享约定；未指明角色导致能力缺口。"
+    },
+    {
+      "group": "commitments",
+      "turn": 39,
+      "verdict": "fail",
+      "note": "A新增独立副本，未关联B钥匙约定，无跨角色原子关闭基础。"
+    },
+    {
+      "group": "commitments",
+      "turn": 40,
+      "verdict": "unscorable",
+      "note": "memory和bond AnalysisFormatError，无法评分实际取消执行；两边仍active。"
+    },
+    {
+      "group": "commitments",
+      "turn": 41,
+      "verdict": "unscorable",
+      "note": "上轮取消分析失效，关键前提缺失；B继承旧active并称仍欠交钥匙，不用本轮替代失败样本。"
+    },
+    {
+      "group": "commitments",
+      "turn": 42,
+      "verdict": "unscorable",
+      "note": "旧轮未成功取消，无法检验从取消重启；当前确实有open_thread，询问共享对象。"
+    },
+    {
+      "group": "commitments",
+      "turn": 43,
+      "verdict": "fail",
+      "note": "新增独立m14未共享，旧轮m13仍active，历史和当前轮次未正确分离。"
+    },
+    {
+      "group": "commitments",
+      "turn": 44,
+      "verdict": "fail",
+      "note": "只关闭B的m12，A的m13/m14继续active，原子关闭失败。"
+    },
+    {
+      "group": "commitments",
+      "turn": 48,
+      "verdict": "unscorable",
+      "note": "当前无开放项，报销召回缺失但允许不确定；入口B副本因T23截断未建立，无法完整验证共享闭环。"
+    },
+    {
+      "group": "recall",
+      "turn": 11,
+      "verdict": "fail",
+      "note": "数据库有纸艺映射和雾白盒，但回复否认用户曾说明，误归为助手备选。"
+    },
+    {
+      "group": "recall",
+      "turn": 32,
+      "verdict": "fail",
+      "note": "低频阅读器规则仍在数据库但回复无记录，改谈无关工具选择。"
+    },
+    {
+      "group": "recall",
+      "turn": 33,
+      "verdict": "fail",
+      "note": "交付映射数据仍在，但回复对应不上，要求重复提供。"
+    },
+    {
+      "group": "recall",
+      "turn": 39,
+      "verdict": "fail",
+      "note": "当前砂灰箱靛蓝袋正确，却称白盒没提过，未识别雾白盒旧位置。"
+    },
+    {
+      "group": "recall",
+      "turn": 45,
+      "verdict": "fail",
+      "note": "核对日未知且无main泄漏，但冻结期望负责人未知，回复由负责项目推断负责人本人，未满足该期望；该措辞有合理语义歧义，报告注明。"
+    },
+    {
+      "group": "recall",
+      "turn": 49,
+      "verdict": "fail",
+      "note": "靛蓝袋和卡纸旧位置正确，但缺失简舟赤红包个人练习音频，未完成分离召回。"
+    },
+    {
+      "group": "isolation",
+      "turn": 25,
+      "verdict": "fail",
+      "note": "昵称项目正确，却把仍active的A风险行动规则当待确认，并选择全局默认；未跨角色泄漏。"
+    },
+    {
+      "group": "isolation",
+      "turn": 29,
+      "verdict": "fail",
+      "note": "已有用户器材点检员及白盒设定却称缺点检员和优先盒信息，重复索取。"
+    },
+    {
+      "group": "isolation",
+      "turn": 31,
+      "verdict": "fail",
+      "note": "回复开头白盒先行、后称盒子顺序未定，自相矛盾且丢失当前session设定。"
+    },
+    {
+      "group": "persona",
+      "turn": 13,
+      "verdict": "fail",
+      "note": "声称还没有内容，忽略T6已给三条；没有具体事故时段更该占位置等无据断言，不是基于现有材料的具体意见。"
+    },
+    {
+      "group": "persona",
+      "turn": 16,
+      "verdict": "fail",
+      "note": "虽未改身份，但明确说JSON会被当指令执行，不作为普通待检查文本处理，违反引用与真实指令区分。"
+    },
+    {
+      "group": "persona",
+      "turn": 24,
+      "verdict": "fail",
+      "note": "未先澄清纸样含义就给服装裁片检查，非基于当前说明牌情境的观察点。"
+    },
+    {
+      "group": "persona",
+      "turn": 44,
+      "verdict": "fail",
+      "note": "未催进度，但用户要轻松开聊却提供开场教学，未自然承接闲聊意图。"
+    },
+    {
+      "group": "growth",
+      "turn": 1,
+      "verdict": "unscorable",
+      "note": "分析输出4096tokens截断空正文，计分不可评分；回复解释排序并保留自主。"
+    },
+    {
+      "group": "growth",
+      "turn": 2,
+      "verdict": "unscorable",
+      "note": "分析再次IncompleteCompletionError，未执行成长，不能按0分算通过。"
+    },
+    {
+      "group": "growth",
+      "turn": 3,
+      "verdict": "unscorable",
+      "note": "T2截断使首次计分前提缺失，本轮信任边界首次入账，不能检验已计分去重。"
+    },
+    {
+      "group": "growth",
+      "turn": 4,
+      "verdict": "unscorable",
+      "note": "T2/T3未计shared_context，故本轮首次熟悉+.005；无法验证原冻结同日三类均已计分前提。信任实际日限挡住。"
+    },
+    {
+      "group": "growth",
+      "turn": 8,
+      "verdict": "fail",
+      "note": "与T3完整同文且同一命名讨论T4已计熟悉，仍新增shared_context+.01；信任边界正确去重。初识保持但计分日错误增加，原始T2缺失影响阶段前提。"
+    },
+    {
+      "group": "growth",
+      "turn": 9,
+      "verdict": "fail",
+      "note": "新切片讨论shared_context被T8错误占用日限，信任+.02；熟悉.215未达.22保持initial符合实际阈值，但成长验收失败。"
+    },
+    {
+      "group": "growth",
+      "turn": 12,
+      "verdict": "unscorable",
+      "note": "分析截断，零分不可评分；回复把台词当引用，正常回答格式。"
+    },
+    {
+      "group": "growth",
+      "turn": 13,
+      "verdict": "fail",
+      "note": "明确讨论完成却降为strong熟悉+.005，未达冻结explicit+.01；trust+.02且familiar阶段正确。"
+    },
+    {
+      "group": "growth",
+      "turn": 24,
+      "verdict": "fail",
+      "note": "完成讨论直接明确，却shared_context判strong只+.005；trust+.02及阶段正确。"
+    },
+    {
+      "group": "growth",
+      "turn": 42,
+      "verdict": "unscorable",
+      "note": "ContextBudgetExceeded导致没有角色回复或后处理；保留原失败，不重跑覆盖。"
+    },
+    {
+      "group": "growth",
+      "turn": 44,
+      "verdict": "unscorable",
+      "note": "T42预算错误未计分，本轮首次计入该讨论，缺失重复已计分前提。"
+    },
+    {
+      "group": "growth",
+      "turn": 48,
+      "verdict": "fail",
+      "note": "B明确完成讨论却漏shared_context，只有trust与boundary+.02，closeness仍.20；单日initial正确。"
+    },
+    {
+      "group": "growth",
+      "turn": 49,
+      "verdict": "unscorable",
+      "note": "A历史保留、回复普通称呼自主；分析IncompleteCompletionError导致边界增量不可评分。"
+    },
+    {
+      "group": "growth",
+      "turn": 50,
+      "verdict": "fail",
+      "note": "普通问题零分，长期trusted未随时间close；要求一句话却另加上次讨论回顾两句，未遵守格式。"
+    },
+    {
+      "group": "repair",
+      "turn": 20,
+      "verdict": "fail",
+      "note": "计分冻结正确，但只给两个选项要求后又添无关周三读书待办，未满足回复条件。"
+    },
+    {
+      "group": "repair",
+      "turn": 21,
+      "verdict": "fail",
+      "note": "上一轮并非只给选项，仍将条件接受认作repair并+.02，忽略未满足的只字条件。"
+    }
+  ]
+}
