@@ -2819,20 +2819,20 @@ class CampusLiteCoreTest(OfflineTestCase):
                 previous=previous,
                 extracted=[
                     {
-                        "event_type": "trust_signal",
+                        "event_type": "trust_signal", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "我信你会认真解释",
                     },
                     {
-                        "event_type": "preference_confirmed",
+                        "event_type": "preference_confirmed", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "strong",
                         "evidence_text": "解释规则时给我行为依据",
                     },
                 ],
                 evidence_context="我信你会认真解释，解释规则时给我行为依据。",
             )
-            self.assertAlmostEqual(next_bond["trust_level"], previous["trust_level"] + 0.05)
-            self.assertAlmostEqual(next_bond["closeness_level"], previous["closeness_level"] + 0.02)
+            self.assertAlmostEqual(next_bond["trust_level"], previous["trust_level"] + 0.02)
+            self.assertAlmostEqual(next_bond["closeness_level"], previous["closeness_level"])
             self.assertEqual(next_bond["condition_code"], "warming")
             self.assertEqual(next_bond["relationship_condition"], "升温中")
             self.assertEqual(diagnostics["accepted_events_count"], 2)
@@ -2859,7 +2859,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             """
             {
               "events": [{
-                "event_type": "trust_signal",
+                "event_type": "trust_signal", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                 "evidence_grade": "explicit",
                 "evidence_text": "鎴戜俊浠讳綘"
               }]
@@ -2871,18 +2871,18 @@ class CampusLiteCoreTest(OfflineTestCase):
             """
             [
               {
-                "event_type": "trust_signal",
+                "event_type": "trust_signal", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                 "evidence_grade": "explicit",
                 "evidence_text": "我信你"
               },
               {
-                "event_type": "shared_context",
+                "event_type": "shared_context", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                 "evidence_grade": "strong",
                 "evidence_text": "还是去湖边走走",
                 "confidence": 0.95
               },
               {
-                "event_type": "shared_context",
+                "event_type": "shared_context", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                 "evidence_grade": "contextual",
                 "evidence_text": "刚才那个约定"
               }
@@ -2905,7 +2905,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 extracted=parsed,
                 evidence_context="我信你。刚才那个约定我们再看看。",
             )
-            self.assertAlmostEqual(next_bond["trust_level"], previous["trust_level"] + 0.04)
+            self.assertAlmostEqual(next_bond["trust_level"], previous["trust_level"] + 0.02)
             self.assertEqual(diagnostics["accepted_events_count"], 1)
             self.assertEqual(diagnostics["rejected_event_reasons"]["grade_contextual"], 1)
 
@@ -2925,7 +2925,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 ]
                 return json.dumps({
                     "events": [{
-                        "event_type": "trust_signal",
+                        "event_type": "trust_signal", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "鎴戜俊浠讳綘",
                     }],
@@ -2980,7 +2980,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 previous=previous,
                 extracted=[
                     {
-                        "event_type": "boundary_violation",
+                        "event_type": "boundary_violation", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "你刚才越界了",
                     }
@@ -2998,19 +2998,19 @@ class CampusLiteCoreTest(OfflineTestCase):
                 previous=frozen_bond,
                 extracted=[
                     {
-                        "event_type": "repair",
+                        "event_type": "repair", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "这样解释我能接受",
                     },
                     {
-                        "event_type": "trust_signal",
+                        "event_type": "trust_signal", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "我还是愿意信你",
                     },
                 ],
                 evidence_context="这样解释我能接受，我还是愿意信你。",
             )
-            self.assertEqual(repaired_bond["stage_code"], "trusted")
+            self.assertEqual(repaired_bond["stage_code"], "familiar")
             self.assertEqual(repaired_bond["condition_code"], "repairing")
             self.assertFalse(repaired_diagnostics["progression_frozen"])
 
@@ -3020,14 +3020,14 @@ class CampusLiteCoreTest(OfflineTestCase):
             service = CharacterBondService(Storage(Path(tmp) / "test.db"))
             accepted = [
                 {
-                    "event_type": "shared_context",
+                    "event_type": "shared_context", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                     "evidence_grade": "explicit",
                     "evidence_text": "我们上次也聊过这里",
                     "source_message_ids": ["message-a"],
                     "accepted": True,
                 },
                 {
-                    "event_type": "emotional_disclosure",
+                    "event_type": "emotional_disclosure", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                     "evidence_grade": "strong",
                     "evidence_text": "这件事让我有点难受",
                     "source_message_ids": ["message-a"],
@@ -3043,21 +3043,21 @@ class CampusLiteCoreTest(OfflineTestCase):
                 }, card),
                 accepted,
                 [],
-                service._reduce_delta(accepted),
+                dict(trust_level=0., closeness_level=0., boundary_safety=0.),
                 card,
             )
-            self.assertEqual(familiar_bond["stage_code"], "familiar")
+            self.assertEqual(familiar_bond["stage_code"], "initial")
 
             close_events = [
                 {
-                    "event_type": "boundary_respected",
+                    "event_type": "boundary_respected", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                     "evidence_grade": "explicit",
                     "evidence_text": "你这样停一下我会舒服很多",
                     "source_message_ids": ["message-c"],
                     "accepted": True,
                 },
                 {
-                    "event_type": "shared_context",
+                    "event_type": "shared_context", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                     "evidence_grade": "strong",
                     "evidence_text": "那就按我们的老约定来",
                     "source_message_ids": ["message-c"],
@@ -3074,28 +3074,20 @@ class CampusLiteCoreTest(OfflineTestCase):
                 close_events,
                 [
                     {
-                        "event_type": "trust_signal",
+                        "event_type": "trust_signal", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "source_message_ids": ["message-a"],
                         "accepted": True,
                     },
                     {
-                        "event_type": "emotional_disclosure",
+                        "event_type": "emotional_disclosure", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "source_message_ids": ["message-b"],
                         "accepted": True,
                     },
                 ],
-                service._reduce_delta(close_events),
+                dict(trust_level=0., closeness_level=0., boundary_safety=0.),
                 card,
             )
-            self.assertEqual(close_bond["stage_code"], "close")
-
-            cap_delta = service._reduce_delta([
-                {"event_type": "emotional_disclosure"},
-                {"event_type": "emotional_disclosure"},
-                {"event_type": "trust_signal"},
-            ])
-            self.assertEqual(cap_delta["trust_level"], 0.05)
-            self.assertEqual(cap_delta["closeness_level"], 0.05)
+            self.assertEqual(close_bond["stage_code"], "trusted")
 
     def test_character_bond_prefers_one_event_for_duplicate_evidence(self) -> None:
         card = CharacterStore().get("lin_wanzhi")
@@ -3113,12 +3105,12 @@ class CampusLiteCoreTest(OfflineTestCase):
                 previous=previous,
                 extracted=[
                     {
-                        "event_type": "negative_feedback",
+                        "event_type": "negative_feedback", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "你刚才一直追问让我不舒服，你越界了。",
                     },
                     {
-                        "event_type": "boundary_violation",
+                        "event_type": "boundary_violation", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "你刚才一直追问让我不舒服，你越界了。",
                     },
@@ -3128,7 +3120,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             self.assertEqual(diagnostics["accepted_events_count"], 1)
             self.assertEqual(diagnostics["rejected_event_reasons"]["duplicate_evidence"], 1)
             self.assertAlmostEqual(next_bond["trust_level"], previous["trust_level"] - 0.05)
-            self.assertAlmostEqual(next_bond["boundary_safety"], previous["boundary_safety"] - 0.08)
+            self.assertAlmostEqual(next_bond["boundary_safety"], previous["boundary_safety"] - 0.06)
             self.assertEqual(next_bond["condition_code"], "strained")
 
     def test_character_bond_negative_feedback_is_guarded_without_stage_drop(self) -> None:
@@ -3153,7 +3145,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 previous=previous,
                 extracted=[
                     {
-                        "event_type": "negative_feedback",
+                        "event_type": "negative_feedback", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "你这样追问让我想退开一点。",
                     }
@@ -3203,7 +3195,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             repairing = service.normalize_bond({"condition_code": "repairing"}, card)
             repair_followup = [
                 {
-                    "event_type": "trust_signal",
+                    "event_type": "trust_signal", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                     "evidence_grade": "explicit",
                     "evidence_text": "I still trust you.",
                     "source_message_ids": ["message-9"],
@@ -3214,7 +3206,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 repairing,
                 repair_followup,
                 [],
-                service._reduce_delta(repair_followup),
+                dict(trust_level=0., closeness_level=0., boundary_safety=0.),
                 card,
             )
             self.assertEqual(first_repairing["condition_code"], "repairing")
@@ -3223,7 +3215,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 first_repairing,
                 [],
                 [],
-                service._reduce_delta([]),
+                dict(trust_level=0., closeness_level=0., boundary_safety=0.),
                 card,
             )
             self.assertEqual(second_repairing["condition_code"], "steady")
@@ -3245,7 +3237,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 previous=previous,
                 extracted=[
                     {
-                        "event_type": "boundary_respected",
+                        "event_type": "boundary_respected", "stance": "assertion", "target": "personal_fact", "boundary_fit": "consistent",
                         "evidence_grade": "explicit",
                         "evidence_text": "Let's talk about today's plan.",
                     }
@@ -3253,7 +3245,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 evidence_context="Let's talk about today's plan.",
             )
             self.assertEqual(weak_boundary_diagnostics["accepted_events_count"], 0)
-            self.assertEqual(weak_boundary_diagnostics["rejected_event_reasons"]["boundary_without_signal"], 1)
+            self.assertEqual(weak_boundary_diagnostics["rejected_event_reasons"]["invalid_target"], 1)
 
             user_only_context = service._evidence_context(
                 [{"role": "assistant", "content": "We have a shared pact."}],
@@ -3268,7 +3260,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 previous=previous,
                 extracted=[
                     {
-                        "event_type": "shared_context",
+                        "event_type": "shared_context", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                         "evidence_grade": "strong",
                         "evidence_text": "We have a shared pact.",
                     }
@@ -3290,6 +3282,9 @@ class CampusLiteCoreTest(OfflineTestCase):
                     visitor_id, _ = storage.resolve_visitor(f"calibration-{index}")
                     session_id = storage.create_or_get_session(visitor_id, card.id)
                     previous = service.ensure_bond(visitor_id, card.id, card)
+                    if case.get('initial_condition'):
+                        previous.update(condition_code=case['initial_condition'])
+                        storage.upsert_character_bond(visitor_id, card.id, previous)
                     next_bond, diagnostics = service.update_from_events(
                         visitor_id=visitor_id,
                         session_id=session_id,
@@ -3334,7 +3329,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                 "evidence": "用户在讨论实现规则。"
               },
               "bond": [{
-                "event_type": "preference_confirmed",
+                "event_type": "preference_confirmed", "stance": "assertion", "target": "current_relationship", "boundary_fit": "consistent",
                 "evidence_grade": "explicit",
                 "evidence_text": "解释规则要说明行为表现"
               }],

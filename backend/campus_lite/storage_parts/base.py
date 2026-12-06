@@ -331,6 +331,12 @@ class BaseStorageMixin:
             init_novel_workspace_schema(conn)
             init_chat_request_schema(conn)
             init_memory_lifecycle(conn, self._ensure_column)
+            self._ensure_column(conn, 'relationship_events', 'evaluation_json', "TEXT NOT NULL DEFAULT '{}'")
+            conn.execute('''CREATE TABLE IF NOT EXISTS relationship_turns (
+                message_id TEXT PRIMARY KEY REFERENCES messages(id) ON DELETE CASCADE,
+                visitor_id TEXT NOT NULL, character_id TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT (datetime('now'))
+            )''')
             rows = conn.execute("SELECT id, content FROM memories WHERE normalized_key = ''").fetchall()
             for row in rows:
                 conn.execute(

@@ -1,23 +1,18 @@
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timezone
 from typing import Any
 
-from ...schemas import CharacterCard, MemoryItem
+from ...schemas import CharacterCard
 from ...storage import Storage
 
 
-EVENT_WEIGHTS: dict[str, dict[str, float]] = {
-    "shared_context": {"trust_level": 0.01, "closeness_level": 0.02, "boundary_safety": 0.0},
-    "preference_confirmed": {"trust_level": 0.01, "closeness_level": 0.01, "boundary_safety": 0.01},
-    "trust_signal": {"trust_level": 0.04, "closeness_level": 0.01, "boundary_safety": 0.0},
-    "emotional_disclosure": {"trust_level": 0.03, "closeness_level": 0.03, "boundary_safety": 0.0},
-    "boundary_respected": {"trust_level": 0.02, "closeness_level": 0.0, "boundary_safety": 0.04},
-    "negative_feedback": {"trust_level": -0.03, "closeness_level": -0.02, "boundary_safety": -0.02},
-    "boundary_violation": {"trust_level": -0.05, "closeness_level": -0.03, "boundary_safety": -0.08},
-    "repair": {"trust_level": 0.02, "closeness_level": 0.01, "boundary_safety": 0.03},
-}
+from .bond_policy import (EVENT_WEIGHTS, CONTEXT_FIELDS, POSITIVE_TYPES, NEGATIVE_TYPES,
+                          score_events, positive, positive_days)
+
+
 EVIDENCE_CONFIDENCE = {"explicit": 0.95, "strong": 0.85}
 STAGE_LABELS = {
     "initial": "初识",
@@ -40,20 +35,8 @@ FAMILIARITY_STAGE_CODES = {
     "建立信任": "trusted",
     "稳定靠近": "close",
 }
-POSITIVE_EVENT_TYPES = {
-    "shared_context",
-    "preference_confirmed",
-    "trust_signal",
-    "emotional_disclosure",
-    "boundary_respected",
-    "repair",
-}
-NEGATIVE_EVENT_TYPES = {"negative_feedback", "boundary_violation"}
-DELTA_CAPS = {
-    "trust_level": (-0.08, 0.05),
-    "closeness_level": (-0.06, 0.05),
-    "boundary_safety": (-0.10, 0.04),
-}
+POSITIVE_EVENT_TYPES = POSITIVE_TYPES
+NEGATIVE_EVENT_TYPES = NEGATIVE_TYPES
 EVENT_PRIORITY = {
     "boundary_violation": 90,
     "repair": 80,
@@ -62,7 +45,7 @@ EVENT_PRIORITY = {
     "emotional_disclosure": 50,
     "preference_confirmed": 40,
     "shared_context": 30,
-    "negative_feedback": 20,
+    "negative_feedback": 85,
 }
 
 
@@ -123,38 +106,6 @@ class CharacterBondService:
         self.storage.upsert_character_bond(visitor_id, character_id, bond)
         return bond
 
-    async def update_after_turn(
-        self,
-        llm: Any,
-        visitor_id: str,
-        character: CharacterCard,
-        previous_state: dict[str, Any],
-        recent_messages: list[dict[str, str]],
-        user_message: str,
-        assistant_reply: str,
-        recalled_memories: list[MemoryItem],
-    ) -> dict[str, Any]:
-        previous = self.get_bond(visitor_id, character.id, character)
-        extracted = await llm.extract_relationship_events(
-            character,
-            previous,
-            previous_state,
-            recent_messages,
-            user_message,
-            assistant_reply,
-            recalled_memories,
-        )
-        next_bond, _ = self.update_from_events(
-            visitor_id=visitor_id,
-            session_id="",
-            source_message_ids=[],
-            character=character,
-            previous=previous,
-            extracted=extracted,
-            evidence_context=self._evidence_context(recent_messages, user_message, assistant_reply),
-        )
-        return next_bond
-
     def update_from_events(
         self,
         *,
@@ -178,15 +129,20 @@ class CharacterBondService:
         character: CharacterCard, previous: dict[str, Any],
         extracted: list[dict[str, Any]] | None, evidence_context: str,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
-        previous = self.normalize_bond(previous, character)
+        if self.storage.get_character_bond(visitor_id, character.id):
+            previous = self.get_bond(visitor_id, character.id, character)
+        else:
+            previous = self.normalize_bond(previous, character)
         accepted, rejected = self._prepare_events(extracted or [], evidence_context, source_message_ids)
         duplicate_source = False
+        sources = []
         if session_id:
             sources = [self.storage.user_message_source(mid, visitor_id, character.id, session_id)
                        for mid in dict.fromkeys(source_message_ids)]
             sources = [row for row in sources if row]
             recorded = {row["id"] for row in sources
-                        if self.storage.relationship_source_recorded(visitor_id, character.id, row["id"])}
+                        if self.storage.relationship_source_recorded(visitor_id, character.id, row["id"])
+                        or self.storage.relationship_turn_processed(row["id"])}
             duplicate_source = bool(recorded)
             grounded = []
             for event in accepted:
@@ -199,11 +155,20 @@ class CharacterBondService:
                     event["source_message_ids"] = matching
                     grounded.append(event)
             accepted = grounded
-        historical = self.storage.list_relationship_events(visitor_id, character.id, 24)
-        delta = self._reduce_delta(accepted)
-        if duplicate_source and not accepted:
-            previous = self.get_bond(visitor_id, character.id, character)
-            next_bond, stage_changed, frozen = previous, False, self._progression_frozen(historical)
+        if not sources:
+            rejected.extend(self._rejected_event(e, 'evidence_not_in_source') for e in accepted)
+            accepted = []
+        historical = self.storage.list_relationship_events(visitor_id, character.id, None)
+        invalid_repairs = [e for e in accepted if e['event_type'] == 'repair' and (
+            previous['condition_code'] not in {'guarded', 'strained'} or
+            any(item['event_type'] in NEGATIVE_EVENT_TYPES for item in accepted))]
+        rejected.extend(self._rejected_event(e, 'repair_without_resolved_harm') for e in invalid_repairs)
+        accepted = [e for e in accepted if e not in invalid_repairs]
+        observed_at = max((row['created_at'] for row in sources), default=self._now_iso())
+        delta = score_events(accepted, historical, previous, observed_at)
+        if (duplicate_source and not accepted) or not sources:
+            next_bond, stage_changed = previous, False
+            frozen = previous['condition_code'] in {'guarded', 'strained'}
         else:
             next_bond, stage_changed, frozen = self.apply_events(previous, accepted, historical, delta, character)
 
@@ -215,13 +180,16 @@ class CharacterBondService:
         if accepted:
             if session_id:
                 for event in accepted:
-                    event["applied_delta"] = dict(EVENT_WEIGHTS[event["event_type"]])
                     self.storage.add_relationship_event(
                         visitor_id=visitor_id,
                         character_id=character.id,
                         session_id=session_id,
                         event=event,
                     )
+
+        for source in sources:
+            if not self.storage.relationship_turn_processed(source['id']):
+                self.storage.finish_relationship_turn(source['id'], visitor_id, character.id)
 
         rejected_reasons: dict[str, int] = {}
         for item in rejected:
@@ -236,6 +204,9 @@ class CharacterBondService:
             "rejected_events": [self._event_preview(item) for item in rejected[:8]],
             "rejected_event_reasons": rejected_reasons,
             "applied_delta": delta,
+            'policy_version': 2,
+            'scored_events_count': sum(any(v != 0 for v in e['applied_delta'].values()) for e in accepted),
+            'event_decisions': [dict(event_type=e['event_type'], **e['evaluation'], applied_delta=e['applied_delta']) for e in accepted],
             "stage_changed": stage_changed,
             "stage_code": next_bond["stage_code"],
             "condition_changed": next_bond["condition_code"] != previous["condition_code"],
@@ -253,8 +224,12 @@ class CharacterBondService:
         character: CharacterCard | None = None,
     ) -> tuple[dict[str, Any], bool, bool]:
         previous = self.normalize_bond(previous, character)
+        if any('evaluation' not in e for e in accepted):
+            delta = score_events(accepted, historical, previous, self._now_iso())
         evidence = [*historical, *accepted]
-        frozen = self._progression_frozen(evidence)
+        negative = any(e['event_type'] in NEGATIVE_EVENT_TYPES for e in accepted)
+        repaired = any(e.get('evaluation', {}).get('resolves_harm') for e in accepted)
+        frozen = negative or (previous['condition_code'] in {'guarded', 'strained'} and not repaired)
         if not accepted:
             next_condition, settle_turns = self._next_condition(previous, accepted, frozen)
             if next_condition == previous["condition_code"] and settle_turns == previous["condition_settle_turns"]:
@@ -277,7 +252,7 @@ class CharacterBondService:
             closeness_level,
             boundary_safety,
             evidence,
-            frozen,
+            frozen or repaired or previous["condition_code"] == "repairing" or not any(positive(e) for e in accepted),
         )
         next_condition, settle_turns = self._next_condition(previous, accepted, frozen)
         stage_changed = next_stage != previous["stage_code"]
@@ -297,7 +272,7 @@ class CharacterBondService:
             "trust_notes": self._update_note(
                 previous["trust_notes"],
                 accepted,
-                {"trust_signal", "emotional_disclosure", "boundary_respected", "repair"},
+                {"trust_signal", "boundary_respected", "repair"},
             ),
             "boundary_notes": self._update_note(
                 previous["boundary_notes"],
@@ -355,7 +330,7 @@ class CharacterBondService:
         return "\n".join([
             f"长期角色关系档案：当前熟悉阶段为“{bond['familiarity_stage']}”。",
             f"最近关系状态：{bond['relationship_condition']}。长期阶段不因短期波动直接回退。",
-            f"长期默契基线：{self._resonance_label(bond['resonance_base'])}。这不是好感度，只表示互动方式的熟悉程度。",
+            "熟悉阶段只决定交流的自然程度；信任、边界和关系身份分别判断，阶段不授予亲密许可。",
             f"信任来源：{bond['trust_notes']}",
             f"用户在这个角色面前的边界：{bond['boundary_notes']}",
             f"互动偏好：{bond['interaction_preferences']}",
@@ -383,11 +358,12 @@ class CharacterBondService:
             if event_type not in EVENT_WEIGHTS or not evidence_text:
                 rejected.append(self._rejected_event(item, "invalid_payload"))
                 continue
+            mismatch = next((f for f, expected in CONTEXT_FIELDS.items() if item.get(f) != expected), None)
+            if mismatch:
+                rejected.append(self._rejected_event(item, f'invalid_{mismatch}'))
+                continue
             if evidence_grade not in EVIDENCE_CONFIDENCE:
                 rejected.append(self._rejected_event(item, f"grade_{evidence_grade or 'missing'}"))
-                continue
-            if event_type == "boundary_respected" and not self._has_boundary_signal(evidence_text):
-                rejected.append(self._rejected_event(item, "boundary_without_signal"))
                 continue
             if not self._matches_context(evidence_text, evidence_context):
                 rejected.append(self._rejected_event(item, "evidence_not_in_context"))
@@ -404,6 +380,7 @@ class CharacterBondService:
                 "source_message_ids": [item for item in source_message_ids if item],
                 "local_confidence": EVIDENCE_CONFIDENCE[evidence_grade],
                 "accepted": True,
+                **{f: item[f] for f in CONTEXT_FIELDS},
             }
             evidence_key = self._context_key(evidence_text)
             previous_index = evidence_event_indexes.get(evidence_key)
@@ -432,22 +409,12 @@ class CharacterBondService:
             "event_type": self._short_text(item.get("event_type"), "", 60),
             "evidence_grade": self._short_text(item.get("evidence_grade"), "", 24),
             "evidence_text": self._short_text(item.get("evidence_text"), "", 220),
+            **{f: str(item.get(f, "")) for f in CONTEXT_FIELDS},
         }
         reason = self._short_text(item.get("reason"), "", 80)
         if reason:
             preview["reason"] = reason
         return preview
-
-    def _reduce_delta(self, accepted: list[dict[str, Any]]) -> dict[str, float]:
-        raw = {key: 0.0 for key in DELTA_CAPS}
-        for item in accepted:
-            weights = EVENT_WEIGHTS[item["event_type"]]
-            for key in raw:
-                raw[key] += weights[key]
-        return {
-            key: round(self._clamp(value, DELTA_CAPS[key][0], DELTA_CAPS[key][1]), 4)
-            for key, value in raw.items()
-        }
 
     def _next_stage(
         self,
@@ -460,18 +427,19 @@ class CharacterBondService:
     ) -> str:
         if frozen:
             return current
+        days = len(positive_days(evidence))
         if current == "initial":
             positive_count = sum(self._is_positive_event(item) for item in evidence)
-            if trust_level >= 0.38 and closeness_level >= 0.28 and positive_count >= 2:
+            if trust_level >= 0.34 and closeness_level >= 0.22 and positive_count >= 2 and days >= 2:
                 return "familiar"
             return current
         if current == "familiar":
             has_trust_evidence = any(
                 item.get("event_type") in {"trust_signal", "boundary_respected"}
                 for item in evidence
-                if item.get("accepted", True)
+                if self._is_positive_event(item)
             )
-            if trust_level >= 0.52 and boundary_safety >= 0.62 and has_trust_evidence:
+            if trust_level >= 0.52 and boundary_safety >= 0.62 and has_trust_evidence and days >= 5:
                 return "trusted"
             return current
         if current == "trusted":
@@ -480,21 +448,10 @@ class CharacterBondService:
                 and closeness_level >= 0.60
                 and boundary_safety >= 0.68
                 and self._has_recent_positive_turns(evidence)
+                and days >= 10
             ):
                 return "close"
         return current
-
-    def _progression_frozen(self, events: list[dict[str, Any]]) -> bool:
-        frozen = False
-        for event in events:
-            event_type = event.get("event_type")
-            if not event.get("accepted", True):
-                continue
-            if event_type in NEGATIVE_EVENT_TYPES:
-                frozen = True
-            elif event_type == "repair":
-                frozen = False
-        return frozen
 
     def _next_condition(
         self,
@@ -504,17 +461,20 @@ class CharacterBondService:
     ) -> tuple[str, int]:
         previous_code = previous["condition_code"]
         previous_settle_turns = previous["condition_settle_turns"]
-        event_types = {str(event.get("event_type") or "") for event in accepted}
+        event_types = {str(event.get("event_type") or "") for event in accepted
+                       if event.get('event_type') in NEGATIVE_EVENT_TYPES or
+                       event.get('evaluation', {}).get('resolves_harm') or
+                       any(value != 0 for value in event.get('applied_delta', {}).values())}
         if "boundary_violation" in event_types:
             return "strained", 0
         if "negative_feedback" in event_types:
-            return "guarded", 0
+            return ("strained" if previous_code == "strained" else "guarded"), 0
         if "repair" in event_types:
             return "repairing", 0
         if frozen:
             return previous_code, 0
         if previous_code == "warming":
-            if accepted:
+            if event_types:
                 return "warming", 0
             settle_turns = previous_settle_turns + 1
             return ("steady", 0) if settle_turns >= 2 else ("warming", settle_turns)
@@ -535,13 +495,14 @@ class CharacterBondService:
         return len(recent_positive) >= 4 and len(message_ids) >= 2
 
     def _is_positive_event(self, event: dict[str, Any]) -> bool:
-        return bool(event.get("accepted", True)) and event.get("event_type") in POSITIVE_EVENT_TYPES
+        return positive(event)
 
     def _update_note(self, previous: str, accepted: list[dict[str, Any]], event_types: set[str]) -> str:
         candidates = [
             self._short_text(item.get("evidence_text"), "", 220)
             for item in accepted
             if item.get("event_type") in event_types
+            and item.get('evaluation', {}).get('reason') in {'applied', 'context_only'}
         ]
         return self._short_text(candidates[-1], previous, 600) if candidates else previous
 
@@ -567,23 +528,6 @@ class CharacterBondService:
     ) -> str:
         # History helps the model interpret this turn, but cannot ground a new event.
         return user_message
-
-    def _has_boundary_signal(self, evidence_text: str) -> bool:
-        normalized = self._context_key(evidence_text)
-        signals = (
-            "边界",
-            "界限",
-            "越界",
-            "尊重",
-            "停下",
-            "别问",
-            "不问",
-            "不要追问",
-            "不再追问",
-            "能接受",
-            "可以接受",
-        )
-        return any(self._context_key(signal) in normalized for signal in signals)
 
     def _matches_context(self, evidence_text: str, evidence_context: str) -> bool:
         return bool(evidence_text) and evidence_text in evidence_context
@@ -615,20 +559,14 @@ class CharacterBondService:
             return "来自默认长期关系基准。"
         return f"来自角色卡的长期关系基准：{character.name} / {character.archetype}。"
 
-    def _resonance_label(self, value: float) -> str:
-        if value < 0.34:
-            return "刚开始建立"
-        if value < 0.67:
-            return "已有自然熟悉感"
-        return "高度稳定熟悉"
-
     def _short_text(self, value: Any, fallback: str, limit: int = 80) -> str:
         text = str(value or "").strip()
         return (text or fallback)[:limit]
 
     def _safe_float(self, value: Any, fallback: float) -> float:
         try:
-            return float(value)
+            number = float(value)
+            return number if math.isfinite(number) else fallback
         except (TypeError, ValueError):
             return fallback
 
@@ -639,7 +577,7 @@ class CharacterBondService:
             return fallback
 
     def _clamp(self, value: float, minimum: float, maximum: float) -> float:
-        return max(minimum, min(maximum, value))
+        return round(max(minimum, min(maximum, value)), 4)
 
     def _now_iso(self) -> str:
         return datetime.now(timezone.utc).replace(microsecond=0).isoformat()

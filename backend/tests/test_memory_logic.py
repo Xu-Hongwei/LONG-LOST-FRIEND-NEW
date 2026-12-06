@@ -41,7 +41,7 @@ class MemoryLogicTest(OfflineTestCase):
         return self.bond.update_from_events(visitor_id=self.visitor, session_id=self.session,
             source_message_ids=[message], character=self.card,
             previous=previous or self.bond.get_bond(self.visitor, self.card.id, self.card),
-            extracted=[dict(event_type='trust_signal', evidence_grade='explicit', evidence_text=evidence)],
+            extracted=[dict(stance='assertion', target='current_relationship', boundary_fit='consistent', event_type='trust_signal', evidence_grade='explicit', evidence_text=evidence)],
             evidence_context=evidence if context is None else context)
 
     def test_parser_preserves_zero_and_defaults_only_missing_values(self):
@@ -121,9 +121,9 @@ class MemoryLogicTest(OfflineTestCase):
             counts = list(pool.map(replay, range(4)))
         self.assertEqual(sum(counts), 1)
         current = self.bond.get_bond(self.visitor, self.card.id, self.card)
-        self.assertAlmostEqual(current['trust_level'], initial['trust_level'] + .04)
+        self.assertAlmostEqual(current['trust_level'], initial['trust_level'] + .02)
 
-    def test_same_source_is_idempotent_but_new_confirmation_counts(self):
+    def test_same_source_is_idempotent_and_repeated_confirmation_does_not_farm_points(self):
         text = '我信任你'
         source = self.message(text)
         initial = self.bond.default_bond(self.card)
@@ -134,7 +134,7 @@ class MemoryLogicTest(OfflineTestCase):
         self.assertEqual(diagnostic['rejected_event_reasons'], {'duplicate_source': 1})
         third, diagnostic = self.event(self.message(text), text)
         self.assertEqual(diagnostic['accepted_events_count'], 1)
-        self.assertAlmostEqual(third['trust_level'], first['trust_level'] + .04)
+        self.assertAlmostEqual(third['trust_level'], first['trust_level'])
 
     def test_deduplication_is_not_limited_to_recent_24_events(self):
         source = self.message('我信任你')

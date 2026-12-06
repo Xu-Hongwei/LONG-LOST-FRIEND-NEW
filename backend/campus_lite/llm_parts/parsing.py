@@ -123,6 +123,7 @@ class LlmParsingMixin:
                 "event_type": event_type,
                 "evidence_grade": evidence_grade,
                 "evidence_text": evidence_text[:420],
+                **{key: item.get(key, '') for key in ('stance', 'target', 'boundary_fit')},
             })
         return cleaned[:8]
 

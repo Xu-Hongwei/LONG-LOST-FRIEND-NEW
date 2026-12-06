@@ -5,7 +5,6 @@ import type { CharacterBond, CharacterCard, ChatMessage } from "../../types";
 defineProps<{
   activeCharacter: CharacterCard | null;
   characterBond: CharacterBond | null;
-  bondPercent: number;
   busy: boolean;
   messages: ChatMessage[];
   error: string;
@@ -40,7 +39,7 @@ defineExpose({ scrollToBottom });
         <span>{{ activeCharacter.tagline }}</span>
         <div v-if="characterBond" class="header-growth">
           <small>{{ characterBond.familiarity_stage }}</small>
-          <small>Resonance {{ bondPercent }}%</small>
+          <small>{{ characterBond.relationship_condition }}</small>
         </div>
       </div>
       <div v-else>

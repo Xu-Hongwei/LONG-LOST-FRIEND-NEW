@@ -12,6 +12,17 @@ function setup(api: any = {}) {
   return {scope, session, pane, error, model};
 }
 
+test('relationship diagnostics distinguish accepted context from scored events', () => {
+  const {scope, pane, model} = setup();
+  try {
+    pane.value.diagnostics = {stages: {bond: {status: 'succeeded', policy_version: 2,
+      extracted_events_count: 2, accepted_events_count: 2, scored_events_count: 0}}};
+    assert.equal(model.postprocessStages.value.find(s => s.key === 'bond')?.detail, '2/2 events / 0 scored');
+    delete pane.value.diagnostics.stages.bond.policy_version;
+    assert.equal(model.postprocessStages.value.find(s => s.key === 'bond')?.detail, '2/2 events');
+  } finally { scope.stop(); }
+});
+
 test('active and archived memories have separate filters and counts', () => {
   const {scope, model, pane} = setup();
   try {

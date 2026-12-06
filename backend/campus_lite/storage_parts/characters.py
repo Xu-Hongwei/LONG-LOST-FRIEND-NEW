@@ -249,9 +249,9 @@ class CharacterStorageMixin:
                 INSERT INTO relationship_events (
                     id, visitor_id, character_id, session_id, event_type,
                     evidence_grade, local_confidence, evidence_text,
-                    source_message_ids_json, accepted, applied_delta_json
+                    source_message_ids_json, accepted, applied_delta_json, evaluation_json
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     event_id,
@@ -265,6 +265,7 @@ class CharacterStorageMixin:
                     json.dumps(event.get("source_message_ids") or [], ensure_ascii=False),
                     1 if event.get("accepted", True) else 0,
                     json.dumps(event.get("applied_delta") or {}, ensure_ascii=False),
+                    json.dumps(event.get('evaluation') or {}, ensure_ascii=False),
                 ),
             )
         return event_id
@@ -280,7 +281,16 @@ class CharacterStorageMixin:
                 (visitor_id, character_id, message_id),
             ).fetchone() is not None
 
-    def list_relationship_events(self, visitor_id: str, character_id: str, limit: int = 24) -> list[dict[str, Any]]:
+    def relationship_turn_processed(self, message_id: str) -> bool:
+        with self.connect() as conn:
+            return conn.execute('SELECT 1 FROM relationship_turns WHERE message_id=?', (message_id,)).fetchone() is not None
+
+    def finish_relationship_turn(self, message_id: str, visitor_id: str, character_id: str) -> None:
+        with self.connect() as conn:
+            conn.execute('INSERT INTO relationship_turns(message_id, visitor_id, character_id) VALUES (?, ?, ?)',
+                         (message_id, visitor_id, character_id))
+
+    def list_relationship_events(self, visitor_id: str, character_id: str, limit: int | None = 24) -> list[dict[str, Any]]:
         with self.connect() as conn:
             rows = conn.execute(
                 """
@@ -289,7 +299,7 @@ class CharacterStorageMixin:
                 ORDER BY created_at DESC, rowid DESC
                 LIMIT ?
                 """,
-                (visitor_id, character_id, limit),
+                (visitor_id, character_id, -1 if limit is None else limit),
             ).fetchall()
         events: list[dict[str, Any]] = []
         for row in reversed(rows):
@@ -301,6 +311,10 @@ class CharacterStorageMixin:
                 applied_delta = json.loads(row["applied_delta_json"] or "{}")
             except (TypeError, json.JSONDecodeError):
                 applied_delta = {}
+            try:
+                evaluation = json.loads(row['evaluation_json'] or '{}')
+            except (TypeError, json.JSONDecodeError):
+                evaluation = {}
             events.append({
                 "id": row["id"],
                 "event_type": row["event_type"],
@@ -311,5 +325,6 @@ class CharacterStorageMixin:
                 "accepted": bool(row["accepted"]),
                 "applied_delta": applied_delta if isinstance(applied_delta, dict) else {},
                 "created_at": row["created_at"],
+                'evaluation': evaluation if isinstance(evaluation, dict) else {},
             })
         return events

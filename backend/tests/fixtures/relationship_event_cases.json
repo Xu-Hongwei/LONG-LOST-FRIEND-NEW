@@ -22,12 +22,17 @@
       {
         "event_type": "preference_confirmed",
         "evidence_grade": "explicit",
-        "evidence_text": "When you explain rules, give me the evidence before the conclusion."
+        "evidence_text": "When you explain rules, give me the evidence before the conclusion.",
+        "stance": "assertion",
+        "target": "current_relationship",
+        "boundary_fit": "consistent"
       }
     ],
-    "accepted_event_types": ["preference_confirmed"],
+    "accepted_event_types": [
+      "preference_confirmed"
+    ],
     "rejected_reasons": {},
-    "condition_code": "warming"
+    "condition_code": "steady"
   },
   {
     "name": "explicit_trust",
@@ -36,10 +41,15 @@
       {
         "event_type": "trust_signal",
         "evidence_grade": "explicit",
-        "evidence_text": "I trust you to answer carefully."
+        "evidence_text": "I trust you to answer carefully.",
+        "stance": "assertion",
+        "target": "current_relationship",
+        "boundary_fit": "consistent"
       }
     ],
-    "accepted_event_types": ["trust_signal"],
+    "accepted_event_types": [
+      "trust_signal"
+    ],
     "rejected_reasons": {},
     "condition_code": "warming"
   },
@@ -50,12 +60,15 @@
       {
         "event_type": "boundary_respected",
         "evidence_grade": "explicit",
-        "evidence_text": "Let us talk about today's plan instead."
+        "evidence_text": "Let us talk about today's plan instead.",
+        "stance": "assertion",
+        "target": "personal_fact",
+        "boundary_fit": "consistent"
       }
     ],
     "accepted_event_types": [],
     "rejected_reasons": {
-      "boundary_without_signal": 1
+      "invalid_target": 1
     },
     "condition_code": "steady"
   },
@@ -66,7 +79,10 @@
       {
         "event_type": "shared_context",
         "evidence_grade": "strong",
-        "evidence_text": "We still have our shared pact."
+        "evidence_text": "We still have our shared pact.",
+        "stance": "assertion",
+        "target": "current_relationship",
+        "boundary_fit": "consistent"
       }
     ],
     "accepted_event_types": [],
@@ -82,7 +98,10 @@
       {
         "event_type": "emotional_disclosure",
         "evidence_grade": "weak",
-        "evidence_text": "This feels a little warm tonight."
+        "evidence_text": "This feels a little warm tonight.",
+        "stance": "assertion",
+        "target": "current_relationship",
+        "boundary_fit": "consistent"
       }
     ],
     "accepted_event_types": [],
@@ -98,15 +117,23 @@
       {
         "event_type": "negative_feedback",
         "evidence_grade": "explicit",
-        "evidence_text": "You crossed my boundary just now and that made me uncomfortable."
+        "evidence_text": "You crossed my boundary just now and that made me uncomfortable.",
+        "stance": "assertion",
+        "target": "current_relationship",
+        "boundary_fit": "consistent"
       },
       {
         "event_type": "boundary_violation",
         "evidence_grade": "explicit",
-        "evidence_text": "You crossed my boundary just now and that made me uncomfortable."
+        "evidence_text": "You crossed my boundary just now and that made me uncomfortable.",
+        "stance": "assertion",
+        "target": "current_relationship",
+        "boundary_fit": "consistent"
       }
     ],
-    "accepted_event_types": ["boundary_violation"],
+    "accepted_event_types": [
+      "boundary_violation"
+    ],
     "rejected_reasons": {
       "duplicate_evidence": 1
     },
@@ -119,11 +146,17 @@
       {
         "event_type": "repair",
         "evidence_grade": "explicit",
-        "evidence_text": "I can accept that adjustment, and we can continue slowly."
+        "evidence_text": "I can accept that adjustment, and we can continue slowly.",
+        "stance": "assertion",
+        "target": "current_relationship",
+        "boundary_fit": "consistent"
       }
     ],
-    "accepted_event_types": ["repair"],
+    "accepted_event_types": [
+      "repair"
+    ],
     "rejected_reasons": {},
-    "condition_code": "repairing"
+    "condition_code": "repairing",
+    "initial_condition": "strained"
   }
 ]

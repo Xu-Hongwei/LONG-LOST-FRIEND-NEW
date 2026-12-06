@@ -6,7 +6,6 @@ defineProps<{
   characterBond: CharacterBond | null;
   energyPercent: number;
   resonancePercent: number;
-  bondPercent: number;
 }>();
 
 const stateExpanded = defineModel<boolean>("stateExpanded", { required: true });
@@ -93,8 +92,8 @@ const bondExpanded = defineModel<boolean>("bondExpanded", { required: true });
     <section v-if="characterBond" class="bond-strip side-strip">
       <button class="bond-summary" type="button" @click="bondExpanded = !bondExpanded">
         <span>
-          <small>Bond Baseline</small>
-          <strong>{{ bondPercent }}%</strong>
+          <small>关系阶段</small>
+          <strong>{{ characterBond.familiarity_stage }}</strong>
         </span>
         <span class="bond-preference">
           <small>Preference</small>
@@ -103,15 +102,19 @@ const bondExpanded = defineModel<boolean>("bondExpanded", { required: true });
       </button>
       <dl v-if="bondExpanded" class="bond-detail">
         <div>
+          <dt>成长规则</dt>
+          <dd>共同经历、明确的信任和边界尊重逐步推动关系。重复确认的收益有限；普通偏好与情绪分享不自动加分。关系受损后先修复，阶段不会改变角色身份或边界。数值是互动记录指标，范围 0–100。</dd>
+        </div>
+        <div>
           <dt>Condition</dt>
           <dd>{{ characterBond.relationship_condition }}</dd>
         </div>
         <div>
           <dt>Dimensions</dt>
           <dd>
-            Trust {{ Math.round(characterBond.trust_level * 100) }}% /
-            Closeness {{ Math.round(characterBond.closeness_level * 100) }}% /
-            Boundary {{ Math.round(characterBond.boundary_safety * 100) }}%
+            信任 {{ Math.round(characterBond.trust_level * 100) }} /
+            熟悉 {{ Math.round(characterBond.closeness_level * 100) }} /
+            边界安心 {{ Math.round(characterBond.boundary_safety * 100) }}
           </dd>
         </div>
         <div>

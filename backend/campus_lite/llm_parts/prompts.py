@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from ..persona_policy import PERSONA_PRECEDENCE
+from .relationship_prompt import RELATIONSHIP_EVENT_PROMPT
 
 
 class LlmPromptMixin:
@@ -84,44 +85,7 @@ class LlmPromptMixin:
         )
 
     def relationship_event_system_prompt(self) -> str:
-        grounding_rules = (
-            "\n\nAdditional grounding rules:"
-            "\n- Positive events used for scoring must be grounded in the user's words; an assistant-only reply, action, or follow-up question is not enough."
-            "\n- Ordinary acknowledgements, topic switches, scheduling, short continuations, and casual chat usually output [] unless the user explicitly confirms a relationship fact."
-            "\n- boundary_respected needs an explicit boundary or the user's explicit acknowledgement of a respected adjustment; changing to an ordinary topic alone is not enough."
-            "\n- shared_context needs a concrete shared fact, pact, or recalled event named by the user; a generic continuation is not enough."
-        )
-        return (
-            "你是当前角色关系语境下的关系事件抽取器。你只判断本轮是否出现可落地的“用户 × 当前角色”关系事件。"
-            "不要创作回复，不要推进剧情，不要输出关系阶段，不要输出任何评分、分数变化或自由数值 confidence。"
-            "只输出 JSON 数组；没有可用事件时输出 []。"
-            "\n\n每条事件只能包含：event_type, evidence_grade, evidence_text。"
-            "\n- event_type 只能是 shared_context, preference_confirmed, trust_signal, emotional_disclosure, "
-            "boundary_respected, negative_feedback, boundary_violation, repair。"
-            "\n- evidence_text 必须直接摘录或紧贴给定聊天上下文，不能写成你自己的总结推断。"
-            "\n- 不要输出 score、delta、stage、familiarity_stage、resonance、confidence。"
-            "\n\n证据等级："
-            "\n- explicit：用户明确说出、确认或拒绝了关系相关事实、偏好、边界、约定。"
-            "\n- strong：本轮有直接文本证据，只有很少推断。"
-            "\n- contextual：依赖上下文推断，证据不够直接。"
-            "\n- weak：主要靠气氛猜测、含糊联想或角色单方面动作。"
-            "\n\n抽取 rubric："
-            "\n- shared_context：用户接续共同经历、共同约定或双方都明确承接的上下文。"
-            "\n  只说“刚才那样”“这个也挺好”但没有指明共同经历或约定，不算 explicit shared_context；最多给 contextual。"
-            "\n- preference_confirmed：用户明确确认与当前角色互动时的稳定偏好。"
-            "\n- trust_signal：必须由用户明确表现信任、托付、认可角色可靠性；助手承诺或安慰自己不能算 trust_signal。"
-            "\n- emotional_disclosure：用户主动向当前角色披露有关系意义的情绪或脆弱信息。"
-            "\n- boundary_respected：边界被明确提出并被当前互动尊重。"
-            "\n- negative_feedback：用户明确表达失望、后退、拒绝当前互动方式。"
-            "\n- boundary_violation：出现明确冒犯、越界或用户指出边界被踩。"
-            "\n- repair：负向互动后用户明确接受修复、接受调整或重新达成边界共识。"
-            "\n  例如用户说“你停下来重新问我，我能接受”时优先抽 repair，不要抽成 shared_context 或 trust_signal。"
-            "\n\n去重与优先级："
-            "\n- 同一段证据只抽最关键的一种事件。"
-            "\n- 明确越界时优先 boundary_violation，不要再用同一句话重复抽 negative_feedback。"
-            "\n- 明确修复时优先 repair，不要把同一句话重复抽成 shared_context 或 trust_signal。"
-            "\n\n保守原则：用户只是问技术、规则、实现或普通寒暄时通常输出 []；宁可少抽取，也不要制造关系进展。"
-        ) + grounding_rules
+        return RELATIONSHIP_EVENT_PROMPT
 
     def character_bond_system_prompt(self) -> str:
         return self.relationship_event_system_prompt()
@@ -143,10 +107,12 @@ class LlmPromptMixin:
             "\n- 技术/规则/实现问题通常 energy 中低，resonance 通常保持稳定。"
             "\n- 用户表达偏好、边界、困惑时，主要改变 mood/focus，不自动推高关系。"
             "\n\nbond 字段用于长期关系事件抽取，必须输出 JSON 数组。"
-            "\n- 数组项只包含 event_type, evidence_grade, evidence_text。"
+            "\n- 数组项只包含 event_type, evidence_grade, evidence_text, stance, target, boundary_fit。"
             "\n- 不要输出关系阶段、分数、delta 或自由数值 confidence。"
             "\n- 用户只是问技术、规则、实现，通常输出 []。"
             "\n- 助手单方面建议、寒暄、地点提议、动作描写，不能作为长期关系事件。"
+            "\n以下抽取规则用于 bond 数组；忽略其中独立 events 顶层格式，沿用 state/bond/memories 顶层格式：\n"
+            + RELATIONSHIP_EVENT_PROMPT +
             "\n\nmemories 字段用于可复用记忆，输出 JSON 数组，最多 5 条。每条包含 memory_type, content, confidence, importance。"
             "\n- memory_type 只能是 stable_user_info, user_preference, open_thread, recent_emotion, relationship_progress。"
             "\n- stable_user_info/user_preference/relationship_progress 必须以用户明确表达为依据，不保存助手单方面说了什么。"

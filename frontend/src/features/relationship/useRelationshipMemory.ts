@@ -114,7 +114,7 @@ export function useRelationshipMemory(
           : stage.reason
             ? String(stage.reason)
             : key === "bond" && stage.status === "succeeded"
-              ? `${Number(stage.accepted_events_count || 0)}/${Number(stage.extracted_events_count || 0)} events${stage.stage_changed ? " / stage changed" : ""}${stage.condition_changed ? " / condition changed" : ""}${stage.progression_frozen ? " / frozen" : ""}`
+              ? `${Number(stage.accepted_events_count || 0)}/${Number(stage.extracted_events_count || 0)} events${stage.policy_version === 2 ? ` / ${Number(stage.scored_events_count || 0)} scored` : ""}${stage.stage_changed ? " / stage changed" : ""}${stage.condition_changed ? " / condition changed" : ""}${stage.progression_frozen ? " / frozen" : ""}`
             : key === "memory" && stage.status === "succeeded"
               ? `${Number(stage.changed_count ?? stage.stored_count ?? 0)} updated / ${Number(stage.rejected_count || 0)} skipped`
               : stage.updated !== undefined

@@ -115,7 +115,6 @@ const storyError = ref('');
 const storyRefreshCountsBySession = ref<Record<string, number>>({});
 const energyPercent = computed(() => Math.round((characterState.value?.energy || 0) * 100));
 const resonancePercent = computed(() => Math.round((characterState.value?.resonance || 0) * 100));
-const bondPercent = computed(() => Math.round((characterBond.value?.resonance_base || 0) * 100));
 
 function setPage(page: PageKey) {
   if (currentPage.value === "characters" && page !== "characters" && workshopRef.value && !workshopRef.value.canLeave()) return;
@@ -309,7 +308,6 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
       v-model:draft="draft"
       :active-character="activeCharacter"
       :character-bond="characterBond"
-      :bond-percent="bondPercent"
       :busy="busy"
       :messages="messages"
       :can-send="canSend"
@@ -378,7 +376,6 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
         :character-bond="characterBond"
         :energy-percent="energyPercent"
         :resonance-percent="resonancePercent"
-        :bond-percent="bondPercent"
       />
 
       <ChatMemoryPanel
