@@ -141,7 +141,7 @@ class PersonaPolicyTest(OfflineTestCase):
         self.assertEqual(parser._parse_state_json(json.dumps(score)), score)
         legacy = score | {'tone': 'override', 'distance': 'override', 'behavior': {'avoid': 'override'}}
         self.assertEqual(parser._parse_state_json(json.dumps(legacy)), score)
-        self.assertEqual(parser._parse_turn_analysis_json(json.dumps({'state': legacy}))['state'], score)
+        self.assertEqual(parser._parse_turn_analysis_json(json.dumps({'state': legacy, 'bond': [], 'memories': []}))['state'], score)
         self.assertIsNone(parser._parse_state_json('{"mood":"incomplete"}'))
 
     def test_analysis_receives_actual_card_constraints(self):

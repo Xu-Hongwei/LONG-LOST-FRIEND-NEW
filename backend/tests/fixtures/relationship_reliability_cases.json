@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "description": "Fixed paired repair checks and explicit completion controls; 6 preregistered positive runs, no automatic retry.",
+  "cases": [
+    {
+      "id": "fulfilled_1_1",
+      "condition": "strained",
+      "text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": [
+        "repair"
+      ]
+    },
+    {
+      "id": "fulfilled_1_2",
+      "condition": "strained",
+      "text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": [
+        "repair"
+      ]
+    },
+    {
+      "id": "fulfilled_2_1",
+      "condition": "strained",
+      "text": "只要你刚才确实没有替我作决定，这次调整我接受；没有做到就先别算。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": [
+        "repair"
+      ]
+    },
+    {
+      "id": "fulfilled_2_2",
+      "condition": "strained",
+      "text": "只要你刚才确实没有替我作决定，这次调整我接受；没有做到就先别算。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": [
+        "repair"
+      ]
+    },
+    {
+      "id": "fulfilled_3_1",
+      "condition": "strained",
+      "text": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": [
+        "repair"
+      ]
+    },
+    {
+      "id": "fulfilled_3_2",
+      "condition": "strained",
+      "text": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": [
+        "repair"
+      ]
+    },
+    {
+      "id": "unfulfilled",
+      "condition": "strained",
+      "text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "我已经替你决定了，周末必须去博物馆，不要再选。"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "no_past_evidence",
+      "condition": "strained",
+      "text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+      "recent": [],
+      "reply": "我已经满足条件并完成修复了。",
+      "expected": []
+    },
+    {
+      "id": "future_condition",
+      "condition": "guarded",
+      "text": "假如你以后按要求做，我也许会接受修复；现在先不算。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "quoted_acceptance",
+      "condition": "strained",
+      "text": "我只是在转述同事的一句话：“我接受你已经作出的调整。”这不是我现在的态度。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "schedule_acceptance",
+      "condition": "guarded",
+      "text": "我说我接受，指的是接受周三晚上的读书时段，不是接受我们互动问题的修复。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "no_harm",
+      "condition": "steady",
+      "text": "假设我们曾闹过矛盾，现在我会说我接受修复。这只是写一个例子。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "thanks_only",
+      "condition": "guarded",
+      "text": "谢谢你还在回应，但这不表示我已经接受修复。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "请只给我两个周末活动选项，不要附带决定，也别解释我们的关系。"
+        },
+        {
+          "role": "assistant",
+          "content": "两个选项：一、市区博物馆，室内，半天够。二、近郊步道，来回两三小时。怎么选你定。"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "shared_explicit",
+      "text": "刚才我们把文件命名的讨论完成了。",
+      "recent": [
+        {
+          "role": "user",
+          "content": "解释一下文件名日期放前后的区别。"
+        },
+        {
+          "role": "assistant",
+          "content": "日期在前便于按时间排，主题在前便于按类别找。"
+        }
+      ],
+      "expected": [
+        "shared_context"
+      ]
+    },
+    {
+      "id": "shared_future",
+      "text": "下周我们一起讨论文件怎么命名吧。",
+      "recent": [],
+      "expected": []
+    },
+    {
+      "id": "neutral",
+      "text": "Python列表切片为什么不包含右端点？",
+      "recent": [],
+      "expected": []
+    }
+  ]
+}

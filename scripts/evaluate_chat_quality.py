@@ -128,11 +128,11 @@ def turn_integrity(response, diagnostics, calls):
             and bool(calls) and all(c['status'] == 'complete' for c in calls))
 
 
-async def run(output, case_ids=None):
+async def run(output, case_ids=None, fixture_path=FIXTURE):
     client = LlmClient()
     if not client.provider or not client.embedding_provider:
         raise ValueError('Chat and embedding providers must both be configured')
-    fixture = json.loads(FIXTURE.read_text(encoding='utf-8'))
+    fixture = json.loads(fixture_path.read_text(encoding='utf-8'))
     cases = [case for case in fixture['cases'] if case_ids is None or case['id'] in case_ids]
     if not cases or sum(len(case['turns']) for case in cases) > 16:
         raise ValueError('Expected 1-16 synthetic turns')
@@ -140,7 +140,7 @@ async def run(output, case_ids=None):
     output.relative_to((ROOT / 'runtime').resolve())
     output.mkdir(parents=True, exist_ok=False)
     recorder = RequestRecorder(output)
-    manifest = dict(fixture_sha256=hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),
+    manifest = dict(fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
                     git_head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                     source_hashes={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                                    for p in sorted((ROOT / 'backend/campus_lite').rglob('*.py'))},
@@ -208,8 +208,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--fixture', type=Path, default=FIXTURE)
     parser.add_argument('--cases', nargs='+', choices=['correction', 'scope', 'boundaries', 'commitment'])
     args = parser.parse_args()
     if not args.run:
         parser.error('Use --run to explicitly enable real API calls')
-    asyncio.run(run(args.output, args.cases))
+    asyncio.run(run(args.output, args.cases, args.fixture))

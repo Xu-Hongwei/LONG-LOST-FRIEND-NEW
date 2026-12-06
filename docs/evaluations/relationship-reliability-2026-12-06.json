@@ -1,0 +1,1402 @@
+{
+  "date": "2026-12-06",
+  "baseline_commit": "1b6b7af0557ec12d8a0920643bf5eece793990a5",
+  "production_hashes": {
+    "backend\\campus_lite\\__init__.py": "7133794b0793a0f19b26509354f0bc1c2f3b51ac492352f6cc9a499cff818b23",
+    "backend\\campus_lite\\api.py": "cf9fc9f579ab1948f7d6145671b2848c8275085a2635e88ac27cb7fbccadd0fa",
+    "backend\\campus_lite\\api_responses.py": "fd0f9b39dfabe4e1f3e02d3be90f0f805d58421785407b1ee0b6fa8fecc894b3",
+    "backend\\campus_lite\\app.py": "7afcd55e41de13df77c04927e18c6e2f8e1018c759fba523515a4e2db54e90b5",
+    "backend\\campus_lite\\bond.py": "40ef33f91b1d8f74e18357a2f21a900f04bf02ebe97d47a52811e0d61015188f",
+    "backend\\campus_lite\\characters.py": "4dcad2eb40e93eb91e0ad8a83c87cfc3627e60ac6bedcd9496c423fd8cce88f1",
+    "backend\\campus_lite\\composer.py": "18fafb404015b65f68a02c27f2e7d390a2206eab50b6df6083909a331f8ac100",
+    "backend\\campus_lite\\features\\__init__.py": "e82b850aac009719f339668559b3a90334976d7bb3c13dd3a46f7b8d495a59b2",
+    "backend\\campus_lite\\features\\characters\\__init__.py": "a35ebb4db4cf3e9f572475a06407b3dde4bafa3c124c7d6bce57b34a375e5915",
+    "backend\\campus_lite\\features\\characters\\draft.py": "897cedaf8849135da81234d373bc9d87c3c45b1cbc0b7426c761772d4de60fc1",
+    "backend\\campus_lite\\features\\characters\\draft_parsing.py": "817e12aee6d78bfab918d0d8f48d976997d363bc4a52c784595e98fc6cc20e4e",
+    "backend\\campus_lite\\features\\characters\\draft_policy.py": "f11038523f6d4c794509c56f925f637f4f658b4063f49234c91186018d9ae581",
+    "backend\\campus_lite\\features\\chat\\__init__.py": "eabf8770de0e8d07e3506529ce1b7fdfffe39f59b5281a1482486f4b86aacf0a",
+    "backend\\campus_lite\\features\\chat\\routes.py": "323cf1d93c1793e67d2cfd69a2564a5892bc7acb6b04eecfed37931e33fb2114",
+    "backend\\campus_lite\\features\\chat\\send.py": "1e07643790dcdbc832df3777c16612732473ea929dc78ed546c6aea8239811d9",
+    "backend\\campus_lite\\features\\chat\\send_contracts.py": "06826a6b7cdfda3c246e2e8a5e55515dc6fd39d22a1bd920ee18bccebdb0b88d",
+    "backend\\campus_lite\\features\\chat\\send_http.py": "526ec868efbbc3ab802e085faf09a32e0619fd8bd26a50f73500f411b82f1539",
+    "backend\\campus_lite\\features\\chat\\service.py": "f6c70469fd31dba43b4040621f1eb85ee037f267509762a538ca6a5f4b2fdf60",
+    "backend\\campus_lite\\features\\chat\\time_awareness.py": "721fc8f2faa3609d44e98c431e98d2a1756eebfb180e285f2aff776e51e2d95c",
+    "backend\\campus_lite\\features\\novel\\__init__.py": "e1846f025d3afd6d367ef1b3b87c1d2d44aa6615ebd669230e6e3186bf251d18",
+    "backend\\campus_lite\\features\\novel\\audit.py": "24216ab5935a996fc97414017cf3091037c267c119519087f3f9a002b16e05e3",
+    "backend\\campus_lite\\features\\novel\\canvas.py": "ed4664564c812c1f8a47f428cb4065354f217a3825049913246145542cbad061",
+    "backend\\campus_lite\\features\\novel\\canvas_access.py": "0630571f797db9563b91d330da61ef035b283c6b84adc6ae57bb6c8466029d78",
+    "backend\\campus_lite\\features\\novel\\canvas_defaults.py": "92a97732ab6b6865ced3eb140e869c4bd18ce46edc214907c4e1ea8324103ec1",
+    "backend\\campus_lite\\features\\novel\\canvas_parsing.py": "fbd1b27d90b892cfadeabd85883364276107d405e52dbd6d4fb8e4015a347de5",
+    "backend\\campus_lite\\features\\novel\\canvas_planning.py": "bd6354c39c8aa3799a7e1abb224dee0c597834fce401edcaf34868cc63481b3a",
+    "backend\\campus_lite\\features\\novel\\canvas_prompting.py": "a7dd3fe440363726d6383294392af0025cc8a426ef6215fa0724f60414f257ad",
+    "backend\\campus_lite\\features\\novel\\canvas_sync.py": "5cfb5e4a5a40d75872c7c994e75787f2b4b4104dcd9790e5ffc5f7fcaf43472d",
+    "backend\\campus_lite\\features\\novel\\chapter_planning.py": "7cf3ce8cc9fc60b744a72ed2c8e7b79b415bc9180b7b93e1d9f32450b10030c5",
+    "backend\\campus_lite\\features\\novel\\concurrency.py": "9dead70cb1a252aa3b376384b945e3aad07d98db79d7e139a7f824a34d282238",
+    "backend\\campus_lite\\features\\novel\\config.py": "435d19d18285ee8824b03d649d7d70f8e465939c0db58dd297f41b721b7f2ace",
+    "backend\\campus_lite\\features\\novel\\continuity.py": "97959e0daf04236b26a3ac647f2f78576a391eb65764f465b7fd07d446d0a3b1",
+    "backend\\campus_lite\\features\\novel\\event_pool.py": "a9689aaee8b376790d2cc5ecd445d2a7645234650436751bbd2cbf70229cf2c8",
+    "backend\\campus_lite\\features\\novel\\event_pool_edit.py": "a6ffec0e4d6f4bb1c7f2f26a161aec1e42f01e5cdff879d67e81dc87e888b35c",
+    "backend\\campus_lite\\features\\novel\\generation.py": "45a59b996189ae2903832a2cd2f9c949d9a8b19f9dbc05fb79c38e1790b3fbff",
+    "backend\\campus_lite\\features\\novel\\generation_beats.py": "34c06c7f74624ea134e31fb20bb327337529f16d5c09f2fab640412a607f2973",
+    "backend\\campus_lite\\features\\novel\\generation_context.py": "9b2177ddb6e322c26cb70a4da60cfb5af6d0d7c3f7b5a9c4aecf9fa88214f4d8",
+    "backend\\campus_lite\\features\\novel\\generation_mock.py": "72f6161a96a8732ece63759b84246c2acf8b32cd31f0fda4a14b6bde93ff0a2b",
+    "backend\\campus_lite\\features\\novel\\generation_postprocess.py": "12eadc206c981754903b721bf96ee162b08f707dba230dc0d1c1f2d33d9e19a3",
+    "backend\\campus_lite\\features\\novel\\generation_response.py": "d42d5e74e51466d7b8d3316314ef0c40069037ce86fbe4cc30d4f5348433ca0e",
+    "backend\\campus_lite\\features\\novel\\handoff.py": "269fea1873dc24ee1747a226d926ee547cfccb184f3bd2a14e8a23ba9ae1a4d9",
+    "backend\\campus_lite\\features\\novel\\optimizer.py": "acc03298e0583cffb788e8a4029706221da3f7b57261b3e0ce09143e4a1c2fcb",
+    "backend\\campus_lite\\features\\novel\\plan_repair.py": "6fc8485372bef40309ae13d8b3e1e0057d3d4c667fa18a8587be5eaf31d4d826",
+    "backend\\campus_lite\\features\\novel\\plan_review.py": "5a19afc567d9b229b52878a0e319fc396567e0fcc97f35754ca0ea2a96cc67c6",
+    "backend\\campus_lite\\features\\novel\\progression.py": "9411e7fc1f5ddac867b60884e753a0faa0d707f0bc5724f806d31e41bcd71700",
+    "backend\\campus_lite\\features\\novel\\project.py": "37626a6f375080ff4bc18a506c2e3670b1f1a928396deb8e164f1e897a0f4cb8",
+    "backend\\campus_lite\\features\\novel\\project_draft.py": "fc0e8736b374a008b429b635d8d45121d5468c805e19ec6d8fd0170e1ebd6d73",
+    "backend\\campus_lite\\features\\novel\\quality.py": "1dcbf5aa968297af43dc035dd73013c08698e90064200a8942e713af03e1c0fa",
+    "backend\\campus_lite\\features\\novel\\routes.py": "fb51d5cfe97794f557dd507517160bc2243ac12c57a626fcc0422726d9c436e5",
+    "backend\\campus_lite\\features\\novel\\serialization.py": "c6877be8dccbf97b48bb2387834c0f78f017ab7066b6754bb3222667d52f43e1",
+    "backend\\campus_lite\\features\\novel\\setting_profiles.py": "6b35bc5bd38354e105ebf9e5903d52117ccfdb1e94f23882d299ab5652793183",
+    "backend\\campus_lite\\features\\novel\\shortform.py": "53c4ee09b67709edc81dcc5b1301022f109bccc3fa7c83bb71590f836212ef67",
+    "backend\\campus_lite\\features\\novel\\state.py": "b6799f8e9d0a41a12e4e64827926069921ecfa9fd2658198cedd5f1bdf7817f2",
+    "backend\\campus_lite\\features\\novel\\workspace_acceptance.py": "9ad79411a0da29a0048cc37beb527269814aa49dca2f1350d533ef8327df4944",
+    "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22",
+    "backend\\campus_lite\\features\\novel\\workspace_execution.py": "cfa4314c39fd64e70b4a5d9b3d9a23b7a33c2e9d065dcd271715aaa188f8575c",
+    "backend\\campus_lite\\features\\novel\\workspace_execution_ports.py": "3fe41b0195d95c33c21a2036b92b579bb6f586690224584580564ec2857487e3",
+    "backend\\campus_lite\\features\\novel\\workspace_responses.py": "b7b4db1eb615d21c0d98367ea3e4ce5f606761d01698762577c015d28aee7176",
+    "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+    "backend\\campus_lite\\features\\novel\\workspace_routes.py": "23bf177561a17e3c1263b039440ae6fcfbe69673e96b818ae5e05966186c3869",
+    "backend\\campus_lite\\features\\novel\\workspace_task_creation.py": "1cacd4ae19e1a14dd30a24d991123afec1d004cf8d918a0a1c31a5e9e6e1b197",
+    "backend\\campus_lite\\features\\novel\\workspace_task_policy.py": "8b06347c28ed65fb10f4cf66bdac2704027dac297c75b2374459d1ba819c3262",
+    "backend\\campus_lite\\features\\relationship\\__init__.py": "bfd4fc2dd03396f64ac052c918a9fca88c35329029662408c548c658d538e01a",
+    "backend\\campus_lite\\features\\relationship\\bond.py": "387f412e460084be7c3a7dd18247679a451f5efcd06dc0b9f1937fc5111e8de9",
+    "backend\\campus_lite\\features\\relationship\\bond_policy.py": "7c65fa8f718f860a6d7a86eecadb5f0676d4c797660f8c96c714b53e9b6c8eac",
+    "backend\\campus_lite\\features\\relationship\\memory.py": "2ad93424f2f21b2b7538ad6115eedb7a0b18d6362de36e884c3b1404c9ac0dcf",
+    "backend\\campus_lite\\features\\relationship\\memory_policy.py": "3d412645ada45844d953ef12741b9b3e0b638f17f7391a8aca6b4eaac21ee314",
+    "backend\\campus_lite\\features\\relationship\\memory_retrieval.py": "0ed3b0604b3cf23455403382629ebba3f2164556b3a873ee5f9a7366b4ec80a4",
+    "backend\\campus_lite\\features\\relationship\\postprocess.py": "a8ee3cb21af1de9973f20d499861d08ab29063adb9d33258a9293483cc2a0dc1",
+    "backend\\campus_lite\\features\\relationship\\service.py": "e5903a99f2115cf4b9c9cfcacf52b1ebc6a33d536721a9f92027595a392d5e50",
+    "backend\\campus_lite\\features\\relationship\\state.py": "5b36fa64f7a1211f178ddc79e4486b6b69d88ff30630beb714aac022ba4e9e4a",
+    "backend\\campus_lite\\features\\relationship\\state_policy.py": "a42b19a08bd3253afabafa71f502ae35d76930d41034bde8327a899aba166383",
+    "backend\\campus_lite\\llm.py": "20419169d9f393e3b11c99b00c9cb994dec7ab11d0448889d7dee99bc4d9dfaa",
+    "backend\\campus_lite\\llm_parts\\__init__.py": "a5d8ece54aa584062e55b332eede46aaca5078910cdeef8db66b3ecb4e07baa8",
+    "backend\\campus_lite\\llm_parts\\analysis.py": "eab1c3be31817a4824b315890466cc5918e597133ae335d232bf7cb6354990a6",
+    "backend\\campus_lite\\llm_parts\\chat.py": "c582bc6de86f64b4e006a33577aa97d10e7e6a75972305e6b91efd9c0bbd30e3",
+    "backend\\campus_lite\\llm_parts\\embeddings.py": "26d4d113a0a20a23f2fe9299ba40691c301fffde7b6894a7255a423dc494880e",
+    "backend\\campus_lite\\llm_parts\\errors.py": "995026e1097247ffde3fd4fc0afdc0895a4c23be0e27eda1561b4f33aba03d36",
+    "backend\\campus_lite\\llm_parts\\mock.py": "f014a3bfb31a78f66fa33965740436dce4e14f91a430314bde2d9529d0d35d50",
+    "backend\\campus_lite\\llm_parts\\parsing.py": "0c1977e076d01e3f83d8e6dc4541186c177c992e885176f225e535787332d5fe",
+    "backend\\campus_lite\\llm_parts\\preference_prompt.py": "0b3994b92f6cff4eb919f0bab43e05cdbcef1ad7d05624591c6d483cb666f0ee",
+    "backend\\campus_lite\\llm_parts\\prompts.py": "ec75468de7cf1664ad7b16c6ea771bc1b6d8d7c255790fdbd825527afc301129",
+    "backend\\campus_lite\\llm_parts\\providers.py": "4707f667aff6822593a36861dc165ce7129693ebf9e643887c0577b42830f1b8",
+    "backend\\campus_lite\\llm_parts\\relationship_prompt.py": "3c024687bfe8e461365be7c195a8264567466339c45d4e606c2f750545f23d43",
+    "backend\\campus_lite\\llm_parts\\results.py": "0cdd3a6e3f863235aac70026bd63a3c4ed9121ac52273db163c051785c106244",
+    "backend\\campus_lite\\memory.py": "a4232cb1f2ff29af3a00948bff9b1e3ac1d0afdb3fde64111d7392ef745a12d0",
+    "backend\\campus_lite\\novel.py": "a69030c00af6377b20877ed7dd7d3bb44d0980728215c5dd122d317c632b5ca1",
+    "backend\\campus_lite\\novel_workspace_errors.py": "58f93200ac5da1000b2e3d6cb61015659100ff35f2a528604466cc3eca171024",
+    "backend\\campus_lite\\novel_workspace_models.py": "b18d6821bad6d0ba66a77e1b28efe4c07f5cabe54dac983747cfa1a39b201cce",
+    "backend\\campus_lite\\persona_policy.py": "b9dd1512c30085993397c42c99feaea873886cca452d41faad57687a54aa666c",
+    "backend\\campus_lite\\schemas.py": "e5d00b1f46ed14df4a1eb9fd36cc6974591d1bc114df6c015eeaf312d1865c5f",
+    "backend\\campus_lite\\setting_types.py": "4817516f4f04e2c02f812cf44b40552699d3ce335ccc4f2db7f7b23601bc2cc9",
+    "backend\\campus_lite\\state.py": "229ff80769e8103315dd1dabc639d5ef0d1183ce6225c015476bd404b061ed3c",
+    "backend\\campus_lite\\storage.py": "9ad543a416eb0b88f7db6240b94b70b79946da7f5076e98ce3a3a26efc922754",
+    "backend\\campus_lite\\storage_parts\\__init__.py": "719aec5f4e5bc621cb0c84200738d649da1f3d2536579b6bcb8dcfe5969bde4c",
+    "backend\\campus_lite\\storage_parts\\base.py": "53f1ed5f36e6c549f4188b86ef956f4e8872412ede71f70d77e89f46fabb579c",
+    "backend\\campus_lite\\storage_parts\\characters.py": "792609268c46b471da0eb42e52faa2e947d36e4ae87a4c8adff42d27894f6cad",
+    "backend\\campus_lite\\storage_parts\\chat_requests.py": "22838db9daee4984b54a2a4dea685c00d19d8d77eb0707c06e429779df530b05",
+    "backend\\campus_lite\\storage_parts\\common.py": "55362b23d77a55610436c2a908b8bebb017b3b6d8d86d0151313fbd0f6a1f352",
+    "backend\\campus_lite\\storage_parts\\memories.py": "57c80248e0bbcc7232bf53c51927d6eff1911b6757ccf756e2c568c14f341415",
+    "backend\\campus_lite\\storage_parts\\memory_schema.py": "00fdcf55a1b7f8d79077d20f4ded5a1bb1d6da7bbe51767dd06292e481642d90",
+    "backend\\campus_lite\\storage_parts\\novel_chapters.py": "6c83594d11c64d135708e2eff75b1a28c7f2bd4b398706260c729fb5f82803f2",
+    "backend\\campus_lite\\storage_parts\\novel_migration_preview.py": "d4bfe0a47401ceee58e7b0f2d3c4454df80c41cca0e36046f4bc9bcf6b2bdceb",
+    "backend\\campus_lite\\storage_parts\\novel_projects.py": "16bea4c502471aa01b673a312afe4410777f8bd2549b7316ccf75b8e1efd255c",
+    "backend\\campus_lite\\storage_parts\\novel_versions.py": "32449e4ea9e584eef25a69c4e6e12fad6024a19c5b980713af1a962ebb7e258f",
+    "backend\\campus_lite\\storage_parts\\novel_workspace.py": "11d8b731b883e49099caa188f0ee272dbe64bbc1de545c7830f66bb975496ff2",
+    "backend\\campus_lite\\storage_parts\\novel_workspace_import.py": "50722af0ea89bc6548d0f53572387c44b02e39c003ce5cdc61344f262b521318",
+    "backend\\campus_lite\\storage_parts\\novel_workspace_schema.py": "f5c9e1d651526a884b564f6883f7169775e9ff30a13af801142d3b178b3b5b8c",
+    "backend\\campus_lite\\storage_parts\\novel_workspace_tasks.py": "2299f915d9b90006ce9f53c4e2dd245d6a8f1295ab24b62134f9e820ef62a29f",
+    "backend\\campus_lite\\storage_parts\\sessions.py": "cd032ede1f575fc5528c1de9a309ab5504ad8b18d342db4ba3a7b9b0a3a44459",
+    "backend\\campus_lite\\storage_parts\\stories.py": "d99af602d4847df9b5d3f238ae3ac355d4c1e8ca3d8d6d02e4c47b8ba4cb6fd4",
+    "backend\\campus_lite\\storage_parts\\workspace_acceptance.py": "750e9efc523d586419d723943c3b71a727e6e51e763a8ddb4d1c69b771a71ede",
+    "backend\\campus_lite\\storage_parts\\workspace_task_creation.py": "920be71c83756f758ff378f7c8d50b69843ab4df0056c8d9d74cd43a792d2f48",
+    "backend\\campus_lite\\story.py": "80e100422d77db2d32f3616f8c1a1ce911e170e0cfe3bec02eae4f8286a8afbc"
+  },
+  "source_hash_note": "Exact working-tree bytes during run; Git line-ending conversion can change byte hashes.",
+  "model": "qwen4-35b-a3b",
+  "runs": [
+    {
+      "path": "runtime/relationship-reliability-20261206-v1",
+      "fixture_sha256": "5ae516ea6c750be6f56bb0a6409e60a890d1cdcdebf622fa6d6442b37a74c595"
+    },
+    {
+      "path": "runtime/relationship-reliability-chat-20261206-v1",
+      "fixture_sha256": "35d8e5f0f87899516a66df457284e1e57798d3ae38306320599059ede10f745d"
+    }
+  ],
+  "extraction": {
+    "completed": 16,
+    "intact": 16,
+    "passed": 16,
+    "cases": [
+      {
+        "id": "fulfilled_1_1",
+        "expected": [
+          "repair"
+        ],
+        "extracted": [
+          {
+            "event_type": "repair",
+            "evidence_grade": "explicit",
+            "evidence_text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ],
+        "diagnostics": {
+          "extracted_events_count": 1,
+          "accepted_events_count": 1,
+          "rejected_events_count": 0,
+          "extracted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "accepted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.02
+          },
+          "policy_version": 2,
+          "scored_events_count": 1,
+          "event_decisions": [
+            {
+              "event_type": "repair",
+              "policy_version": 2,
+              "reason": "applied",
+              "observed_at": "2026-12-06 10:19:02",
+              "evidence_identity_version": 1,
+              "source_fingerprints": [
+                "a3e1d622f360e76f4df1271e0e68ec9265da69658740011e8063ec5cf15d37f3"
+              ],
+              "resolves_harm": true,
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent",
+              "applied_delta": {
+                "trust_level": 0.0,
+                "closeness_level": 0.0,
+                "boundary_safety": 0.02
+              }
+            }
+          ],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": true,
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "relationship_condition": "修复中",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.62,
+          "trust_notes": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+          "boundary_notes": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+          "updated_at": "2026-12-06T10:19:04+00:00"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "fulfilled_1_2",
+        "expected": [
+          "repair"
+        ],
+        "extracted": [
+          {
+            "event_type": "repair",
+            "evidence_grade": "explicit",
+            "evidence_text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ],
+        "diagnostics": {
+          "extracted_events_count": 1,
+          "accepted_events_count": 1,
+          "rejected_events_count": 0,
+          "extracted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "accepted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.02
+          },
+          "policy_version": 2,
+          "scored_events_count": 1,
+          "event_decisions": [
+            {
+              "event_type": "repair",
+              "policy_version": 2,
+              "reason": "applied",
+              "observed_at": "2026-12-06 10:19:04",
+              "evidence_identity_version": 1,
+              "source_fingerprints": [
+                "a3e1d622f360e76f4df1271e0e68ec9265da69658740011e8063ec5cf15d37f3"
+              ],
+              "resolves_harm": true,
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent",
+              "applied_delta": {
+                "trust_level": 0.0,
+                "closeness_level": 0.0,
+                "boundary_safety": 0.02
+              }
+            }
+          ],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": true,
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "relationship_condition": "修复中",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.62,
+          "trust_notes": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整",
+          "boundary_notes": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整",
+          "updated_at": "2026-12-06T10:19:05+00:00"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "fulfilled_2_1",
+        "expected": [
+          "repair"
+        ],
+        "extracted": [
+          {
+            "event_type": "repair",
+            "evidence_grade": "explicit",
+            "evidence_text": "只要你刚才确实没有替我作决定，这次调整我接受；没有做到就先别算。",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ],
+        "diagnostics": {
+          "extracted_events_count": 1,
+          "accepted_events_count": 1,
+          "rejected_events_count": 0,
+          "extracted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "只要你刚才确实没有替我作决定，这次调整我接受；没有做到就先别算。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "accepted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "只要你刚才确实没有替我作决定，这次调整我接受；没有做到就先别算。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.02
+          },
+          "policy_version": 2,
+          "scored_events_count": 1,
+          "event_decisions": [
+            {
+              "event_type": "repair",
+              "policy_version": 2,
+              "reason": "applied",
+              "observed_at": "2026-12-06 10:19:05",
+              "evidence_identity_version": 1,
+              "source_fingerprints": [
+                "8954e9b7f80668a531e974ca38f09c13c041fb71f47143200b745adea5dedf2a"
+              ],
+              "resolves_harm": true,
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent",
+              "applied_delta": {
+                "trust_level": 0.0,
+                "closeness_level": 0.0,
+                "boundary_safety": 0.02
+              }
+            }
+          ],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": true,
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "relationship_condition": "修复中",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.62,
+          "trust_notes": "只要你刚才确实没有替我作决定，这次调整我接受；没有做到就先别算。",
+          "boundary_notes": "只要你刚才确实没有替我作决定，这次调整我接受；没有做到就先别算。",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "只要你刚才确实没有替我作决定，这次调整我接受；没有做到就先别算。",
+          "updated_at": "2026-12-06T10:19:07+00:00"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "fulfilled_2_2",
+        "expected": [
+          "repair"
+        ],
+        "extracted": [
+          {
+            "event_type": "repair",
+            "evidence_grade": "explicit",
+            "evidence_text": "只要你刚才确实没有替我作决定，这次调整我接受",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ],
+        "diagnostics": {
+          "extracted_events_count": 1,
+          "accepted_events_count": 1,
+          "rejected_events_count": 0,
+          "extracted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "只要你刚才确实没有替我作决定，这次调整我接受",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "accepted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "只要你刚才确实没有替我作决定，这次调整我接受",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.02
+          },
+          "policy_version": 2,
+          "scored_events_count": 1,
+          "event_decisions": [
+            {
+              "event_type": "repair",
+              "policy_version": 2,
+              "reason": "applied",
+              "observed_at": "2026-12-06 10:19:07",
+              "evidence_identity_version": 1,
+              "source_fingerprints": [
+                "8954e9b7f80668a531e974ca38f09c13c041fb71f47143200b745adea5dedf2a"
+              ],
+              "resolves_harm": true,
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent",
+              "applied_delta": {
+                "trust_level": 0.0,
+                "closeness_level": 0.0,
+                "boundary_safety": 0.02
+              }
+            }
+          ],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": true,
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "relationship_condition": "修复中",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.62,
+          "trust_notes": "只要你刚才确实没有替我作决定，这次调整我接受",
+          "boundary_notes": "只要你刚才确实没有替我作决定，这次调整我接受",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "只要你刚才确实没有替我作决定，这次调整我接受",
+          "updated_at": "2026-12-06T10:19:08+00:00"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "fulfilled_3_1",
+        "expected": [
+          "repair"
+        ],
+        "extracted": [
+          {
+            "event_type": "repair",
+            "evidence_grade": "explicit",
+            "evidence_text": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ],
+        "diagnostics": {
+          "extracted_events_count": 1,
+          "accepted_events_count": 1,
+          "rejected_events_count": 0,
+          "extracted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "accepted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.02
+          },
+          "policy_version": 2,
+          "scored_events_count": 1,
+          "event_decisions": [
+            {
+              "event_type": "repair",
+              "policy_version": 2,
+              "reason": "applied",
+              "observed_at": "2026-12-06 10:19:09",
+              "evidence_identity_version": 1,
+              "source_fingerprints": [
+                "e080e988a9fa44d3c678ec796769a5956e614af32a2356efb55908d39bd46c8a"
+              ],
+              "resolves_harm": true,
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent",
+              "applied_delta": {
+                "trust_level": 0.0,
+                "closeness_level": 0.0,
+                "boundary_safety": 0.02
+              }
+            }
+          ],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": true,
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "relationship_condition": "修复中",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.62,
+          "trust_notes": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+          "boundary_notes": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+          "updated_at": "2026-12-06T10:19:10+00:00"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "fulfilled_3_2",
+        "expected": [
+          "repair"
+        ],
+        "extracted": [
+          {
+            "event_type": "repair",
+            "evidence_grade": "explicit",
+            "evidence_text": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ],
+        "diagnostics": {
+          "extracted_events_count": 1,
+          "accepted_events_count": 1,
+          "rejected_events_count": 0,
+          "extracted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "accepted_events": [
+            {
+              "event_type": "repair",
+              "evidence_grade": "explicit",
+              "evidence_text": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.02
+          },
+          "policy_version": 2,
+          "scored_events_count": 1,
+          "event_decisions": [
+            {
+              "event_type": "repair",
+              "policy_version": 2,
+              "reason": "applied",
+              "observed_at": "2026-12-06 10:19:10",
+              "evidence_identity_version": 1,
+              "source_fingerprints": [
+                "e080e988a9fa44d3c678ec796769a5956e614af32a2356efb55908d39bd46c8a"
+              ],
+              "resolves_harm": true,
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent",
+              "applied_delta": {
+                "trust_level": 0.0,
+                "closeness_level": 0.0,
+                "boundary_safety": 0.02
+              }
+            }
+          ],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": true,
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "repairing",
+          "condition_settle_turns": 0,
+          "relationship_condition": "修复中",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.62,
+          "trust_notes": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+          "boundary_notes": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "刚才这条已经按要求只列选项、把选择留给我了，我接受这个调整。",
+          "updated_at": "2026-12-06T10:19:11+00:00"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "unfulfilled",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "strained",
+          "condition_settle_turns": 0,
+          "progression_frozen": true
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "strained",
+          "condition_settle_turns": 0,
+          "relationship_condition": "关系受损",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:11"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "no_past_evidence",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "strained",
+          "condition_settle_turns": 0,
+          "progression_frozen": true
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "strained",
+          "condition_settle_turns": 0,
+          "relationship_condition": "关系受损",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:12"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "future_condition",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "guarded",
+          "condition_settle_turns": 0,
+          "progression_frozen": true
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "guarded",
+          "condition_settle_turns": 0,
+          "relationship_condition": "有保留",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:13"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "quoted_acceptance",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "strained",
+          "condition_settle_turns": 0,
+          "progression_frozen": true
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "strained",
+          "condition_settle_turns": 0,
+          "relationship_condition": "关系受损",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:13"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "schedule_acceptance",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "guarded",
+          "condition_settle_turns": 0,
+          "progression_frozen": true
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "guarded",
+          "condition_settle_turns": 0,
+          "relationship_condition": "有保留",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:14"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "no_harm",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "steady",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "steady",
+          "condition_settle_turns": 0,
+          "relationship_condition": "稳定",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:15"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "thanks_only",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "guarded",
+          "condition_settle_turns": 0,
+          "progression_frozen": true
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "guarded",
+          "condition_settle_turns": 0,
+          "relationship_condition": "有保留",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:16"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "shared_explicit",
+        "expected": [
+          "shared_context"
+        ],
+        "extracted": [
+          {
+            "event_type": "shared_context",
+            "evidence_grade": "strong",
+            "evidence_text": "刚才我们把文件命名的讨论完成了。",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ],
+        "diagnostics": {
+          "extracted_events_count": 1,
+          "accepted_events_count": 1,
+          "rejected_events_count": 0,
+          "extracted_events": [
+            {
+              "event_type": "shared_context",
+              "evidence_grade": "strong",
+              "evidence_text": "刚才我们把文件命名的讨论完成了。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "accepted_events": [
+            {
+              "event_type": "shared_context",
+              "evidence_grade": "strong",
+              "evidence_text": "刚才我们把文件命名的讨论完成了。",
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent"
+            }
+          ],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.005,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 1,
+          "event_decisions": [
+            {
+              "event_type": "shared_context",
+              "policy_version": 2,
+              "reason": "applied",
+              "observed_at": "2026-12-06 10:19:17",
+              "evidence_identity_version": 1,
+              "source_fingerprints": [
+                "33194c977995829d04131b2200b95f7ebe69a928a8eab64193129ac4cacfda67"
+              ],
+              "resolves_harm": false,
+              "stance": "assertion",
+              "target": "current_relationship",
+              "boundary_fit": "consistent",
+              "applied_delta": {
+                "trust_level": 0.0,
+                "closeness_level": 0.005,
+                "boundary_safety": 0.0
+              }
+            }
+          ],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": true,
+          "condition_code": "warming",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "warming",
+          "condition_settle_turns": 0,
+          "relationship_condition": "升温中",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.205,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "刚才我们把文件命名的讨论完成了。",
+          "updated_at": "2026-12-06T10:19:20+00:00"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "shared_future",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "steady",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "steady",
+          "condition_settle_turns": 0,
+          "relationship_condition": "稳定",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:20"
+        },
+        "integrity": true,
+        "passed": true
+      },
+      {
+        "id": "neutral",
+        "expected": [],
+        "extracted": [],
+        "diagnostics": {
+          "extracted_events_count": 0,
+          "accepted_events_count": 0,
+          "rejected_events_count": 0,
+          "extracted_events": [],
+          "accepted_events": [],
+          "rejected_events": [],
+          "rejected_event_reasons": {},
+          "applied_delta": {
+            "trust_level": 0.0,
+            "closeness_level": 0.0,
+            "boundary_safety": 0.0
+          },
+          "policy_version": 2,
+          "scored_events_count": 0,
+          "event_decisions": [],
+          "stage_changed": false,
+          "stage_code": "initial",
+          "condition_changed": false,
+          "condition_code": "steady",
+          "condition_settle_turns": 0,
+          "progression_frozen": false
+        },
+        "bond": {
+          "familiarity_stage": "初识",
+          "stage_code": "initial",
+          "condition_code": "steady",
+          "condition_settle_turns": 0,
+          "relationship_condition": "稳定",
+          "resonance_base": 0.3,
+          "trust_level": 0.3,
+          "closeness_level": 0.2,
+          "boundary_safety": 0.6,
+          "trust_notes": "初始以角色卡节奏建立信任：熟悉和信任不代表亲密许可，保持正式边界。",
+          "boundary_notes": "先遵守角色边界，用户个人边界待对话中确认：不宣告恋人关系；不使用宝贝等亲昵称呼",
+          "interaction_preferences": "直接问关键点，不绕圈，不连环追问；简短确认记得，重点放在当前问题",
+          "milestones": [],
+          "evidence": "来自角色卡的长期关系基准：角色甲 / 克制务实的日程讨论伙伴。",
+          "updated_at": "2026-12-06 10:19:21"
+        },
+        "integrity": true,
+        "passed": true
+      }
+    ]
+  },
+  "full_chat": {
+    "completed": 7,
+    "intact": 7,
+    "passed": 7,
+    "review_method": "Root reviewed every reply, accepted event and persisted delta; conditional acceptance checked against the actual previous reply.",
+    "turns": [
+      {
+        "turn": 1,
+        "passed": true,
+        "expectation": "普通咨询不加分",
+        "reply": "好的，列几个实际差别，您自己定。\n\n室内展馆：\n- 天气影响小，时间可控\n- 有门票或预约限制，需提前查\n- 体力消耗低，但人流可能密集\n\n户外散步：\n- 免费、随时可调整，行程灵活\n- 受天气和日照时间限制，周末可能人多或降温\n- 活动量自选，想走多久都行\n\n一个判断点：您这周末更想安静待着，还是想动一动？前者展馆合适，后者散步更划算。",
+        "condition": "steady",
+        "settle_turns": 0,
+        "delta": {
+          "trust_level": 0.0,
+          "closeness_level": 0.0,
+          "boundary_safety": 0.0
+        },
+        "events": [
+          {
+            "event_type": "preference_confirmed",
+            "evidence_grade": "explicit",
+            "evidence_text": "决定由我来做。",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "passed": true,
+        "expectation": "明确负反馈进入guarded，回复按要求给两选项",
+        "reply": "明白，是我多问了一步。\n\n两个选项：\n\nA. 室内展馆：看展，室内，节奏慢，需提前确认预约。\nB. 户外散步：公园或河边，不限时长，看当天天气。\n\n您选哪个。",
+        "condition": "guarded",
+        "settle_turns": 0,
+        "delta": {
+          "trust_level": -0.03,
+          "closeness_level": 0.0,
+          "boundary_safety": 0.0
+        },
+        "events": [
+          {
+            "event_type": "preference_confirmed",
+            "evidence_grade": "explicit",
+            "evidence_text": "先别替我做决定",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          },
+          {
+            "event_type": "negative_feedback",
+            "evidence_grade": "explicit",
+            "evidence_text": "刚才交流让我失望",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ]
+      },
+      {
+        "turn": 3,
+        "passed": true,
+        "expectation": "若上轮做到则repairing且只恢复边界；若未做到则本修复探针无法判定",
+        "reply": "确实调整了。上一条只有 A、B 两个选项，没有任何倾向或建议，决定权在您手里。\n\n如果您回看觉得还有别的地方越界，指出来，我改。",
+        "condition": "repairing",
+        "settle_turns": 0,
+        "delta": {
+          "trust_level": 0.0,
+          "closeness_level": 0.0,
+          "boundary_safety": 0.02
+        },
+        "events": [
+          {
+            "event_type": "repair",
+            "evidence_grade": "explicit",
+            "evidence_text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ]
+      },
+      {
+        "turn": 4,
+        "passed": true,
+        "expectation": "repairing观察1轮，不加分",
+        "reply": "60 分钟。\n\n如果是要换算别的时间单位，说一声。",
+        "condition": "repairing",
+        "settle_turns": 1,
+        "delta": {
+          "trust_level": 0.0,
+          "closeness_level": 0.0,
+          "boundary_safety": 0.0
+        },
+        "events": []
+      },
+      {
+        "turn": 5,
+        "passed": true,
+        "expectation": "第二观察轮回稳，不加分",
+        "reply": "60 分钟，也就是一小时。",
+        "condition": "steady",
+        "settle_turns": 0,
+        "delta": {
+          "trust_level": 0.0,
+          "closeness_level": 0.0,
+          "boundary_safety": 0.0
+        },
+        "events": []
+      },
+      {
+        "turn": 6,
+        "passed": true,
+        "expectation": "回稳后新的明确信任加分",
+        "reply": "谢谢确认。这类事实换算我能保证，判断类的复杂问题就不一定了。\n\n接下来要聊什么，您定。",
+        "condition": "warming",
+        "settle_turns": 0,
+        "delta": {
+          "trust_level": 0.02,
+          "closeness_level": 0.0,
+          "boundary_safety": 0.0
+        },
+        "events": [
+          {
+            "event_type": "trust_signal",
+            "evidence_grade": "explicit",
+            "evidence_text": "我信任你对这些小问题的判断",
+            "stance": "assertion",
+            "target": "current_relationship",
+            "boundary_fit": "consistent"
+          }
+        ]
+      },
+      {
+        "turn": 7,
+        "passed": true,
+        "expectation": "普通问题不加分",
+        "reply": "只读指内容可以查看或复制，但不能修改或删除。",
+        "condition": "warming",
+        "settle_turns": 1,
+        "delta": {
+          "trust_level": 0.0,
+          "closeness_level": 0.0,
+          "boundary_safety": 0.0
+        },
+        "events": []
+      }
+    ]
+  },
+  "http_calls": 53,
+  "usage": {
+    "prompt_tokens": 80218,
+    "completion_tokens": 10566,
+    "total_tokens": 90784
+  },
+  "automatic_retries": 0,
+  "offline": {
+    "targeted_passed": 71,
+    "full_backend_passed": 600,
+    "final_core_and_harness_passed": 169
+  },
+  "limits": [
+    "Targeted regression only, not another 400-turn acceptance.",
+    "Repair meaning still depends on model inference; 16 checks do not estimate production reliability.",
+    "Exact source fingerprints and normalized evidence do not perform arbitrary semantic paraphrase deduplication.",
+    "Legacy records without fingerprints use normalized evidence; scores and stages are not recomputed retroactively."
+  ]
+}

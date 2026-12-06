@@ -74,6 +74,47 @@ class BondPolicyTest(OfflineTestCase):
         self.assertEqual(delta, dict(trust_level=-.05, closeness_level=-.02, boundary_safety=-.06))
         self.assertTrue(all(e['evaluation']['reason'] == 'positive_growth_paused' for e in events[:3]))
 
+    def test_acceptance_punctuation_replay_does_not_promote_or_spend_next_days_quota(self):
+        first, _ = self.turn([event(text='我信任你这次解释中区分用途的判断'),
+                              event('shared_context', '刚才我们把文件命名的讨论完成了')])
+        # Old v2 persisted events have no source fingerprint. They still compare
+        # using canonical evidence without resetting their daily quotas/history.
+        with self.storage.connect() as conn:
+            conn.execute("UPDATE relationship_events SET evaluation_json=json_remove(evaluation_json,'$.source_fingerprints')")
+        repeated, diag = self.turn([event(text='我信任你这次解释中区分用途的判断。'),
+                                   event('shared_context', '刚才我们把文件命名的讨论完成了。')], day=2)
+        self.assertEqual(diag['applied_delta'], ZERO)
+        self.assertTrue(all(e['reason'] == 'repeated_evidence' for e in diag['event_decisions']))
+        self.assertEqual(repeated['stage_code'], 'initial')
+        fresh, diag = self.turn([event(text='我信任你对切片规则的说明'),
+                                event('shared_context', '切片规则的讨论已经完成')], day=2)
+        self.assertEqual(diag['applied_delta'], dict(ZERO, trust_level=.02, closeness_level=.01))
+        self.assertEqual(fresh['stage_code'], 'familiar')
+
+    def test_identical_source_with_different_excerpts_is_still_a_repeat_after_restart(self):
+        text = '你解释得很清楚，我愿意信任你的判断。'
+        def send(excerpt, day):
+            source = self.storage.add_message(self.session, self.visitor, self.card.id, 'user', text)
+            with self.storage.connect() as conn:
+                conn.execute('UPDATE messages SET created_at=? WHERE id=?', (f'2026-12-{day:02} 12:00:00', source))
+            return self.turn([event(text=excerpt, source_fingerprints=['untrusted-model-value'])], source=source)
+        send('我愿意信任你的判断', 1)
+        self.service = CharacterBondService(Storage(self.storage.db_path))
+        _, diag = send('你解释得很清楚，我愿意信任你的判断。', 2)
+        self.assertEqual(diag['applied_delta'], ZERO)
+        self.assertEqual(diag['event_decisions'][0]['reason'], 'repeated_evidence')
+        self.assertNotIn('untrusted-model-value', diag['event_decisions'][0]['source_fingerprints'])
+        after_week, diag = send('你解释得很清楚，我愿意信任你的判断。', 8)
+        self.assertAlmostEqual(after_week['trust_level'], .34)
+        self.assertEqual(diag['event_decisions'][0]['reason'], 'applied')
+
+    def test_evidence_identity_preserves_numbers_and_internal_symbols(self):
+        from campus_lite.features.relationship.bond_policy import key
+        self.assertEqual(key('“Ｉ trust you。”'), key('i trust you'))
+        self.assertNotEqual(key('1.5小时'), key('15小时'))
+        self.assertNotEqual(key('C++'), key('C'))
+        self.assertNotEqual(key('不信任你'), key('信任你'))
+
     def test_stored_deltas_equal_actual_change_at_numeric_bounds(self):
         previous = dict(self.initial, trust_level=.995, boundary_safety=.01, closeness_level=.01)
         self.storage.upsert_character_bond(self.visitor, self.card.id, previous)

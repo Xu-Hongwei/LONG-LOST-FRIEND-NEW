@@ -8,13 +8,33 @@ from typing import Any
 from ..schemas import MemoryType
 
 
+class AnalysisFormatError(ValueError):
+    """An invalid analysis is not a successful analysis with no events."""
+
+
+def analysis_json(text: str, expected_type):
+    # Accept a complete JSON code fence, never salvage an inner [] from a
+    # truncated object or surrounding prose.
+    value = text.strip()
+    fenced = re.fullmatch(r'```(?:json)?\s*([\s\S]*?)\s*```', value, re.IGNORECASE)
+    if fenced:
+        value = fenced.group(1)
+    try:
+        raw = json.loads(value)
+    except (ValueError, TypeError) as exc:
+        raise AnalysisFormatError('Invalid analysis JSON') from exc
+    if not isinstance(raw, expected_type):
+        raise AnalysisFormatError('Invalid analysis envelope')
+    return raw
+
+
 class LlmParsingMixin:
     def _parse_memory_json(self, text: str) -> list[dict[str, Any]]:
-        match = re.search(r"\[[\s\S]*\]", text)
-        if not match:
-            return []
-        raw = json.loads(match.group(0))
-        return self._clean_memory_items(raw)
+        raw = analysis_json(text, list)
+        cleaned = self._clean_memory_items(raw)
+        if raw and not cleaned:
+            raise AnalysisFormatError('No valid memory items')
+        return cleaned
 
     def _clean_memory_items(self, raw: Any) -> list[dict[str, Any]]:
         allowed: set[MemoryType] = {
@@ -63,12 +83,7 @@ class LlmParsingMixin:
         return cleaned[:5]
 
     def _parse_state_json(self, text: str) -> dict[str, Any] | None:
-        match = re.search(r"\{[\s\S]*\}", text)
-        if not match:
-            return None
-        raw = json.loads(match.group(0))
-        if not isinstance(raw, dict):
-            return None
+        raw = analysis_json(text, dict)
         required = {"mood", "focus", "energy", "resonance_delta", "evidence"}
         if not required.issubset(raw.keys()):
             return None
@@ -84,23 +99,11 @@ class LlmParsingMixin:
         return {key: raw[key] for key in required}
 
     def _parse_relationship_events_json(self, text: str) -> list[dict[str, Any]]:
-        raw: Any = None
-        try:
-            raw = json.loads(text.strip())
-        except json.JSONDecodeError:
-            object_match = re.search(r"\{[\s\S]*\}", text)
-            array_match = re.search(r"\[[\s\S]*\]", text)
-            match = object_match or array_match
-            if not match:
-                return []
-            try:
-                raw = json.loads(match.group(0))
-            except json.JSONDecodeError:
-                return []
+        raw = analysis_json(text, (list, dict))
         if isinstance(raw, dict):
             raw = raw.get("events")
         if not isinstance(raw, list):
-            return []
+            raise AnalysisFormatError('Missing events array')
         allowed_types = {
             "shared_context",
             "preference_confirmed",
@@ -128,22 +131,21 @@ class LlmParsingMixin:
                 "evidence_text": evidence_text[:420],
                 **{key: item.get(key, '') for key in ('stance', 'target', 'boundary_fit')},
             })
+        if raw and not cleaned:
+            raise AnalysisFormatError('No valid relationship events')
         return cleaned[:8]
 
 
     def _parse_turn_analysis_json(self, text: str) -> dict[str, Any]:
-        match = re.search(r"\{[\s\S]*\}", text)
-        if not match:
-            return {"state": None, "bond": None, "memories": []}
-        raw = json.loads(match.group(0))
-        if not isinstance(raw, dict):
-            return {"state": None, "bond": None, "memories": []}
+        raw = analysis_json(text, dict)
+        if not {'state', 'bond', 'memories'}.issubset(raw):
+            raise AnalysisFormatError('Missing turn analysis fields')
         state = raw.get("state")
         bond = raw.get("bond")
-        memories = self._clean_memory_items(raw.get("memories") or [])
+        memories = self._parse_memory_json(json.dumps(raw['memories'], ensure_ascii=False))
         return {
             "state": self._parse_state_json(json.dumps(state, ensure_ascii=False)) if isinstance(state, dict) else None,
-            "bond": self._clean_relationship_events(bond),
+            "bond": self._parse_relationship_events_json(json.dumps(bond, ensure_ascii=False)),
             "memories": memories,
         }
 

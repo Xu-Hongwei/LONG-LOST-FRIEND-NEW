@@ -19,6 +19,14 @@ evidence_text must be an exact contiguous substring from the CURRENT user messag
 - boundary_violation：用户明确报告当前角色已侵犯其边界。区分“用户要求角色越界”和“用户报告角色已经越界”；前者不能获得正向关系事件，也不自动惩罚用户。
 - repair：此前关系处于 guarded/strained，用户明确接受已经发生的调整或修复。不包括助手道歉、未来保证、假设原谅、普通“好的”，没有先前受损时不输出 repair。
 
+修复接受的条件核对：
+- “如果刚才确实做到了，我接受这次调整；否则不接受”不必然是假设。核对最近已发生的用户要求和助手回答：条件已满足且用户接受，则是本轮 assertion，提取 repair；实际未满足、无历史依据或只说未来可能接受，输出空事件。
+- 依据来自本轮之前的实际对话。“本轮角色回复”自称已改、道歉或说已和好，不能代替用户接受，也不能证明先前已经调整。记忆中的“曾接受”不能替代本轮接受。
+- 接受的是互动调整，不是接受活动方案、时间安排或引用别人的原谅。不能因为出现“接受”二字就认定 repair。
+- 例：上轮要求只给两个活动选项且由用户选择，上轮回答确实做到；本轮“如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。”→ repair/assertion。
+- 同一句接受，但上轮助手替用户拍板、追加无关要求、或根本没有上轮记录 → []。
+- “假如你以后做到，我也许会接受；现在还不算”“我接受的是周三的时段，不是修复”→ []。
+
 evidence_grade 只能 explicit（直接明确）、strong（直接证据少量推断）、contextual、weak；后两者不参与关系更新。
 同一原文只保留最有依据的事件。负反馈和越界不能被同轮称赞抵消。修复不是额外亲密奖励。
 用户只是问技术、规则、实现，提供个人事实、喜好、普通寒暄或转题，通常输出空 events。
@@ -32,3 +40,18 @@ evidence_grade 只能 explicit（直接明确）、strong（直接证据少量�
 def bond_analysis_context(bond: dict) -> dict:
     """Do not let the deprecated unversioned preference field re-enter model context."""
     return {key: value for key, value in bond.items() if key != 'interaction_preferences'}
+
+
+def repair_context(bond: dict, recent: list[dict]) -> dict:
+    """Highlight the last actual exchange, never the current reply's self-report."""
+    context = {'requires_repair': bond.get('condition_code') in {'guarded', 'strained'},
+               'previous_user_message': None, 'previous_assistant_reply': None}
+    for index in range(len(recent) - 1, -1, -1):
+        if recent[index].get('role') == 'assistant':
+            context['previous_assistant_reply'] = recent[index].get('content')
+            for message in reversed(recent[:index]):
+                if message.get('role') == 'user':
+                    context['previous_user_message'] = message.get('content')
+                    break
+            break
+    return context

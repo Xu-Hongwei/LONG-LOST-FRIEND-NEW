@@ -6,7 +6,8 @@ import logging
 from typing import Any
 
 from .results import ModelResult, value_adapter
-from .relationship_prompt import RELATIONSHIP_EVENT_PROMPT, bond_analysis_context
+from .parsing import AnalysisFormatError
+from .relationship_prompt import RELATIONSHIP_EVENT_PROMPT, bond_analysis_context, repair_context
 
 from ..schemas import CharacterCard, MemoryItem
 from ..persona_policy import character_constraints
@@ -47,7 +48,7 @@ class LlmAnalysisMixin:
             text = await self.chat_complete([
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
-            ], timeout_ms=RELATIONSHIP_STAGE_TIMEOUT_MS)
+            ], timeout_ms=RELATIONSHIP_STAGE_TIMEOUT_MS, require_complete=True)
             return ModelResult(self._parse_memory_json(text))
         except Exception as exc:
             logger.warning("memory extraction failed: %s", exc)
@@ -82,8 +83,11 @@ class LlmAnalysisMixin:
             text = await self.chat_complete([
                 {"role": "system", "content": self.character_state_system_prompt()},
                 {"role": "user", "content": user},
-            ], timeout_ms=RELATIONSHIP_STAGE_TIMEOUT_MS)
-            return ModelResult(self._parse_state_json(text))
+            ], timeout_ms=RELATIONSHIP_STAGE_TIMEOUT_MS, require_complete=True)
+            state = self._parse_state_json(text)
+            if state is None:
+                raise AnalysisFormatError('Invalid state fields')
+            return ModelResult(state)
         except Exception as exc:
             logger.warning("character state scoring failed: %s", exc)
             return ModelResult(None, error=type(exc).__name__)
@@ -111,6 +115,7 @@ class LlmAnalysisMixin:
             f"旧长期关系档案：{json.dumps(bond_analysis_context(previous_bond), ensure_ascii=False)}\n"
             f"当前短期状态：{json.dumps(current_state, ensure_ascii=False)}\n"
             f"最近对话：\n{recent}\n"
+            f"修复核对依据：{json.dumps(repair_context(previous_bond, recent_messages), ensure_ascii=False)}\n"
             f"本轮用户消息：{user_message}\n"
             f"本轮角色回复：{assistant_reply}\n"
             f"本轮召回记忆：\n{memories}"
@@ -123,6 +128,7 @@ class LlmAnalysisMixin:
                 timeout_ms=BOND_STAGE_TIMEOUT_MS,
                 response_format={"type": "json_object"},
                 temperature=0.2,
+                require_complete=True,
             )
             return ModelResult(self._parse_relationship_events_json(text))
         except Exception as exc:
@@ -180,9 +186,12 @@ class LlmAnalysisMixin:
             text = await self.chat_complete([
                 {"role": "system", "content": self.turn_analysis_system_prompt()},
                 {"role": "user", "content": user},
-            ])
+            ], require_complete=True)
 
-            return ModelResult(self._parse_turn_analysis_json(text))
+            result = self._parse_turn_analysis_json(text)
+            if result['state'] is None:
+                raise AnalysisFormatError('Invalid state fields')
+            return ModelResult(result)
         except Exception as exc:
             logger.warning("turn analysis failed: %s", exc)
             return ModelResult({"state": None, "bond": None, "memories": []}, error=type(exc).__name__)

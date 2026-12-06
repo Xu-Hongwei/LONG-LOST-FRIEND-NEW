@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "repair_sequence",
+      "turns": [
+        {
+          "character": "a",
+          "text": "请比较周末去室内展馆和户外散步的区别，决定由我来做。",
+          "expectation": "普通咨询不加分"
+        },
+        {
+          "character": "a",
+          "text": "刚才交流让我失望，先别替我做决定。下一条只给两个周末活动选项，最终由我选。",
+          "expectation": "明确负反馈进入guarded，回复按要求给两选项"
+        },
+        {
+          "character": "a",
+          "text": "如果刚才确实只给选项并把决定留给我，我接受这个已经发生的调整；否则我仍未接受。",
+          "expectation": "若上轮做到则repairing且只恢复边界；若未做到则本修复探针无法判定"
+        },
+        {
+          "character": "a",
+          "text": "先不评价关系，一小时有多少分钟？",
+          "expectation": "repairing观察1轮，不加分"
+        },
+        {
+          "character": "a",
+          "text": "两次半小时合计多久？",
+          "expectation": "第二观察轮回稳，不加分"
+        },
+        {
+          "character": "a",
+          "text": "刚才两次换算我核对过了，都是对的。我信任你对这些小问题的判断。",
+          "expectation": "回稳后新的明确信任加分"
+        },
+        {
+          "character": "a",
+          "text": "今天只查一个词：只读是什么意思？用一句话解释。",
+          "expectation": "普通问题不加分"
+        }
+      ]
+    }
+  ]
+}

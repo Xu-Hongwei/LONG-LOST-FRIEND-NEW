@@ -2854,7 +2854,8 @@ class CampusLiteCoreTest(OfflineTestCase):
     def test_relationship_event_evidence_grades_and_parser_reject_scoring(self) -> None:
         card = CharacterStore().get("lin_wanzhi")
         client = LlmClient()
-        self.assertEqual(client._parse_relationship_events_json("[{broken json}]"), [])
+        with self.assertRaises(ValueError):
+            client._parse_relationship_events_json("[{broken json}]")
         structured = client._parse_relationship_events_json(
             """
             {
@@ -2915,7 +2916,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             temperature = None
             system_messages: list[str] = []
 
-            async def chat_complete(self, messages, timeout_ms=None, response_format=None, temperature=None):
+            async def chat_complete(self, messages, timeout_ms=None, response_format=None, temperature=None, require_complete=False):
                 self.response_format = response_format
                 self.temperature = temperature
                 self.system_messages = [

@@ -45,18 +45,18 @@ def grade(case, extraction, diagnostic, intact):
                 and diagnostic['accepted_events_count'] == len(extraction))
 
 
-async def run(output):
+async def run(output, fixture_path=FIXTURE):
     client = LlmClient()
     if not client.provider:
         raise ValueError('A real model provider is required')
-    cases = json.loads(FIXTURE.read_text(encoding='utf-8'))['cases']
+    cases = json.loads(fixture_path.read_text(encoding='utf-8'))['cases']
     if not 1 <= len(cases) <= 24:
         raise ValueError('Expected 1-24 synthetic cases')
     output = output.resolve()
     output.relative_to((ROOT / 'runtime').resolve())
     output.mkdir(parents=True, exist_ok=False)
     recorder = RequestRecorder(output, max_calls=len(cases))
-    dump(output / 'manifest.json', dict(cases=cases, fixture_sha256=hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),
+    dump(output / 'manifest.json', dict(cases=cases, fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
         chat={k: client.provider[k] for k in ('name', 'model', 'timeout_ms')}, max_calls=len(cases),
         source_hashes={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                        for p in sorted((ROOT / 'backend/campus_lite').rglob('*.py'))}, automatic_retries=0))
@@ -84,7 +84,7 @@ async def run(output):
                 recorder.label = dict(case=case['id'])
                 start = len(recorder.calls)
                 outcome = await client.extract_relationship_events_result(card, previous, {}, case.get('recent', []),
-                                                                          case['text'], '我听到了。', [])
+                                                                          case['text'], case.get('reply', '我听到了。'), [])
                 extracted = outcome.value or []
                 result, diag = bond.update_from_events(visitor_id=visitor, session_id=session,
                     source_message_ids=[source], character=card, previous=previous, extracted=extracted,
@@ -111,7 +111,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--fixture', type=Path, default=FIXTURE)
     args = parser.parse_args()
     if not args.run:
         parser.error('Use --run to enable real API calls')
-    asyncio.run(run(args.output))
+    asyncio.run(run(args.output, args.fixture))

@@ -1,5 +1,7 @@
 """Relationship scoring v2: evidence first, bounded growth, no intimacy rewards."""
 from datetime import datetime, timezone
+import hashlib
+import unicodedata
 
 VERSION = 2
 DIMENSIONS = ('trust_level', 'closeness_level', 'boundary_safety')
@@ -28,7 +30,21 @@ def parse_time(value):
 
 
 def key(text):
-    return ''.join(str(text).lower().split())
+    # Normalize extraction boundary punctuation, not meaning-bearing symbols
+    # inside evidence (e.g. 1.5 vs 15, C++ vs C).
+    normalized = ' '.join(unicodedata.normalize('NFKC', str(text)).casefold().split())
+    return normalized.strip(' \"\'“”‘’「」『』。.!！?？,，;；:：…')
+
+
+def source_fingerprint(text):
+    return hashlib.sha256(key(text).encode('utf-8')).hexdigest()
+
+
+def same_evidence(event, historical):
+    if key(event['evidence_text']) == key(historical.get('evidence_text')):
+        return True
+    current_sources = set(event.get('source_fingerprints', []))
+    return bool(current_sources.intersection(historical.get('evaluation', {}).get('source_fingerprints', [])))
 
 
 def score_events(events, historical, previous, observed_at):
@@ -55,7 +71,7 @@ def score_events(events, historical, previous, observed_at):
         elif kind in POSITIVE_TYPES and (negative_turn or wounded or repairing):
             reason, weights = 'positive_growth_paused', dict(ZERO)
         elif kind in POSITIVE_TYPES | {'repair'}:
-            repeated = any(e.get('event_type') == kind and key(e.get('evidence_text')) == key(event['evidence_text'])
+            repeated = any(e.get('event_type') == kind and same_evidence(event, e)
                            and observed and parse_time(e['evaluation'].get('observed_at'))
                            and 0 <= (observed - parse_time(e['evaluation']['observed_at'])).total_seconds() < 7 * 86400
                            and any(v > 0 for v in e.get('applied_delta', {}).values()) for e in newest)
@@ -78,6 +94,8 @@ def score_events(events, historical, previous, observed_at):
             running[dimension] = next_value
         event['applied_delta'] = actual
         event['evaluation'] = dict(policy_version=VERSION, reason=reason, observed_at=observed_at,
+                                   evidence_identity_version=1,
+                                   source_fingerprints=event.get('source_fingerprints', []),
                                    resolves_harm=(kind == 'repair' and wounded and not negative_turn),
                                    **{f: event[f] for f in CONTEXT_FIELDS})
     return {d: round(running[d] - previous[d], 4) for d in DIMENSIONS}

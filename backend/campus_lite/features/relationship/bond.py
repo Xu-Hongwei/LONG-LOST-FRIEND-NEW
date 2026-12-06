@@ -10,7 +10,7 @@ from ...storage import Storage
 
 
 from .bond_policy import (EVENT_WEIGHTS, CONTEXT_FIELDS, POSITIVE_TYPES, NEGATIVE_TYPES,
-                          score_events, positive, positive_days)
+                          score_events, positive, positive_days, source_fingerprint)
 
 
 EVIDENCE_CONFIDENCE = {"explicit": 0.95, "strong": 0.85}
@@ -153,6 +153,9 @@ class CharacterBondService:
                     rejected.append(self._rejected_event(event, "duplicate_source"))
                 else:
                     event["source_message_ids"] = matching
+                    # Derived from persisted user sources, never model-supplied IDs.
+                    event['source_fingerprints'] = [source_fingerprint(row['content'])
+                                                    for row in sources if row['id'] in matching]
                     grounded.append(event)
             accepted = grounded
         if not sources:
