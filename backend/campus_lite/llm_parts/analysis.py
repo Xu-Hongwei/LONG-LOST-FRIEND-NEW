@@ -7,6 +7,7 @@ from typing import Any
 
 from .results import ModelResult, value_adapter
 from .parsing import AnalysisFormatError
+from .memory_targets import missing_targets, bind_targets
 from .relationship_prompt import RELATIONSHIP_EVENT_PROMPT, bond_analysis_context, repair_context
 
 from ..schemas import CharacterCard, MemoryItem
@@ -20,6 +21,27 @@ BOND_STAGE_TIMEOUT_MS = 24_000
 
 
 class LlmAnalysisMixin:
+    async def resolve_memory_targets_result(self, user_message, changes, memory_context) -> ModelResult:
+        missing = missing_targets(changes)
+        if not missing or not memory_context.get('memories'):
+            return ModelResult(changes)
+        try:
+            text = await self.chat_complete([
+                {'role': 'system', 'content': (
+                    '为记忆纠正补全缺失的目标 ID。只能依据当前用户原话和给定快照，'
+                    '选出同一事实被明确纠正/撤销/恢复的唯一记录；不能因为类型相同就选取。'
+                    '含糊、多条无法区分、只引用旧话时 target_memory_id=null。'
+                    '仅输出 JSON 数组，每项为 {"index": 原变更索引, "target_memory_id": 快照ID或null}。'
+                    '不得改写内容、操作、范围或证据；不得新增记忆。')},
+                {'role': 'user', 'content': json.dumps(dict(user_message=user_message,
+                    changes=[dict(index=i, change=item) for i, item in missing.items()],
+                    memory_context=memory_context), ensure_ascii=False)},
+            ], timeout_ms=RELATIONSHIP_STAGE_TIMEOUT_MS, require_complete=True, temperature=0)
+            return ModelResult(bind_targets(text, changes, memory_context))
+        except Exception as exc:
+            logger.warning('memory target resolution failed: %s', type(exc).__name__)
+            return ModelResult(changes, error=type(exc).__name__)
+
     @value_adapter
     async def extract_memories(self, *args, **kwargs):
         return (await self.extract_memories_result(*args, **kwargs)).value

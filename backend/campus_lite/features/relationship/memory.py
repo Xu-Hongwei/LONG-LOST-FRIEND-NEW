@@ -156,6 +156,7 @@ class MemoryService:
                     continue
             ttl = item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None
             temporary_preference = False
+            preference_target = None
             if memory_type == 'user_preference' and operation in {'add', 'replace', 'restore'}:
                 horizon = item.get('preference_horizon')
                 if horizon not in ('durable', 'temporary'):
@@ -163,6 +164,13 @@ class MemoryService:
                     continue
                 temporary_preference = horizon == 'temporary'
                 ttl = (ttl if ttl is not None else 24) if temporary_preference else None
+                preference_target = item.get('preference_target')
+                if preference_target == 'other_character':
+                    result.rejected.append('other_character_preference')
+                    continue
+                if preference_target not in ('general', 'current_character'):
+                    result.rejected.append('unknown_preference_target')
+                    continue
             if operation == 'complete':
                 completed, reason = self._complete_commitment(
                     item, snapshots, visitor_id, character_id, session_id, source_message_id, evidence)
@@ -200,6 +208,10 @@ class MemoryService:
                     content = content or target['content']
                     values.update(content=content, confidence=confidence, importance=importance,
                                   expires_at=expiration(memory_type, source_time, ttl))
+                    # Narrow a misclassified global preference without granting cross-role writes.
+                    # Bind ownership to this session, not the original global record's creator.
+                    if preference_target == 'current_character' and target['memory_scope'] == 'global':
+                        values.update(memory_scope='character', character_id=character_id, session_id=session_id)
                 try:
                     self.storage.change_memory(target['id'], visitor_id, character_id, session_id,
                                                snapshot['revision'], values, operation, source_message_id)
@@ -212,6 +224,8 @@ class MemoryService:
                 continue
             subject = item.get('subject') if item.get('subject') in {'user', 'roleplay'} else 'unknown'
             scope = extraction_scope(memory_type, subject, item.get('memory_scope'))
+            if preference_target == 'current_character' and scope == 'global':
+                scope = 'character'
             if temporary_preference:
                 scope = 'session'
             if any(old['memory_scope'] == scope and old['memory_type'] == memory_type

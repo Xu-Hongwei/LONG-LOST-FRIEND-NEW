@@ -29,7 +29,7 @@ class MemoryLogicTest(OfflineTestCase):
 
     def extract(self, message, **changes):
         item = dict(memory_type='user_preference', content='用户喜欢茶', confidence=.9,
-                    importance=.8, evidence_text='我喜欢茶', preference_horizon='durable') | changes
+                    importance=.8, evidence_text='我喜欢茶', preference_horizon='durable', preference_target='general') | changes
         return self.memory.add_extracted(self.visitor, self.session, self.card.id, message, [item])
 
     def compose(self, **changes):
@@ -72,7 +72,7 @@ class MemoryLogicTest(OfflineTestCase):
     def test_model_json_evidence_survives_parser_and_reaches_storage(self):
         source = self.message('我喜欢茶')
         items = LlmParsingMixin()._parse_memory_json(json.dumps([
-            dict(memory_type='user_preference', preference_horizon='durable', content='用户喜欢茶', confidence=.9,
+            dict(memory_type='user_preference', preference_horizon='durable', preference_target='general', content='用户喜欢茶', confidence=.9,
                  importance=.8, evidence_text='我喜欢茶')]))
         stored = self.memory.add_extracted(self.visitor, self.session, self.card.id, source, items)
         self.assertEqual(len(stored), 1)

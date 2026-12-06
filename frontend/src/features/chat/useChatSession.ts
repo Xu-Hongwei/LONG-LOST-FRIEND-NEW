@@ -17,6 +17,20 @@ function readableError(err: unknown) {
 
 function analysisNotice(pane: MemoryPane | null) {
   const status = String(pane?.diagnostics?.status || "");
+  const stages = pane?.diagnostics?.stages as Record<string, Record<string, unknown>> | undefined;
+  const memory = stages?.memory;
+  if (["succeeded", "partial", "failed"].includes(status) && memory) {
+    const changed = Number(memory.changed_count ?? memory.stored_count ?? 0);
+    const unresolved = Number(memory.unresolved_count ?? 0);
+    if (unresolved > 0) {
+      return `记忆已更新 ${changed} 条，另有 ${unresolved} 条变更未保存，旧记录可能仍然生效；请在记忆面板核对。`;
+    }
+    if (memory.status === "failed") return "回复已保存，本轮记忆未能确认保存，请在记忆面板核对。";
+    if (memory.status === "succeeded") {
+      const receipt = changed > 0 ? `记忆已更新 ${changed} 条。` : "本轮没有记忆变更。";
+      return status === "succeeded" ? receipt : receipt + "部分后台整理未完成，可在记忆面板查看详情。";
+    }
+  }
   const notices: Record<string, string> = {
     queued: "回复已保存，记忆与关系正在后台整理。",
     running: "回复已保存，记忆与关系正在后台整理。",

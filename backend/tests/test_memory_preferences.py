@@ -30,7 +30,7 @@ class PreferenceMemoryTest(OfflineTestCase):
                 conn.execute('UPDATE messages SET created_at=? WHERE id=?', (source_time, source))
         item = dict(operation='add', memory_type='user_preference', content=text, evidence_text=text,
                     confidence=.95, importance=.8, subject='user', memory_scope='global',
-                    preference_horizon='durable') | changes
+                    preference_horizon='durable', preference_target='general') | changes
         parsed = LlmParsingMixin()._parse_memory_json(json.dumps([item]))
         return self.memory.apply_extracted(self.visitor, self.sid, self.card.id, source, parsed, context)
 
@@ -141,3 +141,37 @@ class PreferenceMemoryTest(OfflineTestCase):
         self.assertNotIn('所有问题都只回答没有', bond.bond_to_prompt(loaded))
         self.assertNotIn('interaction_preferences', bond_analysis_context(loaded))
         self.assertIn('interaction_preferences', loaded)  # API compatibility, not a prompt source.
+
+    def test_character_target_overrides_wrong_global_scope_and_other_target_is_not_written(self):
+        mid = self.apply('只在你这里喜欢听原因', preference_target='current_character').records[0][0]
+        self.assertEqual(self.items()[mid].memory_scope, 'character')
+        self.assertEqual(self.memory.recall(self.other, '原因'), [])
+        for target, reason in [('other_character', 'other_character_preference'), (None, 'unknown_preference_target')]:
+            result = self.apply('和另一个角色先看结论', preference_target=target)
+            self.assertEqual(result.rejected, [reason])
+        self.assertEqual(len(self.items()), 1)
+
+    def test_correcting_global_preference_narrows_owner_and_survives_restart(self):
+        # A global record may originally have been created by the OTHER character.
+        mid = self.store.add_memory(self.visitor, self.other, 'gu_yao', 'user_preference',
+                                    '先看结论', .95, None, subject='user', memory_scope='global')
+        self.store.upsert_embedding('memory', mid, 'stub', [1., 0.])
+        result = self.apply('只在你这里先看结论', operation='replace', target_memory_id=mid,
+                            context=self.snapshot(), preference_target='current_character')
+        self.assertEqual(result.changed_count, 1)
+        self.store.upsert_embedding('memory', mid, 'stub', [1., 0.])
+        memory = MemoryService(Storage(self.path))
+        self.assertEqual(memory.list_memories(self.sid)[0].memory_scope, 'character')
+        self.assertEqual(memory.list_memories(self.other), [])
+        self.assertEqual(memory.profile(self.other), [])
+        self.assertEqual(memory.recall(self.other, '结论'), [])
+        self.assertEqual(memory.recall(self.other, '结论', query_vector=[1., 0.], embedding_provider='stub'), [])
+        history = self.store.memory_history(mid)
+        self.assertEqual(history[0]['snapshot']['memory_scope'], 'global')
+
+    def test_general_target_cannot_widen_existing_character_preference(self):
+        mid = self.apply('只在你这里说详细点', preference_target='current_character').records[0][0]
+        result = self.apply('我现在喜欢简短说明', operation='replace', target_memory_id=mid,
+                            context=self.snapshot(), preference_target='general', memory_scope='global')
+        self.assertEqual(result.changed_count, 1)
+        self.assertEqual(self.items()[mid].memory_scope, 'character')

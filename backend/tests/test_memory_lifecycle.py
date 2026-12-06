@@ -29,7 +29,7 @@ class MemoryLifecycleTest(OfflineTestCase):
 
     def proposal(self, text='我喜欢咖啡', **changes):
         return dict(operation='add', memory_type='user_preference', content=text,
-                    confidence=.9, importance=.8, evidence_text=text, subject='user', memory_scope='global', preference_horizon='durable') | changes
+                    confidence=.9, importance=.8, evidence_text=text, subject='user', memory_scope='global', preference_horizon='durable', preference_target='general') | changes
 
     def apply(self, text, item, context=None):
         return self.memory.apply_extracted(self.visitor, self.sid, self.card.id, self.source(text), [item], context)

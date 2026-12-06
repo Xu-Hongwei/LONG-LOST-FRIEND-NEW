@@ -79,6 +79,7 @@ class LlmParsingMixin:
                 'subject': item.get('subject') if item.get('subject') in {'user', 'roleplay'} else 'unknown',
                 'ttl_hours': item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None,
                 'preference_horizon': item.get('preference_horizon'),
+                'preference_target': item.get('preference_target'),
             })
         return cleaned[:5]
 

@@ -33,6 +33,22 @@ function setup(overrides = {}, options = {}) {
   return chat;
 }
 
+test("memory notices report committed changes and unresolved corrections separately", async () => {
+  for (const [memory, expected] of [
+    [{ status: "succeeded", changed_count: 0 }, "本轮没有记忆变更。"],
+    [{ status: "succeeded", changed_count: 2 }, "记忆已更新 2 条。"],
+    [{ status: "failed", changed_count: 0, unresolved_count: 1 }, "记忆已更新 0 条，另有 1 条变更未保存"],
+    [{ status: "partial", changed_count: 1, unresolved_count: 1 }, "记忆已更新 1 条，另有 1 条变更未保存"],
+    [{ status: "failed", error_type: "TimeoutError" }, "本轮记忆未能确认保存"],
+  ] as const) {
+    const chat = setup({ waitForMemoryPostprocess: async (_s: string, id: string) => ({ ...pane(id),
+      diagnostics: { user_message_id: id, status: memory.status === "succeeded" ? "succeeded" : "partial", stages: { memory } } }) });
+    await chat.selectCharacter("a"); chat.draft.value = "更正一下";
+    await chat.submit(); await tick();
+    assert.ok(chat.postprocessNotice.value.includes(expected), chat.postprocessNotice.value);
+  }
+});
+
 test("late session responses cannot overwrite a newer selection or release its busy state", async () => {
   const a = deferred(), b = deferred();
   const chat = setup({ createSession: (_v: string, c: string) => c === "a" ? a.promise : b.promise });

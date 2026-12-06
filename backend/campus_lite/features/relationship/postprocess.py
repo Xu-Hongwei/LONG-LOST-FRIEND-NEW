@@ -8,6 +8,7 @@ from weakref import WeakValueDictionary
 from ...characters import CharacterStore
 from ...llm import LlmClient
 from ...llm_parts.results import model_result
+from ...llm_parts.memory_targets import missing_targets
 from ...schemas import CharacterCard
 from ...storage import Storage
 from .bond import CharacterBondService
@@ -128,6 +129,19 @@ class RelationshipPostprocessService:
                 memory_context = self.memory.extraction_context(session_id, user_text, card)
                 memory_result = await model_result(self.llm, 'extract_memories', user_text, reply, memory_context)
                 extracted, memory_error = memory_result.value, memory_result.error
+                recovery = {'attempted': False, 'resolved_count': 0}
+                missing = missing_targets(extracted) if not memory_error else {}
+                resolver = getattr(self.llm, 'resolve_memory_targets_result', None)
+                if missing and memory_context.get('memories') and resolver:
+                    # One request for missing IDs only, before any mutations. Original revisions
+                    # remain authoritative; never refresh a stale target or replay accepted work.
+                    recovery['attempted'] = True
+                    recovered = await resolver(user_text, extracted, memory_context)
+                    if recovered.error:
+                        recovery['error_type'] = recovered.error
+                    else:
+                        extracted = recovered.value
+                        recovery['resolved_count'] = len(missing) - len(missing_targets(extracted))
                 session = self.storage.get_session(session_id)
                 frozen = bool(session["frozen"]) if session else True
                 if frozen:
@@ -145,6 +159,8 @@ class RelationshipPostprocessService:
                     logger.warning("memory extraction failed for session %s: %s", session_id, memory_error)
                 else:
                     applied = self.memory.apply_extracted(visitor_id, session_id, card.id, user_message_id, extracted, memory_context)
+                    harmless = {'duplicate_add', 'duplicate_snapshot_add', 'non_reusable_preference', 'other_character_preference'}
+                    unresolved = [reason for reason in applied.rejected if reason not in harmless]
                     memory_records = applied.records
                     if memory_records:
                         vectors = await self.llm.embed_texts([content for _, content in memory_records])
@@ -159,7 +175,7 @@ class RelationshipPostprocessService:
                     set_stage(
                         "memory",
                         {
-                            "status": "succeeded",
+                            "status": ('partial' if applied.changed_count else 'failed') if unresolved else 'succeeded',
                             "finished_at": utc_timestamp(),
                             "duration_ms": elapsed_ms(memory_started),
                             "extracted_count": len(extracted),
@@ -167,6 +183,8 @@ class RelationshipPostprocessService:
                             "changed_count": applied.changed_count,
                             "rejected_count": len(applied.rejected),
                             "rejected_reasons": applied.rejected,
+                            "unresolved_count": len(unresolved),
+                            "target_recovery": recovery,
                             "embedded_count": embedded_count,
                             "summary_updated": summary_updated,
                         },
@@ -252,9 +270,10 @@ class RelationshipPostprocessService:
                 if isinstance(stage, dict)
             ]
             failed_count = sum(status == "failed" for status in stage_statuses)
+            partial_count = sum(status == "partial" for status in stage_statuses)
             completed_count = sum(status in {"succeeded", "skipped"} for status in stage_statuses)
             overall_status = "succeeded"
-            if failed_count and completed_count:
+            if partial_count or (failed_count and completed_count):
                 overall_status = "partial"
             elif failed_count:
                 overall_status = "failed"
