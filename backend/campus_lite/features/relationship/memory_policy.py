@@ -28,6 +28,8 @@ def expiration(memory_type: str, source_time: str, ttl_hours: int | None = None)
         ttl_hours = min(24, max(1, ttl_hours if ttl_hours is not None else 24))
     elif memory_type == 'open_thread' and ttl_hours is not None:
         ttl_hours = min(168, max(1, ttl_hours))
+    elif memory_type == 'user_preference' and ttl_hours is not None:
+        ttl_hours = min(168, max(1, ttl_hours))
     else:
         return None
     started = parse_time(source_time) or datetime.now(timezone.utc)

@@ -1,0 +1,143 @@
+"""Preference duration is admission policy; lifetime comes from persisted expiry."""
+from datetime import timedelta
+import json
+
+from campus_lite.characters import CharacterStore
+from campus_lite.features.relationship.bond import CharacterBondService
+from campus_lite.features.relationship.memory import MemoryService
+from campus_lite.features.relationship.memory_policy import parse_time
+from campus_lite.llm_parts.parsing import LlmParsingMixin
+from campus_lite.llm_parts.relationship_prompt import bond_analysis_context
+from campus_lite.storage import Storage
+from test_support import OfflineTestCase
+
+
+class PreferenceMemoryTest(OfflineTestCase):
+    def setUp(self):
+        super().setUp()
+        self.path = self.test_root / 'preferences.db'
+        self.store = Storage(self.path)
+        self.memory = MemoryService(self.store)
+        self.visitor, _ = self.store.resolve_visitor('synthetic')
+        self.card = CharacterStore().get('lin_wanzhi')
+        self.sid = self.store.create_or_get_session(self.visitor, self.card.id)
+        self.other = self.store.create_or_get_session(self.visitor, 'gu_yao')
+
+    def apply(self, text='我喜欢绿茶', context=None, source_time=None, **changes):
+        source = self.store.add_message(self.sid, self.visitor, self.card.id, 'user', text)
+        if source_time:
+            with self.store.connect() as conn:
+                conn.execute('UPDATE messages SET created_at=? WHERE id=?', (source_time, source))
+        item = dict(operation='add', memory_type='user_preference', content=text, evidence_text=text,
+                    confidence=.95, importance=.8, subject='user', memory_scope='global',
+                    preference_horizon='durable') | changes
+        parsed = LlmParsingMixin()._parse_memory_json(json.dumps([item]))
+        return self.memory.apply_extracted(self.visitor, self.sid, self.card.id, source, parsed, context)
+
+    def items(self):
+        return {m.id: m for m in self.memory.list_memories(self.sid)}
+
+    def snapshot(self, text='绿茶'):
+        return self.memory.extraction_context(self.sid, text, self.card)
+
+    def test_missing_turn_uncertain_or_invalid_duration_cannot_persist(self):
+        for horizon in [None, '', 'turn', 'uncertain', 'forever', [], {}]:
+            result = self.apply('这题只输出三行', preference_horizon=horizon)
+            self.assertEqual(result.rejected, ['non_reusable_preference'])
+        self.assertEqual(self.items(), {})
+
+    def test_durable_preference_keeps_scope_without_expiry(self):
+        mid = self.apply(ttl_hours=2).records[0][0]
+        self.assertIsNone(self.items()[mid].expires_at)
+        self.assertIn(mid, {m.id for m in self.memory.profile(self.other)})
+        only = self.apply('以后你叫我北辰', memory_scope='character').records[0][0]
+        self.assertNotIn(only, {m.id for m in self.memory.list_memories(self.other)})
+
+    def test_temporary_preference_is_session_only_and_not_profile(self):
+        text = '接下来两小时少问问题'
+        mid = self.apply(text, preference_horizon='temporary', ttl_hours=2).records[0][0]
+        row = self.items()[mid]
+        self.assertEqual(row.memory_scope, 'session')
+        self.assertEqual(parse_time(row.expires_at) - parse_time(row.source_created_at), timedelta(hours=2))
+        self.assertNotIn(mid, {m.id for m in self.memory.profile(self.sid)})
+        self.assertIn(mid, {m.id for m in self.memory.recall(self.sid, text)})
+        self.assertEqual(self.memory.list_memories(self.other), [])
+        with self.store.connect() as conn:
+            conn.execute('INSERT INTO sessions(id,visitor_id,character_id) VALUES (?,?,?)', ('second', self.visitor, self.card.id))
+        self.assertEqual(self.memory.list_memories('second'), [])
+
+    def test_expiry_uses_source_time_and_caps_ttl_instead_of_processing_clock(self):
+        for index, (ttl, expected) in enumerate([(None, 24), (999, 168), (-4, 1), (True, 24)]):
+            mid = self.apply(f'临时偏好{index}', preference_horizon='temporary', ttl_hours=ttl,
+                             source_time='2020-01-01 00:00:00').records[0][0]
+            row = self.items()[mid]
+            self.assertEqual(parse_time(row.expires_at) - parse_time(row.source_created_at), timedelta(hours=expected))
+            self.assertEqual(row.status, 'expired')
+
+    def test_expired_preference_leaves_text_vector_and_profile_after_restart(self):
+        text = '临时安静'
+        mid = self.apply(text, preference_horizon='temporary', source_time='2020-01-01 00:00:00').records[0][0]
+        self.store.upsert_embedding('memory', mid, 'stub', [1., 0.])
+        memory = MemoryService(Storage(self.path))
+        self.assertEqual(memory.profile(self.sid), [])
+        self.assertEqual(memory.recall(self.sid, text), [])
+        self.assertEqual(memory.recall(self.sid, text, query_vector=[1., 0.], embedding_provider='stub'), [])
+        self.assertEqual(memory.list_memories(self.sid)[0].status, 'expired')
+
+    def test_temporary_exception_cannot_replace_durable_preference(self):
+        mid = self.apply('我喜欢你详细解释', memory_scope='character').records[0][0]
+        result = self.apply('今天先简短一点', operation='replace', target_memory_id=mid,
+                            context=self.snapshot(), preference_horizon='temporary', ttl_hours=24)
+        self.assertEqual(result.rejected, ['temporary_overrides_durable'])
+        temp = self.apply('今天先简短一点', preference_horizon='temporary').records[0][0]
+        self.assertIsNone(self.items()[mid].expires_at)
+        self.assertIsNotNone(self.items()[temp].expires_at)
+        self.assertEqual([m.id for m in self.memory.profile(self.sid)], [mid])
+
+    def test_session_durable_preference_is_also_protected_from_temporary_replacement(self):
+        mid = self.apply(memory_scope='session').records[0][0]
+        result = self.apply('今天想喝水', operation='replace', target_memory_id=mid,
+                            context=self.snapshot(), preference_horizon='temporary')
+        self.assertEqual(result.rejected, ['temporary_overrides_durable'])
+
+    def test_explicit_correction_and_retraction_of_legacy_preference_still_work(self):
+        mid = self.store.add_memory(self.visitor, self.sid, self.card.id, 'user_preference', '喜欢咖啡', .9, None, subject='user')
+        result = self.apply('我现在不喜欢咖啡了，只喜欢绿茶', operation='replace', target_memory_id=mid, context=self.snapshot())
+        self.assertEqual(result.changed_count, 1)
+        result = self.apply('请撤销这个偏好', operation='retract', target_memory_id=mid,
+                            context=self.snapshot(), preference_horizon=None)
+        self.assertEqual(result.changed_count, 1)
+        self.assertEqual(self.memory.profile(self.sid), [])
+
+    def test_temporary_restore_remains_temporary_and_cannot_widen_scope(self):
+        mid = self.apply('暂时少追问', preference_horizon='temporary', source_time='2020-01-01 00:00:00').records[0][0]
+        result = self.apply('接下来两小时仍请少追问', operation='restore', target_memory_id=mid,
+                            context=self.snapshot(), preference_horizon='temporary', ttl_hours=2)
+        self.assertEqual(result.changed_count, 1)
+        self.assertEqual(self.items()[mid].status, 'active')
+        self.assertEqual(self.items()[mid].memory_scope, 'session')
+        self.assertIsNotNone(self.items()[mid].expires_at)
+
+    def test_manual_reactivation_does_not_make_temporary_preference_permanent(self):
+        mid = self.apply('临时简短', preference_horizon='temporary', source_time='2020-01-01 00:00:00').records[0][0]
+        self.store.update_memory_item(mid, self.visitor, self.card.id, self.sid, status='active', expected_revision=1)
+        self.assertEqual(self.items()[mid].status, 'active')
+        self.assertIsNotNone(self.items()[mid].expires_at)
+        self.assertEqual(self.memory.profile(self.sid), [])
+
+    def test_stale_correction_keeps_manual_edit(self):
+        mid = self.apply().records[0][0]
+        context = self.snapshot()
+        self.store.update_memory_item(mid, self.visitor, self.card.id, self.sid, content='手动确认喜欢水')
+        result = self.apply('改成喜欢咖啡', operation='replace', target_memory_id=mid, context=context)
+        self.assertEqual(result.rejected, ['stale_or_unknown_target'])
+        self.assertEqual(self.items()[mid].content, '手动确认喜欢水')
+
+    def test_legacy_bond_preference_cannot_reenter_reply_or_analysis_context(self):
+        bond = CharacterBondService(self.store)
+        previous = dict(bond.default_bond(self.card), interaction_preferences='旧错误偏好：所有问题都只回答没有')
+        self.store.upsert_character_bond(self.visitor, self.card.id, previous)
+        loaded = bond.get_bond(self.visitor, self.card.id, self.card)
+        self.assertNotIn('所有问题都只回答没有', bond.bond_to_prompt(loaded))
+        self.assertNotIn('interaction_preferences', bond_analysis_context(loaded))
+        self.assertIn('interaction_preferences', loaded)  # API compatibility, not a prompt source.

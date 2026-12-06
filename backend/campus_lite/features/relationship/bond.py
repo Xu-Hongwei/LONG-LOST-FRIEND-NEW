@@ -279,11 +279,8 @@ class CharacterBondService:
                 accepted,
                 {"boundary_respected", "negative_feedback", "boundary_violation", "repair"},
             ),
-            "interaction_preferences": self._update_note(
-                previous["interaction_preferences"],
-                accepted,
-                {"preference_confirmed"},
-            ),
+            # Legacy API field only; reusable preferences belong to lifecycle-managed memory.
+            "interaction_preferences": previous["interaction_preferences"],
             "milestones": milestones[-8:],
             "evidence": self._latest_evidence(accepted, previous["evidence"]),
             "updated_at": self._now_iso(),
@@ -333,7 +330,6 @@ class CharacterBondService:
             "熟悉阶段只决定交流的自然程度；信任、边界和关系身份分别判断，阶段不授予亲密许可。",
             f"信任来源：{bond['trust_notes']}",
             f"用户在这个角色面前的边界：{bond['boundary_notes']}",
-            f"互动偏好：{bond['interaction_preferences']}",
             f"关键节点：{milestones}",
             "使用方式：自然参考这些长期关系信息，不要提到 Bond、成长档案、默契基线或任何分数。",
         ])

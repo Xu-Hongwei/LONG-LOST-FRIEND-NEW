@@ -95,10 +95,6 @@ const bondExpanded = defineModel<boolean>("bondExpanded", { required: true });
           <small>关系阶段</small>
           <strong>{{ characterBond.familiarity_stage }}</strong>
         </span>
-        <span class="bond-preference">
-          <small>Preference</small>
-          <strong>{{ characterBond.interaction_preferences }}</strong>
-        </span>
       </button>
       <dl v-if="bondExpanded" class="bond-detail">
         <div>

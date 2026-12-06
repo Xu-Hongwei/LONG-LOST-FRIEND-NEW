@@ -226,7 +226,9 @@ class MemoryStorageMixin:
                 return False
             next_expiry = existing['expires_at']
             if next_type != existing['memory_type'] or (status == 'active' and effective_status(existing['status'], next_expiry) != 'active'):
-                next_expiry = expiration(next_type, datetime.now(timezone.utc).isoformat())
+                # Manual reactivation must not turn an expired temporary preference into a permanent one.
+                ttl = 24 if next_type == 'user_preference' and existing['expires_at'] else None
+                next_expiry = expiration(next_type, datetime.now(timezone.utc).isoformat(), ttl)
             values = dict(memory_type=next_type, memory_scope=next_scope, content=next_content[:280],
                           confidence=next_confidence, importance=next_importance,
                           status=status or existing['status'], expires_at=next_expiry)
@@ -385,6 +387,7 @@ class MemoryStorageMixin:
                   ON source_messages.id = memories.source_message_id
                 WHERE {self._memory_scope_where("memories")}
                   AND memory_type IN ('stable_user_info', 'user_preference', 'relationship_progress')
+                  AND (memory_type != 'user_preference' OR memories.expires_at IS NULL)
                   AND {self._memory_active_where('memories')}
                   AND memories.subject != 'roleplay'
                 ORDER BY

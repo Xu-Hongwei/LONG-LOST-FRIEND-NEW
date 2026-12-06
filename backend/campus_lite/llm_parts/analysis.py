@@ -6,7 +6,7 @@ import logging
 from typing import Any
 
 from .results import ModelResult, value_adapter
-from .relationship_prompt import RELATIONSHIP_EVENT_PROMPT
+from .relationship_prompt import RELATIONSHIP_EVENT_PROMPT, bond_analysis_context
 
 from ..schemas import CharacterCard, MemoryItem
 from ..persona_policy import character_constraints
@@ -108,7 +108,7 @@ class LlmAnalysisMixin:
         user = (
             f"角色：{character.name} / {character.archetype}\n"
             f"角色约束：{json.dumps(character_constraints(character), ensure_ascii=False)}\n"
-            f"旧长期关系档案：{json.dumps(previous_bond, ensure_ascii=False)}\n"
+            f"旧长期关系档案：{json.dumps(bond_analysis_context(previous_bond), ensure_ascii=False)}\n"
             f"当前短期状态：{json.dumps(current_state, ensure_ascii=False)}\n"
             f"最近对话：\n{recent}\n"
             f"本轮用户消息：{user_message}\n"
@@ -170,7 +170,7 @@ class LlmAnalysisMixin:
             f"角色：{character.name} / {character.archetype}\n"
             f"旧短期状态：{json.dumps(previous_state, ensure_ascii=False)}\n"
             f"角色约束：{json.dumps(character_constraints(character), ensure_ascii=False)}\n"
-            f"旧长期关系档案：{json.dumps(previous_bond, ensure_ascii=False)}\n"
+            f"旧长期关系档案：{json.dumps(bond_analysis_context(previous_bond), ensure_ascii=False)}\n"
             f"最近对话：\n{recent}\n"
             f"本轮用户消息：{user_message}\n"
             f"本轮角色回复：{assistant_reply}\n"

@@ -155,6 +155,14 @@ class MemoryService:
                     result.rejected.append('ungrounded_change')
                     continue
             ttl = item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None
+            temporary_preference = False
+            if memory_type == 'user_preference' and operation in {'add', 'replace', 'restore'}:
+                horizon = item.get('preference_horizon')
+                if horizon not in ('durable', 'temporary'):
+                    result.rejected.append('non_reusable_preference')
+                    continue
+                temporary_preference = horizon == 'temporary'
+                ttl = (ttl if ttl is not None else 24) if temporary_preference else None
             if operation == 'complete':
                 completed, reason = self._complete_commitment(
                     item, snapshots, visitor_id, character_id, session_id, source_message_id, evidence)
@@ -177,6 +185,9 @@ class MemoryService:
                     continue
                 if target['memory_type'] != memory_type:
                     result.rejected.append('incompatible_target')
+                    continue
+                if temporary_preference and (target['memory_scope'] != 'session' or not target['expires_at']):
+                    result.rejected.append('temporary_overrides_durable')
                     continue
                 proposed_subject = item.get('subject', 'unknown')
                 if (proposed_subject == 'roleplay' and target['subject'] != 'roleplay') or (target['subject'] == 'roleplay' and proposed_subject == 'user'):
@@ -201,6 +212,8 @@ class MemoryService:
                 continue
             subject = item.get('subject') if item.get('subject') in {'user', 'roleplay'} else 'unknown'
             scope = extraction_scope(memory_type, subject, item.get('memory_scope'))
+            if temporary_preference:
+                scope = 'session'
             if any(old['memory_scope'] == scope and old['memory_type'] == memory_type
                    and self.storage._normalize_memory_key(old['content']) == self.storage._normalize_memory_key(content)
                    for old in snapshots.values()):

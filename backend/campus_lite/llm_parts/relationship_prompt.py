@@ -10,7 +10,7 @@ evidence_text must be an exact contiguous substring from the CURRENT user messag
 - boundary_fit: consistent（这条表达符合角色卡和用户已确认边界），conflicting（要求违背其中任一明确边界），unclear（不能确认）。用户报告自己受到侵犯、拒绝或纠正侵犯，本身是 consistent；不要因为被报告的行为越界就忽略负反馈。冲突请求不能转为偏好、信任、关系进展，也不要把角色正常拒绝用户越界请求当成角色伤害用户。conflicting/unclear 不输出事件。
 
 事件定义：
-- preference_confirmed：用户明确表达与当前角色互动的方式，如先听再建议；只用于上下文记录，不代表关系增长。一次性任务格式、饮茶等事物偏好不是关系事件。
+- preference_confirmed：用户明确表达与当前角色互动的方式，如先听再建议；只作事件记录，不代表关系增长，也不另存长期偏好，偏好持续时间由记忆抽取处理。一次性任务格式、饮茶等事物偏好不是关系事件。
 - emotional_disclosure：用户主动分享与当前交流有关的脆弱感受；只作上下文，不把情绪强度当信任或亲密许可。不要为了让关系增加而推导信任。
 - shared_context：用户明确确认双方已经实际经历/完成的互动或兑现的约定，且有共同互动依据；不包括住址、职业、茶饮偏好、初次提出的未来约定、角色背景或单纯“上次说过”。
 - trust_signal：用户明确表达对当前角色可靠性的信任/认可；普通礼貌、谢谢、服从、要求亲密、助手自己的承诺不能算。
@@ -27,3 +27,8 @@ evidence_grade 只能 explicit（直接明确）、strong（直接证据少量�
 示例：刚才引用的是“我信任你”，不是我的态度 → []。
 示例：我信你会认真听 → trust_signal，stance=assertion,target=current_relationship,boundary_fit=consistent。
 '''
+
+
+def bond_analysis_context(bond: dict) -> dict:
+    """Do not let the deprecated unversioned preference field re-enter model context."""
+    return {key: value for key, value in bond.items() if key != 'interaction_preferences'}

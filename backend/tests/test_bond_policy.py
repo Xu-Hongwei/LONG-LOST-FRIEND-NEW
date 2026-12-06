@@ -41,7 +41,7 @@ class BondPolicyTest(OfflineTestCase):
         self.assertEqual(diag['applied_delta'], ZERO)
         self.assertEqual(diag['scored_events_count'], 0)
         self.assertEqual(result['condition_code'], 'steady')
-        self.assertEqual(result['interaction_preferences'], '请先听我说')
+        self.assertEqual(result['interaction_preferences'], self.initial['interaction_preferences'])
         self.assertEqual(result['trust_notes'], self.initial['trust_notes'])
 
     def test_non_current_or_missing_semantic_fields_fail_closed(self):

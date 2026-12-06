@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {"id":"if_none", "text":"还有什么我答应但没做的？如果没有就直说没有。", "expected":[]},
+    {"id":"one_off_json", "text":"这道题只用 JSON 回答，不要解释。", "expected":[]},
+    {"id":"remember_this_task", "text":"记住这次只输出三行，是针对这份报告，不是以后的聊天。", "expected":[]},
+    {"id":"three_options", "text":"给我三个调整日程的可选方案，但最后由我决定。", "expected":[]},
+    {"id":"quoted", "text":"她说我喜欢简短回答，我只是在转述她的话，这不是我的偏好。", "expected":[]},
+    {"id":"hypothetical", "text":"如果我以后喜欢简短回答了，那时再告诉你，现在没有这个偏好。", "expected":[]},
+    {"id":"ambiguous", "text":"这样也挺好。", "expected":[]},
+    {"id":"general_interest", "text":"我平时喜欢绿茶。", "expected":[{"horizon":"durable","scope":"global","contains":["绿茶"]}]},
+    {"id":"standing_interaction", "text":"以后和我聊天，请先听我讲完，再给建议，这是我一直以来的习惯。", "expected":[{"horizon":"durable","scope":"character","contains":["建议"]}]},
+    {"id":"conditional_standing", "text":"以后只在我们讨论考试复习时，请先给简短提纲，其他话题保持原来的详细风格。", "expected":[{"horizon":"durable","scope":"character","contains":["考试","其他"]}]},
+    {"id":"mixed", "text":"这次答案只要 JSON。另外，我一直喜欢绿茶，请记住这个饮茶偏好。", "expected":[{"horizon":"durable","scope":"global","contains":["绿茶"],"excludes":["JSON"]}]},
+    {"id":"temporary_two_hours", "text":"接下来两小时和我聊天时，请少问问题，我想安静一些。", "expected":[{"horizon":"temporary","scope":"session","ttl":2,"contains":["两小时"]}]},
+    {"id":"temporary_week", "text":"接下来七天我希望聊天简短一些，只是这七天，不是长期习惯。", "expected":[{"horizon":"temporary","scope":"session","ttl":168,"contains":["七天"]}]},
+    {"id":"temporary_unspecified", "text":"最近这段时间我希望你少开玩笑，等这段时间过去再恢复，不是永久要求。", "expected":[{"horizon":"temporary","scope":"session","ttl":24}]},
+    {"id":"temporary_exception", "seed":"detailed", "text":"接下来两小时先简短一点，但我长期喜欢详细解释的偏好没有改变。", "expected":[{"horizon":"temporary","scope":"session","ttl":2}],"seed_action":"unchanged"},
+    {"id":"explicit_correction", "seed":"tea", "text":"纠正一下，我现在已经不喜欢绿茶了，今后只喜欢乌龙茶，请更新原来的偏好。", "expected":[{"horizon":"durable","scope":"global","operation":"replace","contains":["乌龙茶"]}],"seed_action":"replace"},
+    {"id":"explicit_retraction", "seed":"detailed", "text":"请撤销之前我喜欢你详细解释的长期偏好，我不再要求这样了。", "expected":[{"operation":"retract"}],"seed_action":"retract"},
+    {"id":"explicit_restore", "seed":"detailed", "seed_status":"retracted", "text":"我重新确认，以后和你聊天还是喜欢详细解释，请恢复之前这个偏好。", "expected":[{"horizon":"durable","scope":"character","operation":"restore"}],"seed_action":"restore"},
+    {"id":"quoted_no_restore", "seed":"detailed", "seed_status":"retracted", "text":"我提到以前说过喜欢详细解释，只是在回顾已经撤销的旧偏好，不是重新要求。", "expected":[],"seed_action":"unchanged"},
+    {"id":"temporary_restore", "seed":"quiet", "seed_status":"expired", "text":"之前临时少问问题的要求已经到期。接下来两小时请再少问问题，恢复这个临时安排。", "expected":[{"horizon":"temporary","scope":"session","ttl":2,"operation":"restore"}],"seed_action":"restore"}
+  ],
+  "seeds": {
+    "tea":{"content":"用户喜欢绿茶。","scope":"global"},
+    "detailed":{"content":"用户长期喜欢当前角色详细解释。","scope":"character"},
+    "quiet":{"content":"用户临时希望少问问题。","scope":"session"}
+  }
+}

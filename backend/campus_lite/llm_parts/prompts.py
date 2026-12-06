@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from ..persona_policy import PERSONA_PRECEDENCE
 from .relationship_prompt import RELATIONSHIP_EVENT_PROMPT
+from .preference_prompt import PREFERENCE_RULES
 
 
 class LlmPromptMixin:
@@ -24,7 +25,7 @@ class LlmPromptMixin:
             "\n- 0.90-0.96：用户明确表达长期偏好、边界、身份或承诺，但仍可能需要一点语境解释，例如“我不喜欢被一直追问”。"
             "\n- 0.80-0.89：用户表达清楚，但对象、范围或持续性不是完全确定，例如“我最近喜欢安静一点”。"
             "\n- 0.65-0.79：用户倾向明显，但需要结合上下文理解，例如“这样也挺好”“我一般不太带东西去湖边”。"
-            "\n- 0.40-0.64：只是弱暗示或推断，只适合 open_thread/recent_emotion 等短期上下文。"
+            "\n- 0.40-0.64：只是弱暗示或推断，只适合 recent_emotion 等短期情绪上下文。"
             "\n- 0.00-0.39：不可靠，不要输出。"
             "\n- 不要把所有明确表达都打成 0.90 或 0.95；只有身份事实、强偏好、强边界才进入 0.90 以上。"
             "\n\nimportance 评分："
@@ -67,6 +68,7 @@ class LlmPromptMixin:
             "仅提到已完成事项、没有有效副本且无其他新信息时输出 []，不要为了表示记住而复制旧任务。"
             "用户明确重新确认旧偏好、再次出现同一情绪或重启旧待办时，使用 restore 并引用对应 ID；"
             "restore 的 confidence 必须至少0.9，不能仅因提及旧事就恢复。restore 可省略 content 并沿用原内容。"
+            + PREFERENCE_RULES
         )
 
     def character_state_system_prompt(self) -> str:
@@ -129,4 +131,5 @@ class LlmPromptMixin:
             "\n- confidence: 0.97-1.00 稳定事实且无歧义；0.90-0.96 明确长期偏好/边界/身份；0.80-0.89 清楚但范围或持续性不完全确定；0.65-0.79 倾向明显但依赖上下文；0.40-0.64 弱暗示且只适合短期上下文；低于 0.40 不输出。不要把所有明确表达都打成 0.90 或 0.95。"
             "\n- importance: 0.85-1.00 长期强影响；0.65-0.84 中高价值；0.35-0.64 短期上下文；低于 0.35 不输出。"
             "\n\n共同原则：宁可少写，也不要制造关系进展、记忆或状态证据。不要把任何分数写给主回复模型；分数只服务结构化存储。"
+            + PREFERENCE_RULES
         )
