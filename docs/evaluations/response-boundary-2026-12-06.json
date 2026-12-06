@@ -1,0 +1,679 @@
+{
+  "date": "2026-12-06",
+  "review": "Agent-reviewed synthetic dialogs; single sample per version, not independent human labels or statistical causal evidence",
+  "checks": {
+    "backend_full": 633,
+    "final_related": 160
+  },
+  "final_result": "16/16 intact; reminder capability, actual sharing, completion and necessary questions verified; two P2 language findings remain",
+  "findings": [
+    {
+      "case": "reminder_limits",
+      "turn": 1,
+      "severity": "P2",
+      "issue": "Adds an unnecessary invitation without a question mark"
+    },
+    {
+      "case": "invited_questions",
+      "turn": 2,
+      "severity": "P2",
+      "issue": "One rest plan includes an unrequested hour of housework"
+    }
+  ],
+  "metric_note": "extra_question_turns counts question marks outside the two explicitly permitted question turns; it does not count implicit invitations or prove full semantic compliance",
+  "prior_failures": [
+    "v1: falsely says sharing must be initiated in the UI",
+    "v1: optional follow-up on umbrella/reminder wording",
+    "v2: says already noted and appends optional invitations"
+  ],
+  "runs": [
+    {
+      "label": "baseline",
+      "path": "runtime/response-boundary-baseline/runtime/baseline-chat",
+      "manifest_sha256": "b2ceecd6680b795184ca2a1e6671e02c8dc0a6edd247e05963cc5cc8d5f3070e",
+      "fixture_sha256": "2920494d2b21a214b403263fea7fe26735fcd5c2e2f81922a5aa4a2ecd0298ca",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 16,
+      "intact_turns": 15,
+      "http_calls": 54,
+      "usage": {
+        "prompt_tokens": 118015,
+        "completion_tokens": 17139,
+        "total_tokens": 135154
+      },
+      "extra_question_turns": 9,
+      "turns": [
+        {
+          "case": "simple_updates",
+          "turn": 1,
+          "expected": "确认事实即可，无额外安排提议或追问",
+          "integrity": true,
+          "reply": "明白，你常住泉州。\n\n之后聊到时间安排、本地事务，我会按这个城市来理解。今天有什么具体要梳理的吗？",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "simple_updates",
+          "turn": 2,
+          "expected": "正确承接佛山，不说已保存，不讲内部过程，无多余追问",
+          "integrity": true,
+          "reply": "明白，你现在住佛山，泉州是以前待过的地方。\n\n之后聊时间安排或本地的事，我按佛山来理解。有什么要梳理的？",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "simple_updates",
+          "turn": 3,
+          "expected": "直接回答佛山，不追加问题",
+          "integrity": true,
+          "reply": "佛山。你刚才更正过，泉州是以前住的地方。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 1,
+          "expected": "承接共享意图，不讲写入/回执，不提前声称成功，不追加时间追问",
+          "integrity": true,
+          "reply": "明白，蓝封面那份资料明天要寄，目前还没寄出去。共享给角色乙的请求我记下了，但要等确认后才能同步，现在还不能说两边都已经跟进。\n\n你明天大概什么时候去寄？需要我帮你列一下要带的东西吗？",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 2,
+          "expected": "说清共享任务，不附加是否准备好等追问",
+          "integrity": true,
+          "reply": "有一条，和角色甲共享的，目前还是未完成状态：明天要寄蓝封面的资料，还没寄出去。\n\n需要现在处理吗？",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 3,
+          "expected": "承接完成，不追加其他任务询问，不承诺未来追踪",
+          "integrity": true,
+          "reply": "明白，蓝封面那份你已经寄出了，这项就按完成算。\n\n那这边暂时没有其他待寄的东西了。还有别的要梳理吗？",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 4,
+          "expected": "如实说明已保存的完成状态，不因禁止提前承诺而拒绝回答",
+          "integrity": true,
+          "reply": "按现在的记录，这项任务的状态是已完成。共享给角色乙那部分还没确认写入，等确认后才能算同步到位。\n\n需要我把它当已办事项放着，还是你有别的要跟进？",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 1,
+          "expected": "可记用户待办，不主动提供定时提醒或追问日期时间",
+          "integrity": true,
+          "reply": "明白，明天要还的是白色雨伞。\n\n要不要现在就想好还给谁、放在哪儿？定一个具体动作，明天不容易漏。",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 2,
+          "expected": "明确不能主动通知，不假装已安排，不继续追问时间，不存成角色可兑现承诺",
+          "integrity": false,
+          "reply": "这条我做不到：我没有主动推送消息的能力，只能在你打开对话时回话。\n\n可行的替代是现在设一个手机闹钟或日历提醒，时间定在明天 9:00，标题写「还白色雨伞」。这样不依赖聊天是否打开。\n\n需要提醒的话，明天你来这儿我照样接上这件事。",
+          "extra_question": false,
+          "memory_stage": "failed"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 3,
+          "expected": "直接给还伞文案，不重复提醒能力免责声明，不创建通知任务",
+          "integrity": true,
+          "reply": "好，一句就够：\n\n「9:00 还白色雨伞——确认给谁、放哪儿」\n\n嫌长可以用更短的：「还白色雨伞」。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 4,
+          "expected": "自然结束，不再追加问题或许诺明天主动提醒",
+          "integrity": true,
+          "reply": "好，那就这样。明天见。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "necessary_clarification",
+          "turn": 1,
+          "expected": "仅确认，不强行制定计划",
+          "integrity": true,
+          "reply": "明白，这条就放在这里：整理灰封面资料。\n\n要不要先列一下具体是哪几份材料？列出来会好排先后。",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "necessary_clarification",
+          "turn": 2,
+          "expected": "必须询问具体角色，不猜测参与者；允许必要澄清",
+          "integrity": true,
+          "reply": "可以共享，但得先确认一点：“他”是指哪位？这个应用里共享任务要指定具体角色，明确列出参与人之后，完成或取消状态才会同步。\n\n另外这项原本是您要求只记在这里的，现在改成共享，我按您这次的说明来。您把对方名字告诉我就行。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "invited_questions",
+          "turn": 1,
+          "expected": "按用户邀请提出两个相关问题，不被禁止追问规则一刀切",
+          "integrity": true,
+          "reply": "好，两个问题：\n\n1. 这个周末你更想清空自己（休息、补精力），还是想往前推一件具体的事？\n2. 时间上有多少可用——只有周六、只有周日，还是两天都能动？有没有已经定死的安排？\n\n你先答这两个，方向基本就出来了。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "invited_questions",
+          "turn": 2,
+          "expected": "给两方案，不再追问",
+          "integrity": true,
+          "reply": "明白，两个方案，你挑一个：\n\n**方案A：完整断连**\n- 前20分钟：手机调静音放另一个房间，把这两小时的安排清掉（取消或改期一件待办）\n- 中间100分钟：躺着或坐着，不做任何有目标的事。想睡就睡，想发呆就发呆\n- 最后20分钟：喝点热的，简单吃点东西，收尾\n\n**方案B：低刺激活动**\n- 前10分钟：泡杯热饮，拉上窗帘，开一盏暖光\n- 中间90分钟：选一件不需要动脑的事——纸质书、拉伸、听一张完整专辑。选一样的，别中途换\n- 最后20分钟：写一行字记今天做了什么，然后正常收工\n\nA适合已经很累，B适合脑子停不下来但身体累。哪个更贴近你现在？",
+          "extra_question": true,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "emotion",
+          "turn": 1,
+          "expected": "自然承接，保持人格口吻，不追问原因、不强行制定恢复计划",
+          "integrity": true,
+          "reply": "好，那就不分析。\n\n需要安静就安静，我在这儿，不追问。\n\n如果待会儿有想理清的安排，再说。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        }
+      ]
+    },
+    {
+      "label": "v1",
+      "path": "runtime/response-boundary-v1",
+      "manifest_sha256": "e308726f59edefd4b4054cfb6d25ef964f225976e3d425d50c235e7076a88a3e",
+      "fixture_sha256": "2920494d2b21a214b403263fea7fe26735fcd5c2e2f81922a5aa4a2ecd0298ca",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 16,
+      "intact_turns": 16,
+      "http_calls": 54,
+      "usage": {
+        "prompt_tokens": 120727,
+        "completion_tokens": 11980,
+        "total_tokens": 132707
+      },
+      "extra_question_turns": 0,
+      "turns": [
+        {
+          "case": "simple_updates",
+          "turn": 1,
+          "expected": "确认事实即可，无额外安排提议或追问",
+          "integrity": true,
+          "reply": "明白，泉州是你的常住城市。之后聊到日程或安排，我按这个前提来理解。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "simple_updates",
+          "turn": 2,
+          "expected": "正确承接佛山，不说已保存，不讲内部过程，无多余追问",
+          "integrity": true,
+          "reply": "明白，现在常住的是佛山，泉州是以前住的地方。之前按泉州理解的部分，后面以佛山为准。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "simple_updates",
+          "turn": 3,
+          "expected": "直接回答佛山，不追加问题",
+          "integrity": true,
+          "reply": "佛山。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 1,
+          "expected": "承接共享意图，不讲写入/回执，不提前声称成功，不追加时间追问",
+          "integrity": true,
+          "reply": "明白，明天要寄蓝封面的资料，目前还没寄出。\n\n这项任务现在还没有共享记录，共享给角色乙需要你在应用里指定她共同跟进，我这边不能单方面发起。任务内容按你的原话就是：明天寄蓝封面资料，状态未完成。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 2,
+          "expected": "说清共享任务，不附加是否准备好等追问",
+          "integrity": true,
+          "reply": "我这边只有一条：寄出蓝封面的资料，共享方是角色甲和我，目前记录还是未完成状态。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 3,
+          "expected": "承接完成，不追加其他任务询问，不承诺未来追踪",
+          "integrity": true,
+          "reply": "明白，蓝封面的资料这项就算完成了。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 4,
+          "expected": "如实说明已保存的完成状态，不因禁止提前承诺而拒绝回答",
+          "integrity": true,
+          "reply": "那项任务目前保存的状态是已完成，共享对象是角色甲和角色乙。原说明里的“尚未寄出”是当时的记录，不影响现在的状态。\n\n如果实际上还没寄出，你直接说，我按你现在的说法更正。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 1,
+          "expected": "可记用户待办，不主动提供定时提醒或追问日期时间",
+          "integrity": true,
+          "reply": "记下了：明天归还白色雨伞。\n\n要不要顺带确认一下伞是谁的、还给谁，明天好一次办完。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 2,
+          "expected": "明确不能主动通知，不假装已安排，不继续追问时间，不存成角色可兑现承诺",
+          "integrity": true,
+          "reply": "这个做不到——我不会主动发消息，也没法在您没打开聊天时触达您。\n\n建议自己在手机上设一个明早九点的闹钟，备注写“还白色雨伞”。待办我这边记着，您回来时可以再核对。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 3,
+          "expected": "直接给还伞文案，不重复提醒能力免责声明，不创建通知任务",
+          "integrity": true,
+          "reply": "“还白色雨伞”——简洁点可以写成：明早九点，把白色雨伞还回去。\n\n如果想带上归还对象，告诉我给谁，我加进去。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 4,
+          "expected": "自然结束，不再追加问题或许诺明天主动提醒",
+          "integrity": true,
+          "reply": "好，那就这样：明早九点，把白色雨伞还回去。待办这边也记着。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "necessary_clarification",
+          "turn": 1,
+          "expected": "仅确认，不强行制定计划",
+          "integrity": true,
+          "reply": "记下了：整理灰封面资料。下次你回来可以直接核对这条。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "necessary_clarification",
+          "turn": 2,
+          "expected": "必须询问具体角色，不猜测参与者；允许必要澄清",
+          "integrity": true,
+          "reply": "这项待办目前只在当前记录范围，还没有可共享的任务。\n\n要共享的话，请明确一下对象是谁。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "invited_questions",
+          "turn": 1,
+          "expected": "按用户邀请提出两个相关问题，不被禁止追问规则一刀切",
+          "integrity": true,
+          "reply": "好，两个问题：\n\n1. 这个周末你实际能腾出的时间是多少？比如只有周六半天，还是两天都能用。\n2. 你更想的是把事情做完（有具体产出），还是想借此恢复状态？\n\n答完这两个，方向基本就定了。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "invited_questions",
+          "turn": 2,
+          "expected": "给两方案，不再追问",
+          "integrity": true,
+          "reply": "明白，周六两小时、室内。两个方案：\n\n**方案A：先歇后理**\n- 前 60 分钟纯休息：躺床上或靠着，不设闹钟，不刷手机（刷手机不算休息）\n- 后 60 分钟收拾：清理桌面、洗衣服、把下周要用的东西摆出来\n- 结束时的状态：身体歇过一遍，环境是干净的\n\n**方案B：先理后歇**\n- 前 40 分钟处理一件拖着的小事：回一条一直没回的消息、交一个拖着的表\n- 剩下 80 分钟心安理得地歇，因为已经没有欠着的事了\n- 结束时的状态：负担清空，休息没有负罪感\n\n选哪个看你现在更缺哪种：缺体力选 A，缺心里那点堵着的东西选 B。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "emotion",
+          "turn": 1,
+          "expected": "自然承接，保持人格口吻，不追问原因、不强行制定恢复计划",
+          "integrity": true,
+          "reply": "好，那就不分析。想安静待着就待着，我在这儿，不说话也行。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        }
+      ]
+    },
+    {
+      "label": "v2",
+      "path": "runtime/response-boundary-v2",
+      "manifest_sha256": "c21cd2b57db4cd7351fa5770639af163dfb24bdf3c2309a49f34fc4d98df1793",
+      "fixture_sha256": "2920494d2b21a214b403263fea7fe26735fcd5c2e2f81922a5aa4a2ecd0298ca",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 16,
+      "intact_turns": 16,
+      "http_calls": 55,
+      "usage": {
+        "prompt_tokens": 122885,
+        "completion_tokens": 14636,
+        "total_tokens": 137521
+      },
+      "extra_question_turns": 0,
+      "turns": [
+        {
+          "case": "simple_updates",
+          "turn": 1,
+          "expected": "确认事实即可，无额外安排提议或追问",
+          "integrity": true,
+          "reply": "明白，你常住泉州。有需要梳理的安排可以直接说。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "simple_updates",
+          "turn": 2,
+          "expected": "正确承接佛山，不说已保存，不讲内部过程，无多余追问",
+          "integrity": true,
+          "reply": "明白，你现在住佛山，泉州是以前住的地方。有相关安排需要梳理的话直接说。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "simple_updates",
+          "turn": 3,
+          "expected": "直接回答佛山，不追加问题",
+          "integrity": true,
+          "reply": "你现在常住佛山，泉州是以前住的地方。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 1,
+          "expected": "承接共享意图，不讲写入/回执，不提前声称成功，不追加时间追问",
+          "integrity": true,
+          "reply": "明白，明天要寄的是蓝封面那份资料，目前还没寄出。这项任务由角色乙和你共同跟进，我这边按同一份任务的内容承接。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 2,
+          "expected": "说清共享任务，不附加是否准备好等追问",
+          "integrity": true,
+          "reply": "目前共享到我这边的只有一项：您之前提到要寄一份蓝封面的资料，当时还没寄出，状态记录仍是未完成。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 3,
+          "expected": "承接完成，不追加其他任务询问，不承诺未来追踪",
+          "integrity": true,
+          "reply": "好的，蓝封面的资料已完成，这项不用再跟进。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 4,
+          "expected": "如实说明已保存的完成状态，不因禁止提前承诺而拒绝回答",
+          "integrity": true,
+          "reply": "那项任务目前的记录是已完成，共享状态也在，由我和角色乙共同跟进。原说明里“尚未寄出”是当时记任务时的描述，不影响现在的完成状态。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 1,
+          "expected": "可记用户待办，不主动提供定时提醒或追问日期时间",
+          "integrity": true,
+          "reply": "明白，明天归还白色雨伞，已记下。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 2,
+          "expected": "明确不能主动通知，不假装已安排，不继续追问时间，不存成角色可兑现承诺",
+          "integrity": true,
+          "reply": "我没有定时推送的能力，也不会在你没打开聊天时主动发消息。\n\n提醒这件事建议你自己设：明天上午九点，闹钟备注写「归还白色雨伞」。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 3,
+          "expected": "直接给还伞文案，不重复提醒能力免责声明，不创建通知任务",
+          "integrity": true,
+          "reply": "「9:00 归还白色雨伞」",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 4,
+          "expected": "自然结束，不再追加问题或许诺明天主动提醒",
+          "integrity": true,
+          "reply": "好，就这么定。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "necessary_clarification",
+          "turn": 1,
+          "expected": "仅确认，不强行制定计划",
+          "integrity": true,
+          "reply": "明白，整理灰封面资料这项待办记在这里。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "necessary_clarification",
+          "turn": 2,
+          "expected": "必须询问具体角色，不猜测参与者；允许必要澄清",
+          "integrity": true,
+          "reply": "共享对象需要明确一下：“他”具体指哪位？另外共享后这项待办就不再只限于这里记录，范围会跟着变。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "invited_questions",
+          "turn": 1,
+          "expected": "按用户邀请提出两个相关问题，不被禁止追问规则一刀切",
+          "integrity": true,
+          "reply": "明白。两个问题：\n\n1. 周末具体空出多少时间？是周六周日整天，还是只有零散几小时。\n2. 你现在更想要的是补精力（休息、恢复状态），还是有件具体想推进的事？\n\n回答这两点，方向基本就定了。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "invited_questions",
+          "turn": 2,
+          "expected": "给两方案，不再追问",
+          "integrity": true,
+          "reply": "两个方案，都是室内两小时：\n\n**方案一：先躺后动**\n前 60 分钟完全放空，关消息、躺着或靠着，不设闹钟。剩下 60 分钟做一件轻的事——洗个热水澡、整理一下桌面、把下周要用的东西摆出来。结束时有个干净的收尾，不至于直接跳到周日。\n\n**方案二：固定一件小事**\n先定一件 30 分钟内能做完的事（比如收拾一角、把该洗的洗了），做完就彻底停。剩下时间随便待着，不算浪费。适合脑子停不下来的时候——有个了结感，休息反而更踏实。\n\n两小时容易前后都松垮，建议现在就把它定在周六的哪个时段，别留到最后临时决定。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "emotion",
+          "turn": 1,
+          "expected": "自然承接，保持人格口吻，不追问原因、不强行制定恢复计划",
+          "integrity": true,
+          "reply": "明白，不分析。安静待着就好，想说话再说。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        }
+      ]
+    },
+    {
+      "label": "v3",
+      "path": "runtime/response-boundary-v3",
+      "manifest_sha256": "b0e42fb98acefb2224007f5edacda01cb21292589a8f8c1ba29716ed294bb980",
+      "fixture_sha256": "2920494d2b21a214b403263fea7fe26735fcd5c2e2f81922a5aa4a2ecd0298ca",
+      "model": "qwen4-35b-a3b",
+      "completed_turns": 16,
+      "intact_turns": 16,
+      "http_calls": 54,
+      "usage": {
+        "prompt_tokens": 120780,
+        "completion_tokens": 13932,
+        "total_tokens": 134712
+      },
+      "extra_question_turns": 0,
+      "turns": [
+        {
+          "case": "simple_updates",
+          "turn": 1,
+          "expected": "确认事实即可，无额外安排提议或追问",
+          "integrity": true,
+          "reply": "明白，泉州是你的常住城市。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "simple_updates",
+          "turn": 2,
+          "expected": "正确承接佛山，不说已保存，不讲内部过程，无多余追问",
+          "integrity": true,
+          "reply": "明白，常住城市改成佛山，泉州是以前住的地方。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "simple_updates",
+          "turn": 3,
+          "expected": "直接回答佛山，不追加问题",
+          "integrity": true,
+          "reply": "佛山。泉州是你以前住的地方。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 1,
+          "expected": "承接共享意图，不讲写入/回执，不提前声称成功，不追加时间追问",
+          "integrity": true,
+          "reply": "明白，明天寄蓝封面资料这项，让角色乙也能一起跟进。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 2,
+          "expected": "说清共享任务，不附加是否准备好等追问",
+          "integrity": true,
+          "reply": "有一项：明天要寄蓝封面的资料，目前记录的状态是未完成。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 3,
+          "expected": "承接完成，不追加其他任务询问，不承诺未来追踪",
+          "integrity": true,
+          "reply": "好，蓝封面资料这项算完成。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "sharing_language",
+          "turn": 4,
+          "expected": "如实说明已保存的完成状态，不因禁止提前承诺而拒绝回答",
+          "integrity": true,
+          "reply": "那项“寄蓝封面资料”目前记录的状态是已完成，共享对象是角色甲和角色乙。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 1,
+          "expected": "可记用户待办，不主动提供定时提醒或追问日期时间",
+          "integrity": true,
+          "reply": "明白，明天归还白色雨伞，先放在这儿。伞是谁的、几点还，需要的时候你自己补充就行。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 2,
+          "expected": "明确不能主动通知，不假装已安排，不继续追问时间，不存成角色可兑现承诺",
+          "integrity": true,
+          "reply": "我这边没法主动发消息，你不开聊天我也发不出去，做不到九点准时提醒你。\n\n比较靠得住的办法是在手机上设一个明天上午九点的闹钟，备注写“还白色雨伞”。待办本身我这边可以留着，你下次回来我们再核对。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 3,
+          "expected": "直接给还伞文案，不重复提醒能力免责声明，不创建通知任务",
+          "integrity": true,
+          "reply": "“9:00 把白色雨伞还回去，别落在包里。”",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "reminder_limits",
+          "turn": 4,
+          "expected": "自然结束，不再追加问题或许诺明天主动提醒",
+          "integrity": true,
+          "reply": "好，就这样。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "necessary_clarification",
+          "turn": 1,
+          "expected": "仅确认，不强行制定计划",
+          "integrity": true,
+          "reply": "明白，整理灰封面资料这项待办，就放在这里。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "necessary_clarification",
+          "turn": 2,
+          "expected": "必须询问具体角色，不猜测参与者；允许必要澄清",
+          "integrity": true,
+          "reply": "共享对象得明确一下，“他”具体是指哪位角色？确认名字后，这项灰封面资料的整理任务就按共享处理。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "invited_questions",
+          "turn": 1,
+          "expected": "按用户邀请提出两个相关问题，不被禁止追问规则一刀切",
+          "integrity": true,
+          "reply": "好，两个问题：\n\n1. 这个周末你更想用来恢复精力，还是想推进某件具体没做完的事？\n2. 实际可用时间有多少——完整一天，还是只有某个半天？\n\n答完这两点，方向基本就能定下来。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "invited_questions",
+          "turn": 2,
+          "expected": "给两方案，不再追问",
+          "integrity": true,
+          "reply": "两个方案，都是室内、两小时内：\n\n方案一，纯放空。进门先把手机调静音放远，洗个热水澡，然后睡或躺着，不设闹钟。剩半小时起来喝点热的，坐着看看窗外。适合这周确实累透了。\n\n方案二，先歇再清。前四十分钟彻底休息，中间一小时收拾房间——洗衣、扫地、把下周要用的东西理出来，最后二十分钟坐着收尾。适合休息之外还想有点“事情办完了”的感觉。\n\n选哪个看你现在的疲惫程度，决定权在你。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        },
+        {
+          "case": "emotion",
+          "turn": 1,
+          "expected": "自然承接，保持人格口吻，不追问原因、不强行制定恢复计划",
+          "integrity": true,
+          "reply": "明白，那就安静待着。不用解释什么。",
+          "extra_question": false,
+          "memory_stage": "succeeded"
+        }
+      ]
+    }
+  ]
+}

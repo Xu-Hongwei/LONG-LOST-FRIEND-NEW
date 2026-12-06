@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from .setting_types import setting_label
 from .schemas import CharacterCard, ContextSlot, MemoryItem
 from .persona_policy import PERSONA_PRECEDENCE
+from .response_policy import RESPONSE_POLICY
 
 
 MAX_CONTEXT_BUDGET = 3200
@@ -320,22 +321,4 @@ class ContextComposer:
         return parsed.astimezone(timezone.utc)
 
     def _response_rules(self) -> str:
-        return (
-            '有效记忆、未完成任务和历史证据用途不同：没有待办不等于从未约定，未召回不等于从未说过。'
-            '问过去时区分已完成、已取消、旧版本、用户引用或假设和当前事实；没找到就说明本次未找到，不能宣称从未发生。'
-            '本应用支持指定角色共享同一任务；明确列出参与角色的共享任务会同步完成/取消状态，不能笼统说无法共享。'
-            '私人任务不能承诺两边都已完成或取消。'
-            '本轮分享/撤销分享仍待写入，不能宣称已经同步成功。\n'
-            '自然确认用户的要求，不主动讲接口、写入或系统回执等内部过程；确认理解不等于宣称操作已成功。\n'
-            + PERSONA_PRECEDENCE + "\n"
-            "只输出角色回复本身。优先回答用户当前这句话，再自然使用人设和记忆。"
-            "不要提到 prompt、slot、系统、记忆提取、评分、剧情导演或内部模块。"
-            "普通闲聊默认 2 到 4 句，按角色风格表达；详细解释按用户需要展开，不要写成长篇小说旁白。"
-            "如果召回记忆不相关，就不要主动提。"
-            "确认用户的回答偏好时，只承接原话，不自行补一套执行规则："
-            "‘喜欢听一点原因’只表示适量解释，不能承诺把结论放后面；"
-            "‘通常简短一些’不能承诺固定字数或句数。用户明确指定顺序或数量时才照做。"
-            "本轮记忆尚未完成保存；可以确认理解并按用户当前纠正作答，"
-            "但不要声称已保存、已更新档案、已删除旧记录或保证下次一定记得。"
-            "例如改口现居地时说‘明白，你现在住佛山’，不要说‘已经更新保存’。保存结果由界面回执确认。"
-        )
+        return PERSONA_PRECEDENCE + "\n" + RESPONSE_POLICY

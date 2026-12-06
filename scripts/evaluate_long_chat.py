@@ -99,7 +99,9 @@ def snapshot(storage, service, sessions):
         bond=service.character_bond.get_bond(s.visitor_id, s.character_id)) for key, s in sessions.items()}
 
 
-async def run(fixture_path, output):
+async def run(fixture_path, output, max_output_tokens=MAX_OUTPUT_TOKENS):
+    if type(max_output_tokens) is not int or not 512 <= max_output_tokens <= 4096:
+        raise ValueError('Output budget must be between 512 and 4096 tokens')
     fixture = validate_fixture(json.loads(fixture_path.read_text(encoding='utf-8')))
     client = LlmClient()
     if not client.provider or not client.embedding_provider:
@@ -107,7 +109,7 @@ async def run(fixture_path, output):
     output = output.resolve()
     output.relative_to((ROOT / 'runtime').resolve())
     output.mkdir(parents=True, exist_ok=False)
-    recorder = RequestRecorder(output, max_calls=MAX_CALLS)
+    recorder = RequestRecorder(output, max_calls=MAX_CALLS, max_output_tokens=max_output_tokens)
     database_root = output / 'isolated'
     database_root.mkdir()
     manifest = dict(group=fixture['id'],fixture=fixture,fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
@@ -117,7 +119,7 @@ async def run(fixture_path, output):
         runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         chat={k:client.provider[k] for k in ('name','model','timeout_ms')},
         embedding={k:client.embedding_provider[k] for k in ('name','model','timeout_ms')},
-        max_http_calls=MAX_CALLS,max_output_tokens=MAX_OUTPUT_TOKENS,automatic_retries=0,
+        max_http_calls=MAX_CALLS,max_output_tokens=max_output_tokens,automatic_retries=0,
         database='isolated/synthetic.db; synthetic only, retained for audit',
         clock=dict(base=BASE_TIME.isoformat(), rule='base + fixture.day days + turn index minutes; SQLite and application datetime agree'),
         grading='subagent reviews every turn against frozen criteria; transport integrity is not semantic correctness')
@@ -191,7 +193,8 @@ if __name__=='__main__':
     parser.add_argument('--fixture',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--run',action='store_true')
+    parser.add_argument('--max-output-tokens',type=int,default=MAX_OUTPUT_TOKENS)
     args=parser.parse_args()
     if not args.run:
         parser.error('Use --run to explicitly enable paid API calls')
-    asyncio.run(run(args.fixture,args.output))
+    asyncio.run(run(args.fixture,args.output,args.max_output_tokens))
