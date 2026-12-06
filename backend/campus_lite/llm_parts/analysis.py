@@ -8,6 +8,7 @@ from typing import Any
 from .results import ModelResult, value_adapter
 
 from ..schemas import CharacterCard, MemoryItem
+from ..persona_policy import character_constraints
 
 
 logger = logging.getLogger(__name__)
@@ -89,6 +90,7 @@ class LlmAnalysisMixin:
         ) or "无"
         user = (
             f"角色：{character.name} / {character.archetype}\n"
+            f"角色约束：{json.dumps(character_constraints(character), ensure_ascii=False)}\n"
             f"旧状态：{json.dumps(previous_state, ensure_ascii=False)}\n"
             f"最近对话：\n{recent}\n"
             f"本轮用户消息：{user_message}\n"
@@ -124,6 +126,7 @@ class LlmAnalysisMixin:
         ) or "无"
         user = (
             f"角色：{character.name} / {character.archetype}\n"
+            f"角色约束：{json.dumps(character_constraints(character), ensure_ascii=False)}\n"
             f"旧长期关系档案：{json.dumps(previous_bond, ensure_ascii=False)}\n"
             f"当前短期状态：{json.dumps(current_state, ensure_ascii=False)}\n"
             f"最近对话：\n{recent}\n"
@@ -202,6 +205,7 @@ class LlmAnalysisMixin:
         user = (
             f"角色：{character.name} / {character.archetype}\n"
             f"旧短期状态：{json.dumps(previous_state, ensure_ascii=False)}\n"
+            f"角色约束：{json.dumps(character_constraints(character), ensure_ascii=False)}\n"
             f"旧长期关系档案：{json.dumps(previous_bond, ensure_ascii=False)}\n"
             f"最近对话：\n{recent}\n"
             f"本轮用户消息：{user_message}\n"

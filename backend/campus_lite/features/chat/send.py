@@ -125,7 +125,7 @@ class SendMessage:
             recall_memories=recall,
             recent_summary=summary,
             manual_note=session["manual_note"] if session else "",
-            live_state=self.character_state.state_to_prompt(current_state),
+            live_state=self.character_state.state_to_prompt(current_state, card),
             relationship_memory=self.character_bond.bond_to_prompt(current_bond),
             time_awareness=time_awareness,
         )

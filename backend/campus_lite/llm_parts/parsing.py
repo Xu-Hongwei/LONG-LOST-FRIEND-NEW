@@ -66,12 +66,19 @@ class LlmParsingMixin:
         raw = json.loads(match.group(0))
         if not isinstance(raw, dict):
             return None
-        required = {"mood", "tone", "distance", "focus", "energy", "resonance_delta", "behavior", "evidence"}
+        required = {"mood", "focus", "energy", "resonance_delta", "evidence"}
         if not required.issubset(raw.keys()):
             return None
-        if not isinstance(raw.get("behavior"), dict):
+        if any(not isinstance(raw[key], str) or not raw[key].strip() for key in ('mood', 'focus', 'evidence')):
             return None
-        return raw
+        try:
+            if any(isinstance(raw[key], bool) or not math.isfinite(float(raw[key]))
+                   for key in ('energy', 'resonance_delta')):
+                return None
+        except (TypeError, ValueError, OverflowError):
+            return None
+        # Legacy extra instruction fields are ignored, never promoted into state policy.
+        return {key: raw[key] for key in required}
 
     def _parse_relationship_events_json(self, text: str) -> list[dict[str, Any]]:
         raw: Any = None
@@ -131,16 +138,10 @@ class LlmParsingMixin:
         bond = raw.get("bond")
         memories = self._clean_memory_items(raw.get("memories") or [])
         return {
-            "state": state if self._valid_state_payload(state) else None,
+            "state": self._parse_state_json(json.dumps(state, ensure_ascii=False)) if isinstance(state, dict) else None,
             "bond": self._clean_relationship_events(bond),
             "memories": memories,
         }
-
-    def _valid_state_payload(self, value: Any) -> bool:
-        if not isinstance(value, dict):
-            return False
-        required = {"mood", "tone", "distance", "focus", "energy", "resonance_delta", "behavior", "evidence"}
-        return required.issubset(value.keys()) and isinstance(value.get("behavior"), dict)
 
     def _clean_relationship_events(self, value: Any) -> list[dict[str, Any]]:
         if not isinstance(value, (list, dict)):

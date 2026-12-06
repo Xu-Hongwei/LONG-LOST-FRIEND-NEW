@@ -6,7 +6,9 @@ relationship 域维护聊天中的长期关系上下文：memory、短期 state�
 
 - `memory.py`：memory 列表、profile/recall、hybrid ranking、提取写入、embedding 存储和 pane 组装。
 - `memory_policy.py`：无 I/O 的主体/范围、有效期与状态规则；存储和应用层共同使用。
-- `state.py`：当前 session 的角色即时状态和 behavior-facing prompt 文本。
+- `state.py`：当前 session 的角色即时状态读取与写入，保留原服务入口。
+- `state_policy.py`：无 I/O 的基准、短期状态有效期、数值限幅、行为派生和提示词转换。
+- `../../persona_policy.py`：主回复与状态分析共用的约束优先级及角色约束输入。
 - `bond.py`：`visitor_id + character_id` 的长期关系档案、事件 reducer、condition settling 和阶段迁移规则。
 - `postprocess.py`：主回复返回后的分阶段分析任务。
 - `service.py`：memory pane 读取、等待、冻结、manual note、memory 编辑和删除。
@@ -16,7 +18,7 @@ relationship 域维护聊天中的长期关系上下文：memory、短期 state�
 每次 chat send 返回后，后台按阶段处理：
 
 1. `memory`：抽取可复用记忆，必要时更新 summary 和 embedding。
-2. `state`：更新当前 session 的 mood、tone、focus、energy 和 behavior。
+2. `state`：模型更新 mood、focus、energy、短期 resonance 和 evidence；tone、distance、behavior 由当前角色卡与本地规则派生。
 3. `bond`：抽取关系事件，再由本地规则更新长期阶段、trust、closeness、boundary safety、condition 和关系档案文本。
 
 三个阶段独立记录 diagnostics；某一阶段超时或失败时整体状态可为 `partial`，已经成功的阶段不回滚。
@@ -29,6 +31,16 @@ relationship 域维护聊天中的长期关系上下文：memory、短期 state�
 - relationship event 记录明确证据和本地 delta，供 diagnostics、回放和阶段迁移使用。
 - prompt 给主回复的是 behavior-facing state/bond 文本，不是原始评分。
 - state 的 resonance 是短期互动值；bond 的 resonance baseline 是长期关系值，允许长期基线落后于当前会话热度。
+
+## 人格约束与短期状态
+
+角色身份、明确边界、反模式与用户当前拒绝优先；在这些约束内先回答当前意图，再参考长期关系与记忆，最后参考短期心境。短期热度和长期熟悉阶段都不等同于亲密许可；会话备注、摘要和历史对话也不能直接改写角色卡。通用句数是闲聊默认值，不强制所有角色亲近或阻止必要的详细回答。
+
+状态模型只输出 mood、focus、energy、resonance_delta、evidence 五个字段，输入包含真实角色边界、语气、节奏和互动规则。旧输出中的 tone/distance/behavior 不再采纳；存量状态读取时同样按当前角色卡重新派生。原有 API 字段保留，前端无需迁移。短期 resonance 不再控制亲密程度或记忆权限；主回复只接收描述性心境、关注点及派生节奏，不接收模型写出的行为命令或 evidence。
+
+状态按来源用户消息时间生效 24 小时，到期读取时恢复当前角色基准，不回写刷新时间，也不改变 bond。缺失、非法或超前超过 5 分钟的时间戳按失效处理。空评分不延长有效期；迟到的后处理不会把很早的情绪当作刚发生。24 小时是当前明确的产品默认值，并非经真实模型实验确定的最佳值。持续对话重新观察到的心境会更新有效期。
+
+主回复预算优先裁掉短期状态，角色反模式和避免口吻放入必须保留的边界槽。优先级提示并不构成语义正确性的程序证明；mood/focus 仍是模型文本，角色卡内部的自然语言矛盾与实际遵循率需固定场景评测。
 
 ## 结构化关系抽取
 

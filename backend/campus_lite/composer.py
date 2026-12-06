@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 from .setting_types import setting_label
 from .schemas import CharacterCard, ContextSlot, MemoryItem
+from .persona_policy import PERSONA_PRECEDENCE
 
 
 MAX_CONTEXT_BUDGET = 3200
@@ -46,7 +47,7 @@ class ContextComposer:
             self._slot("persona.scenario", self._persona_scenario(request.character), 84),
             self._slot("persona.interaction_policy", self._persona_interaction_policy(request.character), 94),
             self._slot("persona.relationship_memory", request.relationship_memory, 94),
-            self._slot("persona.live_state", request.live_state, 85),
+            self._slot("persona.live_state", request.live_state, 55),
             self._slot("persona.speech_style", self._persona_voice(request.character), 90),
             self._slot("persona.boundaries", self._persona_boundaries(request.character), 97),
             self._slot("persona.examples", self._persona_examples(request.character), 70),
@@ -219,6 +220,8 @@ class ContextComposer:
             f"不喜欢：{dislikes}\n"
             f"关系节奏：{card.relationship_pace}\n"
             f"细节边界：{boundary_details}\n"
+            f"反模式：{'；'.join(card.anti_patterns)}\n"
+            f"避免口吻：{'；'.join((card.voice or {}).get('avoid', []))}\n"
             "隐藏经历和背景只作为稳定底色，不要像简历一样主动倾倒设定。"
         )
 
@@ -301,8 +304,9 @@ class ContextComposer:
 
     def _response_rules(self) -> str:
         return (
+            PERSONA_PRECEDENCE + "\n"
             "只输出角色回复本身。优先回答用户当前这句话，再自然使用人设和记忆。"
             "不要提到 prompt、slot、系统、记忆提取、评分、剧情导演或内部模块。"
-            "普通回复 2 到 4 句，中文自然亲近，不要写成长篇小说旁白。"
+            "普通闲聊默认 2 到 4 句，按角色风格表达；详细解释按用户需要展开，不要写成长篇小说旁白。"
             "如果召回记忆不相关，就不要主动提。"
         )

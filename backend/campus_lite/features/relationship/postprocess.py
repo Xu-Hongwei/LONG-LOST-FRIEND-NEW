@@ -188,7 +188,10 @@ class RelationshipPostprocessService:
                 )
                 logger.warning("state analysis failed for session %s: %s", session_id, state_error)
             else:
-                self.character_state.update_from_score(session_id, previous_state, scored_state, card)
+                source = self.storage.user_message_source(message_id=user_message_id, visitor_id=visitor_id,
+                                                          character_id=card.id, session_id=session_id)
+                self.character_state.update_from_score(session_id, previous_state, scored_state, card,
+                                                       observed_at=source['created_at'] if source else '')
                 set_stage(
                     "state",
                     {

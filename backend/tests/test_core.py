@@ -2780,7 +2780,8 @@ class CampusLiteCoreTest(OfflineTestCase):
             self.assertEqual(next_state["energy"], 1.0)
             self.assertAlmostEqual(next_state["resonance"], previous["resonance"] + 0.05)
             prompt = service.state_to_prompt(next_state)
-            self.assertIn("回复节奏=解释清楚，别太快", prompt)
+            self.assertIn("更轻快，但不要抢话", prompt)
+            self.assertNotIn("解释清楚，别太快", prompt)
             self.assertNotIn("1.0", prompt)
             self.assertNotIn("0.35", prompt)
 
@@ -2789,7 +2790,7 @@ class CampusLiteCoreTest(OfflineTestCase):
         self.assertIn("只输出 JSON 对象", prompt)
         self.assertIn("用户只是在问技术、规则、实现", prompt)
         self.assertIn("助手单方面建议", prompt)
-        self.assertIn("behavior.pace", prompt)
+        self.assertIn("不输出 tone、distance 或 behavior", prompt)
 
     def test_character_state_defaults_are_character_bound(self) -> None:
         cards = {card.id: card for card in CharacterStore().list_cards()}

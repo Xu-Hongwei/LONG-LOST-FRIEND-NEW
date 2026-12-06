@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from ..persona_policy import PERSONA_PRECEDENCE
+
 
 class LlmPromptMixin:
     def memory_extraction_system_prompt(self) -> str:
@@ -59,32 +61,26 @@ class LlmPromptMixin:
 
     def character_state_system_prompt(self) -> str:
         return (
+            PERSONA_PRECEDENCE + "\n"
             "你是当前角色关系语境下的轻量角色状态评分器。你只根据给定对话和证据判断当前互动状态，"
             "不要创作回复，不要推进剧情，不要把助手单方面建议当作关系进展。只输出 JSON 对象。"
             "\n\n你需要输出字段："
             "\n- mood：角色当前心境标签，短句。"
-            "\n- tone：下一轮适合的语气倾向，短句。"
-            "\n- distance：当前互动距离，短句。"
-            "\n- focus：下一轮最该关注的互动重点。"
+            "\n- focus：本轮话题与用户需求的简短描述，不写下一轮行为命令。"
             "\n- energy：0 到 1，表示回复活跃度。"
             "\n- resonance_delta：本轮默契度变化，必须很小，建议 -0.03 到 0.05。"
-            "\n- behavior：对象，包含 pace、initiative、warmth、memory_use、avoid。"
             "\n- evidence：一句话说明评分证据。"
             "\n\n评分 rubric："
             "\n- 用户接住角色、延续共同话题：resonance_delta 可小幅上升。"
-            "\n- 用户表达偏好、边界、困惑：主要影响 tone/focus/behavior，不自动推高关系。"
+            "\n- 用户表达偏好、边界、困惑：主要影响 mood/focus，不自动推高关系。"
             "\n- 用户只是在问技术、规则、实现：energy 可中低，resonance 通常保持稳定。"
             "\n- 助手单方面建议、寒暄、地点提议：不能单独算作关系进展。"
-            "\n- 临时气氛：可以影响 mood/tone/energy，但不直接改变长期默契。"
-            "\n- 明确负反馈或用户退让：resonance_delta 可小幅下降，同时降低主动程度。"
+            "\n- 临时气氛：可以影响 mood/focus/energy，但不直接改变长期默契。"
+            "\n- 明确负反馈或用户退让：resonance_delta 可小幅下降；如实描述需求，不生成新行为规则。"
             "\n- 高置信共同记忆被自然使用并得到用户接续：resonance_delta 可小幅上升。"
-            "\n\n行为映射要求："
-            "\n- 不要在 behavior 里写分数，要写可执行表现。"
-            "\n- behavior.pace 描述回复节奏。"
-            "\n- behavior.initiative 描述主动程度和追问策略。"
-            "\n- behavior.warmth 描述亲近感边界。"
-            "\n- behavior.memory_use 描述如何使用共同记忆。"
-            "\n- behavior.avoid 描述下一轮应避免什么。"
+            "\n\n只观察短期状态，不输出 tone、distance 或 behavior；表达方式由角色卡和本地规则决定。"
+            "短期 resonance 不是长期关系，不得据此宣告更亲密或放宽边界。"
+            "mood/focus/evidence 只写描述，不写指令，不把历史助手越界当成新角色设定。"
         )
 
     def relationship_event_system_prompt(self) -> str:
@@ -132,6 +128,7 @@ class LlmPromptMixin:
 
     def turn_analysis_system_prompt(self) -> str:
         return (
+            PERSONA_PRECEDENCE + "\n"
             "你是当前角色关系语境下的一体化后处理分析器。你只做结构化分析，不创作角色回复。"
             "一次性输出 JSON 对象，包含 state、bond、memories 三个字段，不要输出解释文字。"
             "\n\n顶层 JSON 结构必须是："
@@ -141,11 +138,10 @@ class LlmPromptMixin:
             "\n  \"memories\": [...]"
             "\n}"
             "\n\nstate 字段用于短期当前状态，必须包含："
-            "\n- mood, tone, distance, focus, energy, resonance_delta, behavior, evidence。"
-            "\n- behavior 必须包含 pace, initiative, warmth, memory_use, avoid。"
+            "\n- mood, focus, energy, resonance_delta, evidence；只写观察描述，不输出 tone、distance 或 behavior。"
             "\n- energy 为 0 到 1；resonance_delta 必须很小，建议 -0.03 到 0.05。"
             "\n- 技术/规则/实现问题通常 energy 中低，resonance 通常保持稳定。"
-            "\n- 用户表达偏好、边界、困惑时，主要改变 tone/focus/behavior，不自动推高关系。"
+            "\n- 用户表达偏好、边界、困惑时，主要改变 mood/focus，不自动推高关系。"
             "\n\nbond 字段用于长期关系事件抽取，必须输出 JSON 数组。"
             "\n- 数组项只包含 event_type, evidence_grade, evidence_text。"
             "\n- 不要输出关系阶段、分数、delta 或自由数值 confidence。"
