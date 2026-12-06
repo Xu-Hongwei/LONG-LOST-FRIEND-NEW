@@ -1,0 +1,47 @@
+"""Memory lifecycle policy shared by extraction, storage and prompt readers."""
+from datetime import datetime, timedelta, timezone
+from typing import Literal
+
+MemoryStatus = Literal['active', 'retracted', 'completed', 'expired']
+MemorySubject = Literal['user', 'roleplay', 'unknown']
+PROFILE_TYPES = {'stable_user_info', 'user_preference', 'relationship_progress'}
+MEMORY_TYPES = PROFILE_TYPES | {'open_thread', 'recent_emotion', 'manual_note'}
+
+
+class MemoryConflict(ValueError):
+    pass
+
+
+def parse_time(value: str | None) -> datetime | None:
+    try:
+        parsed = datetime.fromisoformat((value or '').replace('Z', '+00:00'))
+        return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def expiration(memory_type: str, source_time: str, ttl_hours: int | None = None) -> str | None:
+    # Unfinished commitments do not expire merely because time has passed.
+    if memory_type == 'recent_emotion':
+        ttl_hours = min(24, max(1, ttl_hours if ttl_hours is not None else 24))
+    elif memory_type == 'open_thread' and ttl_hours is not None:
+        ttl_hours = min(168, max(1, ttl_hours))
+    else:
+        return None
+    started = parse_time(source_time) or datetime.now(timezone.utc)
+    return (started + timedelta(hours=ttl_hours)).strftime('%Y-%m-%d %H:%M:%S')
+
+
+def effective_status(status: str, expires_at: str | None, now: datetime | None = None) -> str:
+    expires = parse_time(expires_at)
+    if status == 'active' and expires and expires <= (now or datetime.now(timezone.utc)):
+        return 'expired'
+    return status
+
+
+def extraction_scope(memory_type: str, subject: str, requested: str | None) -> str:
+    if subject != 'user' or memory_type not in PROFILE_TYPES:
+        return 'session'
+    if memory_type == 'relationship_progress':
+        return 'character'
+    return requested if requested in {'global', 'character', 'session'} else 'session'

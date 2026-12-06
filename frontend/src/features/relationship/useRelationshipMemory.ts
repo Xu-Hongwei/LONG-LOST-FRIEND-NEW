@@ -1,8 +1,8 @@
 import { computed, ref, watch, getCurrentScope, onScopeDispose, type Ref } from "vue";
 import * as defaultApi from "./api";
-import type { ContextSlot, MemoryItem, MemoryPane, MemoryPatch } from "../../types";
+import type { ContextSlot, MemoryItem, MemoryPane, MemoryPatch, MemoryHistoryEntry } from "../../types";
 
-type MemoryFilter = "all" | "global" | "character" | "session" | "recall";
+type MemoryFilter = "all" | "global" | "character" | "session" | "recall" | "history";
 
 function readableError(err: unknown) {
   return err instanceof Error ? err.message : String(err);
@@ -22,6 +22,10 @@ export function useRelationshipMemory(
   const memoryDraft = ref<MemoryPatch>({});
   const expandedMemoryId = ref("");
   const expandedSlotKey = ref("");
+  const memoryHistory = ref<MemoryHistoryEntry[]>([]);
+  const memoryHistoryLoading = ref(false);
+  const memoryHistoryError = ref('');
+  let historyRequest = 0;
   const stateExpanded = ref(false);
   const bondExpanded = ref(false);
   const memorySaving = ref(false);
@@ -47,12 +51,16 @@ export function useRelationshipMemory(
     savedNote = "";
     manualNoteDraft.value = noteDrafts.get(session) || "";
   }, { flush: "sync" });
-  watch(memoryPane, (pane) => {
+  watch(memoryPane, (pane, previousPane) => {
     if (!pane) return;
     const clean = !noteDrafts.has(sessionId.value) && manualNoteDraft.value === savedNote;
     savedNote = pane.manual_note || "";
     if (clean) manualNoteDraft.value = savedNote;
     if (manualNoteDraft.value === savedNote) noteDrafts.delete(sessionId.value);
+    const expanded = expandedMemoryId.value;
+    if (expanded && pane.memories?.find(m => m.id === expanded)?.revision !== previousPane?.memories?.find(m => m.id === expanded)?.revision) {
+      void loadMemoryHistory(expanded);
+    }
   }, { flush: "sync" });
 
   const includedSlots = computed(() => promptSlots.value.filter((slot) => slot.included));
@@ -60,18 +68,23 @@ export function useRelationshipMemory(
   const filteredMemories = computed(() => {
     if (!memoryPane.value) return [];
     if (memoryFilter.value === "recall") return memoryPane.value.last_recall || [];
-    if (memoryFilter.value === "all") return memoryPane.value.memories;
-    return memoryPane.value.memories.filter((memory) => memory.memory_scope === memoryFilter.value);
+    const active = (memory: MemoryItem) => !memory.status || memory.status === 'active';
+    if (memoryFilter.value === 'history') return memoryPane.value.memories.filter(memory => !active(memory));
+    const memories = memoryPane.value.memories.filter(active);
+    if (memoryFilter.value === "all") return memories;
+    return memories.filter((memory) => memory.memory_scope === memoryFilter.value);
   });
   const recallCount = computed(() => memoryPane.value?.last_recall?.length || 0);
   const memoryCounts = computed(() => {
-    const memories = memoryPane.value?.memories || [];
+    const all = memoryPane.value?.memories || [];
+    const memories = all.filter(memory => !memory.status || memory.status === 'active');
     return {
       all: memories.length,
       global: memories.filter((memory) => memory.memory_scope === "global").length,
       character: memories.filter((memory) => memory.memory_scope === "character").length,
       session: memories.filter((memory) => memory.memory_scope === "session").length,
-      recall: recallCount.value
+      recall: recallCount.value,
+      history: all.length - memories.length
     };
   });
   const memoryDiagnostics = computed(() => memoryPane.value?.diagnostics || {});
@@ -103,7 +116,7 @@ export function useRelationshipMemory(
             : key === "bond" && stage.status === "succeeded"
               ? `${Number(stage.accepted_events_count || 0)}/${Number(stage.extracted_events_count || 0)} events${stage.stage_changed ? " / stage changed" : ""}${stage.condition_changed ? " / condition changed" : ""}${stage.progression_frozen ? " / frozen" : ""}`
             : key === "memory" && stage.status === "succeeded"
-              ? `${Number(stage.stored_count || 0)} saved`
+              ? `${Number(stage.changed_count ?? stage.stored_count ?? 0)} updated / ${Number(stage.rejected_count || 0)} skipped`
               : stage.updated !== undefined
                 ? `updated ${stage.updated ? "yes" : "no"}`
                 : stage.duration_ms !== undefined
@@ -121,10 +134,10 @@ export function useRelationshipMemory(
       return String(diagnostics.reason || "not available");
     }
     if (postprocessStatus.value === "succeeded") {
-      return `${Number(diagnostics.stored_count || 0)} saved / ${Number(diagnostics.extracted_count || 0)} extracted`;
+      return `${Number(diagnostics.changed_count ?? diagnostics.stored_count ?? 0)} updated / ${Number(diagnostics.extracted_count || 0)} extracted`;
     }
     if (postprocessStatus.value === "partial") {
-      return `${Number(diagnostics.stored_count || 0)} saved, some stages failed`;
+      return `${Number(diagnostics.changed_count ?? diagnostics.stored_count ?? 0)} updated, some stages failed`;
     }
     if (postprocessStatus.value === "queued" || postprocessStatus.value === "running") {
       return String(diagnostics.user_message_id || "");
@@ -143,6 +156,10 @@ export function useRelationshipMemory(
     savedEdit = cached?.saved || "";
     editDrafts.delete(session);
     expandedMemoryId.value = "";
+    historyRequest++;
+    memoryHistory.value = [];
+    memoryHistoryLoading.value = false;
+    memoryHistoryError.value = '';
   }, { flush: "sync" });
 
   async function mutateMemory(action: (targetSession: string) => Promise<MemoryPane>, after?: () => void) {
@@ -194,7 +211,8 @@ export function useRelationshipMemory(
       memory_scope: memory.memory_scope,
       content: memory.content,
       confidence: memory.confidence,
-      importance: memory.importance
+      importance: memory.importance,
+      status: memory.status, expected_revision: memory.revision
     };
     savedEdit = JSON.stringify(memoryDraft.value);
   }
@@ -227,8 +245,27 @@ export function useRelationshipMemory(
     await removeMemoryItem(memoryId);
   }
 
-  function toggleMemoryDetails(memoryId: string) {
+  async function toggleMemoryDetails(memoryId: string) {
     expandedMemoryId.value = expandedMemoryId.value === memoryId ? "" : memoryId;
+    await loadMemoryHistory(expandedMemoryId.value);
+  }
+
+  async function loadMemoryHistory(memoryId: string) {
+    const token = ++historyRequest;
+    memoryHistory.value = [];
+    memoryHistoryError.value = '';
+    memoryHistoryLoading.value = false;
+    if (!memoryId) return;
+    const targetSession = sessionId.value;
+    memoryHistoryLoading.value = true;
+    try {
+      const history = await api.getMemoryHistory(targetSession, memoryId);
+      if (token === historyRequest && sessionId.value === targetSession) memoryHistory.value = history;
+    } catch (err) {
+      if (token === historyRequest) memoryHistoryError.value = readableError(err);
+    } finally {
+      if (token === historyRequest) memoryHistoryLoading.value = false;
+    }
   }
 
   function toggleSlotDetails(slotKey: string) {
@@ -236,6 +273,7 @@ export function useRelationshipMemory(
   }
 
   return {
+    memoryHistory, memoryHistoryLoading, memoryHistoryError,
     requestRemoveMemoryItem,
     memorySaving,
     applyProfileNote,

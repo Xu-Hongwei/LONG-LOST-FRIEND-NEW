@@ -392,6 +392,18 @@ class MemoryItem(BaseModel):
     source_created_at: str | None = None
     created_at: str
     updated_at: str
+    status: Literal['active', 'retracted', 'completed', 'expired'] = 'active'
+    subject: Literal['user', 'roleplay', 'unknown'] = 'unknown'
+    expires_at: str | None = None
+    revision: int = 1
+    evidence_text: str = ''
+
+
+class MemoryHistoryEntry(BaseModel):
+    action: str
+    changed_at: str
+    source_message_id: str | None = None
+    snapshot: MemoryItem
 
 
 class ChatResponse(BaseModel):
@@ -428,6 +440,8 @@ class MemoryItemPatchRequest(BaseModel):
     content: str | None = None
     confidence: float | None = None
     importance: float | None = None
+    status: Literal['active', 'retracted', 'completed', 'expired'] | None = None
+    expected_revision: int | None = Field(default=None, ge=1)
 
 
 class MemoryPaneResponse(BaseModel):

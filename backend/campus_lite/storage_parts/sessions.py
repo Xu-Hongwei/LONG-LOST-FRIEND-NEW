@@ -59,7 +59,7 @@ class SessionStorageMixin:
         """Read evidence only from a user message owned by this exact conversation."""
         with self.connect() as conn:
             row = conn.execute(
-                """SELECT id, content FROM messages WHERE id = ? AND visitor_id = ?
+                """SELECT id, content, created_at FROM messages WHERE id = ? AND visitor_id = ?
                    AND character_id = ? AND session_id = ? AND role = 'user'""",
                 (message_id, visitor_id, character_id, session_id),
             ).fetchone()

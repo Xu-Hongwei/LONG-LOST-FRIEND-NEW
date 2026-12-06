@@ -54,11 +54,13 @@ class LlmAnalysisMixin:
         return (await self.analyze_turn_result(*args, **kwargs)).value
 
 
-    async def extract_memories_result(self, user_message: str, assistant_reply: str) -> ModelResult:
+    async def extract_memories_result(self, user_message: str, assistant_reply: str, memory_context: dict | None = None) -> ModelResult:
         if not self.provider:
             return ModelResult([], error='not_configured')
         system = self.memory_extraction_system_prompt()
         user = f"用户消息：{user_message}\n角色回复：{assistant_reply}"
+        if memory_context:
+            user += '\n当前角色与可变更的记忆快照：\n' + json.dumps(memory_context, ensure_ascii=False)
         try:
             text = await self.chat_complete([
                 {"role": "system", "content": system},

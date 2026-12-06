@@ -9,6 +9,7 @@ from ...llm import LlmClient
 from ...schemas import MemoryItemPatchRequest, MemoryPaneResponse, MemoryPatchRequest
 from ...storage import Storage
 from .memory import MemoryService
+from .memory_policy import MemoryConflict
 
 
 class RelationshipService:
@@ -26,6 +27,12 @@ class RelationshipService:
     def get_memory(self, session_id: str) -> MemoryPaneResponse:
         self._require_session(session_id)
         return self._pane_response(session_id)
+
+    def get_memory_history(self, session_id: str, memory_id: str) -> list[dict]:
+        session = self._require_session(session_id)
+        if not self.storage.memory_visible_in_session(memory_id, session['visitor_id'], session['character_id'], session_id):
+            raise HTTPException(404, 'Memory not found')
+        return self.storage.memory_history(memory_id)
 
     async def wait_memory(
         self,
@@ -59,17 +66,19 @@ class RelationshipService:
         payload: MemoryItemPatchRequest,
     ) -> MemoryPaneResponse:
         session = self._require_session(session_id)
-        updated = self.storage.update_memory_item(
-            memory_id,
-            session["visitor_id"],
-            session["character_id"],
-            session_id,
-            payload.memory_type,
-            payload.memory_scope,
-            payload.content,
-            payload.confidence,
-            payload.importance,
-        )
+        existing = self.storage.memory_visible_in_session(memory_id, session['visitor_id'], session['character_id'], session_id)
+        if existing and payload.status == 'completed' and (payload.memory_type or existing['memory_type']) != 'open_thread':
+            raise HTTPException(422, '只有待办或待续话题可以标记完成。')
+        if existing and existing['subject'] == 'roleplay' and payload.memory_scope in {'global', 'character'}:
+            raise HTTPException(422, '扮演身份只能保留在当前会话。')
+        try:
+            updated = self.storage.update_memory_item(
+                memory_id, session['visitor_id'], session['character_id'], session_id,
+                payload.memory_type, payload.memory_scope, payload.content, payload.confidence, payload.importance,
+                status=payload.status, expected_revision=payload.expected_revision,
+            )
+        except MemoryConflict as exc:
+            raise HTTPException(409, str(exc)) from exc
         if not updated:
             raise HTTPException(status_code=404, detail="Memory not found")
         if payload.content:

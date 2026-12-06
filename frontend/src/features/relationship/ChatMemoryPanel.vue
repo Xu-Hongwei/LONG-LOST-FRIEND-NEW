@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ContextSlot, MemoryItem, MemoryPane, MemoryPatch } from "../../types";
+import type { ContextSlot, MemoryItem, MemoryPane, MemoryPatch, MemoryHistoryEntry } from "../../types";
 
-type MemoryFilter = "all" | "global" | "character" | "session" | "recall";
+type MemoryFilter = "all" | "global" | "character" | "session" | "recall" | "history";
 type MemoryCounts = Record<MemoryFilter, number>;
 type PostprocessStage = { key: string; status: string; detail: string };
 
@@ -18,7 +18,12 @@ defineProps<{
   postprocessStages: PostprocessStage[];
   includedSlots: ContextSlot[];
   excludedSlots: ContextSlot[];
+  memoryHistory: MemoryHistoryEntry[];
+  memoryHistoryLoading: boolean;
+  memoryHistoryError: string;
 }>();
+
+const statusLabels = { active: '有效', retracted: '已撤销', completed: '已完成', expired: '已过期' };
 
 const manualNoteDraft = defineModel<string>("manualNoteDraft", { required: true });
 const memoryFilter = defineModel<MemoryFilter>("memoryFilter", { required: true });
@@ -72,17 +77,27 @@ defineEmits<{
     </div>
 
     <div class="memory-tabs">
-      <button :class="{ active: memoryFilter === 'all' }" @click="memoryFilter = 'all'">All {{ memoryCounts.all }}</button>
+      <button :class="{ active: memoryFilter === 'all' }" @click="memoryFilter = 'all'">有效 {{ memoryCounts.all }}</button>
       <button :class="{ active: memoryFilter === 'global' }" @click="memoryFilter = 'global'">Global {{ memoryCounts.global }}</button>
       <button :class="{ active: memoryFilter === 'character' }" @click="memoryFilter = 'character'">Role {{ memoryCounts.character }}</button>
       <button :class="{ active: memoryFilter === 'session' }" @click="memoryFilter = 'session'">Session {{ memoryCounts.session }}</button>
       <button :class="{ active: memoryFilter === 'recall' }" @click="memoryFilter = 'recall'">Recall {{ memoryCounts.recall }}</button>
+      <button :class="{ active: memoryFilter === 'history' }" @click="memoryFilter = 'history'">已归档 {{ memoryCounts.history }}</button>
     </div>
 
     <div class="memory-list">
       <div v-for="memory in filteredMemories" :key="memory.id" class="memory-item">
         <template v-if="editingMemoryId === memory.id">
           <div class="memory-edit-grid">
+            <label>
+              <span>状态</span>
+              <select v-model="memoryDraft.status">
+                <option value="active">有效（归档记录将恢复使用）</option>
+                <option value="retracted">已撤销</option>
+                <option value="completed" :disabled="memoryDraft.memory_type !== 'open_thread'">已完成</option>
+                <option value="expired">已过期</option>
+              </select>
+            </label>
             <label>
               <span>Scope</span>
               <select v-model="memoryDraft.memory_scope">
@@ -127,6 +142,7 @@ defineEmits<{
             <span>confidence {{ Math.round(memory.confidence * 100) }}%</span>
           </div>
           <p>{{ memory.content }}</p>
+          <small>{{ statusLabels[memory.status || 'active'] }}<template v-if="memory.subject === 'roleplay'"> · 扮演身份</template><template v-if="memory.expires_at"> · 有效至 {{ memory.expires_at }} UTC</template></small>
           <dl v-if="expandedMemoryId === memory.id" class="detail-grid">
             <div>
               <dt>ID</dt>
@@ -145,6 +161,17 @@ defineEmits<{
               <dd>{{ memory.updated_at }}</dd>
             </div>
           </dl>
+          <div v-if="expandedMemoryId === memory.id">
+            <p v-if="memory.evidence_text">依据：{{ memory.evidence_text }}</p>
+            <p v-if="memoryHistoryLoading" role="status">正在加载修改记录…</p>
+            <p v-if="memoryHistoryError" role="alert">{{ memoryHistoryError }}</p>
+            <details v-if="memoryHistory.length">
+              <summary>修改记录（{{ memoryHistory.length }}）</summary>
+              <p v-for="entry in memoryHistory" :key="`${entry.snapshot.revision}-${entry.changed_at}`">
+                {{ entry.changed_at }} · 修改前：{{ entry.snapshot.content }}（{{ statusLabels[entry.snapshot.status || 'active'] }}）
+              </p>
+            </details>
+          </div>
         </template>
       </div>
       <div v-if="!filteredMemories.length" class="empty">No memory in this view.</div>

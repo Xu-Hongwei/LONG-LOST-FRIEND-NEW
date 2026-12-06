@@ -32,8 +32,11 @@ class LlmParsingMixin:
             if not isinstance(item, dict):
                 continue
             memory_type = item.get("memory_type")
+            operation = item.get('operation', 'add')
             content = str(item.get("content") or "").strip()
-            if memory_type not in allowed or not content:
+            if memory_type not in allowed or operation not in {'add', 'replace', 'retract', 'complete', 'restore'}:
+                continue
+            if operation in {'add', 'replace'} and not content:
                 continue
             try:
                 confidence = float(0.6 if item.get("confidence") is None else item["confidence"])
@@ -48,6 +51,11 @@ class LlmParsingMixin:
                 "confidence": max(0.0, min(1.0, confidence)),
                 "importance": max(0.0, min(1.0, importance)),
                 "evidence_text": str(item.get("evidence_text") or "").strip()[:420],
+                'operation': operation,
+                'target_memory_id': str(item.get('target_memory_id') or ''),
+                'memory_scope': item.get('memory_scope') if item.get('memory_scope') in {'global', 'character', 'session'} else None,
+                'subject': item.get('subject') if item.get('subject') in {'user', 'roleplay'} else 'unknown',
+                'ttl_hours': item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None,
             })
         return cleaned[:5]
 

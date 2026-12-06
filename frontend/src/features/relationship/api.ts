@@ -1,5 +1,9 @@
 import { request } from "../../lib/apiClient";
-import type { MemoryPane, MemoryPatch } from "../../types";
+import type { MemoryPane, MemoryPatch, MemoryHistoryEntry } from "../../types";
+
+export async function getMemoryHistory(sessionId: string, memoryId: string): Promise<MemoryHistoryEntry[]> {
+  return request(`/api/sessions/${sessionId}/memory/items/${memoryId}/history`);
+}
 
 export async function patchMemory(sessionId: string, patch: { frozen?: boolean; manual_note?: string }): Promise<MemoryPane> {
   return request(`/api/sessions/${sessionId}/memory`, {

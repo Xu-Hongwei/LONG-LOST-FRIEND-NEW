@@ -4,14 +4,24 @@ import json
 import math
 import re
 from typing import Any
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
 
 from ...schemas import MemoryItem
 from ...storage import Storage
+from .memory_policy import MEMORY_TYPES, PROFILE_TYPES, MemoryConflict, effective_status, expiration, extraction_scope
 
 
-PROFILE_MEMORY_TYPES = {"stable_user_info", "user_preference", "relationship_progress"}
+PROFILE_MEMORY_TYPES = PROFILE_TYPES
 SEMANTIC_RECALL_THRESHOLD = 0.28
 KEYWORD_RECALL_THRESHOLD = 0.25
+
+
+@dataclass
+class MemoryApplyResult:
+    records: list[tuple[str, str]] = field(default_factory=list)
+    changed_count: int = 0
+    rejected: list[str] = field(default_factory=list)
 
 
 class MemoryService:
@@ -31,6 +41,9 @@ class MemoryService:
             source_created_at=row["source_created_at"] if "source_created_at" in keys else row["created_at"],
             created_at=row["created_at"],
             updated_at=row["updated_at"],
+            status=effective_status(row['status'], row['expires_at']),
+            subject=row['subject'], expires_at=row['expires_at'], revision=row['revision'],
+            evidence_text=row['evidence_text'],
         )
 
     def list_memories(self, session_id: str) -> list[MemoryItem]:
@@ -88,6 +101,18 @@ class MemoryService:
         memories = self._dedupe([self.row_to_memory(row) for row in [*recall_rows, *semantic_rows]])
         return self._rank_hybrid(memories, user_message, semantic_scores)[:limit]
 
+    def extraction_context(self, session_id: str, user_text: str, character) -> dict:
+        # Prioritize relevant candidates, then recent records so short corrections can resolve a target.
+        candidates = self.recall(session_id, user_text, limit=12)
+        recent = sorted(self.list_memories(session_id), key=lambda item: item.updated_at, reverse=True)
+        relevant = self._rank_hybrid(recent, user_text)[:16]
+        candidates = self._dedupe([*candidates, *relevant, *recent])
+        return dict(character_id=character.id, character_name=character.name, memories=[
+            dict(id=item.id, revision=item.revision, content=item.content, memory_type=item.memory_type,
+                 memory_scope=item.memory_scope, subject=item.subject, status=item.status, expires_at=item.expires_at)
+            for item in candidates
+        ][:40])
+
     def add_extracted(
         self,
         visitor_id: str,
@@ -95,38 +120,103 @@ class MemoryService:
         character_id: str,
         source_message_id: str,
         extracted: list[dict[str, Any]],
+        memory_context: dict | None = None,
     ) -> list[tuple[str, str]]:
+        return self.apply_extracted(visitor_id, session_id, character_id, source_message_id, extracted, memory_context).records
+
+    def apply_extracted(self, visitor_id: str, session_id: str, character_id: str,
+                        source_message_id: str, extracted: list[dict[str, Any]], memory_context: dict | None = None) -> MemoryApplyResult:
         with self.storage.transaction():
             session = self.storage.get_session(session_id)
-            if not session or session["frozen"]:
-                return []
-            return self._add_extracted(visitor_id, session_id, character_id, source_message_id, extracted)
+            if not session or session['visitor_id'] != visitor_id or session['character_id'] != character_id or session["frozen"]:
+                return MemoryApplyResult(rejected=['session_unavailable'])
+            return self._add_extracted(visitor_id, session_id, character_id, source_message_id, extracted, memory_context)
 
     def _add_extracted(
         self, visitor_id: str, session_id: str, character_id: str,
-        source_message_id: str, extracted: list[dict[str, Any]],
-    ) -> list[tuple[str, str]]:
-        stored: list[tuple[str, str]] = []
+        source_message_id: str, extracted: list[dict[str, Any]], memory_context: dict | None,
+    ) -> MemoryApplyResult:
+        result = MemoryApplyResult()
         source = self.storage.user_message_source(source_message_id, visitor_id, character_id, session_id) if source_message_id else None
         source_text = source["content"] if source else ""
+        source_time = source['created_at'] if source else datetime.now(timezone.utc).isoformat()
+        snapshots = {item['id']: item for item in (memory_context or {}).get('memories', [])}
         for item in extracted:
-            content = str(item.get("content") or "").strip()
+            if not isinstance(item, dict):
+                result.rejected.append('invalid_item')
+                continue
+            content = str(item.get("content") or "").strip()[:420]
             memory_type = str(item.get("memory_type") or "").strip()
-            if not content or not memory_type:
+            operation = item.get('operation', 'add')
+            if memory_type not in MEMORY_TYPES or operation not in {'add', 'replace', 'retract', 'complete', 'restore'} or (operation in {'add', 'replace'} and not content):
+                result.rejected.append('invalid_item')
                 continue
             try:
                 confidence = float(0.6 if item.get("confidence") is None else item["confidence"])
                 importance = float(0.5 if item.get("importance") is None else item["importance"])
             except (TypeError, ValueError):
+                result.rejected.append('invalid_scores')
                 continue
             if not math.isfinite(confidence) or not math.isfinite(importance):
+                result.rejected.append('invalid_scores')
                 continue
             if not 0.4 <= confidence <= 1.0 or not 0.35 <= importance <= 1.0:
+                result.rejected.append('low_scores')
                 continue
-            if memory_type in PROFILE_MEMORY_TYPES:
-                evidence = str(item.get("evidence_text") or "").strip()
+            evidence = str(item.get("evidence_text") or "").strip()
+            if memory_type in PROFILE_MEMORY_TYPES or operation != 'add':
                 if confidence < 0.8 or not evidence or evidence not in source_text:
+                    result.rejected.append('ungrounded_change')
                     continue
+            ttl = item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None
+            if operation != 'add':
+                snapshot = snapshots.get(item.get('target_memory_id'))
+                target = self.storage.memory_visible_in_session(snapshot['id'], visitor_id, character_id, session_id) if snapshot else None
+                if not target or target['revision'] != snapshot['revision']:
+                    result.rejected.append('stale_or_unknown_target')
+                    continue
+                if operation == 'restore':
+                    if effective_status(target['status'], target['expires_at']) == 'active' or confidence < .9:
+                        result.rejected.append('invalid_restore')
+                        continue
+                elif target['status'] != 'active':
+                    result.rejected.append('inactive_target')
+                    continue
+                if target['memory_type'] != memory_type or (operation == 'complete' and memory_type != 'open_thread'):
+                    result.rejected.append('incompatible_target')
+                    continue
+                proposed_subject = item.get('subject', 'unknown')
+                if (proposed_subject == 'roleplay' and target['subject'] != 'roleplay') or (target['subject'] == 'roleplay' and proposed_subject == 'user'):
+                    result.rejected.append('incompatible_subject')
+                    continue
+                # The model cannot widen scope or promote a roleplay identity by correcting it.
+                values = dict(status={'replace': 'active', 'restore': 'active', 'retract': 'retracted', 'complete': 'completed'}[operation],
+                              source_message_id=source_message_id, evidence_text=evidence)
+                if operation in {'replace', 'restore'}:
+                    content = content or target['content']
+                    values.update(content=content, confidence=confidence, importance=importance,
+                                  expires_at=expiration(memory_type, source_time, ttl))
+                try:
+                    self.storage.change_memory(target['id'], visitor_id, character_id, session_id,
+                                               snapshot['revision'], values, operation, source_message_id)
+                except MemoryConflict:
+                    result.rejected.append('conflicting_change')
+                    continue
+                result.changed_count += 1
+                if operation in {'replace', 'restore'}:
+                    result.records.append((target['id'], content))
+                continue
+            subject = item.get('subject') if item.get('subject') in {'user', 'roleplay'} else 'unknown'
+            scope = extraction_scope(memory_type, subject, item.get('memory_scope'))
+            if any(old['memory_scope'] == scope and old['memory_type'] == memory_type
+                   and self.storage._normalize_memory_key(old['content']) == self.storage._normalize_memory_key(content)
+                   for old in snapshots.values()):
+                result.rejected.append('duplicate_snapshot_add')
+                continue
+            # An add is not permission to overwrite or resurrect a previously edited record.
+            if self.storage.memory_add_conflicts(visitor_id, character_id, session_id, scope, memory_type, content):
+                result.rejected.append('duplicate_add')
+                continue
             memory_id = self.storage.add_memory(
                 visitor_id,
                 session_id,
@@ -136,10 +226,12 @@ class MemoryService:
                 confidence,
                 source_message_id,
                 importance,
+                memory_scope=scope, subject=subject, expires_at=expiration(memory_type, source_time, ttl), evidence_text=evidence,
             )
             if memory_id:
-                stored.append((memory_id, content))
-        return stored
+                result.records.append((memory_id, content))
+                result.changed_count += 1
+        return result
 
     def store_embeddings(self, memory_records: list[tuple[str, str]], vectors: list[list[float]], provider: str | None) -> None:
         if not provider:

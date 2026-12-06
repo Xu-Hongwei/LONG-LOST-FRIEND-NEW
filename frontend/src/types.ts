@@ -73,6 +73,18 @@ export interface MemoryItem {
   source_created_at?: string | null;
   created_at: string;
   updated_at: string;
+  status?: "active" | "retracted" | "completed" | "expired";
+  subject?: "user" | "roleplay" | "unknown";
+  expires_at?: string | null;
+  revision?: number;
+  evidence_text?: string;
+}
+
+export interface MemoryHistoryEntry {
+  action: string;
+  changed_at: string;
+  source_message_id: string | null;
+  snapshot: MemoryItem;
 }
 
 export interface ContextSlot {
@@ -101,6 +113,8 @@ export interface MemoryPatch {
   content?: string;
   confidence?: number;
   importance?: number;
+  status?: MemoryItem["status"];
+  expected_revision?: number;
 }
 
 export interface ChatMessage {

@@ -13,6 +13,7 @@ from ...schemas import (
     ChatRequestStatus,
     CreateSessionRequest,
     MemoryItemPatchRequest,
+    MemoryHistoryEntry,
     MemoryPaneResponse,
     MemoryPatchRequest,
     SendMessageRequest,
@@ -109,3 +110,7 @@ def register_chat_routes(
     @app.delete("/api/sessions/{session_id}/memory/items/{memory_id}", response_model=MemoryPaneResponse)
     def delete_memory_item(session_id: str, memory_id: str) -> MemoryPaneResponse:
         return relationship.delete_memory_item(session_id, memory_id)
+
+    @app.get('/api/sessions/{session_id}/memory/items/{memory_id}/history', response_model=list[MemoryHistoryEntry])
+    def get_memory_history(session_id: str, memory_id: str):
+        return relationship.get_memory_history(session_id, memory_id)

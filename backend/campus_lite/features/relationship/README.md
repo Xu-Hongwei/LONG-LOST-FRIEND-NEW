@@ -5,6 +5,7 @@ relationship 域维护聊天中的长期关系上下文：memory、短期 state�
 ## 文件
 
 - `memory.py`：memory 列表、profile/recall、hybrid ranking、提取写入、embedding 存储和 pane 组装。
+- `memory_policy.py`：无 I/O 的主体/范围、有效期与状态规则；存储和应用层共同使用。
 - `state.py`：当前 session 的角色即时状态和 behavior-facing prompt 文本。
 - `bond.py`：`visitor_id + character_id` 的长期关系档案、事件 reducer、condition settling 和阶段迁移规则。
 - `postprocess.py`：主回复返回后的分阶段分析任务。
@@ -100,7 +101,7 @@ condition 表示最近关系气候，不替代长期阶段：
 额外采纳规则：
 
 - 没有 `evidence_text` 的事件拒绝。
-- `evidence_text` 必须能在聊天上下文中对上，不能只靠模型总结。
+- `evidence_text` 必须逐字出现在当前用户消息中，并与实际来源消息绑定；不能只靠模型总结或重复使用历史证据计分。
 - `trust_signal` 必须来自用户明确表达，助手承诺或安慰自己不能算。
 - 坏 JSON 按空事件处理；无关系价值的轮次应表现为 bond succeeded 但不更新。
 

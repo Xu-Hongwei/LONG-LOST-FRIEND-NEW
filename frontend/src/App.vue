@@ -87,6 +87,7 @@ const {
   editingMemoryId,
   memoryDraft,
   expandedMemoryId,
+  memoryHistory, memoryHistoryLoading, memoryHistoryError,
   expandedSlotKey,
   stateExpanded,
   bondExpanded,
@@ -392,6 +393,9 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
         :memory-pane="memoryPane"
         :memory-counts="memoryCounts"
         :filtered-memories="filteredMemories"
+        :memory-history="memoryHistory"
+        :memory-history-loading="memoryHistoryLoading"
+        :memory-history-error="memoryHistoryError"
         :memory-diagnostics="memoryDiagnostics"
         :postprocess-status="postprocessStatus"
         :postprocess-status-label="postprocessStatusLabel"

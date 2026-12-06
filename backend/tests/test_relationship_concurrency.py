@@ -17,7 +17,7 @@ class FakeLlm:
     provider = {"name": "offline"}
     last_chat_error = None
 
-    async def extract_memories(self, user, reply): return []
+    async def extract_memories(self, user, reply, memory_context=None): return []
     async def extract_relationship_events(self, *args): return []
     async def embed_texts(self, *args): return []
     def embedding_provider_name(self): return None

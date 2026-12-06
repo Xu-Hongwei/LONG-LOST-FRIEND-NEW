@@ -4,6 +4,9 @@ import json
 import re
 import sqlite3
 import uuid
+from datetime import datetime, timezone
+
+from ..features.relationship.memory_policy import MemoryConflict, expiration, effective_status
 
 
 class MemoryStorageMixin:
@@ -33,6 +36,15 @@ class MemoryStorageMixin:
                 (memory_id, visitor_id, character_id, session_id, session_id),
             ).fetchone()
 
+    def memory_add_conflicts(self, visitor_id: str, character_id: str, session_id: str,
+                             scope: str, memory_type: str, content: str) -> bool:
+        with self.connect() as conn:
+            existing = self._find_existing_memory(conn, visitor_id, session_id, character_id,
+                scope, memory_type, self._normalize_memory_key(content), content)
+            collision = conn.execute('SELECT id FROM memories WHERE session_id = ? AND memory_type = ? AND content = ?',
+                                     (session_id, memory_type, content)).fetchone()
+        return existing is not None or collision is not None
+
     def add_memory(
         self,
         visitor_id: str,
@@ -43,9 +55,13 @@ class MemoryStorageMixin:
         confidence: float,
         source_message_id: str | None,
         importance: float = 0.5,
+        *, memory_scope: str | None = None, subject: str = 'unknown',
+        expires_at: str | None = None, evidence_text: str = '',
     ) -> str | None:
         memory_id = f"mem_{uuid.uuid4().hex[:12]}"
-        memory_scope = self._memory_scope(memory_type)
+        memory_scope = memory_scope or self._memory_scope(memory_type)
+        if memory_type == 'recent_emotion' and expires_at is None:
+            expires_at = expiration(memory_type, datetime.now(timezone.utc).isoformat())
         normalized_key = self._normalize_memory_key(content)
         with self.transaction() as conn:
             existing = self._find_existing_memory(
@@ -59,6 +75,7 @@ class MemoryStorageMixin:
                 content,
             )
             if existing:
+                self._archive_memory(conn, existing['id'], 'refresh', source_message_id)
                 if existing["content"] != content:
                     conn.execute("DELETE FROM embeddings WHERE owner_type = 'memory' AND owner_id = ?", (existing["id"],))
                 conn.execute(
@@ -68,6 +85,7 @@ class MemoryStorageMixin:
                         confidence = max(confidence, ?),
                         importance = max(importance, ?),
                         source_message_id = coalesce(?, source_message_id),
+                        revision = revision + 1,
                         updated_at = datetime('now')
                     WHERE id = ?
                     """,
@@ -79,9 +97,10 @@ class MemoryStorageMixin:
                     """
                     INSERT INTO memories (
                         id, visitor_id, session_id, character_id, memory_type, memory_scope,
-                        content, confidence, importance, normalized_key, source_message_id
+                        content, confidence, importance, normalized_key, source_message_id,
+                        subject, expires_at, evidence_text
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         memory_id,
@@ -95,6 +114,7 @@ class MemoryStorageMixin:
                         importance,
                         normalized_key,
                         source_message_id,
+                        subject, expires_at, evidence_text,
                     ),
                 )
                 row = conn.execute("SELECT id FROM memories WHERE id = ?", (memory_id,)).fetchone()
@@ -112,7 +132,7 @@ class MemoryStorageMixin:
             return
         with self.transaction() as conn:
             if owner_type == "memory" and expected_content is not None:
-                row = conn.execute("SELECT content FROM memories WHERE id = ?", (owner_id,)).fetchone()
+                row = conn.execute(f"SELECT content FROM memories WHERE id = ? AND {self._memory_active_where()}", (owner_id,)).fetchone()
                 if row is None or row["content"] != expected_content:
                     return
             conn.execute(
@@ -152,6 +172,7 @@ class MemoryStorageMixin:
                 LEFT JOIN messages AS source_messages
                   ON source_messages.id = memories.source_message_id
                 WHERE {self._memory_scope_where("memories")}
+                  AND {self._memory_active_where('memories')}
                 ORDER BY memories.importance DESC, memories.confidence DESC, memories.updated_at DESC
                 LIMIT ?
                 """,
@@ -169,11 +190,14 @@ class MemoryStorageMixin:
         content: str | None = None,
         confidence: float | None = None,
         importance: float | None = None,
+        *, status: str | None = None, expected_revision: int | None = None,
     ) -> bool:
         with self.transaction():
             existing = self.memory_visible_in_session(memory_id, visitor_id, character_id, session_id)
             if not existing:
                 return False
+            if expected_revision is not None and existing['revision'] != expected_revision:
+                raise MemoryConflict('记忆已发生变化，请刷新后重新编辑。')
             next_content = (content if content is not None else existing["content"]).strip()
             next_type = memory_type or existing["memory_type"]
             next_scope = memory_scope or existing["memory_scope"] or self._memory_scope(next_type)
@@ -181,37 +205,59 @@ class MemoryStorageMixin:
             next_importance = max(0.0, min(1.0, float(importance if importance is not None else (0.5 if existing["importance"] is None else existing["importance"]))))
             if not next_content:
                 return False
-            with self.connect() as conn:
-                if next_content[:280] != existing["content"]:
-                    conn.execute("DELETE FROM embeddings WHERE owner_type = 'memory' AND owner_id = ?", (memory_id,))
-                conn.execute(
-                    """
-                    UPDATE memories SET
-                        memory_type = ?,
-                        memory_scope = ?,
-                        content = ?,
-                        confidence = ?,
-                        importance = ?,
-                        normalized_key = ?,
-                        updated_at = datetime('now')
-                    WHERE id = ?
-                    """,
-                    (
-                        next_type,
-                        next_scope,
-                        next_content[:280],
-                        next_confidence,
-                        next_importance,
-                        self._normalize_memory_key(next_content),
-                        memory_id,
-                    ),
-                )
-                conn.execute("DELETE FROM memory_fts WHERE memory_id = ?", (memory_id,))
-                conn.execute(
-                    "INSERT INTO memory_fts (content, memory_id, session_id, visitor_id) VALUES (?, ?, ?, ?)",
-                    (next_content[:280], memory_id, session_id, visitor_id),
-                )
+            next_expiry = existing['expires_at']
+            if next_type != existing['memory_type'] or (status == 'active' and effective_status(existing['status'], next_expiry) != 'active'):
+                next_expiry = expiration(next_type, datetime.now(timezone.utc).isoformat())
+            values = dict(memory_type=next_type, memory_scope=next_scope, content=next_content[:280],
+                          confidence=next_confidence, importance=next_importance,
+                          status=status or existing['status'], expires_at=next_expiry)
+            if next_scope != existing['memory_scope'] and next_scope in {'character', 'session'}:
+                values.update(character_id=character_id, session_id=session_id)
+            if next_content[:280] != existing['content']:
+                values.update(source_message_id=None, evidence_text='')
+            self.change_memory(memory_id, visitor_id, character_id, session_id, existing['revision'], values, 'manual_edit')
             return True
+
+    def _archive_memory(self, conn, memory_id: str, action: str, source_message_id: str | None):
+        row = conn.execute('SELECT * FROM memories WHERE id = ?', (memory_id,)).fetchone()
+        snapshot = dict(row)
+        snapshot['status'] = effective_status(row['status'], row['expires_at'])
+        conn.execute('INSERT INTO memory_history(memory_id, action, snapshot_json, source_message_id) VALUES (?, ?, ?, ?)',
+                     (memory_id, action, json.dumps(snapshot, ensure_ascii=False), source_message_id))
+
+    def memory_history(self, memory_id: str) -> list[dict]:
+        with self.connect() as conn:
+            rows = conn.execute('SELECT * FROM memory_history WHERE memory_id = ? ORDER BY id DESC', (memory_id,)).fetchall()
+        return [dict(action=row['action'], changed_at=row['changed_at'], source_message_id=row['source_message_id'],
+                     snapshot=json.loads(row['snapshot_json'])) for row in rows]
+
+    def change_memory(self, memory_id: str, visitor_id: str, character_id: str, session_id: str,
+                      expected_revision: int, values: dict, action: str, source_message_id: str | None = None) -> bool:
+        allowed = {'content', 'confidence', 'importance', 'memory_type', 'memory_scope', 'subject',
+                   'status', 'expires_at', 'evidence_text', 'source_message_id', 'character_id', 'session_id'}
+        if not values or set(values) - allowed:
+            raise ValueError('Invalid memory change')
+        with self.transaction() as conn:
+            row = self.memory_visible_in_session(memory_id, visitor_id, character_id, session_id)
+            if not row or row['revision'] != expected_revision:
+                raise MemoryConflict('记忆已发生变化，请刷新后重新编辑。')
+            content = values.get('content', row['content'])
+            kind = values.get('memory_type', row['memory_type'])
+            collision = conn.execute('SELECT id FROM memories WHERE session_id = ? AND memory_type = ? AND content = ? AND id != ?',
+                                     (values.get('session_id', row['session_id']), kind, content, memory_id)).fetchone()
+            if collision:
+                raise MemoryConflict('相同内容的记忆已存在，请编辑或撤销对应条目。')
+            self._archive_memory(conn, memory_id, action, source_message_id)
+            assignments = ', '.join(f'{key} = ?' for key in values)
+            conn.execute(f"UPDATE memories SET {assignments}, normalized_key = ?, revision = revision + 1, updated_at = datetime('now') WHERE id = ?",
+                         (*values.values(), self._normalize_memory_key(content), memory_id))
+            if content != row['content'] or values.get('status', row['status']) != 'active':
+                conn.execute("DELETE FROM embeddings WHERE owner_type = 'memory' AND owner_id = ?", (memory_id,))
+            conn.execute('DELETE FROM memory_fts WHERE memory_id = ?', (memory_id,))
+            if values.get('status', row['status']) == 'active':
+                conn.execute('INSERT INTO memory_fts(content, memory_id, session_id, visitor_id) VALUES (?, ?, ?, ?)',
+                             (content, memory_id, values.get('session_id', row['session_id']), row['visitor_id']))
+        return True
 
     def delete_memory_item(self, memory_id: str, visitor_id: str, character_id: str, session_id: str) -> bool:
         existing = self.memory_visible_in_session(memory_id, visitor_id, character_id, session_id)
@@ -258,11 +304,16 @@ class MemoryStorageMixin:
             """
             SELECT id, content FROM memories
             WHERE session_id = ? AND memory_type = ?
+              AND memory_scope = 'session'
               AND (normalized_key = ? OR content = ?)
             LIMIT 1
             """,
             (session_id, memory_type, normalized_key, content),
         ).fetchone()
+
+    def _memory_active_where(self, table: str = '') -> str:
+        prefix = f'{table}.' if table else ''
+        return f"{prefix}status = 'active' AND ({prefix}expires_at IS NULL OR datetime({prefix}expires_at) > datetime('now'))"
 
     def _memory_scope_where(self, table: str = "") -> str:
         prefix = f"{table}." if table else ""
@@ -315,6 +366,8 @@ class MemoryStorageMixin:
                   ON source_messages.id = memories.source_message_id
                 WHERE {self._memory_scope_where("memories")}
                   AND memory_type IN ('stable_user_info', 'user_preference', 'relationship_progress')
+                  AND {self._memory_active_where('memories')}
+                  AND memories.subject != 'roleplay'
                 ORDER BY
                     CASE memory_scope
                         WHEN 'global' THEN 0
@@ -343,6 +396,7 @@ class MemoryStorageMixin:
                         LEFT JOIN messages AS source_messages
                           ON source_messages.id = memories.source_message_id
                         WHERE memory_fts MATCH ?
+                          AND {self._memory_active_where('memories')}
                           AND memories.visitor_id = ? AND (
                             memories.memory_scope = 'global'
                             OR (memories.memory_scope = 'character' AND memories.character_id = ?)
@@ -365,6 +419,7 @@ class MemoryStorageMixin:
                 LEFT JOIN messages AS source_messages
                   ON source_messages.id = memories.source_message_id
                 WHERE {self._memory_scope_where("memories")}
+                  AND {self._memory_active_where('memories')}
                 ORDER BY importance DESC, confidence DESC, updated_at DESC
                 """,
                 (visitor_id, character_id, session_id, session_id),

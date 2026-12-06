@@ -10,6 +10,7 @@ from typing import Any, Iterator
 from .common import DB_PATH, StoragePayloadError
 from .novel_workspace_schema import init_novel_workspace_schema
 from .chat_requests import init_chat_request_schema
+from .memory_schema import init_memory_lifecycle
 
 
 class BaseStorageMixin:
@@ -329,18 +330,7 @@ class BaseStorageMixin:
             self._ensure_column(conn, "novel_versions", "planning_snapshot_json", "TEXT NOT NULL DEFAULT '{}'")
             init_novel_workspace_schema(conn)
             init_chat_request_schema(conn)
-            conn.execute(
-                """
-                UPDATE memories
-                SET memory_scope = CASE
-                    WHEN memory_type IN ('stable_user_info', 'user_preference') THEN 'global'
-                    WHEN memory_type = 'relationship_progress' THEN 'character'
-                    ELSE 'session'
-                END
-                WHERE memory_scope = 'session'
-                  AND memory_type IN ('stable_user_info', 'user_preference', 'relationship_progress')
-                """
-            )
+            init_memory_lifecycle(conn, self._ensure_column)
             rows = conn.execute("SELECT id, content FROM memories WHERE normalized_key = ''").fetchall()
             for row in rows:
                 conn.execute(

@@ -39,6 +39,22 @@ class LlmPromptMixin:
             "\n- session 短期上下文的 confidence 通常在 0.55-0.85；除非用户直接确认，不要给 0.90 以上。"
             "\n- 可保存的记忆 importance 通常不要低于 0.35；低于 0.35 的内容直接不输出。"
             "\n- 最多输出 5 条。宁可少记，也不要把普通流水账当长期记忆。"
+            "\n\n记忆变更协议：每项还应包含 operation、subject、memory_scope。"
+            "operation 为 add（新增）、replace（明确纠正）、retract（明确撤销）、complete（待办已完成）、restore（用户明确重新确认或重启）。"
+            "非 add 操作必须填 target_memory_id，且只能使用给定快照中的 ID；同一条旧事实的纠正不要另行 add。"
+            "replace 需提供完整的新 content；retract/complete 可省略 content。不要把新增并存偏好当作纠正；"
+            "比如喜欢茶不代表不再喜欢咖啡。证据必须包含本轮用户明确纠正、否认、取消或完成的原文；语义含糊就不变更。"
+            "用户引用旧话、举例、假设或角色回复中的建议均不能撤销已有事实。"
+            "subject=user 表示现实用户，roleplay 表示用户临时扮演的身份，unknown 表示无法确定。"
+            "memory_scope=global 仅用于现实用户明确通用的事实或事物偏好；"
+            "对当前角色的称呼、互动方式、信任、边界、约定必须为 character；"
+            "扮演身份、假设与临时上下文为 session，不能污染现实用户画像。缺少明确范围时用 session。"
+            "对于短期上下文可填整数 ttl_hours：recent_emotion 最长24小时；"
+            "临时话题 open_thread 最长168小时；有待履行的约定或任务不填 ttl_hours，完成时再 complete。"
+            "非 add 操作也必须有 evidence_text 且 confidence 至少0.8；不得借变更扩大原有记忆范围。"
+            "快照中的 expired/retracted/completed 条目只是历史，不能当作当前事实。"
+            "用户明确重新确认旧偏好、再次出现同一情绪或重启旧待办时，使用 restore 并引用对应 ID；"
+            "restore 的 confidence 必须至少0.9，不能仅因提及旧事就恢复。restore 可省略 content 并沿用原内容。"
         )
 
     def character_state_system_prompt(self) -> str:

@@ -125,7 +125,8 @@ class RelationshipPostprocessService:
                 set_stage("memory", {"status": "skipped", "reason": "session_frozen", "finished_at": utc_timestamp()})
             else:
                 set_stage("memory", {"status": "running", "started_at": utc_timestamp()})
-                memory_result = await model_result(self.llm, 'extract_memories', user_text, reply)
+                memory_context = self.memory.extraction_context(session_id, user_text, card)
+                memory_result = await model_result(self.llm, 'extract_memories', user_text, reply, memory_context)
                 extracted, memory_error = memory_result.value, memory_result.error
                 session = self.storage.get_session(session_id)
                 frozen = bool(session["frozen"]) if session else True
@@ -143,7 +144,8 @@ class RelationshipPostprocessService:
                     )
                     logger.warning("memory extraction failed for session %s: %s", session_id, memory_error)
                 else:
-                    memory_records = self.memory.add_extracted(visitor_id, session_id, card.id, user_message_id, extracted)
+                    applied = self.memory.apply_extracted(visitor_id, session_id, card.id, user_message_id, extracted, memory_context)
+                    memory_records = applied.records
                     if memory_records:
                         vectors = await self.llm.embed_texts([content for _, content in memory_records])
                         self.memory.store_embeddings(memory_records, vectors, self.llm.embedding_provider_name() if vectors else None)
@@ -162,6 +164,9 @@ class RelationshipPostprocessService:
                             "duration_ms": elapsed_ms(memory_started),
                             "extracted_count": len(extracted),
                             "stored_count": len(memory_records),
+                            "changed_count": applied.changed_count,
+                            "rejected_count": len(applied.rejected),
+                            "rejected_reasons": applied.rejected,
                             "embedded_count": embedded_count,
                             "summary_updated": summary_updated,
                         },
@@ -256,6 +261,8 @@ class RelationshipPostprocessService:
                 "duration_ms": elapsed_ms(started),
                 "extracted_count": len(extracted),
                 "stored_count": len(memory_records),
+                "changed_count": diagnostics.get('stages', {}).get('memory', {}).get('changed_count', 0),
+                "rejected_count": diagnostics.get('stages', {}).get('memory', {}).get('rejected_count', 0),
                 "embedded_count": embedded_count,
                 "summary_updated": summary_updated,
                 "frozen": frozen,
