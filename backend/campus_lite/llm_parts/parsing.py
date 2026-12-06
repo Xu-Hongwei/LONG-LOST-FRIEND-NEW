@@ -53,6 +53,8 @@ class LlmParsingMixin:
                 "evidence_text": str(item.get("evidence_text") or "").strip()[:420],
                 'operation': operation,
                 'target_memory_id': str(item.get('target_memory_id') or ''),
+                # Preserve malformed groups for fail-closed validation, never silently truncate IDs.
+                'target_memory_ids': item.get('target_memory_ids'),
                 'memory_scope': item.get('memory_scope') if item.get('memory_scope') in {'global', 'character', 'session'} else None,
                 'subject': item.get('subject') if item.get('subject') in {'user', 'roleplay'} else 'unknown',
                 'ttl_hours': item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None,

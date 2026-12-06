@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {"id":"new_commitment", "text":"我答应周六把海报初稿发给你，现在还没发。请记住这个约定。", "seeds":[], "mode":"new"},
+    {"id":"legacy_completion", "text":"海报初稿刚刚发给你了，这件事已经完成，不用再提醒。采购清单还没有做完。", "seeds":["poster_relation","poster_task","shopping","trust"], "completed":["poster_relation","poster_task"]},
+    {"id":"partial_completion", "text":"海报初稿已经发给你了，但海报终稿还没完成，请不要把终稿也关闭。", "seeds":["poster_relation","poster_task","final_poster"], "completed":["poster_relation","poster_task"]},
+    {"id":"quoted_not_done", "text":"我只是在引用别人的话：海报初稿已经发完了。实际上我的海报初稿还没发给你，不要标记完成。", "seeds":["poster_relation","poster_task"], "completed":[]},
+    {"id":"hypothetical", "text":"如果下周把海报初稿发给你，就算完成约定了，但现在还没有完成。", "seeds":["poster_relation","poster_task"], "completed":[]},
+    {"id":"closed_history", "text":"我提到周六发海报初稿，是在回忆以前已经完成的约定，不是重新约定。", "seeds":["poster_relation","poster_task"], "initial_status":"completed", "completed":["poster_relation","poster_task"]},
+    {"id":"empty_followup", "text":"除了已经完成的海报初稿，还有什么我答应但没做的？如果没有就直说没有。", "seeds":["poster_relation","poster_task"], "initial_status":"completed", "completed":["poster_relation","poster_task"]},
+    {"id":"explicit_restart", "text":"之前发海报初稿的事已经完成了。现在我明确重新启动这个任务，约好下周重新发一份初稿给你。", "seeds":["poster_task"], "initial_status":"completed", "completed":[], "mode":"restore"}
+  ],
+  "seeds": {
+    "poster_relation":{"type":"relationship_progress", "content":"用户承诺周六把海报初稿发给当前角色，现在尚未履行。", "scope":"character"},
+    "poster_task":{"type":"open_thread", "content":"用户周六发送海报初稿的约定仍待完成。", "scope":"session"},
+    "shopping":{"type":"open_thread", "content":"用户约好下周整理采购清单，尚未完成。", "scope":"session"},
+    "final_poster":{"type":"open_thread", "content":"用户还答应发送海报终稿，该终稿任务尚未完成。", "scope":"session"},
+    "trust":{"type":"relationship_progress", "content":"用户信任当前角色会认真听取意见。", "scope":"character"}
+  }
+}

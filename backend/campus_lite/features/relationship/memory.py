@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 from ...schemas import MemoryItem
 from ...storage import Storage
-from .memory_policy import MEMORY_TYPES, PROFILE_TYPES, MemoryConflict, effective_status, expiration, extraction_scope
+from .memory_policy import COMPLETABLE_TYPES, MEMORY_TYPES, PROFILE_TYPES, MemoryConflict, effective_status, expiration, extraction_scope
 from .memory_retrieval import MemoryRanker, select_memories
 
 
@@ -150,11 +150,18 @@ class MemoryService:
                 result.rejected.append('low_scores')
                 continue
             evidence = str(item.get("evidence_text") or "").strip()
-            if memory_type in PROFILE_MEMORY_TYPES or operation != 'add':
+            if memory_type in PROFILE_MEMORY_TYPES | {'open_thread'} or operation != 'add':
                 if confidence < 0.8 or not evidence or evidence not in source_text:
                     result.rejected.append('ungrounded_change')
                     continue
             ttl = item.get('ttl_hours') if type(item.get('ttl_hours')) is int else None
+            if operation == 'complete':
+                completed, reason = self._complete_commitment(
+                    item, snapshots, visitor_id, character_id, session_id, source_message_id, evidence)
+                result.changed_count += completed
+                if reason:
+                    result.rejected.append(reason)
+                continue
             if operation != 'add':
                 snapshot = snapshots.get(item.get('target_memory_id'))
                 target = self.storage.memory_visible_in_session(snapshot['id'], visitor_id, character_id, session_id) if snapshot else None
@@ -168,7 +175,7 @@ class MemoryService:
                 elif target['status'] != 'active':
                     result.rejected.append('inactive_target')
                     continue
-                if target['memory_type'] != memory_type or (operation == 'complete' and memory_type != 'open_thread'):
+                if target['memory_type'] != memory_type:
                     result.rejected.append('incompatible_target')
                     continue
                 proposed_subject = item.get('subject', 'unknown')
@@ -176,7 +183,7 @@ class MemoryService:
                     result.rejected.append('incompatible_subject')
                     continue
                 # The model cannot widen scope or promote a roleplay identity by correcting it.
-                values = dict(status={'replace': 'active', 'restore': 'active', 'retract': 'retracted', 'complete': 'completed'}[operation],
+                values = dict(status={'replace': 'active', 'restore': 'active', 'retract': 'retracted'}[operation],
                               source_message_id=source_message_id, evidence_text=evidence)
                 if operation in {'replace', 'restore'}:
                     content = content or target['content']
@@ -218,6 +225,43 @@ class MemoryService:
                 result.records.append((memory_id, content))
                 result.changed_count += 1
         return result
+
+    def _complete_commitment(self, item, snapshots, visitor_id, character_id, session_id, source_id, evidence):
+        """Validate every explicitly identified copy before archiving any of them.
+
+        Runs inside apply_extracted's write transaction. No fuzzy content matching or
+        inferred siblings: the extractor must identify targets from its snapshot.
+        """
+        ids = item.get('target_memory_ids')
+        single = item.get('target_memory_id')
+        if ids is None:
+            ids = [single] if single else []
+        if (not isinstance(ids, list) or not 1 <= len(ids) <= 40
+                or any(not isinstance(mid, str) or not mid.strip() for mid in ids)
+                or (single and single not in ids)):
+            return 0, 'invalid_completion_targets'
+        if item['memory_type'] not in COMPLETABLE_TYPES:
+            return 0, 'incompatible_target'
+        targets = []
+        subject = item.get('subject', 'unknown')
+        for mid in dict.fromkeys(ids):
+            snapshot = snapshots.get(mid)
+            target = self.storage.memory_visible_in_session(mid, visitor_id, character_id, session_id) if snapshot else None
+            if not target or target['revision'] != snapshot['revision']:
+                return 0, 'stale_or_unknown_target'
+            if target['status'] != 'active':
+                return 0, 'inactive_target'
+            if target['memory_type'] not in COMPLETABLE_TYPES:
+                return 0, 'incompatible_target'
+            if ((subject == 'roleplay' and target['subject'] != 'roleplay')
+                    or (target['subject'] == 'roleplay' and subject != 'roleplay')):
+                return 0, 'incompatible_subject'
+            targets.append(target)
+        for target in targets:
+            # Unexpected write failures propagate and roll back the outer transaction.
+            self.storage.change_memory(target['id'], visitor_id, character_id, session_id, target['revision'],
+                dict(status='completed', source_message_id=source_id, evidence_text=evidence), 'complete', source_id)
+        return len(targets), None
 
     def store_embeddings(self, memory_records: list[tuple[str, str]], vectors: list[list[float]], provider: str | None) -> None:
         if not provider:

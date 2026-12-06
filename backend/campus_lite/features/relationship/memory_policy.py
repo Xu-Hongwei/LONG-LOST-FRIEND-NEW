@@ -6,6 +6,8 @@ MemoryStatus = Literal['active', 'retracted', 'completed', 'expired']
 MemorySubject = Literal['user', 'roleplay', 'unknown']
 PROFILE_TYPES = {'stable_user_info', 'user_preference', 'relationship_progress'}
 MEMORY_TYPES = PROFILE_TYPES | {'open_thread', 'recent_emotion', 'manual_note'}
+# Older releases also stored unfinished commitments as relationship_progress.
+COMPLETABLE_TYPES = {'open_thread', 'relationship_progress'}
 
 
 class MemoryConflict(ValueError):
@@ -40,6 +42,8 @@ def effective_status(status: str, expires_at: str | None, now: datetime | None =
 
 
 def extraction_scope(memory_type: str, subject: str, requested: str | None) -> str:
+    if memory_type == 'open_thread' and subject == 'user' and requested == 'character':
+        return 'character'
     if subject != 'user' or memory_type not in PROFILE_TYPES:
         return 'session'
     if memory_type == 'relationship_progress':

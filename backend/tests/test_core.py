@@ -2744,7 +2744,7 @@ class CampusLiteCoreTest(OfflineTestCase):
     def test_memory_extraction_prompt_has_scoring_rubric(self) -> None:
         prompt = LlmClient().memory_extraction_system_prompt()
         self.assertIn("不要保存助手单方面说了什么", prompt)
-        self.assertIn("短期 session 上下文要宽松", prompt)
+        self.assertIn("不能把助手追问", prompt)
         self.assertIn("地点建议", prompt)
         self.assertIn("当前会话正在讨论", prompt)
         self.assertIn("confidence 评分", prompt)

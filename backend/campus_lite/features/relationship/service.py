@@ -9,7 +9,7 @@ from ...llm import LlmClient
 from ...schemas import MemoryItemPatchRequest, MemoryPaneResponse, MemoryPatchRequest
 from ...storage import Storage
 from .memory import MemoryService
-from .memory_policy import MemoryConflict
+from .memory_policy import COMPLETABLE_TYPES, MemoryConflict
 
 
 class RelationshipService:
@@ -67,8 +67,8 @@ class RelationshipService:
     ) -> MemoryPaneResponse:
         session = self._require_session(session_id)
         existing = self.storage.memory_visible_in_session(memory_id, session['visitor_id'], session['character_id'], session_id)
-        if existing and payload.status == 'completed' and (payload.memory_type or existing['memory_type']) != 'open_thread':
-            raise HTTPException(422, '只有待办或待续话题可以标记完成。')
+        if existing and payload.status == 'completed' and (payload.memory_type or existing['memory_type']) not in COMPLETABLE_TYPES:
+            raise HTTPException(422, '只有待办或旧关系记录中的约定可以标记完成。')
         if existing and existing['subject'] == 'roleplay' and payload.memory_scope in {'global', 'character'}:
             raise HTTPException(422, '扮演身份只能保留在当前会话。')
         try:

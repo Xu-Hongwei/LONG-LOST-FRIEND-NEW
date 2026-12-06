@@ -94,7 +94,7 @@ defineEmits<{
               <select v-model="memoryDraft.status">
                 <option value="active">有效（归档记录将恢复使用）</option>
                 <option value="retracted">已撤销</option>
-                <option value="completed" :disabled="memoryDraft.memory_type !== 'open_thread'">已完成</option>
+                <option value="completed" :disabled="!['open_thread', 'relationship_progress'].includes(memoryDraft.memory_type || '')">已完成（待办 / 旧约定）</option>
                 <option value="expired">已过期</option>
               </select>
             </label>

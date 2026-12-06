@@ -83,10 +83,18 @@ class MemoryLogicTest(OfflineTestCase):
         for source in [None, 'missing', self.message('我喜欢茶', 'assistant'), wrong]:
             self.assertEqual(self.extract(source), [])
 
-    def test_short_term_context_can_record_an_unconfirmed_suggestion(self):
+    def test_unconfirmed_assistant_suggestion_does_not_create_a_task(self):
         self.assertEqual(len(self.extract(None, memory_type='open_thread', confidence=.6,
-                         evidence_text='', content='当前会话待确认周末去看展')), 1)
+                         evidence_text='', content='当前会话待确认周末去看展')), 0)
         self.assertEqual(self.memory.profile(self.session), [])
+
+    def test_user_confirmed_pending_task_has_grounded_source(self):
+        text = '我答应下周整理采购清单'
+        source = self.message(text)
+        records = self.extract(source, memory_type='open_thread', content=text, evidence_text=text,
+                               confidence=.9, subject='user', memory_scope='session')
+        self.assertEqual(len(records), 1)
+        self.assertEqual(self.memory.list_memories(self.session)[0].evidence_text, text)
 
     def test_current_turn_evidence_excludes_old_user_and_assistant_text(self):
         old = '我信任你'
