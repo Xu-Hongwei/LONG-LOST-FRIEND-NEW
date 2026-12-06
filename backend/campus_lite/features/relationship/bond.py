@@ -166,11 +166,46 @@ class CharacterBondService:
         extracted: list[dict[str, Any]] | None,
         evidence_context: str,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
+        # Source deduplication, bond update and event persistence must commit together.
+        with self.storage.transaction():
+            return self._update_from_events(
+                visitor_id=visitor_id, session_id=session_id, source_message_ids=source_message_ids,
+                character=character, previous=previous, extracted=extracted, evidence_context=evidence_context,
+            )
+
+    def _update_from_events(
+        self, *, visitor_id: str, session_id: str, source_message_ids: list[str],
+        character: CharacterCard, previous: dict[str, Any],
+        extracted: list[dict[str, Any]] | None, evidence_context: str,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
         previous = self.normalize_bond(previous, character)
         accepted, rejected = self._prepare_events(extracted or [], evidence_context, source_message_ids)
+        duplicate_source = False
+        if session_id:
+            sources = [self.storage.user_message_source(mid, visitor_id, character.id, session_id)
+                       for mid in dict.fromkeys(source_message_ids)]
+            sources = [row for row in sources if row]
+            recorded = {row["id"] for row in sources
+                        if self.storage.relationship_source_recorded(visitor_id, character.id, row["id"])}
+            duplicate_source = bool(recorded)
+            grounded = []
+            for event in accepted:
+                matching = [row["id"] for row in sources if event["evidence_text"] in row["content"]]
+                if not matching:
+                    rejected.append(self._rejected_event(event, "evidence_not_in_source"))
+                elif any(mid in recorded for mid in matching):
+                    rejected.append(self._rejected_event(event, "duplicate_source"))
+                else:
+                    event["source_message_ids"] = matching
+                    grounded.append(event)
+            accepted = grounded
         historical = self.storage.list_relationship_events(visitor_id, character.id, 24)
         delta = self._reduce_delta(accepted)
-        next_bond, stage_changed, frozen = self.apply_events(previous, accepted, historical, delta, character)
+        if duplicate_source and not accepted:
+            previous = self.get_bond(visitor_id, character.id, character)
+            next_bond, stage_changed, frozen = previous, False, self._progression_frozen(historical)
+        else:
+            next_bond, stage_changed, frozen = self.apply_events(previous, accepted, historical, delta, character)
 
         bond_changed = accepted or next_bond["condition_code"] != previous["condition_code"] or (
             next_bond["condition_settle_turns"] != previous["condition_settle_turns"]
@@ -530,12 +565,8 @@ class CharacterBondService:
         user_message: str,
         assistant_reply: str,
     ) -> str:
-        recent = "\n".join(
-            str(item.get("content") or "")
-            for item in recent_messages[-8:]
-            if str(item.get("role") or "") == "user"
-        )
-        return "\n".join([recent, user_message])
+        # History helps the model interpret this turn, but cannot ground a new event.
+        return user_message
 
     def _has_boundary_signal(self, evidence_text: str) -> bool:
         normalized = self._context_key(evidence_text)
@@ -555,8 +586,7 @@ class CharacterBondService:
         return any(self._context_key(signal) in normalized for signal in signals)
 
     def _matches_context(self, evidence_text: str, evidence_context: str) -> bool:
-        evidence_key = self._context_key(evidence_text)
-        return bool(evidence_key) and evidence_key in self._context_key(evidence_context)
+        return bool(evidence_text) and evidence_text in evidence_context
 
     def _context_key(self, value: Any) -> str:
         return "".join(str(value or "").lower().split())

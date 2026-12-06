@@ -174,3 +174,30 @@ class ChatSendUsecaseTest(OfflineTestCase):
             self.assertEqual(result.status_code, 200)
             self.assertEqual(result.json(), {'request_key': 'one', 'status': 'failed',
                 'attempt_id': row['attempt_id'], 'postprocess_status': 'none', 'response': None})
+
+    def test_send_preserves_history_roles_without_repeating_current_message(self):
+        async def scenario():
+            self.storage.add_message(self.session.session_id, self.session.visitor_id, self.session.character_id, 'user', '上次的约定')
+            self.storage.add_message(self.session.session_id, self.session.visitor_id, self.session.character_id, 'assistant', '一起去看展')
+            with patch.object(self.llm, 'chat_complete', new_callable=AsyncMock, return_value='好的') as complete:
+                await self.sender.execute(self.payload(message='就按那个约定'))
+            messages = complete.call_args.args[0]
+            self.assertEqual(messages[-3:], [
+                dict(role='user', content='上次的约定'),
+                dict(role='assistant', content='一起去看展'),
+                dict(role='user', content='就按那个约定'),
+            ])
+            self.assertNotIn('就按那个约定', messages[0]['content'])
+            self.assertEqual(sum(m['content'] == '就按那个约定' for m in messages), 1)
+        asyncio.run(scenario())
+
+    def test_oversize_message_returns_400_without_model_call_or_message_write(self):
+        before = self.storage.session_messages(self.session.session_id)
+        with TestClient(self.app) as client, patch.object(self.llm, 'chat_complete', new_callable=AsyncMock) as complete, \
+                patch.object(self.llm, 'embed_texts', new_callable=AsyncMock) as embed:
+            response = client.post('/api/chat/send', json=self.payload(message='字' * 4000).model_dump())
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('预算', response.json()['detail'])
+        self.assertEqual(self.storage.session_messages(self.session.session_id), before)
+        self.assertFalse(complete.called)
+        self.assertFalse(embed.called)

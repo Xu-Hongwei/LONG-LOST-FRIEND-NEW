@@ -269,6 +269,17 @@ class CharacterStorageMixin:
             )
         return event_id
 
+    def relationship_source_recorded(self, visitor_id: str, character_id: str, message_id: str) -> bool:
+        """Check all persisted events, not just the recent scoring window."""
+        with self.connect() as conn:
+            return conn.execute(
+                """SELECT 1 FROM relationship_events AS event,
+                       json_each(event.source_message_ids_json) AS source
+                   WHERE event.visitor_id = ? AND event.character_id = ?
+                     AND event.accepted = 1 AND source.value = ? LIMIT 1""",
+                (visitor_id, character_id, message_id),
+            ).fetchone() is not None
+
     def list_relationship_events(self, visitor_id: str, character_id: str, limit: int = 24) -> list[dict[str, Any]]:
         with self.connect() as conn:
             rows = conn.execute(

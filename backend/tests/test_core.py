@@ -2813,7 +2813,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             next_bond, diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-1"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "我信你会认真解释，解释规则时给我行为依据。")],
                 character=card,
                 previous=previous,
                 extracted=[
@@ -2898,7 +2898,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             next_bond, diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-2"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "我信你。刚才那个约定我们再看看。")],
                 character=card,
                 previous=previous,
                 extracted=parsed,
@@ -2974,7 +2974,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             frozen_bond, frozen_diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-3"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "你刚才越界了。")],
                 character=card,
                 previous=previous,
                 extracted=[
@@ -2992,7 +2992,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             repaired_bond, repaired_diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-4"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "这样解释我能接受，我还是愿意信你。")],
                 character=card,
                 previous=frozen_bond,
                 extracted=[
@@ -3107,7 +3107,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             next_bond, diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-5"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "你刚才一直追问让我不舒服，你越界了。")],
                 character=card,
                 previous=previous,
                 extracted=[
@@ -3147,7 +3147,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             next_bond, diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-6"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "你这样追问让我想退开一点。")],
                 character=card,
                 previous=previous,
                 extracted=[
@@ -3176,7 +3176,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             first_warming, first_warming_diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-7"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "plain continuation")],
                 character=card,
                 previous=warming,
                 extracted=[],
@@ -3189,7 +3189,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             second_warming, second_warming_diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-8"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "another plain continuation")],
                 character=card,
                 previous=first_warming,
                 extracted=[],
@@ -3239,7 +3239,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             _, weak_boundary_diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-10"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", "Let's talk about today's plan.")],
                 character=card,
                 previous=previous,
                 extracted=[
@@ -3262,7 +3262,7 @@ class CampusLiteCoreTest(OfflineTestCase):
             _, assistant_only_diagnostics = service.update_from_events(
                 visitor_id=visitor_id,
                 session_id=session_id,
-                source_message_ids=["message-11"],
+                source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", user_only_context)],
                 character=card,
                 previous=previous,
                 extracted=[
@@ -3292,7 +3292,7 @@ class CampusLiteCoreTest(OfflineTestCase):
                     next_bond, diagnostics = service.update_from_events(
                         visitor_id=visitor_id,
                         session_id=session_id,
-                        source_message_ids=[f"calibration-message-{index}"],
+                        source_message_ids=[storage.add_message(session_id, visitor_id, card.id, "user", case["evidence_context"])],
                         character=card,
                         previous=previous,
                         extracted=case["extracted"],

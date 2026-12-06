@@ -55,6 +55,16 @@ class SessionStorageMixin:
             conn.execute("UPDATE sessions SET updated_at = datetime('now') WHERE id = ?", (session_id,))
         return message_id
 
+    def user_message_source(self, message_id: str, visitor_id: str, character_id: str, session_id: str) -> dict[str, str] | None:
+        """Read evidence only from a user message owned by this exact conversation."""
+        with self.connect() as conn:
+            row = conn.execute(
+                """SELECT id, content FROM messages WHERE id = ? AND visitor_id = ?
+                   AND character_id = ? AND session_id = ? AND role = 'user'""",
+                (message_id, visitor_id, character_id, session_id),
+            ).fetchone()
+        return dict(row) if row else None
+
     def get_message(self, message_id: str) -> dict[str, str] | None:
         with self.connect() as conn:
             row = conn.execute(

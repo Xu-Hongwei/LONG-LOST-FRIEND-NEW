@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from typing import Any
 
@@ -34,11 +35,19 @@ class LlmParsingMixin:
             content = str(item.get("content") or "").strip()
             if memory_type not in allowed or not content:
                 continue
+            try:
+                confidence = float(0.6 if item.get("confidence") is None else item["confidence"])
+                importance = float(0.5 if item.get("importance") is None else item["importance"])
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(confidence) or not math.isfinite(importance):
+                continue
             cleaned.append({
                 "memory_type": memory_type,
                 "content": content[:420],
-                "confidence": max(0.0, min(1.0, float(item.get("confidence") or 0.6))),
-                "importance": max(0.0, min(1.0, float(item.get("importance") or 0.5))),
+                "confidence": max(0.0, min(1.0, confidence)),
+                "importance": max(0.0, min(1.0, importance)),
+                "evidence_text": str(item.get("evidence_text") or "").strip()[:420],
             })
         return cleaned[:5]
 

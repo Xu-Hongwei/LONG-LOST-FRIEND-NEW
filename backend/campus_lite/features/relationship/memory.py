@@ -107,13 +107,26 @@ class MemoryService:
         source_message_id: str, extracted: list[dict[str, Any]],
     ) -> list[tuple[str, str]]:
         stored: list[tuple[str, str]] = []
+        source = self.storage.user_message_source(source_message_id, visitor_id, character_id, session_id) if source_message_id else None
+        source_text = source["content"] if source else ""
         for item in extracted:
             content = str(item.get("content") or "").strip()
             memory_type = str(item.get("memory_type") or "").strip()
             if not content or not memory_type:
                 continue
-            confidence = float(0.6 if item.get("confidence") is None else item["confidence"])
-            importance = float(0.5 if item.get("importance") is None else item["importance"])
+            try:
+                confidence = float(0.6 if item.get("confidence") is None else item["confidence"])
+                importance = float(0.5 if item.get("importance") is None else item["importance"])
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(confidence) or not math.isfinite(importance):
+                continue
+            if not 0.4 <= confidence <= 1.0 or not 0.35 <= importance <= 1.0:
+                continue
+            if memory_type in PROFILE_MEMORY_TYPES:
+                evidence = str(item.get("evidence_text") or "").strip()
+                if confidence < 0.8 or not evidence or evidence not in source_text:
+                    continue
             memory_id = self.storage.add_memory(
                 visitor_id,
                 session_id,

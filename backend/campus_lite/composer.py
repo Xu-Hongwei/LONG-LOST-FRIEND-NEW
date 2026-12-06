@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from .setting_types import setting_label
@@ -12,6 +12,10 @@ MAX_CONTEXT_BUDGET = 3200
 LOCAL_TZ = timezone(timedelta(hours=8))
 
 
+class ContextBudgetExceeded(ValueError):
+    """Required context cannot fit without silently losing user instructions."""
+
+
 @dataclass(frozen=True)
 class ComposeInput:
     character: CharacterCard
@@ -19,8 +23,8 @@ class ComposeInput:
     user_message: str
     memories: list[MemoryItem]
     recent_summary: str
-    profile_memories: list[MemoryItem] = field(default_factory=list)
-    recall_memories: list[MemoryItem] = field(default_factory=list)
+    profile_memories: list[MemoryItem] | None = None
+    recall_memories: list[MemoryItem] | None = None
     manual_note: str = ""
     live_state: str = ""
     relationship_memory: str = ""
@@ -29,55 +33,85 @@ class ComposeInput:
 
 class ContextComposer:
     def compose(self, request: ComposeInput) -> list[ContextSlot]:
-        profile_memories = request.profile_memories or request.memories
-        recall_memories = request.recall_memories or request.memories
+        profile_memories = request.memories if request.profile_memories is None else request.profile_memories
+        recall_memories = request.memories if request.recall_memories is None else request.recall_memories
+        recalled = {(item.memory_scope, item.memory_type, item.content) for item in recall_memories[:8]}
+        profile_memories = [item for item in profile_memories
+                            if (item.memory_scope, item.memory_type, item.content) not in recalled]
+        history = self._history_slots(request.recent_messages)
         slots = [
             self._slot("persona.identity", self._persona_identity(request.character), 100),
-            self._slot("persona.personality", self._persona_personality(request.character), 99),
-            self._slot("persona.scenario", self._persona_scenario(request.character), 97),
-            self._slot("persona.interaction_policy", self._persona_interaction_policy(request.character), 96),
+            self._slot("persona.background", self._persona_background(request.character), 65),
+            self._slot("persona.personality", self._persona_personality(request.character), 85),
+            self._slot("persona.scenario", self._persona_scenario(request.character), 84),
+            self._slot("persona.interaction_policy", self._persona_interaction_policy(request.character), 94),
             self._slot("persona.relationship_memory", request.relationship_memory, 94),
-            self._slot("persona.live_state", request.live_state, 95),
-            self._slot("persona.speech_style", self._persona_voice(request.character), 98),
+            self._slot("persona.live_state", request.live_state, 85),
+            self._slot("persona.speech_style", self._persona_voice(request.character), 90),
             self._slot("persona.boundaries", self._persona_boundaries(request.character), 97),
-            self._slot("persona.examples", self._persona_examples(request.character), 84),
+            self._slot("persona.examples", self._persona_examples(request.character), 70),
             self._slot("memory.profile", self._memory_profile(profile_memories), 88),
-            self._slot("memory.recall", self._memory_recall(recall_memories), 86),
-            self._slot("memory.recent_summary", request.recent_summary or "暂无会话摘要。", 82),
-            self._slot("memory.manual_note", request.manual_note, 90),
-            self._slot("chat.recent_messages", self._recent_messages(request.recent_messages), 78),
+            self._slot("memory.recall", self._memory_recall(recall_memories), 90),
+            self._slot("memory.recent_summary", request.recent_summary or "暂无会话摘要。", 60),
+            self._slot("memory.manual_note", request.manual_note, 100),
+            *[slot for turn in history for slot in turn],
             self._slot("user.current_message", request.user_message, 96, role="user"),
             self._slot("response.rules", self._response_rules(), 99),
             self._slot("session.time_awareness", request.time_awareness, 93),
         ]
         included = [slot for slot in slots if slot.content.strip()]
-        return self._apply_budget(included)
+        protected = {"persona.identity", "persona.boundaries", "memory.manual_note", "user.current_message", "response.rules"}
+        complete_turns = [turn for turn in history if {slot.role for slot in turn} == {"user", "assistant"}]
+        latest = complete_turns[-1] if complete_turns else (history[-1] if history else [])
+        protected.update(slot.key for slot in latest)
+        return self._apply_budget(included, protected, history)
 
     def render_messages(self, slots: list[ContextSlot]) -> list[dict[str, str]]:
         system_chunks: list[str] = []
+        history: list[dict[str, str]] = []
         user_content = ""
         for slot in slots:
             if not slot.included:
                 continue
-            if slot.role == "user":
+            if slot.key == "user.current_message":
                 user_content = slot.content
+            elif slot.role in {"user", "assistant"}:
+                history.append({"role": slot.role, "content": slot.content})
             else:
                 system_chunks.append(f"[{slot.key}]\n{slot.content}")
         return [
             {"role": "system", "content": "\n\n".join(system_chunks)},
+            *history,
             {"role": "user", "content": user_content},
         ]
 
-    def _apply_budget(self, slots: list[ContextSlot]) -> list[ContextSlot]:
-        used = sum(slot.token_budget for slot in slots)
+    def _apply_budget(self, slots: list[ContextSlot], protected: set[str], history: list[list[ContextSlot]]) -> list[ContextSlot]:
+        # Include system message framing as well as per-slot labels/framing.
+        required = 4 + sum(slot.token_budget for slot in slots if slot.key in protected)
+        if required > MAX_CONTEXT_BUDGET:
+            raise ContextBudgetExceeded("当前消息、最近一轮对话或必要角色约束过长，无法在上下文预算内完整保留；请精简消息、角色边界或会话备注后重试。")
+        history_keys = {slot.key for turn in history for slot in turn}
+        groups = [turn for turn in history if not any(slot.key in protected for slot in turn)]
+        groups.extend([slot] for slot in slots if slot.key not in protected and slot.key not in history_keys)
+        groups.sort(key=lambda group: (min(slot.priority for slot in group), -sum(slot.token_budget for slot in group)))
+        used = 4 + sum(slot.token_budget for slot in slots)
         while used > MAX_CONTEXT_BUDGET:
-            candidates = [slot for slot in slots if slot.included and slot.priority < 95]
-            if not candidates:
-                break
-            loser = min(candidates, key=lambda item: (item.priority, -item.token_budget))
-            loser.included = False
-            used = sum(slot.token_budget for slot in slots if slot.included)
+            for loser in groups.pop(0):
+                loser.included = False
+                used -= loser.token_budget
         return slots
+
+    def _history_slots(self, messages: list[dict[str, str]]) -> list[list[ContextSlot]]:
+        turns: list[list[ContextSlot]] = []
+        for item in messages:
+            role = item.get("role")
+            if role not in {"user", "assistant"} or not item.get("content", "").strip():
+                continue
+            if role == "user" or not turns:
+                turns.append([])
+            turn = turns[-1]
+            turn.append(self._slot(f"chat.recent_messages.{len(turns) - 1}.{len(turn)}", item["content"], 80 + len(turns), role=role))
+        return turns
 
     def _slot(self, key: str, content: str, priority: int, role: str = "system") -> ContextSlot:
         text = (content or "").strip()
@@ -86,7 +120,7 @@ class ContextComposer:
             content=text,
             role=role,
             priority=priority,
-            token_budget=self._estimate_budget(text),
+            token_budget=self._estimate_budget(text) + 4 + (self._estimate_budget(f"[{key}]") if role == "system" else 0),
             included=bool(text),
         )
 
@@ -94,15 +128,20 @@ class ContextComposer:
         if not text:
             return 1
         cjk_chars = len(re.findall(r"[\u4e00-\u9fff]", text))
-        ascii_words = len(re.findall(r"[A-Za-z0-9_]+", text))
+        ascii_chunks = re.findall(r"[A-Za-z0-9_]+", text)
+        ascii_budget = sum(max(1.3, len(chunk) / 4) for chunk in ascii_chunks)
         other_chars = len(re.sub(r"[\u4e00-\u9fffA-Za-z0-9_\s]", "", text))
-        return max(1, int(cjk_chars * 1.1 + ascii_words * 1.3 + other_chars * 0.5))
+        return max(1, int(cjk_chars * 1.1 + ascii_budget + other_chars * 0.5))
 
     def _persona_identity(self, card: CharacterCard) -> str:
-        backstory = card.backstory or {}
-        basics = [
+        return "\n".join([
             f"你正在扮演虚构聊天角色“{card.name}”。题材类型：{setting_label(card.setting_type)}。",
             f"定位：{card.archetype}。一句话：{card.tagline}。",
+        ])
+
+    def _persona_background(self, card: CharacterCard) -> str:
+        backstory = card.backstory or {}
+        basics = [
             f"角色简介：{card.bio}",
         ]
         for key, label in [
@@ -259,11 +298,6 @@ class ContextComposer:
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed.astimezone(timezone.utc)
-
-    def _recent_messages(self, messages: list[dict[str, str]]) -> str:
-        if not messages:
-            return "这是这段会话的开头。"
-        return "\n".join(f"{item['role']}: {item['content']}" for item in messages[-10:])
 
     def _response_rules(self) -> str:
         return (

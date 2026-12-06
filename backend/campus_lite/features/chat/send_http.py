@@ -2,6 +2,7 @@
 import logging
 
 from fastapi import BackgroundTasks, HTTPException
+from ...composer import ContextBudgetExceeded
 
 from ...schemas import ChatRequestStatus, ChatResponse, SendMessageRequest
 from ...storage_parts.chat_requests import ChatRequestConflict
@@ -24,7 +25,7 @@ async def send_message(
 ) -> ChatResponse | ChatRequestStatus:
     try:
         outcome = await sender.execute(payload)
-    except EmptyMessage as exc:
+    except (EmptyMessage, ContextBudgetExceeded) as exc:
         raise HTTPException(400, str(exc)) from exc
     except ChatResourceNotFound as exc:
         raise HTTPException(404, str(exc)) from exc

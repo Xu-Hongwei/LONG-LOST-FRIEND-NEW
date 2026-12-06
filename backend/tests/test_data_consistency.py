@@ -59,11 +59,10 @@ class DataConsistencyTest(OfflineTestCase):
         self.storage.update_memory_item(memory_id, self.visitor, 'character', self.session, confidence=.9)
         self.assertEqual(self.memory.list_memories(self.session)[0].importance, 0)
 
-    def test_extracted_zero_scores_are_not_replaced(self):
+    def test_extracted_zero_scores_are_not_promoted_into_long_term_memory(self):
         self.memory.add_extracted(self.visitor, self.session, 'character', None, [
             {'memory_type': 'user_preference', 'content': 'likes tea', 'confidence': 0, 'importance': 0}])
-        item = self.memory.list_memories(self.session)[0]
-        self.assertEqual((item.confidence, item.importance), (0, 0))
+        self.assertEqual(self.memory.list_memories(self.session), [])
 
     def test_embedding_failure_removes_old_vector_but_preserves_keyword_content(self):
         memory_id = self.add_memory()

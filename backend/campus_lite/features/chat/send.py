@@ -9,7 +9,7 @@ import time
 import uuid
 
 from ...characters import CharacterStore
-from ...composer import ComposeInput, ContextComposer
+from ...composer import ComposeInput, ContextComposer, ContextBudgetExceeded, MAX_CONTEXT_BUDGET
 from ...llm import LlmClient
 from ...llm_parts.results import model_result
 from ...schemas import ChatMessage, ChatRequestStatus, ChatResponse, CharacterCard, SendMessageRequest
@@ -62,6 +62,8 @@ class SendMessage:
         text = payload.message.strip()
         if not text:
             raise EmptyMessage("Message is empty")
+        if self.composer._estimate_budget(text) + 8 > MAX_CONTEXT_BUDGET:
+            raise ContextBudgetExceeded("消息超过上下文预算，请缩短后重试。")
         key = payload.request_key or uuid.uuid4().hex
         try:
             receipt, claimed = self.storage.claim_chat_request(payload.visitor_id, payload.session_id, key, text, payload.retry_attempt)
@@ -108,7 +110,8 @@ class SendMessage:
         )
         profile_memories = self.memory.profile(payload.session_id, 10)
         prompt_memories = self.memory.merge_for_prompt(profile_memories, recall)
-        recent = self.storage.recent_messages(payload.session_id, 12)
+        recent = [message for message in self.storage.session_messages(payload.session_id, 12)
+                  if message["id"] != user_message_id]
         session = self.storage.get_session(payload.session_id)
         summary = session["recent_summary"] if session else ""
         current_state = self.character_state.get_state(payload.session_id, card)
