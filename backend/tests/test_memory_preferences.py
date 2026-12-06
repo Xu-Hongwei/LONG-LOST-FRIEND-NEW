@@ -175,3 +175,40 @@ class PreferenceMemoryTest(OfflineTestCase):
                             context=self.snapshot(), preference_target='general', memory_scope='global')
         self.assertEqual(result.changed_count, 1)
         self.assertEqual(self.items()[mid].memory_scope, 'character')
+
+    def test_preference_body_uses_evidence_not_invented_order_counts_or_intensity(self):
+        cases = [
+            ('和你聊天时，我喜欢听一点原因。', '用户要求先解释再结论，每次必须三句话'),
+            ('平时请简短一些。', '用户要求所有问题只回答一句'),
+            ('谈到工作时少问私人问题，其他话题不受限。', '用户禁止任何提问'),
+            ('以后先给结论，再给两条依据。', '用户偏好简短回答'),
+        ]
+        for text, invented in cases:
+            result = self.apply(text, content=invented, preference_target='current_character')
+            row = self.items()[result.records[0][0]]
+            self.assertEqual(row.content, text)
+            self.assertEqual(result.records[0][1], text)  # Embedding input also stays faithful.
+            self.assertEqual(row.evidence_text, text)
+
+    def test_correction_uses_quote_and_restore_cannot_rewrite_it(self):
+        mid = self.apply('平时喜欢咖啡').records[0][0]
+        text = '现在不喜欢咖啡了，只喜欢绿茶'
+        result = self.apply(text, content='用户只喜欢早上喝绿茶，不能加糖', operation='replace',
+                            target_memory_id=mid, context=self.snapshot())
+        self.assertEqual(result.records, [(mid, text)])
+        self.apply('撤销这个偏好', operation='retract', target_memory_id=mid, context=self.snapshot())
+        result = self.apply('恢复刚才撤销的那个偏好', operation='restore', target_memory_id=mid,
+                            content='必须每天喝三杯绿茶', context=self.snapshot())
+        self.assertEqual(result.records, [(mid, text)])
+        self.assertEqual(self.items()[mid].revision, 4)
+
+    def test_long_preference_evidence_is_rejected_instead_of_truncating_conditions(self):
+        text = '我喜欢解释' + '一' * 420 + '但不是每次都要'
+        result = self.apply(text)
+        self.assertEqual(result.rejected, ['preference_evidence_too_long'])
+        self.assertEqual(self.items(), {})
+        # At the supported boundary the condition at the end must remain intact.
+        accepted = '我喜欢解释' + '一' * 408 + '但不是每次都要'
+        self.assertEqual(len(accepted), 420)
+        mid = self.apply(accepted, content='每次都详细解释').records[0][0]
+        self.assertEqual(self.items()[mid].content, accepted)

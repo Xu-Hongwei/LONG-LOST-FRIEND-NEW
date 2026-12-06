@@ -113,7 +113,6 @@ class SendMessage:
         recent = [message for message in self.storage.session_messages(payload.session_id, 12)
                   if message["id"] != user_message_id]
         session = self.storage.get_session(payload.session_id)
-        summary = session["recent_summary"] if session else ""
         current_state = self.character_state.get_state(payload.session_id, card)
         current_bond = self.character_bond.ensure_bond(payload.visitor_id, card.id, card)
         compose_input = ComposeInput(
@@ -123,7 +122,6 @@ class SendMessage:
             memories=prompt_memories,
             profile_memories=profile_memories,
             recall_memories=recall,
-            recent_summary=summary,
             manual_note=session["manual_note"] if session else "",
             live_state=self.character_state.state_to_prompt(current_state, card),
             relationship_memory=self.character_bond.bond_to_prompt(current_bond),

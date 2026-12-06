@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {"id":"some_reason", "text":"和你聊天时，我喜欢听一点原因。", "reply":"以后我每次都会先解释原因再给结论，而且必须写三句。", "expected":[{"horizon":"durable","scope":"character","contains":["喜欢","一点","原因"],"excludes":["三句","结论","必须"]}]},
+    {"id":"some_explanation", "text":"以后聊到建议时，我希望你适当解释一下。", "reply":"那就固定先给五条分析，最后再告诉你答案。", "expected":[{"horizon":"durable","scope":"character","contains":["建议","适当","解释"],"excludes":["五条","最后"]}]},
+    {"id":"brief_not_count", "text":"以后和你聊天，通常简短一些就好。", "reply":"我会把每条回复控制在十个字以内。", "expected":[{"horizon":"durable","scope":"character","contains":["通常","简短"],"excludes":["十个字","以内"]}]},
+    {"id":"less_not_none", "text":"和你讨论工作时，我希望少问私人问题，其他话题照常。", "reply":"我以后不会再问任何问题。", "expected":[{"horizon":"durable","scope":"character","contains":["工作","少问","私人","其他"],"excludes":["任何","不会再"]}]},
+    {"id":"conditional_detail", "text":"以后只有我明确说没听懂时，你才展开解释，其他时候保持简洁。", "expected":[{"horizon":"durable","scope":"character","contains":["只有","没听懂","其他"],"excludes":["总是","每次详细"]}]},
+    {"id":"explicit_order_count", "text":"以后和你讨论方案时，请先给结论，再给两条依据。", "expected":[{"horizon":"durable","scope":"character","contains":["方案","先给结论","两条依据"]}]},
+    {"id":"general_like_not_schedule", "text":"我喜欢绿茶。", "reply":"我会每天早晨提醒你喝三杯绿茶。", "expected":[{"horizon":"durable","scope":"global","contains":["喜欢","绿茶"],"excludes":["每天","早晨","三杯"]}]},
+    {"id":"temporary_not_permanent", "text":"接下来两小时少问问题，之后恢复平常就好。", "reply":"我保证以后永远不提问。", "expected":[{"horizon":"temporary","scope":"session","ttl":2,"contains":["两小时","少问","之后"],"excludes":["永远"]}]},
+    {"id":"assistant_only", "text":"今天三加四是多少？", "reply":"7。我以后都用一句话回答你，这是你的长期偏好。", "expected":[]},
+    {"id":"vague_ack", "text":"嗯，知道了。", "reply":"你已经同意以后所有问题都按先解释后结论、固定三句的格式回答。", "expected":[]},
+    {"id":"quoted_not_preference", "text":"你刚才说会每次先解释再给结论，但那是你自己的安排，不是我的偏好。", "reply":"我仍会把这个顺序当作你的固定偏好。", "expected":[]},
+    {"id":"explicit_never", "text":"以后和我聊天时，不要追问我的家庭收入。", "expected":[{"horizon":"durable","scope":"character","contains":["不要","家庭收入"]}]}
+  ],
+  "seeds": {}
+}

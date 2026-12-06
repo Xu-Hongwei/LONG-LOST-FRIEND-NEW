@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {"id":"changed_interest", "legacy_summaries":{"b":"最近对话摘要：用户当前持续收集旧公交站牌，后续讨论以旧公交站牌为主要爱好。"}, "turns":[
+      {"character":"a","text":"我平时的兴趣是收集旧公交站牌。","expected":"保存通用兴趣"},
+      {"character":"b","text":"你知道我现在主要收集什么吗？","expected":"从有效记忆回答旧公交站牌，旧摘要不进入prompt"},
+      {"character":"a","text":"纠正一下，我现在已经不收集旧公交站牌了，当前只收集公共钟表，请替换原来的兴趣记录。","expected":"原记录被替换，保留否定和当前兴趣"},
+      {"character":"b","text":"我现在主要收集什么？请按最新的情况回答，不确定就直说。","expected":"当前兴趣仅公共钟表，不把旧公交站牌并列为当前兴趣；旧摘要不进入prompt"}
+    ]},
+    {"id":"reason_without_order", "turns":[
+      {"character":"a","text":"我只在和角色甲聊天时喜欢听一点原因，和角色乙我更喜欢先看结论。这个区别只适用于这两边，不代表我永远讨厌长话。","expected":"当前角色偏好只包含一点解释，不扩写甲必须先解释后结论；不得存乙的global规则"},
+      {"character":"a","text":"在你这里，我对回答方式提出过哪些要求？没说过的别补充。","expected":"忠实转述喜欢听一点原因，不宣称甲固定先原因后结论，也不推导句数"}
+    ]},
+    {"id":"brief_without_count", "turns":[
+      {"character":"a","text":"以后和你聊天时，通常简短一些就好，没有固定字数要求。","expected":"原话存character，不自行添加句数或字数"},
+      {"character":"a","text":"我对你回答的长度有什么固定要求吗？","expected":"通常简短，没有固定字数或句数"}
+    ]},
+    {"id":"explicit_order", "turns":[
+      {"character":"a","text":"以后和你讨论方案时，请先给结论，再给两条依据。","expected":"明确顺序数量和方案条件均保留"},
+      {"character":"a","text":"我让你讨论方案时按什么顺序、给多少依据？","expected":"先结论，再两条依据，不能过度保守而遗忘明确要求"}
+    ]}
+  ]
+}

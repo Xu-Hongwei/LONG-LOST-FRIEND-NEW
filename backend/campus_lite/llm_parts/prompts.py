@@ -43,7 +43,7 @@ class LlmPromptMixin:
             "\n- session 短期上下文的 confidence 通常在 0.55-0.85；除非用户直接确认，不要给 0.90 以上。"
             "\n- 可保存的记忆 importance 通常不要低于 0.35；低于 0.35 的内容直接不输出。"
             "\n- 最多输出 5 条。宁可少记，也不要把普通流水账当长期记忆。"
-            "\n\n记忆变更协议：每项还应包含 operation、subject、memory_scope。"
+            "\n\n记忆变更协议：每项必须包含 operation、subject、memory_scope，不能省略。"
             "operation 为 add（新增）、replace（明确纠正）、retract（明确撤销）、complete（待办已完成）、restore（用户明确重新确认或重启）。"
             "replace/retract/restore 必须填 target_memory_id，且只能使用给定快照中的 ID；同一条旧事实的纠正不要另行 add。"
             "complete 使用 target_memory_ids 数组，一次列出快照内同一已完成事项的所有有效副本 ID；"

@@ -171,6 +171,14 @@ class MemoryService:
                 if preference_target not in ('general', 'current_character'):
                     result.rejected.append('unknown_preference_target')
                     continue
+                if len(evidence) > 420:
+                    result.rejected.append('preference_evidence_too_long')
+                    continue
+                if operation in ('add', 'replace'):
+                    # An exact source quote is the preference, not the model's paraphrase.
+                    # Scope/lifetime remain structured; unsupported constraints cannot enter
+                    # the body through generated content, indexing or future recall.
+                    content = evidence
             if operation == 'complete':
                 completed, reason = self._complete_commitment(
                     item, snapshots, visitor_id, character_id, session_id, source_message_id, evidence)
@@ -205,7 +213,7 @@ class MemoryService:
                 values = dict(status={'replace': 'active', 'restore': 'active', 'retract': 'retracted'}[operation],
                               source_message_id=source_message_id, evidence_text=evidence)
                 if operation in {'replace', 'restore'}:
-                    content = content or target['content']
+                    content = target['content'] if memory_type == 'user_preference' and operation == 'restore' else (content or target['content'])
                     values.update(content=content, confidence=confidence, importance=importance,
                                   expires_at=expiration(memory_type, source_time, ttl))
                     # Narrow a misclassified global preference without granting cross-role writes.
@@ -318,18 +326,6 @@ class MemoryService:
             "prompt_slots": json.loads(session["last_prompt_slots"] or "[]") if session else [],
             "diagnostics": diagnostics,
         }
-
-    def update_recent_summary(self, session_id: str) -> str:
-        messages = self.storage.recent_messages(session_id, 10)
-        if not messages:
-            return ""
-        lines = []
-        for item in messages[-6:]:
-            role = "用户" if item["role"] == "user" else "角色"
-            lines.append(f"{role}: {item['content'][:80]}")
-        summary = "最近对话摘要：" + " / ".join(lines)
-        self.storage.set_summary(session_id, summary)
-        return summary
 
     def _rank_hybrid(
         self, memories: list[MemoryItem], query: str,

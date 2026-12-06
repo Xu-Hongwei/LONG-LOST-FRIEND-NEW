@@ -165,6 +165,10 @@ async def run(output, case_ids=None, fixture_path=FIXTURE):
             for case in cases:
                 sessions = {alias: service.create_session(CreateSessionRequest(visitor_id=f"eval_{case['id']}",
                                             character_id=f'eval_{alias}')) for alias in ('a', 'b')}
+                # Synthetic legacy summaries reproduce stale cross-session context without
+                # changing the normal sender or touching a user's database.
+                for alias, summary in case.get('legacy_summaries', {}).items():
+                    storage.set_summary(sessions[alias].session_id, summary)
                 for index, turn in enumerate(case['turns'], 1):
                     if recorder.stop or len(recorder.calls) >= MAX_HTTP_CALLS:
                         break

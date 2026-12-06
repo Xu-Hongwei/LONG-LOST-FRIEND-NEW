@@ -166,12 +166,8 @@ class RelationshipPostprocessService:
                         vectors = await self.llm.embed_texts([content for _, content in memory_records])
                         self.memory.store_embeddings(memory_records, vectors, self.llm.embedding_provider_name() if vectors else None)
                         embedded_count = len(vectors)
-                    with self.storage.transaction():
-                        session = self.storage.get_session(session_id)
-                        frozen = bool(session["frozen"]) if session else True
-                        if not frozen and (extracted or len(self.storage.recent_messages(session_id, 20)) >= 6):
-                            self.memory.update_recent_summary(session_id)
-                            summary_updated = True
+                    session = self.storage.get_session(session_id)
+                    frozen = bool(session["frozen"]) if session else True
                     set_stage(
                         "memory",
                         {

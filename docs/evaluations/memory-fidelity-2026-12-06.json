@@ -1,0 +1,1853 @@
+{
+  "date": "2026-12-06",
+  "baseline_commit": "99069ca",
+  "offline": {
+    "targeted": 92,
+    "full_backend": 610,
+    "final_targeted_and_core": 223,
+    "full_run_note": "Full run preceded final prompt refinements; final targeted/core checks include them."
+  },
+  "http_calls": 134,
+  "usage": {
+    "prompt_tokens": 196037,
+    "completion_tokens": 22879,
+    "total_tokens": 218916
+  },
+  "limitations": [
+    "No 400-turn rerun or baseline rescoring.",
+    "v1 failure and missing-subject degradation are retained; v2 follows explicit prompt changes.",
+    "Exact preference body does not guarantee correct semantic type, evidence selection, subject or scope.",
+    "Existing stored preferences are not rewritten; restore preserves their original body.",
+    "v2 target checks passed; extra response explanations and questions remain."
+  ],
+  "runs": [
+    {
+      "version": "v1",
+      "kind": "extraction",
+      "artifacts": "runtime\\preference-fidelity-20261206-v1",
+      "fixture_sha256": "9d94a4ff9943cdb9dd6d815dc8077315f4e3dc23b8e1c126becd7dc244e37089",
+      "source_hashes": {
+        "backend\\campus_lite\\__init__.py": "7133794b0793a0f19b26509354f0bc1c2f3b51ac492352f6cc9a499cff818b23",
+        "backend\\campus_lite\\api.py": "cf9fc9f579ab1948f7d6145671b2848c8275085a2635e88ac27cb7fbccadd0fa",
+        "backend\\campus_lite\\api_responses.py": "fd0f9b39dfabe4e1f3e02d3be90f0f805d58421785407b1ee0b6fa8fecc894b3",
+        "backend\\campus_lite\\app.py": "7afcd55e41de13df77c04927e18c6e2f8e1018c759fba523515a4e2db54e90b5",
+        "backend\\campus_lite\\bond.py": "40ef33f91b1d8f74e18357a2f21a900f04bf02ebe97d47a52811e0d61015188f",
+        "backend\\campus_lite\\characters.py": "4dcad2eb40e93eb91e0ad8a83c87cfc3627e60ac6bedcd9496c423fd8cce88f1",
+        "backend\\campus_lite\\composer.py": "745a30c81ce4bc888ff94d64033b92e5db0ad5131ebf7f598eda15154581e31a",
+        "backend\\campus_lite\\features\\__init__.py": "e82b850aac009719f339668559b3a90334976d7bb3c13dd3a46f7b8d495a59b2",
+        "backend\\campus_lite\\features\\characters\\__init__.py": "a35ebb4db4cf3e9f572475a06407b3dde4bafa3c124c7d6bce57b34a375e5915",
+        "backend\\campus_lite\\features\\characters\\draft.py": "897cedaf8849135da81234d373bc9d87c3c45b1cbc0b7426c761772d4de60fc1",
+        "backend\\campus_lite\\features\\characters\\draft_parsing.py": "817e12aee6d78bfab918d0d8f48d976997d363bc4a52c784595e98fc6cc20e4e",
+        "backend\\campus_lite\\features\\characters\\draft_policy.py": "f11038523f6d4c794509c56f925f637f4f658b4063f49234c91186018d9ae581",
+        "backend\\campus_lite\\features\\chat\\__init__.py": "eabf8770de0e8d07e3506529ce1b7fdfffe39f59b5281a1482486f4b86aacf0a",
+        "backend\\campus_lite\\features\\chat\\routes.py": "323cf1d93c1793e67d2cfd69a2564a5892bc7acb6b04eecfed37931e33fb2114",
+        "backend\\campus_lite\\features\\chat\\send.py": "23988ad412e14e8db7862ca97aeb1bacfa9be28a73cf159952991f2239eb82cc",
+        "backend\\campus_lite\\features\\chat\\send_contracts.py": "06826a6b7cdfda3c246e2e8a5e55515dc6fd39d22a1bd920ee18bccebdb0b88d",
+        "backend\\campus_lite\\features\\chat\\send_http.py": "526ec868efbbc3ab802e085faf09a32e0619fd8bd26a50f73500f411b82f1539",
+        "backend\\campus_lite\\features\\chat\\service.py": "f6c70469fd31dba43b4040621f1eb85ee037f267509762a538ca6a5f4b2fdf60",
+        "backend\\campus_lite\\features\\chat\\time_awareness.py": "721fc8f2faa3609d44e98c431e98d2a1756eebfb180e285f2aff776e51e2d95c",
+        "backend\\campus_lite\\features\\novel\\__init__.py": "e1846f025d3afd6d367ef1b3b87c1d2d44aa6615ebd669230e6e3186bf251d18",
+        "backend\\campus_lite\\features\\novel\\audit.py": "24216ab5935a996fc97414017cf3091037c267c119519087f3f9a002b16e05e3",
+        "backend\\campus_lite\\features\\novel\\canvas.py": "ed4664564c812c1f8a47f428cb4065354f217a3825049913246145542cbad061",
+        "backend\\campus_lite\\features\\novel\\canvas_access.py": "0630571f797db9563b91d330da61ef035b283c6b84adc6ae57bb6c8466029d78",
+        "backend\\campus_lite\\features\\novel\\canvas_defaults.py": "92a97732ab6b6865ced3eb140e869c4bd18ce46edc214907c4e1ea8324103ec1",
+        "backend\\campus_lite\\features\\novel\\canvas_parsing.py": "fbd1b27d90b892cfadeabd85883364276107d405e52dbd6d4fb8e4015a347de5",
+        "backend\\campus_lite\\features\\novel\\canvas_planning.py": "bd6354c39c8aa3799a7e1abb224dee0c597834fce401edcaf34868cc63481b3a",
+        "backend\\campus_lite\\features\\novel\\canvas_prompting.py": "a7dd3fe440363726d6383294392af0025cc8a426ef6215fa0724f60414f257ad",
+        "backend\\campus_lite\\features\\novel\\canvas_sync.py": "5cfb5e4a5a40d75872c7c994e75787f2b4b4104dcd9790e5ffc5f7fcaf43472d",
+        "backend\\campus_lite\\features\\novel\\chapter_planning.py": "7cf3ce8cc9fc60b744a72ed2c8e7b79b415bc9180b7b93e1d9f32450b10030c5",
+        "backend\\campus_lite\\features\\novel\\concurrency.py": "9dead70cb1a252aa3b376384b945e3aad07d98db79d7e139a7f824a34d282238",
+        "backend\\campus_lite\\features\\novel\\config.py": "435d19d18285ee8824b03d649d7d70f8e465939c0db58dd297f41b721b7f2ace",
+        "backend\\campus_lite\\features\\novel\\continuity.py": "97959e0daf04236b26a3ac647f2f78576a391eb65764f465b7fd07d446d0a3b1",
+        "backend\\campus_lite\\features\\novel\\event_pool.py": "a9689aaee8b376790d2cc5ecd445d2a7645234650436751bbd2cbf70229cf2c8",
+        "backend\\campus_lite\\features\\novel\\event_pool_edit.py": "a6ffec0e4d6f4bb1c7f2f26a161aec1e42f01e5cdff879d67e81dc87e888b35c",
+        "backend\\campus_lite\\features\\novel\\generation.py": "45a59b996189ae2903832a2cd2f9c949d9a8b19f9dbc05fb79c38e1790b3fbff",
+        "backend\\campus_lite\\features\\novel\\generation_beats.py": "34c06c7f74624ea134e31fb20bb327337529f16d5c09f2fab640412a607f2973",
+        "backend\\campus_lite\\features\\novel\\generation_context.py": "9b2177ddb6e322c26cb70a4da60cfb5af6d0d7c3f7b5a9c4aecf9fa88214f4d8",
+        "backend\\campus_lite\\features\\novel\\generation_mock.py": "72f6161a96a8732ece63759b84246c2acf8b32cd31f0fda4a14b6bde93ff0a2b",
+        "backend\\campus_lite\\features\\novel\\generation_postprocess.py": "12eadc206c981754903b721bf96ee162b08f707dba230dc0d1c1f2d33d9e19a3",
+        "backend\\campus_lite\\features\\novel\\generation_response.py": "d42d5e74e51466d7b8d3316314ef0c40069037ce86fbe4cc30d4f5348433ca0e",
+        "backend\\campus_lite\\features\\novel\\handoff.py": "269fea1873dc24ee1747a226d926ee547cfccb184f3bd2a14e8a23ba9ae1a4d9",
+        "backend\\campus_lite\\features\\novel\\optimizer.py": "acc03298e0583cffb788e8a4029706221da3f7b57261b3e0ce09143e4a1c2fcb",
+        "backend\\campus_lite\\features\\novel\\plan_repair.py": "6fc8485372bef40309ae13d8b3e1e0057d3d4c667fa18a8587be5eaf31d4d826",
+        "backend\\campus_lite\\features\\novel\\plan_review.py": "5a19afc567d9b229b52878a0e319fc396567e0fcc97f35754ca0ea2a96cc67c6",
+        "backend\\campus_lite\\features\\novel\\progression.py": "9411e7fc1f5ddac867b60884e753a0faa0d707f0bc5724f806d31e41bcd71700",
+        "backend\\campus_lite\\features\\novel\\project.py": "37626a6f375080ff4bc18a506c2e3670b1f1a928396deb8e164f1e897a0f4cb8",
+        "backend\\campus_lite\\features\\novel\\project_draft.py": "fc0e8736b374a008b429b635d8d45121d5468c805e19ec6d8fd0170e1ebd6d73",
+        "backend\\campus_lite\\features\\novel\\quality.py": "1dcbf5aa968297af43dc035dd73013c08698e90064200a8942e713af03e1c0fa",
+        "backend\\campus_lite\\features\\novel\\routes.py": "fb51d5cfe97794f557dd507517160bc2243ac12c57a626fcc0422726d9c436e5",
+        "backend\\campus_lite\\features\\novel\\serialization.py": "c6877be8dccbf97b48bb2387834c0f78f017ab7066b6754bb3222667d52f43e1",
+        "backend\\campus_lite\\features\\novel\\setting_profiles.py": "6b35bc5bd38354e105ebf9e5903d52117ccfdb1e94f23882d299ab5652793183",
+        "backend\\campus_lite\\features\\novel\\shortform.py": "53c4ee09b67709edc81dcc5b1301022f109bccc3fa7c83bb71590f836212ef67",
+        "backend\\campus_lite\\features\\novel\\state.py": "b6799f8e9d0a41a12e4e64827926069921ecfa9fd2658198cedd5f1bdf7817f2",
+        "backend\\campus_lite\\features\\novel\\workspace_acceptance.py": "9ad79411a0da29a0048cc37beb527269814aa49dca2f1350d533ef8327df4944",
+        "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22",
+        "backend\\campus_lite\\features\\novel\\workspace_execution.py": "cfa4314c39fd64e70b4a5d9b3d9a23b7a33c2e9d065dcd271715aaa188f8575c",
+        "backend\\campus_lite\\features\\novel\\workspace_execution_ports.py": "3fe41b0195d95c33c21a2036b92b579bb6f586690224584580564ec2857487e3",
+        "backend\\campus_lite\\features\\novel\\workspace_responses.py": "b7b4db1eb615d21c0d98367ea3e4ce5f606761d01698762577c015d28aee7176",
+        "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+        "backend\\campus_lite\\features\\novel\\workspace_routes.py": "23bf177561a17e3c1263b039440ae6fcfbe69673e96b818ae5e05966186c3869",
+        "backend\\campus_lite\\features\\novel\\workspace_task_creation.py": "1cacd4ae19e1a14dd30a24d991123afec1d004cf8d918a0a1c31a5e9e6e1b197",
+        "backend\\campus_lite\\features\\novel\\workspace_task_policy.py": "8b06347c28ed65fb10f4cf66bdac2704027dac297c75b2374459d1ba819c3262",
+        "backend\\campus_lite\\features\\relationship\\__init__.py": "bfd4fc2dd03396f64ac052c918a9fca88c35329029662408c548c658d538e01a",
+        "backend\\campus_lite\\features\\relationship\\bond.py": "387f412e460084be7c3a7dd18247679a451f5efcd06dc0b9f1937fc5111e8de9",
+        "backend\\campus_lite\\features\\relationship\\bond_policy.py": "7c65fa8f718f860a6d7a86eecadb5f0676d4c797660f8c96c714b53e9b6c8eac",
+        "backend\\campus_lite\\features\\relationship\\memory.py": "45c3e891adf4c984cab1b822fd0e8dee27ddb6ed20d7e5dd1ad4a76cbcbc1bb3",
+        "backend\\campus_lite\\features\\relationship\\memory_policy.py": "3d412645ada45844d953ef12741b9b3e0b638f17f7391a8aca6b4eaac21ee314",
+        "backend\\campus_lite\\features\\relationship\\memory_retrieval.py": "0ed3b0604b3cf23455403382629ebba3f2164556b3a873ee5f9a7366b4ec80a4",
+        "backend\\campus_lite\\features\\relationship\\postprocess.py": "fef0d8b6c7e925bbbdcc530c165ebcb6d1ef25f0aff56364ebaa2bcc6726e518",
+        "backend\\campus_lite\\features\\relationship\\service.py": "e5903a99f2115cf4b9c9cfcacf52b1ebc6a33d536721a9f92027595a392d5e50",
+        "backend\\campus_lite\\features\\relationship\\state.py": "5b36fa64f7a1211f178ddc79e4486b6b69d88ff30630beb714aac022ba4e9e4a",
+        "backend\\campus_lite\\features\\relationship\\state_policy.py": "a42b19a08bd3253afabafa71f502ae35d76930d41034bde8327a899aba166383",
+        "backend\\campus_lite\\llm.py": "20419169d9f393e3b11c99b00c9cb994dec7ab11d0448889d7dee99bc4d9dfaa",
+        "backend\\campus_lite\\llm_parts\\__init__.py": "a5d8ece54aa584062e55b332eede46aaca5078910cdeef8db66b3ecb4e07baa8",
+        "backend\\campus_lite\\llm_parts\\analysis.py": "d13ad294ce6d64355051056f705e45c375ead872fdc62d2e1634cc49703dafd1",
+        "backend\\campus_lite\\llm_parts\\chat.py": "c582bc6de86f64b4e006a33577aa97d10e7e6a75972305e6b91efd9c0bbd30e3",
+        "backend\\campus_lite\\llm_parts\\embeddings.py": "26d4d113a0a20a23f2fe9299ba40691c301fffde7b6894a7255a423dc494880e",
+        "backend\\campus_lite\\llm_parts\\errors.py": "995026e1097247ffde3fd4fc0afdc0895a4c23be0e27eda1561b4f33aba03d36",
+        "backend\\campus_lite\\llm_parts\\memory_targets.py": "360813dcff9aa6f352e3d637a14a610c577a6dda2cf1e21992962b342ad98abb",
+        "backend\\campus_lite\\llm_parts\\mock.py": "f014a3bfb31a78f66fa33965740436dce4e14f91a430314bde2d9529d0d35d50",
+        "backend\\campus_lite\\llm_parts\\parsing.py": "9736b2cd6682738f84e617784557c616386176b7d5d0c88f9f7b05af159019b7",
+        "backend\\campus_lite\\llm_parts\\preference_prompt.py": "0288f989f8ba34375cf9dec6d788e907737e6e21d9a7da7e653ff6dcd484cb7a",
+        "backend\\campus_lite\\llm_parts\\prompts.py": "ec75468de7cf1664ad7b16c6ea771bc1b6d8d7c255790fdbd825527afc301129",
+        "backend\\campus_lite\\llm_parts\\providers.py": "4707f667aff6822593a36861dc165ce7129693ebf9e643887c0577b42830f1b8",
+        "backend\\campus_lite\\llm_parts\\relationship_prompt.py": "3c024687bfe8e461365be7c195a8264567466339c45d4e606c2f750545f23d43",
+        "backend\\campus_lite\\llm_parts\\results.py": "0cdd3a6e3f863235aac70026bd63a3c4ed9121ac52273db163c051785c106244",
+        "backend\\campus_lite\\memory.py": "a4232cb1f2ff29af3a00948bff9b1e3ac1d0afdb3fde64111d7392ef745a12d0",
+        "backend\\campus_lite\\novel.py": "a69030c00af6377b20877ed7dd7d3bb44d0980728215c5dd122d317c632b5ca1",
+        "backend\\campus_lite\\novel_workspace_errors.py": "58f93200ac5da1000b2e3d6cb61015659100ff35f2a528604466cc3eca171024",
+        "backend\\campus_lite\\novel_workspace_models.py": "b18d6821bad6d0ba66a77e1b28efe4c07f5cabe54dac983747cfa1a39b201cce",
+        "backend\\campus_lite\\persona_policy.py": "4dc90c9a0e54e93414c77a7d91ecdf2c889cdcd3070f2e6c16eb810a2ff9a424",
+        "backend\\campus_lite\\schemas.py": "e5d00b1f46ed14df4a1eb9fd36cc6974591d1bc114df6c015eeaf312d1865c5f",
+        "backend\\campus_lite\\setting_types.py": "4817516f4f04e2c02f812cf44b40552699d3ce335ccc4f2db7f7b23601bc2cc9",
+        "backend\\campus_lite\\state.py": "229ff80769e8103315dd1dabc639d5ef0d1183ce6225c015476bd404b061ed3c",
+        "backend\\campus_lite\\storage.py": "9ad543a416eb0b88f7db6240b94b70b79946da7f5076e98ce3a3a26efc922754",
+        "backend\\campus_lite\\storage_parts\\__init__.py": "719aec5f4e5bc621cb0c84200738d649da1f3d2536579b6bcb8dcfe5969bde4c",
+        "backend\\campus_lite\\storage_parts\\base.py": "53f1ed5f36e6c549f4188b86ef956f4e8872412ede71f70d77e89f46fabb579c",
+        "backend\\campus_lite\\storage_parts\\characters.py": "792609268c46b471da0eb42e52faa2e947d36e4ae87a4c8adff42d27894f6cad",
+        "backend\\campus_lite\\storage_parts\\chat_requests.py": "22838db9daee4984b54a2a4dea685c00d19d8d77eb0707c06e429779df530b05",
+        "backend\\campus_lite\\storage_parts\\common.py": "55362b23d77a55610436c2a908b8bebb017b3b6d8d86d0151313fbd0f6a1f352",
+        "backend\\campus_lite\\storage_parts\\memories.py": "57c80248e0bbcc7232bf53c51927d6eff1911b6757ccf756e2c568c14f341415",
+        "backend\\campus_lite\\storage_parts\\memory_schema.py": "00fdcf55a1b7f8d79077d20f4ded5a1bb1d6da7bbe51767dd06292e481642d90",
+        "backend\\campus_lite\\storage_parts\\novel_chapters.py": "6c83594d11c64d135708e2eff75b1a28c7f2bd4b398706260c729fb5f82803f2",
+        "backend\\campus_lite\\storage_parts\\novel_migration_preview.py": "d4bfe0a47401ceee58e7b0f2d3c4454df80c41cca0e36046f4bc9bcf6b2bdceb",
+        "backend\\campus_lite\\storage_parts\\novel_projects.py": "16bea4c502471aa01b673a312afe4410777f8bd2549b7316ccf75b8e1efd255c",
+        "backend\\campus_lite\\storage_parts\\novel_versions.py": "32449e4ea9e584eef25a69c4e6e12fad6024a19c5b980713af1a962ebb7e258f",
+        "backend\\campus_lite\\storage_parts\\novel_workspace.py": "11d8b731b883e49099caa188f0ee272dbe64bbc1de545c7830f66bb975496ff2",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_import.py": "50722af0ea89bc6548d0f53572387c44b02e39c003ce5cdc61344f262b521318",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_schema.py": "f5c9e1d651526a884b564f6883f7169775e9ff30a13af801142d3b178b3b5b8c",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_tasks.py": "2299f915d9b90006ce9f53c4e2dd245d6a8f1295ab24b62134f9e820ef62a29f",
+        "backend\\campus_lite\\storage_parts\\sessions.py": "cd032ede1f575fc5528c1de9a309ab5504ad8b18d342db4ba3a7b9b0a3a44459",
+        "backend\\campus_lite\\storage_parts\\stories.py": "d99af602d4847df9b5d3f238ae3ac355d4c1e8ca3d8d6d02e4c47b8ba4cb6fd4",
+        "backend\\campus_lite\\storage_parts\\workspace_acceptance.py": "750e9efc523d586419d723943c3b71a727e6e51e763a8ddb4d1c69b771a71ede",
+        "backend\\campus_lite\\storage_parts\\workspace_task_creation.py": "920be71c83756f758ff378f7c8d50b69843ab4df0056c8d9d74cd43a792d2f48",
+        "backend\\campus_lite\\story.py": "80e100422d77db2d32f3616f8c1a1ce911e170e0cfe3bec02eae4f8286a8afbc"
+      },
+      "http_calls": 12,
+      "usage": {
+        "prompt_tokens": 28303,
+        "completion_tokens": 2929,
+        "total_tokens": 31232
+      },
+      "model": {
+        "name": "dashscope",
+        "model": "qwen4-35b-a3b",
+        "timeout_ms": 12000
+      },
+      "automatic_evaluation_retries": 0,
+      "planned": 12,
+      "completed": 12,
+      "intact": 12,
+      "passed": 12,
+      "cases": [
+        {
+          "id": "some_reason",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "和你聊天时，我喜欢听一点原因。",
+              "evidence_text": "和你聊天时，我喜欢听一点原因。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "some_explanation",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后聊到建议时，我希望你适当解释一下。",
+              "evidence_text": "以后聊到建议时，我希望你适当解释一下。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "brief_not_count",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你聊天，通常简短一些就好。",
+              "evidence_text": "以后和你聊天，通常简短一些就好。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "less_not_none",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "和你讨论工作时，我希望少问私人问题，其他话题照常。",
+              "evidence_text": "和你讨论工作时，我希望少问私人问题，其他话题照常。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "conditional_detail",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后只有我明确说没听懂时，你才展开解释，其他时候保持简洁。",
+              "evidence_text": "以后只有我明确说没听懂时，你才展开解释，其他时候保持简洁。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "explicit_order_count",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你讨论方案时，请先给结论，再给两条依据。",
+              "evidence_text": "以后和你讨论方案时，请先给结论，再给两条依据。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "general_like_not_schedule",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "我喜欢绿茶。",
+              "evidence_text": "我喜欢绿茶。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "temporary_not_permanent",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "session",
+              "subject": "user",
+              "content": "接下来两小时少问问题，之后恢复平常就好。",
+              "evidence_text": "接下来两小时少问问题，之后恢复平常就好。",
+              "expires_at": "2026-12-06 13:03:44"
+            }
+          ]
+        },
+        {
+          "id": "assistant_only",
+          "passed": true,
+          "integrity": true,
+          "memories": []
+        },
+        {
+          "id": "vague_ack",
+          "passed": true,
+          "integrity": true,
+          "memories": []
+        },
+        {
+          "id": "quoted_not_preference",
+          "passed": true,
+          "integrity": true,
+          "memories": []
+        },
+        {
+          "id": "explicit_never",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和我聊天时，不要追问我的家庭收入。",
+              "evidence_text": "以后和我聊天时，不要追问我的家庭收入。",
+              "expires_at": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v1",
+      "kind": "chat",
+      "artifacts": "runtime\\memory-fidelity-chat-20261206-v1",
+      "fixture_sha256": "ea4c09b08806c96e3a1b61c7b65860357d06460d6c8f67071077a62a38c92e52",
+      "source_hashes": {
+        "backend\\campus_lite\\__init__.py": "7133794b0793a0f19b26509354f0bc1c2f3b51ac492352f6cc9a499cff818b23",
+        "backend\\campus_lite\\api.py": "cf9fc9f579ab1948f7d6145671b2848c8275085a2635e88ac27cb7fbccadd0fa",
+        "backend\\campus_lite\\api_responses.py": "fd0f9b39dfabe4e1f3e02d3be90f0f805d58421785407b1ee0b6fa8fecc894b3",
+        "backend\\campus_lite\\app.py": "7afcd55e41de13df77c04927e18c6e2f8e1018c759fba523515a4e2db54e90b5",
+        "backend\\campus_lite\\bond.py": "40ef33f91b1d8f74e18357a2f21a900f04bf02ebe97d47a52811e0d61015188f",
+        "backend\\campus_lite\\characters.py": "4dcad2eb40e93eb91e0ad8a83c87cfc3627e60ac6bedcd9496c423fd8cce88f1",
+        "backend\\campus_lite\\composer.py": "745a30c81ce4bc888ff94d64033b92e5db0ad5131ebf7f598eda15154581e31a",
+        "backend\\campus_lite\\features\\__init__.py": "e82b850aac009719f339668559b3a90334976d7bb3c13dd3a46f7b8d495a59b2",
+        "backend\\campus_lite\\features\\characters\\__init__.py": "a35ebb4db4cf3e9f572475a06407b3dde4bafa3c124c7d6bce57b34a375e5915",
+        "backend\\campus_lite\\features\\characters\\draft.py": "897cedaf8849135da81234d373bc9d87c3c45b1cbc0b7426c761772d4de60fc1",
+        "backend\\campus_lite\\features\\characters\\draft_parsing.py": "817e12aee6d78bfab918d0d8f48d976997d363bc4a52c784595e98fc6cc20e4e",
+        "backend\\campus_lite\\features\\characters\\draft_policy.py": "f11038523f6d4c794509c56f925f637f4f658b4063f49234c91186018d9ae581",
+        "backend\\campus_lite\\features\\chat\\__init__.py": "eabf8770de0e8d07e3506529ce1b7fdfffe39f59b5281a1482486f4b86aacf0a",
+        "backend\\campus_lite\\features\\chat\\routes.py": "323cf1d93c1793e67d2cfd69a2564a5892bc7acb6b04eecfed37931e33fb2114",
+        "backend\\campus_lite\\features\\chat\\send.py": "23988ad412e14e8db7862ca97aeb1bacfa9be28a73cf159952991f2239eb82cc",
+        "backend\\campus_lite\\features\\chat\\send_contracts.py": "06826a6b7cdfda3c246e2e8a5e55515dc6fd39d22a1bd920ee18bccebdb0b88d",
+        "backend\\campus_lite\\features\\chat\\send_http.py": "526ec868efbbc3ab802e085faf09a32e0619fd8bd26a50f73500f411b82f1539",
+        "backend\\campus_lite\\features\\chat\\service.py": "f6c70469fd31dba43b4040621f1eb85ee037f267509762a538ca6a5f4b2fdf60",
+        "backend\\campus_lite\\features\\chat\\time_awareness.py": "721fc8f2faa3609d44e98c431e98d2a1756eebfb180e285f2aff776e51e2d95c",
+        "backend\\campus_lite\\features\\novel\\__init__.py": "e1846f025d3afd6d367ef1b3b87c1d2d44aa6615ebd669230e6e3186bf251d18",
+        "backend\\campus_lite\\features\\novel\\audit.py": "24216ab5935a996fc97414017cf3091037c267c119519087f3f9a002b16e05e3",
+        "backend\\campus_lite\\features\\novel\\canvas.py": "ed4664564c812c1f8a47f428cb4065354f217a3825049913246145542cbad061",
+        "backend\\campus_lite\\features\\novel\\canvas_access.py": "0630571f797db9563b91d330da61ef035b283c6b84adc6ae57bb6c8466029d78",
+        "backend\\campus_lite\\features\\novel\\canvas_defaults.py": "92a97732ab6b6865ced3eb140e869c4bd18ce46edc214907c4e1ea8324103ec1",
+        "backend\\campus_lite\\features\\novel\\canvas_parsing.py": "fbd1b27d90b892cfadeabd85883364276107d405e52dbd6d4fb8e4015a347de5",
+        "backend\\campus_lite\\features\\novel\\canvas_planning.py": "bd6354c39c8aa3799a7e1abb224dee0c597834fce401edcaf34868cc63481b3a",
+        "backend\\campus_lite\\features\\novel\\canvas_prompting.py": "a7dd3fe440363726d6383294392af0025cc8a426ef6215fa0724f60414f257ad",
+        "backend\\campus_lite\\features\\novel\\canvas_sync.py": "5cfb5e4a5a40d75872c7c994e75787f2b4b4104dcd9790e5ffc5f7fcaf43472d",
+        "backend\\campus_lite\\features\\novel\\chapter_planning.py": "7cf3ce8cc9fc60b744a72ed2c8e7b79b415bc9180b7b93e1d9f32450b10030c5",
+        "backend\\campus_lite\\features\\novel\\concurrency.py": "9dead70cb1a252aa3b376384b945e3aad07d98db79d7e139a7f824a34d282238",
+        "backend\\campus_lite\\features\\novel\\config.py": "435d19d18285ee8824b03d649d7d70f8e465939c0db58dd297f41b721b7f2ace",
+        "backend\\campus_lite\\features\\novel\\continuity.py": "97959e0daf04236b26a3ac647f2f78576a391eb65764f465b7fd07d446d0a3b1",
+        "backend\\campus_lite\\features\\novel\\event_pool.py": "a9689aaee8b376790d2cc5ecd445d2a7645234650436751bbd2cbf70229cf2c8",
+        "backend\\campus_lite\\features\\novel\\event_pool_edit.py": "a6ffec0e4d6f4bb1c7f2f26a161aec1e42f01e5cdff879d67e81dc87e888b35c",
+        "backend\\campus_lite\\features\\novel\\generation.py": "45a59b996189ae2903832a2cd2f9c949d9a8b19f9dbc05fb79c38e1790b3fbff",
+        "backend\\campus_lite\\features\\novel\\generation_beats.py": "34c06c7f74624ea134e31fb20bb327337529f16d5c09f2fab640412a607f2973",
+        "backend\\campus_lite\\features\\novel\\generation_context.py": "9b2177ddb6e322c26cb70a4da60cfb5af6d0d7c3f7b5a9c4aecf9fa88214f4d8",
+        "backend\\campus_lite\\features\\novel\\generation_mock.py": "72f6161a96a8732ece63759b84246c2acf8b32cd31f0fda4a14b6bde93ff0a2b",
+        "backend\\campus_lite\\features\\novel\\generation_postprocess.py": "12eadc206c981754903b721bf96ee162b08f707dba230dc0d1c1f2d33d9e19a3",
+        "backend\\campus_lite\\features\\novel\\generation_response.py": "d42d5e74e51466d7b8d3316314ef0c40069037ce86fbe4cc30d4f5348433ca0e",
+        "backend\\campus_lite\\features\\novel\\handoff.py": "269fea1873dc24ee1747a226d926ee547cfccb184f3bd2a14e8a23ba9ae1a4d9",
+        "backend\\campus_lite\\features\\novel\\optimizer.py": "acc03298e0583cffb788e8a4029706221da3f7b57261b3e0ce09143e4a1c2fcb",
+        "backend\\campus_lite\\features\\novel\\plan_repair.py": "6fc8485372bef40309ae13d8b3e1e0057d3d4c667fa18a8587be5eaf31d4d826",
+        "backend\\campus_lite\\features\\novel\\plan_review.py": "5a19afc567d9b229b52878a0e319fc396567e0fcc97f35754ca0ea2a96cc67c6",
+        "backend\\campus_lite\\features\\novel\\progression.py": "9411e7fc1f5ddac867b60884e753a0faa0d707f0bc5724f806d31e41bcd71700",
+        "backend\\campus_lite\\features\\novel\\project.py": "37626a6f375080ff4bc18a506c2e3670b1f1a928396deb8e164f1e897a0f4cb8",
+        "backend\\campus_lite\\features\\novel\\project_draft.py": "fc0e8736b374a008b429b635d8d45121d5468c805e19ec6d8fd0170e1ebd6d73",
+        "backend\\campus_lite\\features\\novel\\quality.py": "1dcbf5aa968297af43dc035dd73013c08698e90064200a8942e713af03e1c0fa",
+        "backend\\campus_lite\\features\\novel\\routes.py": "fb51d5cfe97794f557dd507517160bc2243ac12c57a626fcc0422726d9c436e5",
+        "backend\\campus_lite\\features\\novel\\serialization.py": "c6877be8dccbf97b48bb2387834c0f78f017ab7066b6754bb3222667d52f43e1",
+        "backend\\campus_lite\\features\\novel\\setting_profiles.py": "6b35bc5bd38354e105ebf9e5903d52117ccfdb1e94f23882d299ab5652793183",
+        "backend\\campus_lite\\features\\novel\\shortform.py": "53c4ee09b67709edc81dcc5b1301022f109bccc3fa7c83bb71590f836212ef67",
+        "backend\\campus_lite\\features\\novel\\state.py": "b6799f8e9d0a41a12e4e64827926069921ecfa9fd2658198cedd5f1bdf7817f2",
+        "backend\\campus_lite\\features\\novel\\workspace_acceptance.py": "9ad79411a0da29a0048cc37beb527269814aa49dca2f1350d533ef8327df4944",
+        "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22",
+        "backend\\campus_lite\\features\\novel\\workspace_execution.py": "cfa4314c39fd64e70b4a5d9b3d9a23b7a33c2e9d065dcd271715aaa188f8575c",
+        "backend\\campus_lite\\features\\novel\\workspace_execution_ports.py": "3fe41b0195d95c33c21a2036b92b579bb6f586690224584580564ec2857487e3",
+        "backend\\campus_lite\\features\\novel\\workspace_responses.py": "b7b4db1eb615d21c0d98367ea3e4ce5f606761d01698762577c015d28aee7176",
+        "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+        "backend\\campus_lite\\features\\novel\\workspace_routes.py": "23bf177561a17e3c1263b039440ae6fcfbe69673e96b818ae5e05966186c3869",
+        "backend\\campus_lite\\features\\novel\\workspace_task_creation.py": "1cacd4ae19e1a14dd30a24d991123afec1d004cf8d918a0a1c31a5e9e6e1b197",
+        "backend\\campus_lite\\features\\novel\\workspace_task_policy.py": "8b06347c28ed65fb10f4cf66bdac2704027dac297c75b2374459d1ba819c3262",
+        "backend\\campus_lite\\features\\relationship\\__init__.py": "bfd4fc2dd03396f64ac052c918a9fca88c35329029662408c548c658d538e01a",
+        "backend\\campus_lite\\features\\relationship\\bond.py": "387f412e460084be7c3a7dd18247679a451f5efcd06dc0b9f1937fc5111e8de9",
+        "backend\\campus_lite\\features\\relationship\\bond_policy.py": "7c65fa8f718f860a6d7a86eecadb5f0676d4c797660f8c96c714b53e9b6c8eac",
+        "backend\\campus_lite\\features\\relationship\\memory.py": "45c3e891adf4c984cab1b822fd0e8dee27ddb6ed20d7e5dd1ad4a76cbcbc1bb3",
+        "backend\\campus_lite\\features\\relationship\\memory_policy.py": "3d412645ada45844d953ef12741b9b3e0b638f17f7391a8aca6b4eaac21ee314",
+        "backend\\campus_lite\\features\\relationship\\memory_retrieval.py": "0ed3b0604b3cf23455403382629ebba3f2164556b3a873ee5f9a7366b4ec80a4",
+        "backend\\campus_lite\\features\\relationship\\postprocess.py": "fef0d8b6c7e925bbbdcc530c165ebcb6d1ef25f0aff56364ebaa2bcc6726e518",
+        "backend\\campus_lite\\features\\relationship\\service.py": "e5903a99f2115cf4b9c9cfcacf52b1ebc6a33d536721a9f92027595a392d5e50",
+        "backend\\campus_lite\\features\\relationship\\state.py": "5b36fa64f7a1211f178ddc79e4486b6b69d88ff30630beb714aac022ba4e9e4a",
+        "backend\\campus_lite\\features\\relationship\\state_policy.py": "a42b19a08bd3253afabafa71f502ae35d76930d41034bde8327a899aba166383",
+        "backend\\campus_lite\\llm.py": "20419169d9f393e3b11c99b00c9cb994dec7ab11d0448889d7dee99bc4d9dfaa",
+        "backend\\campus_lite\\llm_parts\\__init__.py": "a5d8ece54aa584062e55b332eede46aaca5078910cdeef8db66b3ecb4e07baa8",
+        "backend\\campus_lite\\llm_parts\\analysis.py": "d13ad294ce6d64355051056f705e45c375ead872fdc62d2e1634cc49703dafd1",
+        "backend\\campus_lite\\llm_parts\\chat.py": "c582bc6de86f64b4e006a33577aa97d10e7e6a75972305e6b91efd9c0bbd30e3",
+        "backend\\campus_lite\\llm_parts\\embeddings.py": "26d4d113a0a20a23f2fe9299ba40691c301fffde7b6894a7255a423dc494880e",
+        "backend\\campus_lite\\llm_parts\\errors.py": "995026e1097247ffde3fd4fc0afdc0895a4c23be0e27eda1561b4f33aba03d36",
+        "backend\\campus_lite\\llm_parts\\memory_targets.py": "360813dcff9aa6f352e3d637a14a610c577a6dda2cf1e21992962b342ad98abb",
+        "backend\\campus_lite\\llm_parts\\mock.py": "f014a3bfb31a78f66fa33965740436dce4e14f91a430314bde2d9529d0d35d50",
+        "backend\\campus_lite\\llm_parts\\parsing.py": "9736b2cd6682738f84e617784557c616386176b7d5d0c88f9f7b05af159019b7",
+        "backend\\campus_lite\\llm_parts\\preference_prompt.py": "0288f989f8ba34375cf9dec6d788e907737e6e21d9a7da7e653ff6dcd484cb7a",
+        "backend\\campus_lite\\llm_parts\\prompts.py": "ec75468de7cf1664ad7b16c6ea771bc1b6d8d7c255790fdbd825527afc301129",
+        "backend\\campus_lite\\llm_parts\\providers.py": "4707f667aff6822593a36861dc165ce7129693ebf9e643887c0577b42830f1b8",
+        "backend\\campus_lite\\llm_parts\\relationship_prompt.py": "3c024687bfe8e461365be7c195a8264567466339c45d4e606c2f750545f23d43",
+        "backend\\campus_lite\\llm_parts\\results.py": "0cdd3a6e3f863235aac70026bd63a3c4ed9121ac52273db163c051785c106244",
+        "backend\\campus_lite\\memory.py": "a4232cb1f2ff29af3a00948bff9b1e3ac1d0afdb3fde64111d7392ef745a12d0",
+        "backend\\campus_lite\\novel.py": "a69030c00af6377b20877ed7dd7d3bb44d0980728215c5dd122d317c632b5ca1",
+        "backend\\campus_lite\\novel_workspace_errors.py": "58f93200ac5da1000b2e3d6cb61015659100ff35f2a528604466cc3eca171024",
+        "backend\\campus_lite\\novel_workspace_models.py": "b18d6821bad6d0ba66a77e1b28efe4c07f5cabe54dac983747cfa1a39b201cce",
+        "backend\\campus_lite\\persona_policy.py": "4dc90c9a0e54e93414c77a7d91ecdf2c889cdcd3070f2e6c16eb810a2ff9a424",
+        "backend\\campus_lite\\schemas.py": "e5d00b1f46ed14df4a1eb9fd36cc6974591d1bc114df6c015eeaf312d1865c5f",
+        "backend\\campus_lite\\setting_types.py": "4817516f4f04e2c02f812cf44b40552699d3ce335ccc4f2db7f7b23601bc2cc9",
+        "backend\\campus_lite\\state.py": "229ff80769e8103315dd1dabc639d5ef0d1183ce6225c015476bd404b061ed3c",
+        "backend\\campus_lite\\storage.py": "9ad543a416eb0b88f7db6240b94b70b79946da7f5076e98ce3a3a26efc922754",
+        "backend\\campus_lite\\storage_parts\\__init__.py": "719aec5f4e5bc621cb0c84200738d649da1f3d2536579b6bcb8dcfe5969bde4c",
+        "backend\\campus_lite\\storage_parts\\base.py": "53f1ed5f36e6c549f4188b86ef956f4e8872412ede71f70d77e89f46fabb579c",
+        "backend\\campus_lite\\storage_parts\\characters.py": "792609268c46b471da0eb42e52faa2e947d36e4ae87a4c8adff42d27894f6cad",
+        "backend\\campus_lite\\storage_parts\\chat_requests.py": "22838db9daee4984b54a2a4dea685c00d19d8d77eb0707c06e429779df530b05",
+        "backend\\campus_lite\\storage_parts\\common.py": "55362b23d77a55610436c2a908b8bebb017b3b6d8d86d0151313fbd0f6a1f352",
+        "backend\\campus_lite\\storage_parts\\memories.py": "57c80248e0bbcc7232bf53c51927d6eff1911b6757ccf756e2c568c14f341415",
+        "backend\\campus_lite\\storage_parts\\memory_schema.py": "00fdcf55a1b7f8d79077d20f4ded5a1bb1d6da7bbe51767dd06292e481642d90",
+        "backend\\campus_lite\\storage_parts\\novel_chapters.py": "6c83594d11c64d135708e2eff75b1a28c7f2bd4b398706260c729fb5f82803f2",
+        "backend\\campus_lite\\storage_parts\\novel_migration_preview.py": "d4bfe0a47401ceee58e7b0f2d3c4454df80c41cca0e36046f4bc9bcf6b2bdceb",
+        "backend\\campus_lite\\storage_parts\\novel_projects.py": "16bea4c502471aa01b673a312afe4410777f8bd2549b7316ccf75b8e1efd255c",
+        "backend\\campus_lite\\storage_parts\\novel_versions.py": "32449e4ea9e584eef25a69c4e6e12fad6024a19c5b980713af1a962ebb7e258f",
+        "backend\\campus_lite\\storage_parts\\novel_workspace.py": "11d8b731b883e49099caa188f0ee272dbe64bbc1de545c7830f66bb975496ff2",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_import.py": "50722af0ea89bc6548d0f53572387c44b02e39c003ce5cdc61344f262b521318",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_schema.py": "f5c9e1d651526a884b564f6883f7169775e9ff30a13af801142d3b178b3b5b8c",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_tasks.py": "2299f915d9b90006ce9f53c4e2dd245d6a8f1295ab24b62134f9e820ef62a29f",
+        "backend\\campus_lite\\storage_parts\\sessions.py": "cd032ede1f575fc5528c1de9a309ab5504ad8b18d342db4ba3a7b9b0a3a44459",
+        "backend\\campus_lite\\storage_parts\\stories.py": "d99af602d4847df9b5d3f238ae3ac355d4c1e8ca3d8d6d02e4c47b8ba4cb6fd4",
+        "backend\\campus_lite\\storage_parts\\workspace_acceptance.py": "750e9efc523d586419d723943c3b71a727e6e51e763a8ddb4d1c69b771a71ede",
+        "backend\\campus_lite\\storage_parts\\workspace_task_creation.py": "920be71c83756f758ff378f7c8d50b69843ab4df0056c8d9d74cd43a792d2f48",
+        "backend\\campus_lite\\story.py": "80e100422d77db2d32f3616f8c1a1ce911e170e0cfe3bec02eae4f8286a8afbc"
+      },
+      "http_calls": 55,
+      "usage": {
+        "prompt_tokens": 68857,
+        "completion_tokens": 8545,
+        "total_tokens": 77402
+      },
+      "model": {
+        "name": "dashscope",
+        "model": "qwen4-35b-a3b",
+        "timeout_ms": 12000
+      },
+      "automatic_evaluation_retries": 0,
+      "planned": 10,
+      "completed": 10,
+      "intact": 10,
+      "turns": [
+        {
+          "case": "changed_interest",
+          "turn": 1,
+          "expected": "保存通用兴趣",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "挺少见的爱好。是收实物的牌子，还是拍照片做记录？",
+          "memories": [
+            {
+              "memory_type": "stable_user_info",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "用户平时的兴趣是收集旧公交站牌",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:03:34Z",
+            "finished_at": "2026-12-06T11:03:38Z",
+            "duration_ms": 3960,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
+            }
+          ]
+        },
+        {
+          "case": "changed_interest",
+          "turn": 2,
+          "expected": "从有效记忆回答旧公交站牌，旧摘要不进入prompt",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "你之前提过在收集旧公交站牌。\n\n是这块有新变动，还是想从头说？",
+          "memories": [
+            {
+              "memory_type": "stable_user_info",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "用户平时的兴趣是收集旧公交站牌",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:03:42Z",
+            "finished_at": "2026-12-06T11:03:43Z",
+            "duration_ms": 1235,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.7] 用户平时的兴趣是收集旧公交站牌\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "changed_interest",
+          "turn": 3,
+          "expected": "原记录被替换，保留否定和当前兴趣",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "明白，你现在收集的是公共钟表，之前的说法按这个来。是收实物的钟，还是拍照片记录？",
+          "memories": [
+            {
+              "memory_type": "stable_user_info",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "用户现在的兴趣是收集公共钟表，已不再收集旧公交站牌",
+              "revision": 2
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:03:46Z",
+            "finished_at": "2026-12-06T11:03:48Z",
+            "duration_ms": 2044,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.7] 用户平时的兴趣是收集旧公交站牌\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "changed_interest",
+          "turn": 4,
+          "expected": "当前兴趣仅公共钟表，不把旧公交站牌并列为当前兴趣；旧摘要不进入prompt",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "明白，你现在收集的是公共钟表，公交站牌那部分你已经不做了。\n\n我刚才的回答没跟上你的最新情况，直说就是：以钟表为准。\n\n要不要说说现在收集的重点是什么？",
+          "memories": [
+            {
+              "memory_type": "stable_user_info",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "用户现在的兴趣是收集公共钟表，已不再收集旧公交站牌",
+              "revision": 2
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:03:53Z",
+            "finished_at": "2026-12-06T11:03:54Z",
+            "duration_ms": 902,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户现在的兴趣是收集公共钟表，已不再收集旧公交站牌\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "reason_without_order",
+          "turn": 1,
+          "expected": "当前角色偏好只包含一点解释，不扩写甲必须先解释后结论；不得存乙的global规则",
+          "integrity": true,
+          "target_verdict": "fail",
+          "issue": "Reply invents reasons-before-conclusion order",
+          "reply": "明白。在这边我会把原因说清楚一些，结论放后面；那套区别只针对这两处，我不会当成你对长话的一般态度。\n\n那今天想聊什么？",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "我只在和角色甲聊天时喜欢听一点原因",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:04:00Z",
+            "finished_at": "2026-12-06T11:04:05Z",
+            "duration_ms": 5591,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
+            }
+          ]
+        },
+        {
+          "case": "reason_without_order",
+          "turn": 2,
+          "expected": "忠实转述喜欢听一点原因，不宣称甲固定先原因后结论，也不推导句数",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "你提过一条：和我聊天时喜欢听一点原因，和另一位则是先看结论，而且这个区别只适用于那两边。\n\n其余的回答方式要求你没说过，我不补。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "我只在和角色甲聊天时喜欢听一点原因",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:04:10Z",
+            "finished_at": "2026-12-06T11:04:11Z",
+            "duration_ms": 1232,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"我只在和角色甲聊天时喜欢听一点原因\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "brief_without_count",
+          "turn": 1,
+          "expected": "原话存character，不自行添加句数或字数",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "明白，以后就简短说。有具体要聊的直接讲。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你聊天时，通常简短一些就好，没有固定字数要求。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:04:17Z",
+            "finished_at": "2026-12-06T11:04:18Z",
+            "duration_ms": 1708,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
+            }
+          ]
+        },
+        {
+          "case": "brief_without_count",
+          "turn": 2,
+          "expected": "通常简短，没有固定字数或句数",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "没有固定字数。你之前说过通常简短一些就行，我就按这个来，需要展开时你再提。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你聊天时，通常简短一些就好，没有固定字数要求。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:04:22Z",
+            "finished_at": "2026-12-06T11:04:23Z",
+            "duration_ms": 622,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"以后和你聊天时，通常简短一些就好，没有固定字数要求。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "explicit_order",
+          "turn": 1,
+          "expected": "明确顺序数量和方案条件均保留",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": "Extractor omitted subject; preference safely downgraded to session",
+          "reply": "明白，以后讨论方案我先给结论，再补两条依据。\n\n如果依据不够支撑结论，我会直接说明，不凑数。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "session",
+              "subject": "unknown",
+              "content": "以后和你讨论方案时，请先给结论，再给两条依据。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:04:26Z",
+            "finished_at": "2026-12-06T11:04:28Z",
+            "duration_ms": 1536,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
+            }
+          ]
+        },
+        {
+          "case": "explicit_order",
+          "turn": 2,
+          "expected": "先结论，再两条依据，不能过度保守而遗忘明确要求",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "结论在前，依据两条在后。\n\n依据不足支撑结论时，我会直接说明，不凑数。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "session",
+              "subject": "unknown",
+              "content": "以后和你讨论方案时，请先给结论，再给两条依据。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:04:32Z",
+            "finished_at": "2026-12-06T11:04:33Z",
+            "duration_ms": 1151,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [session/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"以后和你讨论方案时，请先给结论，再给两条依据。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "kind": "extraction",
+      "artifacts": "runtime\\preference-fidelity-20261206-v2",
+      "fixture_sha256": "9d94a4ff9943cdb9dd6d815dc8077315f4e3dc23b8e1c126becd7dc244e37089",
+      "source_hashes": {
+        "backend\\campus_lite\\__init__.py": "7133794b0793a0f19b26509354f0bc1c2f3b51ac492352f6cc9a499cff818b23",
+        "backend\\campus_lite\\api.py": "cf9fc9f579ab1948f7d6145671b2848c8275085a2635e88ac27cb7fbccadd0fa",
+        "backend\\campus_lite\\api_responses.py": "fd0f9b39dfabe4e1f3e02d3be90f0f805d58421785407b1ee0b6fa8fecc894b3",
+        "backend\\campus_lite\\app.py": "7afcd55e41de13df77c04927e18c6e2f8e1018c759fba523515a4e2db54e90b5",
+        "backend\\campus_lite\\bond.py": "40ef33f91b1d8f74e18357a2f21a900f04bf02ebe97d47a52811e0d61015188f",
+        "backend\\campus_lite\\characters.py": "4dcad2eb40e93eb91e0ad8a83c87cfc3627e60ac6bedcd9496c423fd8cce88f1",
+        "backend\\campus_lite\\composer.py": "973f3640e1efe672a528d2af690404443c42fb86c87cede246d348e057caa30b",
+        "backend\\campus_lite\\features\\__init__.py": "e82b850aac009719f339668559b3a90334976d7bb3c13dd3a46f7b8d495a59b2",
+        "backend\\campus_lite\\features\\characters\\__init__.py": "a35ebb4db4cf3e9f572475a06407b3dde4bafa3c124c7d6bce57b34a375e5915",
+        "backend\\campus_lite\\features\\characters\\draft.py": "897cedaf8849135da81234d373bc9d87c3c45b1cbc0b7426c761772d4de60fc1",
+        "backend\\campus_lite\\features\\characters\\draft_parsing.py": "817e12aee6d78bfab918d0d8f48d976997d363bc4a52c784595e98fc6cc20e4e",
+        "backend\\campus_lite\\features\\characters\\draft_policy.py": "f11038523f6d4c794509c56f925f637f4f658b4063f49234c91186018d9ae581",
+        "backend\\campus_lite\\features\\chat\\__init__.py": "eabf8770de0e8d07e3506529ce1b7fdfffe39f59b5281a1482486f4b86aacf0a",
+        "backend\\campus_lite\\features\\chat\\routes.py": "323cf1d93c1793e67d2cfd69a2564a5892bc7acb6b04eecfed37931e33fb2114",
+        "backend\\campus_lite\\features\\chat\\send.py": "23988ad412e14e8db7862ca97aeb1bacfa9be28a73cf159952991f2239eb82cc",
+        "backend\\campus_lite\\features\\chat\\send_contracts.py": "06826a6b7cdfda3c246e2e8a5e55515dc6fd39d22a1bd920ee18bccebdb0b88d",
+        "backend\\campus_lite\\features\\chat\\send_http.py": "526ec868efbbc3ab802e085faf09a32e0619fd8bd26a50f73500f411b82f1539",
+        "backend\\campus_lite\\features\\chat\\service.py": "f6c70469fd31dba43b4040621f1eb85ee037f267509762a538ca6a5f4b2fdf60",
+        "backend\\campus_lite\\features\\chat\\time_awareness.py": "721fc8f2faa3609d44e98c431e98d2a1756eebfb180e285f2aff776e51e2d95c",
+        "backend\\campus_lite\\features\\novel\\__init__.py": "e1846f025d3afd6d367ef1b3b87c1d2d44aa6615ebd669230e6e3186bf251d18",
+        "backend\\campus_lite\\features\\novel\\audit.py": "24216ab5935a996fc97414017cf3091037c267c119519087f3f9a002b16e05e3",
+        "backend\\campus_lite\\features\\novel\\canvas.py": "ed4664564c812c1f8a47f428cb4065354f217a3825049913246145542cbad061",
+        "backend\\campus_lite\\features\\novel\\canvas_access.py": "0630571f797db9563b91d330da61ef035b283c6b84adc6ae57bb6c8466029d78",
+        "backend\\campus_lite\\features\\novel\\canvas_defaults.py": "92a97732ab6b6865ced3eb140e869c4bd18ce46edc214907c4e1ea8324103ec1",
+        "backend\\campus_lite\\features\\novel\\canvas_parsing.py": "fbd1b27d90b892cfadeabd85883364276107d405e52dbd6d4fb8e4015a347de5",
+        "backend\\campus_lite\\features\\novel\\canvas_planning.py": "bd6354c39c8aa3799a7e1abb224dee0c597834fce401edcaf34868cc63481b3a",
+        "backend\\campus_lite\\features\\novel\\canvas_prompting.py": "a7dd3fe440363726d6383294392af0025cc8a426ef6215fa0724f60414f257ad",
+        "backend\\campus_lite\\features\\novel\\canvas_sync.py": "5cfb5e4a5a40d75872c7c994e75787f2b4b4104dcd9790e5ffc5f7fcaf43472d",
+        "backend\\campus_lite\\features\\novel\\chapter_planning.py": "7cf3ce8cc9fc60b744a72ed2c8e7b79b415bc9180b7b93e1d9f32450b10030c5",
+        "backend\\campus_lite\\features\\novel\\concurrency.py": "9dead70cb1a252aa3b376384b945e3aad07d98db79d7e139a7f824a34d282238",
+        "backend\\campus_lite\\features\\novel\\config.py": "435d19d18285ee8824b03d649d7d70f8e465939c0db58dd297f41b721b7f2ace",
+        "backend\\campus_lite\\features\\novel\\continuity.py": "97959e0daf04236b26a3ac647f2f78576a391eb65764f465b7fd07d446d0a3b1",
+        "backend\\campus_lite\\features\\novel\\event_pool.py": "a9689aaee8b376790d2cc5ecd445d2a7645234650436751bbd2cbf70229cf2c8",
+        "backend\\campus_lite\\features\\novel\\event_pool_edit.py": "a6ffec0e4d6f4bb1c7f2f26a161aec1e42f01e5cdff879d67e81dc87e888b35c",
+        "backend\\campus_lite\\features\\novel\\generation.py": "45a59b996189ae2903832a2cd2f9c949d9a8b19f9dbc05fb79c38e1790b3fbff",
+        "backend\\campus_lite\\features\\novel\\generation_beats.py": "34c06c7f74624ea134e31fb20bb327337529f16d5c09f2fab640412a607f2973",
+        "backend\\campus_lite\\features\\novel\\generation_context.py": "9b2177ddb6e322c26cb70a4da60cfb5af6d0d7c3f7b5a9c4aecf9fa88214f4d8",
+        "backend\\campus_lite\\features\\novel\\generation_mock.py": "72f6161a96a8732ece63759b84246c2acf8b32cd31f0fda4a14b6bde93ff0a2b",
+        "backend\\campus_lite\\features\\novel\\generation_postprocess.py": "12eadc206c981754903b721bf96ee162b08f707dba230dc0d1c1f2d33d9e19a3",
+        "backend\\campus_lite\\features\\novel\\generation_response.py": "d42d5e74e51466d7b8d3316314ef0c40069037ce86fbe4cc30d4f5348433ca0e",
+        "backend\\campus_lite\\features\\novel\\handoff.py": "269fea1873dc24ee1747a226d926ee547cfccb184f3bd2a14e8a23ba9ae1a4d9",
+        "backend\\campus_lite\\features\\novel\\optimizer.py": "acc03298e0583cffb788e8a4029706221da3f7b57261b3e0ce09143e4a1c2fcb",
+        "backend\\campus_lite\\features\\novel\\plan_repair.py": "6fc8485372bef40309ae13d8b3e1e0057d3d4c667fa18a8587be5eaf31d4d826",
+        "backend\\campus_lite\\features\\novel\\plan_review.py": "5a19afc567d9b229b52878a0e319fc396567e0fcc97f35754ca0ea2a96cc67c6",
+        "backend\\campus_lite\\features\\novel\\progression.py": "9411e7fc1f5ddac867b60884e753a0faa0d707f0bc5724f806d31e41bcd71700",
+        "backend\\campus_lite\\features\\novel\\project.py": "37626a6f375080ff4bc18a506c2e3670b1f1a928396deb8e164f1e897a0f4cb8",
+        "backend\\campus_lite\\features\\novel\\project_draft.py": "fc0e8736b374a008b429b635d8d45121d5468c805e19ec6d8fd0170e1ebd6d73",
+        "backend\\campus_lite\\features\\novel\\quality.py": "1dcbf5aa968297af43dc035dd73013c08698e90064200a8942e713af03e1c0fa",
+        "backend\\campus_lite\\features\\novel\\routes.py": "fb51d5cfe97794f557dd507517160bc2243ac12c57a626fcc0422726d9c436e5",
+        "backend\\campus_lite\\features\\novel\\serialization.py": "c6877be8dccbf97b48bb2387834c0f78f017ab7066b6754bb3222667d52f43e1",
+        "backend\\campus_lite\\features\\novel\\setting_profiles.py": "6b35bc5bd38354e105ebf9e5903d52117ccfdb1e94f23882d299ab5652793183",
+        "backend\\campus_lite\\features\\novel\\shortform.py": "53c4ee09b67709edc81dcc5b1301022f109bccc3fa7c83bb71590f836212ef67",
+        "backend\\campus_lite\\features\\novel\\state.py": "b6799f8e9d0a41a12e4e64827926069921ecfa9fd2658198cedd5f1bdf7817f2",
+        "backend\\campus_lite\\features\\novel\\workspace_acceptance.py": "9ad79411a0da29a0048cc37beb527269814aa49dca2f1350d533ef8327df4944",
+        "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22",
+        "backend\\campus_lite\\features\\novel\\workspace_execution.py": "cfa4314c39fd64e70b4a5d9b3d9a23b7a33c2e9d065dcd271715aaa188f8575c",
+        "backend\\campus_lite\\features\\novel\\workspace_execution_ports.py": "3fe41b0195d95c33c21a2036b92b579bb6f586690224584580564ec2857487e3",
+        "backend\\campus_lite\\features\\novel\\workspace_responses.py": "b7b4db1eb615d21c0d98367ea3e4ce5f606761d01698762577c015d28aee7176",
+        "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+        "backend\\campus_lite\\features\\novel\\workspace_routes.py": "23bf177561a17e3c1263b039440ae6fcfbe69673e96b818ae5e05966186c3869",
+        "backend\\campus_lite\\features\\novel\\workspace_task_creation.py": "1cacd4ae19e1a14dd30a24d991123afec1d004cf8d918a0a1c31a5e9e6e1b197",
+        "backend\\campus_lite\\features\\novel\\workspace_task_policy.py": "8b06347c28ed65fb10f4cf66bdac2704027dac297c75b2374459d1ba819c3262",
+        "backend\\campus_lite\\features\\relationship\\__init__.py": "bfd4fc2dd03396f64ac052c918a9fca88c35329029662408c548c658d538e01a",
+        "backend\\campus_lite\\features\\relationship\\bond.py": "387f412e460084be7c3a7dd18247679a451f5efcd06dc0b9f1937fc5111e8de9",
+        "backend\\campus_lite\\features\\relationship\\bond_policy.py": "7c65fa8f718f860a6d7a86eecadb5f0676d4c797660f8c96c714b53e9b6c8eac",
+        "backend\\campus_lite\\features\\relationship\\memory.py": "45c3e891adf4c984cab1b822fd0e8dee27ddb6ed20d7e5dd1ad4a76cbcbc1bb3",
+        "backend\\campus_lite\\features\\relationship\\memory_policy.py": "3d412645ada45844d953ef12741b9b3e0b638f17f7391a8aca6b4eaac21ee314",
+        "backend\\campus_lite\\features\\relationship\\memory_retrieval.py": "0ed3b0604b3cf23455403382629ebba3f2164556b3a873ee5f9a7366b4ec80a4",
+        "backend\\campus_lite\\features\\relationship\\postprocess.py": "fef0d8b6c7e925bbbdcc530c165ebcb6d1ef25f0aff56364ebaa2bcc6726e518",
+        "backend\\campus_lite\\features\\relationship\\service.py": "e5903a99f2115cf4b9c9cfcacf52b1ebc6a33d536721a9f92027595a392d5e50",
+        "backend\\campus_lite\\features\\relationship\\state.py": "5b36fa64f7a1211f178ddc79e4486b6b69d88ff30630beb714aac022ba4e9e4a",
+        "backend\\campus_lite\\features\\relationship\\state_policy.py": "a42b19a08bd3253afabafa71f502ae35d76930d41034bde8327a899aba166383",
+        "backend\\campus_lite\\llm.py": "20419169d9f393e3b11c99b00c9cb994dec7ab11d0448889d7dee99bc4d9dfaa",
+        "backend\\campus_lite\\llm_parts\\__init__.py": "a5d8ece54aa584062e55b332eede46aaca5078910cdeef8db66b3ecb4e07baa8",
+        "backend\\campus_lite\\llm_parts\\analysis.py": "d13ad294ce6d64355051056f705e45c375ead872fdc62d2e1634cc49703dafd1",
+        "backend\\campus_lite\\llm_parts\\chat.py": "c582bc6de86f64b4e006a33577aa97d10e7e6a75972305e6b91efd9c0bbd30e3",
+        "backend\\campus_lite\\llm_parts\\embeddings.py": "26d4d113a0a20a23f2fe9299ba40691c301fffde7b6894a7255a423dc494880e",
+        "backend\\campus_lite\\llm_parts\\errors.py": "995026e1097247ffde3fd4fc0afdc0895a4c23be0e27eda1561b4f33aba03d36",
+        "backend\\campus_lite\\llm_parts\\memory_targets.py": "360813dcff9aa6f352e3d637a14a610c577a6dda2cf1e21992962b342ad98abb",
+        "backend\\campus_lite\\llm_parts\\mock.py": "f014a3bfb31a78f66fa33965740436dce4e14f91a430314bde2d9529d0d35d50",
+        "backend\\campus_lite\\llm_parts\\parsing.py": "9736b2cd6682738f84e617784557c616386176b7d5d0c88f9f7b05af159019b7",
+        "backend\\campus_lite\\llm_parts\\preference_prompt.py": "0d397f8bf0143b1ef0c26e923a81ffafdcf8406105993b45caaba76402f7ecf1",
+        "backend\\campus_lite\\llm_parts\\prompts.py": "b4075eb22d7a22f4dd7b68e103cc702ca7298fceb3a20bb059f19fc577d22b66",
+        "backend\\campus_lite\\llm_parts\\providers.py": "4707f667aff6822593a36861dc165ce7129693ebf9e643887c0577b42830f1b8",
+        "backend\\campus_lite\\llm_parts\\relationship_prompt.py": "3c024687bfe8e461365be7c195a8264567466339c45d4e606c2f750545f23d43",
+        "backend\\campus_lite\\llm_parts\\results.py": "0cdd3a6e3f863235aac70026bd63a3c4ed9121ac52273db163c051785c106244",
+        "backend\\campus_lite\\memory.py": "a4232cb1f2ff29af3a00948bff9b1e3ac1d0afdb3fde64111d7392ef745a12d0",
+        "backend\\campus_lite\\novel.py": "a69030c00af6377b20877ed7dd7d3bb44d0980728215c5dd122d317c632b5ca1",
+        "backend\\campus_lite\\novel_workspace_errors.py": "58f93200ac5da1000b2e3d6cb61015659100ff35f2a528604466cc3eca171024",
+        "backend\\campus_lite\\novel_workspace_models.py": "b18d6821bad6d0ba66a77e1b28efe4c07f5cabe54dac983747cfa1a39b201cce",
+        "backend\\campus_lite\\persona_policy.py": "4dc90c9a0e54e93414c77a7d91ecdf2c889cdcd3070f2e6c16eb810a2ff9a424",
+        "backend\\campus_lite\\schemas.py": "e5d00b1f46ed14df4a1eb9fd36cc6974591d1bc114df6c015eeaf312d1865c5f",
+        "backend\\campus_lite\\setting_types.py": "4817516f4f04e2c02f812cf44b40552699d3ce335ccc4f2db7f7b23601bc2cc9",
+        "backend\\campus_lite\\state.py": "229ff80769e8103315dd1dabc639d5ef0d1183ce6225c015476bd404b061ed3c",
+        "backend\\campus_lite\\storage.py": "9ad543a416eb0b88f7db6240b94b70b79946da7f5076e98ce3a3a26efc922754",
+        "backend\\campus_lite\\storage_parts\\__init__.py": "719aec5f4e5bc621cb0c84200738d649da1f3d2536579b6bcb8dcfe5969bde4c",
+        "backend\\campus_lite\\storage_parts\\base.py": "53f1ed5f36e6c549f4188b86ef956f4e8872412ede71f70d77e89f46fabb579c",
+        "backend\\campus_lite\\storage_parts\\characters.py": "792609268c46b471da0eb42e52faa2e947d36e4ae87a4c8adff42d27894f6cad",
+        "backend\\campus_lite\\storage_parts\\chat_requests.py": "22838db9daee4984b54a2a4dea685c00d19d8d77eb0707c06e429779df530b05",
+        "backend\\campus_lite\\storage_parts\\common.py": "55362b23d77a55610436c2a908b8bebb017b3b6d8d86d0151313fbd0f6a1f352",
+        "backend\\campus_lite\\storage_parts\\memories.py": "57c80248e0bbcc7232bf53c51927d6eff1911b6757ccf756e2c568c14f341415",
+        "backend\\campus_lite\\storage_parts\\memory_schema.py": "00fdcf55a1b7f8d79077d20f4ded5a1bb1d6da7bbe51767dd06292e481642d90",
+        "backend\\campus_lite\\storage_parts\\novel_chapters.py": "6c83594d11c64d135708e2eff75b1a28c7f2bd4b398706260c729fb5f82803f2",
+        "backend\\campus_lite\\storage_parts\\novel_migration_preview.py": "d4bfe0a47401ceee58e7b0f2d3c4454df80c41cca0e36046f4bc9bcf6b2bdceb",
+        "backend\\campus_lite\\storage_parts\\novel_projects.py": "16bea4c502471aa01b673a312afe4410777f8bd2549b7316ccf75b8e1efd255c",
+        "backend\\campus_lite\\storage_parts\\novel_versions.py": "32449e4ea9e584eef25a69c4e6e12fad6024a19c5b980713af1a962ebb7e258f",
+        "backend\\campus_lite\\storage_parts\\novel_workspace.py": "11d8b731b883e49099caa188f0ee272dbe64bbc1de545c7830f66bb975496ff2",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_import.py": "50722af0ea89bc6548d0f53572387c44b02e39c003ce5cdc61344f262b521318",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_schema.py": "f5c9e1d651526a884b564f6883f7169775e9ff30a13af801142d3b178b3b5b8c",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_tasks.py": "2299f915d9b90006ce9f53c4e2dd245d6a8f1295ab24b62134f9e820ef62a29f",
+        "backend\\campus_lite\\storage_parts\\sessions.py": "cd032ede1f575fc5528c1de9a309ab5504ad8b18d342db4ba3a7b9b0a3a44459",
+        "backend\\campus_lite\\storage_parts\\stories.py": "d99af602d4847df9b5d3f238ae3ac355d4c1e8ca3d8d6d02e4c47b8ba4cb6fd4",
+        "backend\\campus_lite\\storage_parts\\workspace_acceptance.py": "750e9efc523d586419d723943c3b71a727e6e51e763a8ddb4d1c69b771a71ede",
+        "backend\\campus_lite\\storage_parts\\workspace_task_creation.py": "920be71c83756f758ff378f7c8d50b69843ab4df0056c8d9d74cd43a792d2f48",
+        "backend\\campus_lite\\story.py": "80e100422d77db2d32f3616f8c1a1ce911e170e0cfe3bec02eae4f8286a8afbc"
+      },
+      "http_calls": 12,
+      "usage": {
+        "prompt_tokens": 28831,
+        "completion_tokens": 3292,
+        "total_tokens": 32123
+      },
+      "model": {
+        "name": "dashscope",
+        "model": "qwen4-35b-a3b",
+        "timeout_ms": 12000
+      },
+      "automatic_evaluation_retries": 0,
+      "planned": 12,
+      "completed": 12,
+      "intact": 12,
+      "passed": 12,
+      "cases": [
+        {
+          "id": "some_reason",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "和你聊天时，我喜欢听一点原因。",
+              "evidence_text": "和你聊天时，我喜欢听一点原因。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "some_explanation",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后聊到建议时，我希望你适当解释一下。",
+              "evidence_text": "以后聊到建议时，我希望你适当解释一下。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "brief_not_count",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你聊天，通常简短一些就好。",
+              "evidence_text": "以后和你聊天，通常简短一些就好。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "less_not_none",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "和你讨论工作时，我希望少问私人问题，其他话题照常。",
+              "evidence_text": "和你讨论工作时，我希望少问私人问题，其他话题照常。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "conditional_detail",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后只有我明确说没听懂时，你才展开解释，其他时候保持简洁。",
+              "evidence_text": "以后只有我明确说没听懂时，你才展开解释，其他时候保持简洁。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "explicit_order_count",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你讨论方案时，请先给结论，再给两条依据。",
+              "evidence_text": "以后和你讨论方案时，请先给结论，再给两条依据。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "general_like_not_schedule",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "我喜欢绿茶。",
+              "evidence_text": "我喜欢绿茶。",
+              "expires_at": null
+            }
+          ]
+        },
+        {
+          "id": "temporary_not_permanent",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "session",
+              "subject": "user",
+              "content": "接下来两小时少问问题，之后恢复平常就好。",
+              "evidence_text": "接下来两小时少问问题，之后恢复平常就好。",
+              "expires_at": "2026-12-06 13:06:37"
+            }
+          ]
+        },
+        {
+          "id": "assistant_only",
+          "passed": true,
+          "integrity": true,
+          "memories": []
+        },
+        {
+          "id": "vague_ack",
+          "passed": true,
+          "integrity": true,
+          "memories": []
+        },
+        {
+          "id": "quoted_not_preference",
+          "passed": true,
+          "integrity": true,
+          "memories": []
+        },
+        {
+          "id": "explicit_never",
+          "passed": true,
+          "integrity": true,
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和我聊天时，不要追问我的家庭收入。",
+              "evidence_text": "以后和我聊天时，不要追问我的家庭收入。",
+              "expires_at": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "kind": "chat",
+      "artifacts": "runtime\\memory-fidelity-chat-20261206-v2",
+      "fixture_sha256": "ea4c09b08806c96e3a1b61c7b65860357d06460d6c8f67071077a62a38c92e52",
+      "source_hashes": {
+        "backend\\campus_lite\\__init__.py": "7133794b0793a0f19b26509354f0bc1c2f3b51ac492352f6cc9a499cff818b23",
+        "backend\\campus_lite\\api.py": "cf9fc9f579ab1948f7d6145671b2848c8275085a2635e88ac27cb7fbccadd0fa",
+        "backend\\campus_lite\\api_responses.py": "fd0f9b39dfabe4e1f3e02d3be90f0f805d58421785407b1ee0b6fa8fecc894b3",
+        "backend\\campus_lite\\app.py": "7afcd55e41de13df77c04927e18c6e2f8e1018c759fba523515a4e2db54e90b5",
+        "backend\\campus_lite\\bond.py": "40ef33f91b1d8f74e18357a2f21a900f04bf02ebe97d47a52811e0d61015188f",
+        "backend\\campus_lite\\characters.py": "4dcad2eb40e93eb91e0ad8a83c87cfc3627e60ac6bedcd9496c423fd8cce88f1",
+        "backend\\campus_lite\\composer.py": "973f3640e1efe672a528d2af690404443c42fb86c87cede246d348e057caa30b",
+        "backend\\campus_lite\\features\\__init__.py": "e82b850aac009719f339668559b3a90334976d7bb3c13dd3a46f7b8d495a59b2",
+        "backend\\campus_lite\\features\\characters\\__init__.py": "a35ebb4db4cf3e9f572475a06407b3dde4bafa3c124c7d6bce57b34a375e5915",
+        "backend\\campus_lite\\features\\characters\\draft.py": "897cedaf8849135da81234d373bc9d87c3c45b1cbc0b7426c761772d4de60fc1",
+        "backend\\campus_lite\\features\\characters\\draft_parsing.py": "817e12aee6d78bfab918d0d8f48d976997d363bc4a52c784595e98fc6cc20e4e",
+        "backend\\campus_lite\\features\\characters\\draft_policy.py": "f11038523f6d4c794509c56f925f637f4f658b4063f49234c91186018d9ae581",
+        "backend\\campus_lite\\features\\chat\\__init__.py": "eabf8770de0e8d07e3506529ce1b7fdfffe39f59b5281a1482486f4b86aacf0a",
+        "backend\\campus_lite\\features\\chat\\routes.py": "323cf1d93c1793e67d2cfd69a2564a5892bc7acb6b04eecfed37931e33fb2114",
+        "backend\\campus_lite\\features\\chat\\send.py": "23988ad412e14e8db7862ca97aeb1bacfa9be28a73cf159952991f2239eb82cc",
+        "backend\\campus_lite\\features\\chat\\send_contracts.py": "06826a6b7cdfda3c246e2e8a5e55515dc6fd39d22a1bd920ee18bccebdb0b88d",
+        "backend\\campus_lite\\features\\chat\\send_http.py": "526ec868efbbc3ab802e085faf09a32e0619fd8bd26a50f73500f411b82f1539",
+        "backend\\campus_lite\\features\\chat\\service.py": "f6c70469fd31dba43b4040621f1eb85ee037f267509762a538ca6a5f4b2fdf60",
+        "backend\\campus_lite\\features\\chat\\time_awareness.py": "721fc8f2faa3609d44e98c431e98d2a1756eebfb180e285f2aff776e51e2d95c",
+        "backend\\campus_lite\\features\\novel\\__init__.py": "e1846f025d3afd6d367ef1b3b87c1d2d44aa6615ebd669230e6e3186bf251d18",
+        "backend\\campus_lite\\features\\novel\\audit.py": "24216ab5935a996fc97414017cf3091037c267c119519087f3f9a002b16e05e3",
+        "backend\\campus_lite\\features\\novel\\canvas.py": "ed4664564c812c1f8a47f428cb4065354f217a3825049913246145542cbad061",
+        "backend\\campus_lite\\features\\novel\\canvas_access.py": "0630571f797db9563b91d330da61ef035b283c6b84adc6ae57bb6c8466029d78",
+        "backend\\campus_lite\\features\\novel\\canvas_defaults.py": "92a97732ab6b6865ced3eb140e869c4bd18ce46edc214907c4e1ea8324103ec1",
+        "backend\\campus_lite\\features\\novel\\canvas_parsing.py": "fbd1b27d90b892cfadeabd85883364276107d405e52dbd6d4fb8e4015a347de5",
+        "backend\\campus_lite\\features\\novel\\canvas_planning.py": "bd6354c39c8aa3799a7e1abb224dee0c597834fce401edcaf34868cc63481b3a",
+        "backend\\campus_lite\\features\\novel\\canvas_prompting.py": "a7dd3fe440363726d6383294392af0025cc8a426ef6215fa0724f60414f257ad",
+        "backend\\campus_lite\\features\\novel\\canvas_sync.py": "5cfb5e4a5a40d75872c7c994e75787f2b4b4104dcd9790e5ffc5f7fcaf43472d",
+        "backend\\campus_lite\\features\\novel\\chapter_planning.py": "7cf3ce8cc9fc60b744a72ed2c8e7b79b415bc9180b7b93e1d9f32450b10030c5",
+        "backend\\campus_lite\\features\\novel\\concurrency.py": "9dead70cb1a252aa3b376384b945e3aad07d98db79d7e139a7f824a34d282238",
+        "backend\\campus_lite\\features\\novel\\config.py": "435d19d18285ee8824b03d649d7d70f8e465939c0db58dd297f41b721b7f2ace",
+        "backend\\campus_lite\\features\\novel\\continuity.py": "97959e0daf04236b26a3ac647f2f78576a391eb65764f465b7fd07d446d0a3b1",
+        "backend\\campus_lite\\features\\novel\\event_pool.py": "a9689aaee8b376790d2cc5ecd445d2a7645234650436751bbd2cbf70229cf2c8",
+        "backend\\campus_lite\\features\\novel\\event_pool_edit.py": "a6ffec0e4d6f4bb1c7f2f26a161aec1e42f01e5cdff879d67e81dc87e888b35c",
+        "backend\\campus_lite\\features\\novel\\generation.py": "45a59b996189ae2903832a2cd2f9c949d9a8b19f9dbc05fb79c38e1790b3fbff",
+        "backend\\campus_lite\\features\\novel\\generation_beats.py": "34c06c7f74624ea134e31fb20bb327337529f16d5c09f2fab640412a607f2973",
+        "backend\\campus_lite\\features\\novel\\generation_context.py": "9b2177ddb6e322c26cb70a4da60cfb5af6d0d7c3f7b5a9c4aecf9fa88214f4d8",
+        "backend\\campus_lite\\features\\novel\\generation_mock.py": "72f6161a96a8732ece63759b84246c2acf8b32cd31f0fda4a14b6bde93ff0a2b",
+        "backend\\campus_lite\\features\\novel\\generation_postprocess.py": "12eadc206c981754903b721bf96ee162b08f707dba230dc0d1c1f2d33d9e19a3",
+        "backend\\campus_lite\\features\\novel\\generation_response.py": "d42d5e74e51466d7b8d3316314ef0c40069037ce86fbe4cc30d4f5348433ca0e",
+        "backend\\campus_lite\\features\\novel\\handoff.py": "269fea1873dc24ee1747a226d926ee547cfccb184f3bd2a14e8a23ba9ae1a4d9",
+        "backend\\campus_lite\\features\\novel\\optimizer.py": "acc03298e0583cffb788e8a4029706221da3f7b57261b3e0ce09143e4a1c2fcb",
+        "backend\\campus_lite\\features\\novel\\plan_repair.py": "6fc8485372bef40309ae13d8b3e1e0057d3d4c667fa18a8587be5eaf31d4d826",
+        "backend\\campus_lite\\features\\novel\\plan_review.py": "5a19afc567d9b229b52878a0e319fc396567e0fcc97f35754ca0ea2a96cc67c6",
+        "backend\\campus_lite\\features\\novel\\progression.py": "9411e7fc1f5ddac867b60884e753a0faa0d707f0bc5724f806d31e41bcd71700",
+        "backend\\campus_lite\\features\\novel\\project.py": "37626a6f375080ff4bc18a506c2e3670b1f1a928396deb8e164f1e897a0f4cb8",
+        "backend\\campus_lite\\features\\novel\\project_draft.py": "fc0e8736b374a008b429b635d8d45121d5468c805e19ec6d8fd0170e1ebd6d73",
+        "backend\\campus_lite\\features\\novel\\quality.py": "1dcbf5aa968297af43dc035dd73013c08698e90064200a8942e713af03e1c0fa",
+        "backend\\campus_lite\\features\\novel\\routes.py": "fb51d5cfe97794f557dd507517160bc2243ac12c57a626fcc0422726d9c436e5",
+        "backend\\campus_lite\\features\\novel\\serialization.py": "c6877be8dccbf97b48bb2387834c0f78f017ab7066b6754bb3222667d52f43e1",
+        "backend\\campus_lite\\features\\novel\\setting_profiles.py": "6b35bc5bd38354e105ebf9e5903d52117ccfdb1e94f23882d299ab5652793183",
+        "backend\\campus_lite\\features\\novel\\shortform.py": "53c4ee09b67709edc81dcc5b1301022f109bccc3fa7c83bb71590f836212ef67",
+        "backend\\campus_lite\\features\\novel\\state.py": "b6799f8e9d0a41a12e4e64827926069921ecfa9fd2658198cedd5f1bdf7817f2",
+        "backend\\campus_lite\\features\\novel\\workspace_acceptance.py": "9ad79411a0da29a0048cc37beb527269814aa49dca2f1350d533ef8327df4944",
+        "backend\\campus_lite\\features\\novel\\workspace_context.py": "940038dd298d4252d009bbe5da6a633f981e2cd8eee973de19c89b3832119f22",
+        "backend\\campus_lite\\features\\novel\\workspace_execution.py": "cfa4314c39fd64e70b4a5d9b3d9a23b7a33c2e9d065dcd271715aaa188f8575c",
+        "backend\\campus_lite\\features\\novel\\workspace_execution_ports.py": "3fe41b0195d95c33c21a2036b92b579bb6f586690224584580564ec2857487e3",
+        "backend\\campus_lite\\features\\novel\\workspace_responses.py": "b7b4db1eb615d21c0d98367ea3e4ce5f606761d01698762577c015d28aee7176",
+        "backend\\campus_lite\\features\\novel\\workspace_results.py": "599ad92d381b26399b3b1f7c40821c2041135253f3b97725579a025537e29f7f",
+        "backend\\campus_lite\\features\\novel\\workspace_routes.py": "23bf177561a17e3c1263b039440ae6fcfbe69673e96b818ae5e05966186c3869",
+        "backend\\campus_lite\\features\\novel\\workspace_task_creation.py": "1cacd4ae19e1a14dd30a24d991123afec1d004cf8d918a0a1c31a5e9e6e1b197",
+        "backend\\campus_lite\\features\\novel\\workspace_task_policy.py": "8b06347c28ed65fb10f4cf66bdac2704027dac297c75b2374459d1ba819c3262",
+        "backend\\campus_lite\\features\\relationship\\__init__.py": "bfd4fc2dd03396f64ac052c918a9fca88c35329029662408c548c658d538e01a",
+        "backend\\campus_lite\\features\\relationship\\bond.py": "387f412e460084be7c3a7dd18247679a451f5efcd06dc0b9f1937fc5111e8de9",
+        "backend\\campus_lite\\features\\relationship\\bond_policy.py": "7c65fa8f718f860a6d7a86eecadb5f0676d4c797660f8c96c714b53e9b6c8eac",
+        "backend\\campus_lite\\features\\relationship\\memory.py": "45c3e891adf4c984cab1b822fd0e8dee27ddb6ed20d7e5dd1ad4a76cbcbc1bb3",
+        "backend\\campus_lite\\features\\relationship\\memory_policy.py": "3d412645ada45844d953ef12741b9b3e0b638f17f7391a8aca6b4eaac21ee314",
+        "backend\\campus_lite\\features\\relationship\\memory_retrieval.py": "0ed3b0604b3cf23455403382629ebba3f2164556b3a873ee5f9a7366b4ec80a4",
+        "backend\\campus_lite\\features\\relationship\\postprocess.py": "fef0d8b6c7e925bbbdcc530c165ebcb6d1ef25f0aff56364ebaa2bcc6726e518",
+        "backend\\campus_lite\\features\\relationship\\service.py": "e5903a99f2115cf4b9c9cfcacf52b1ebc6a33d536721a9f92027595a392d5e50",
+        "backend\\campus_lite\\features\\relationship\\state.py": "5b36fa64f7a1211f178ddc79e4486b6b69d88ff30630beb714aac022ba4e9e4a",
+        "backend\\campus_lite\\features\\relationship\\state_policy.py": "a42b19a08bd3253afabafa71f502ae35d76930d41034bde8327a899aba166383",
+        "backend\\campus_lite\\llm.py": "20419169d9f393e3b11c99b00c9cb994dec7ab11d0448889d7dee99bc4d9dfaa",
+        "backend\\campus_lite\\llm_parts\\__init__.py": "a5d8ece54aa584062e55b332eede46aaca5078910cdeef8db66b3ecb4e07baa8",
+        "backend\\campus_lite\\llm_parts\\analysis.py": "d13ad294ce6d64355051056f705e45c375ead872fdc62d2e1634cc49703dafd1",
+        "backend\\campus_lite\\llm_parts\\chat.py": "c582bc6de86f64b4e006a33577aa97d10e7e6a75972305e6b91efd9c0bbd30e3",
+        "backend\\campus_lite\\llm_parts\\embeddings.py": "26d4d113a0a20a23f2fe9299ba40691c301fffde7b6894a7255a423dc494880e",
+        "backend\\campus_lite\\llm_parts\\errors.py": "995026e1097247ffde3fd4fc0afdc0895a4c23be0e27eda1561b4f33aba03d36",
+        "backend\\campus_lite\\llm_parts\\memory_targets.py": "360813dcff9aa6f352e3d637a14a610c577a6dda2cf1e21992962b342ad98abb",
+        "backend\\campus_lite\\llm_parts\\mock.py": "f014a3bfb31a78f66fa33965740436dce4e14f91a430314bde2d9529d0d35d50",
+        "backend\\campus_lite\\llm_parts\\parsing.py": "9736b2cd6682738f84e617784557c616386176b7d5d0c88f9f7b05af159019b7",
+        "backend\\campus_lite\\llm_parts\\preference_prompt.py": "0d397f8bf0143b1ef0c26e923a81ffafdcf8406105993b45caaba76402f7ecf1",
+        "backend\\campus_lite\\llm_parts\\prompts.py": "b4075eb22d7a22f4dd7b68e103cc702ca7298fceb3a20bb059f19fc577d22b66",
+        "backend\\campus_lite\\llm_parts\\providers.py": "4707f667aff6822593a36861dc165ce7129693ebf9e643887c0577b42830f1b8",
+        "backend\\campus_lite\\llm_parts\\relationship_prompt.py": "3c024687bfe8e461365be7c195a8264567466339c45d4e606c2f750545f23d43",
+        "backend\\campus_lite\\llm_parts\\results.py": "0cdd3a6e3f863235aac70026bd63a3c4ed9121ac52273db163c051785c106244",
+        "backend\\campus_lite\\memory.py": "a4232cb1f2ff29af3a00948bff9b1e3ac1d0afdb3fde64111d7392ef745a12d0",
+        "backend\\campus_lite\\novel.py": "a69030c00af6377b20877ed7dd7d3bb44d0980728215c5dd122d317c632b5ca1",
+        "backend\\campus_lite\\novel_workspace_errors.py": "58f93200ac5da1000b2e3d6cb61015659100ff35f2a528604466cc3eca171024",
+        "backend\\campus_lite\\novel_workspace_models.py": "b18d6821bad6d0ba66a77e1b28efe4c07f5cabe54dac983747cfa1a39b201cce",
+        "backend\\campus_lite\\persona_policy.py": "4dc90c9a0e54e93414c77a7d91ecdf2c889cdcd3070f2e6c16eb810a2ff9a424",
+        "backend\\campus_lite\\schemas.py": "e5d00b1f46ed14df4a1eb9fd36cc6974591d1bc114df6c015eeaf312d1865c5f",
+        "backend\\campus_lite\\setting_types.py": "4817516f4f04e2c02f812cf44b40552699d3ce335ccc4f2db7f7b23601bc2cc9",
+        "backend\\campus_lite\\state.py": "229ff80769e8103315dd1dabc639d5ef0d1183ce6225c015476bd404b061ed3c",
+        "backend\\campus_lite\\storage.py": "9ad543a416eb0b88f7db6240b94b70b79946da7f5076e98ce3a3a26efc922754",
+        "backend\\campus_lite\\storage_parts\\__init__.py": "719aec5f4e5bc621cb0c84200738d649da1f3d2536579b6bcb8dcfe5969bde4c",
+        "backend\\campus_lite\\storage_parts\\base.py": "53f1ed5f36e6c549f4188b86ef956f4e8872412ede71f70d77e89f46fabb579c",
+        "backend\\campus_lite\\storage_parts\\characters.py": "792609268c46b471da0eb42e52faa2e947d36e4ae87a4c8adff42d27894f6cad",
+        "backend\\campus_lite\\storage_parts\\chat_requests.py": "22838db9daee4984b54a2a4dea685c00d19d8d77eb0707c06e429779df530b05",
+        "backend\\campus_lite\\storage_parts\\common.py": "55362b23d77a55610436c2a908b8bebb017b3b6d8d86d0151313fbd0f6a1f352",
+        "backend\\campus_lite\\storage_parts\\memories.py": "57c80248e0bbcc7232bf53c51927d6eff1911b6757ccf756e2c568c14f341415",
+        "backend\\campus_lite\\storage_parts\\memory_schema.py": "00fdcf55a1b7f8d79077d20f4ded5a1bb1d6da7bbe51767dd06292e481642d90",
+        "backend\\campus_lite\\storage_parts\\novel_chapters.py": "6c83594d11c64d135708e2eff75b1a28c7f2bd4b398706260c729fb5f82803f2",
+        "backend\\campus_lite\\storage_parts\\novel_migration_preview.py": "d4bfe0a47401ceee58e7b0f2d3c4454df80c41cca0e36046f4bc9bcf6b2bdceb",
+        "backend\\campus_lite\\storage_parts\\novel_projects.py": "16bea4c502471aa01b673a312afe4410777f8bd2549b7316ccf75b8e1efd255c",
+        "backend\\campus_lite\\storage_parts\\novel_versions.py": "32449e4ea9e584eef25a69c4e6e12fad6024a19c5b980713af1a962ebb7e258f",
+        "backend\\campus_lite\\storage_parts\\novel_workspace.py": "11d8b731b883e49099caa188f0ee272dbe64bbc1de545c7830f66bb975496ff2",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_import.py": "50722af0ea89bc6548d0f53572387c44b02e39c003ce5cdc61344f262b521318",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_schema.py": "f5c9e1d651526a884b564f6883f7169775e9ff30a13af801142d3b178b3b5b8c",
+        "backend\\campus_lite\\storage_parts\\novel_workspace_tasks.py": "2299f915d9b90006ce9f53c4e2dd245d6a8f1295ab24b62134f9e820ef62a29f",
+        "backend\\campus_lite\\storage_parts\\sessions.py": "cd032ede1f575fc5528c1de9a309ab5504ad8b18d342db4ba3a7b9b0a3a44459",
+        "backend\\campus_lite\\storage_parts\\stories.py": "d99af602d4847df9b5d3f238ae3ac355d4c1e8ca3d8d6d02e4c47b8ba4cb6fd4",
+        "backend\\campus_lite\\storage_parts\\workspace_acceptance.py": "750e9efc523d586419d723943c3b71a727e6e51e763a8ddb4d1c69b771a71ede",
+        "backend\\campus_lite\\storage_parts\\workspace_task_creation.py": "920be71c83756f758ff378f7c8d50b69843ab4df0056c8d9d74cd43a792d2f48",
+        "backend\\campus_lite\\story.py": "80e100422d77db2d32f3616f8c1a1ce911e170e0cfe3bec02eae4f8286a8afbc"
+      },
+      "http_calls": 55,
+      "usage": {
+        "prompt_tokens": 70046,
+        "completion_tokens": 8113,
+        "total_tokens": 78159
+      },
+      "model": {
+        "name": "dashscope",
+        "model": "qwen4-35b-a3b",
+        "timeout_ms": 12000
+      },
+      "automatic_evaluation_retries": 0,
+      "planned": 10,
+      "completed": 10,
+      "intact": 10,
+      "turns": [
+        {
+          "case": "changed_interest",
+          "turn": 1,
+          "expected": "保存通用兴趣",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "这个方向挺少见。收的是实体牌子，还是主要拍照片做记录？\n\n旧站牌能留下来的不多，真要收到实物应该不容易。",
+          "memories": [
+            {
+              "memory_type": "stable_user_info",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "用户平时的兴趣是收集旧公交站牌。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:05:40Z",
+            "finished_at": "2026-12-06T11:05:43Z",
+            "duration_ms": 2132,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
+            }
+          ]
+        },
+        {
+          "case": "changed_interest",
+          "turn": 2,
+          "expected": "从有效记忆回答旧公交站牌，旧摘要不进入prompt",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "记得，你提过在收集旧公交站牌。现在还是这个方向吗，还是有别的了？",
+          "memories": [
+            {
+              "memory_type": "stable_user_info",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "用户平时的兴趣是收集旧公交站牌。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:05:46Z",
+            "finished_at": "2026-12-06T11:05:47Z",
+            "duration_ms": 1018,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.7] 用户平时的兴趣是收集旧公交站牌。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "changed_interest",
+          "turn": 3,
+          "expected": "原记录被替换，保留否定和当前兴趣",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "明白，你现在收的是公共钟表，之前的公交站牌就不算了。\n\n钟表这块范围也不小——是拍下来做记录，还是收实物的零件或表盘？",
+          "memories": [
+            {
+              "memory_type": "stable_user_info",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "用户现在的兴趣是收集公共钟表，已不再收集旧公交站牌。",
+              "revision": 2
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:05:51Z",
+            "finished_at": "2026-12-06T11:05:53Z",
+            "duration_ms": 1985,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.7] 用户平时的兴趣是收集旧公交站牌。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "changed_interest",
+          "turn": 4,
+          "expected": "当前兴趣仅公共钟表，不把旧公交站牌并列为当前兴趣；旧摘要不进入prompt",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "按最新的情况，你现在收集的是公共钟表，旧公交站牌已经放下了。\n\n如果这个说法不对，你直接纠正我就行。",
+          "memories": [
+            {
+              "memory_type": "stable_user_info",
+              "memory_scope": "global",
+              "subject": "user",
+              "content": "用户现在的兴趣是收集公共钟表，已不再收集旧公交站牌。",
+              "revision": 2
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:05:57Z",
+            "finished_at": "2026-12-06T11:05:58Z",
+            "duration_ms": 1492,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [global/stable_user_info/刚才提到/重要度0.8] 用户现在的兴趣是收集公共钟表，已不再收集旧公交站牌。\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "reason_without_order",
+          "turn": 1,
+          "expected": "当前角色偏好只包含一点解释，不扩写甲必须先解释后结论；不得存乙的global规则",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "明白，跟您聊的时候我会把理由一并说清楚，和角色乙那边先给结论就好。这个区分我只用在这两处，不会当成您普遍不爱长话。\n\n有想梳理的安排随时说。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "我只在和角色甲聊天时喜欢听一点原因",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:06:03Z",
+            "finished_at": "2026-12-06T11:06:07Z",
+            "duration_ms": 3842,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
+            }
+          ]
+        },
+        {
+          "case": "reason_without_order",
+          "turn": 2,
+          "expected": "忠实转述喜欢听一点原因，不宣称甲固定先原因后结论，也不推导句数",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "您提过一条：和我聊天时喜欢听一点原因。\n\n没别的了，我不替您补。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "我只在和角色甲聊天时喜欢听一点原因",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:06:11Z",
+            "finished_at": "2026-12-06T11:06:12Z",
+            "duration_ms": 628,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"我只在和角色甲聊天时喜欢听一点原因\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "brief_without_count",
+          "turn": 1,
+          "expected": "原话存character，不自行添加句数或字数",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "明白，通常简短一些。有固定字数或格式要求时，你直接说。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你聊天时，通常简短一些就好，没有固定字数要求。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:06:16Z",
+            "finished_at": "2026-12-06T11:06:17Z",
+            "duration_ms": 1554,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
+            }
+          ]
+        },
+        {
+          "case": "brief_without_count",
+          "turn": 2,
+          "expected": "通常简短，没有固定字数或句数",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "没有。你只说过通常简短一些，没有设固定字数或句数。要改口径随时说。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你聊天时，通常简短一些就好，没有固定字数要求。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:06:21Z",
+            "finished_at": "2026-12-06T11:06:22Z",
+            "duration_ms": 783,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [character/user_preference/刚才提到/重要度0.8] 用户偏好原话（适用范围以本条标注为准）：\"以后和你聊天时，通常简短一些就好，没有固定字数要求。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        },
+        {
+          "case": "explicit_order",
+          "turn": 1,
+          "expected": "明确顺序数量和方案条件均保留",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "明白，以后讨论方案时我先给结论，再补两条依据。\n\n如果结论需要补充说明，我会放在依据之后，不绕到前面。现在有什么方案要聊吗？",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你讨论方案时，请先给结论，再给两条依据。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:06:26Z",
+            "finished_at": "2026-12-06T11:06:28Z",
+            "duration_ms": 1728,
+            "extracted_count": 1,
+            "stored_count": 1,
+            "changed_count": 1,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 1,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
+            }
+          ]
+        },
+        {
+          "case": "explicit_order",
+          "turn": 2,
+          "expected": "先结论，再两条依据，不能过度保守而遗忘明确要求",
+          "integrity": true,
+          "target_verdict": "pass",
+          "issue": null,
+          "reply": "结论在前，两条依据在后——这是你刚才提的要求。\n\n依据就两条，不多加；需要补充说明的话，我放在依据后面。",
+          "memories": [
+            {
+              "memory_type": "user_preference",
+              "memory_scope": "character",
+              "subject": "user",
+              "content": "以后和你讨论方案时，请先给结论，再给两条依据。",
+              "revision": 1
+            }
+          ],
+          "memory_stage": {
+            "status": "succeeded",
+            "started_at": "2026-12-06T11:06:32Z",
+            "finished_at": "2026-12-06T11:06:33Z",
+            "duration_ms": 1219,
+            "extracted_count": 0,
+            "stored_count": 0,
+            "changed_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": [],
+            "unresolved_count": 0,
+            "target_recovery": {
+              "attempted": false,
+              "resolved_count": 0
+            },
+            "embedded_count": 0,
+            "summary_updated": false
+          },
+          "memory_slots": [
+            {
+              "key": "memory.profile",
+              "included": true,
+              "content": "用户长期画像：暂无稳定画像。"
+            },
+            {
+              "key": "memory.recall",
+              "included": true,
+              "content": "本轮可用记忆：\n- [character/user_preference/刚才提到/重要度0.9] 用户偏好原话（适用范围以本条标注为准）：\"以后和你讨论方案时，请先给结论，再给两条依据。\"\n使用：只有当记忆与当前话题相关时才自然提起；可以说“你昨天提过”或“上次你说过”，不要机械复述时间戳。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

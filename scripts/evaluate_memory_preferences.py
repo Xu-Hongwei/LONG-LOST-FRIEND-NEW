@@ -40,6 +40,8 @@ def grade(case, extracted, result, rows, seed_id, seed_before, intact):
         if len(targets) != 1:
             return False
         row = targets[0]
+        if expected.get('verbatim') and row.content != expected['verbatim']:
+            return False
         if row.status != 'active' or row.memory_scope != expected['scope']:
             return False
         if any(word not in row.content for word in expected.get('contains', [])) or any(word in row.content for word in expected.get('excludes', [])):
@@ -55,11 +57,11 @@ def grade(case, extracted, result, rows, seed_id, seed_before, intact):
     return len(rows) == expected_rows
 
 
-async def run(output):
+async def run(output, fixture_path=FIXTURE):
     client = LlmClient()
     if not client.provider:
         raise ValueError('A real provider is required')
-    fixture = json.loads(FIXTURE.read_text(encoding='utf-8'))
+    fixture = json.loads(fixture_path.read_text(encoding='utf-8'))
     cases = fixture['cases']
     if not 1 <= len(cases) <= 24:
         raise ValueError('Expected 1-24 synthetic cases')
@@ -67,7 +69,7 @@ async def run(output):
     output.relative_to((ROOT / 'runtime').resolve())
     output.mkdir(parents=True, exist_ok=False)
     recorder = RequestRecorder(output, max_calls=len(cases))
-    dump(output / 'manifest.json', dict(fixture=fixture, fixture_sha256=hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),
+    dump(output / 'manifest.json', dict(fixture=fixture, fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
         model={k: client.provider[k] for k in ('name', 'model', 'timeout_ms')}, max_calls=len(cases), automatic_retries=0,
         source_hashes={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                        for p in sorted((ROOT / 'backend/campus_lite').rglob('*.py'))}))
@@ -100,7 +102,7 @@ async def run(output):
                 context = memory.extraction_context(session, case['text'], card)
                 recorder.label = dict(case=case['id'])
                 start = len(recorder.calls)
-                outcome = await client.extract_memories_result(case['text'], '我会按你当前表达的要求处理。', context)
+                outcome = await client.extract_memories_result(case['text'], case.get('reply', '我会按你当前表达的要求处理。'), context)
                 extracted = outcome.value or []
                 result = memory.apply_extracted(visitor, session, card.id, source, extracted, context)
                 calls = recorder.calls[start:]
@@ -126,7 +128,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--fixture', type=Path, default=FIXTURE)
     args = parser.parse_args()
     if not args.run:
         parser.error('Use --run to enable real API calls')
-    asyncio.run(run(args.output))
+    asyncio.run(run(args.output, args.fixture))

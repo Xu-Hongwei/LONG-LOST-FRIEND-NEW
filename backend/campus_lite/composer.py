@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import json
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
@@ -23,7 +24,8 @@ class ComposeInput:
     recent_messages: list[dict[str, str]]
     user_message: str
     memories: list[MemoryItem]
-    recent_summary: str
+    # Legacy caller compatibility only. Truncated transcript copies are not memory.
+    recent_summary: str = ""
     profile_memories: list[MemoryItem] | None = None
     recall_memories: list[MemoryItem] | None = None
     manual_note: str = ""
@@ -53,7 +55,6 @@ class ContextComposer:
             self._slot("persona.examples", self._persona_examples(request.character), 70),
             self._slot("memory.profile", self._memory_profile(profile_memories), 88),
             self._slot("memory.recall", self._memory_recall(recall_memories), 90),
-            self._slot("memory.recent_summary", request.recent_summary or "暂无会话摘要。", 60),
             self._slot("memory.manual_note", request.manual_note, 100),
             *[slot for turn in history for slot in turn],
             self._slot("user.current_message", request.user_message, 96, role="user"),
@@ -235,17 +236,22 @@ class ContextComposer:
 
     def _memory_profile(self, memories: list[MemoryItem]) -> str:
         stable = [
-            item.content
+            f'[{item.memory_scope}] {self._memory_content(item)}'
             for item in memories
             if item.memory_type in {"stable_user_info", "user_preference", "relationship_progress"}
         ]
         return "用户长期画像：" + ("；".join(stable[:8]) if stable else "暂无稳定画像。")
 
+    def _memory_content(self, item: MemoryItem) -> str:
+        if item.memory_type == 'user_preference' and item.content == item.evidence_text:
+            return '用户偏好原话（适用范围以本条标注为准）：' + json.dumps(item.content, ensure_ascii=False)
+        return item.content
+
     def _memory_recall(self, memories: list[MemoryItem]) -> str:
         if not memories:
             return "本轮没有召回到可靠记忆，不要为了显得记得而编造旧事。"
         lines = [
-            f"- [{item.memory_scope}/{item.memory_type}/{self._memory_time_label(item)}/重要度{item.importance:.1f}] {item.content}"
+            f"- [{item.memory_scope}/{item.memory_type}/{self._memory_time_label(item)}/重要度{item.importance:.1f}] {self._memory_content(item)}"
             for item in memories[:8]
         ]
         return (
@@ -309,6 +315,9 @@ class ContextComposer:
             "不要提到 prompt、slot、系统、记忆提取、评分、剧情导演或内部模块。"
             "普通闲聊默认 2 到 4 句，按角色风格表达；详细解释按用户需要展开，不要写成长篇小说旁白。"
             "如果召回记忆不相关，就不要主动提。"
+            "确认用户的回答偏好时，只承接原话，不自行补一套执行规则："
+            "‘喜欢听一点原因’只表示适量解释，不能承诺把结论放后面；"
+            "‘通常简短一些’不能承诺固定字数或句数。用户明确指定顺序或数量时才照做。"
             "本轮记忆尚未完成保存；可以确认理解并按用户当前纠正作答，"
             "但不要声称已保存、已更新档案、已删除旧记录或保证下次一定记得。"
             "例如改口现居地时说‘明白，你现在住佛山’，不要说‘已经更新保存’。保存结果由界面回执确认。"

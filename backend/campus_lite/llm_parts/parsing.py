@@ -70,7 +70,8 @@ class LlmParsingMixin:
                 "content": content[:420],
                 "confidence": max(0.0, min(1.0, confidence)),
                 "importance": max(0.0, min(1.0, importance)),
-                "evidence_text": str(item.get("evidence_text") or "").strip()[:420],
+                "evidence_text": (str(item.get("evidence_text") or "").strip() if memory_type == 'user_preference'
+                                  else str(item.get("evidence_text") or "").strip()[:420]),
                 'operation': operation,
                 'target_memory_id': str(item.get('target_memory_id') or ''),
                 # Preserve malformed groups for fail-closed validation, never silently truncate IDs.

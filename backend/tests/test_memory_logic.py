@@ -173,12 +173,12 @@ class MemoryLogicTest(OfflineTestCase):
         recalled = next(slot.content for slot in slots if slot.key == 'memory.recall')
         self.assertNotIn('用户喜欢茶', recalled)
         slots = self.compose(memories=profile, profile_memories=profile, recall_memories=profile)
-        self.assertEqual(self.composer.render_messages(slots)[0]['content'].count('用户喜欢茶'), 1)
+        self.assertEqual(self.composer.render_messages(slots)[0]['content'].count('我喜欢茶'), 1)
 
     def test_omitted_lists_preserve_legacy_caller_fallback(self):
         self.extract(self.message('我喜欢茶'))
         slots = self.compose(memories=self.memory.profile(self.session), profile_memories=None, recall_memories=None)
-        self.assertIn('用户喜欢茶', self.composer.render_messages(slots)[0]['content'])
+        self.assertIn('我喜欢茶', self.composer.render_messages(slots)[0]['content'])
 
     def test_long_history_keeps_latest_complete_turn_and_manual_boundary(self):
         history = [dict(role='user' if i % 2 == 0 else 'assistant', content=f'{i}：' + '这是最近的对话。' * 25) for i in range(10)]
