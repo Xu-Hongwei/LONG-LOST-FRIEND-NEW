@@ -190,3 +190,26 @@ test('failed visitor card loading clears previous conversation and disables send
   assert.equal(chat.canSend.value,false); assert.equal(chat.busy.value,false);
   assert.match(chat.error.value,/offline/);
 });
+
+test('retry reloads failed character lists and then reopens only the current conversation', async () => {
+  let fail = true, lists = 0;
+  const {chat,calls} = chatSetup({listCharacters: async () => {
+    lists++; if(fail) throw new Error('offline'); return [{id:'card'}];
+  }});
+  await chat.switchVisitor('owner');
+  assert.equal(chat.canSend.value,false);
+  fail = false; await chat.retrySession();
+  assert.equal(chat.canSend.value,true); assert.equal(chat.error.value,'');
+  assert.equal(lists,2); assert.deepEqual(calls,['owner/card']);
+  await chat.retrySession(); assert.equal(lists,2); assert.equal(calls.length,2);
+});
+
+test('retry is ignored while identity loading is already in progress', async () => {
+  const pending = deferred(); let lists = 0;
+  const {chat} = chatSetup({listCharacters: () => { lists++; return pending.promise; }});
+  const loading = chat.switchVisitor('owner');
+  await Promise.resolve(); await chat.retrySession();
+  assert.equal(lists,1);
+  pending.resolve([{id:'card'}]); await loading;
+  assert.equal(chat.canSend.value,true);
+});

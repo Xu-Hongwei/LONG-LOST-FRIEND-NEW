@@ -109,3 +109,17 @@ U1、U2、U5 已落实：
 本地证据：`runtime/ux-protection-tests.log`、`runtime/ux-protection-build.log`、`runtime/ux-protection-browser-results.log`、`runtime/ux-protection-browser.js`、`runtime/ux-protection-character.js`。
 
 U3（窄屏失败布局）、U4（失败重试入口）、U6（人格弹窗键盘行为）仍未修复；窄屏导航和诊断文案优化仍为后续事项。
+
+## 第二批修复（2026-12-06）
+
+U3、U4、U6 已完成：
+
+- 角色工坊按操作区分错误来源，生成错误靠近生成按钮显示；其他错误跨现有网格列，避免在单列布局制造第二列。390×844 实测 scrollWidth=390，生成错误距按钮约36像素，注入503后布局稳定。
+- 聊天头部不再依赖已有角色才显示。无角色时提供“重试加载”，重新解析身份、拉取角色并打开会话；已有角色时重载当前会话。加载期间防止重复重试；无会话时记忆写入与导出按钮禁用。实际注入角色列表503，恢复服务后直接点击重试成功。
+- 人格结果使用原生 dialog/showModal 隔离背景，关闭按钮自动聚焦，补充 Tab/Shift+Tab 首尾循环；Escape 关闭后返回触发按钮。关闭按钮改为深底白字。实际完成20题后验证多次键盘循环、Escape、重新打开及答案保留，不再误触底层重新测试。
+
+验证：新增2项重试回归，前端 **142 项通过**；类型检查与最终生产构建通过。真实Edge窄屏注入错误与弹窗键盘流程通过，导出PNG成功并打开检查内容完整。后端无改动，不重复后端测试。无真实模型或正式数据操作；专用浏览器与测试服务已关闭。
+
+证据：`runtime/ux-feedback-tests.log`、`ux-feedback-build.log`、`ux-feedback-retry.log`、`ux-feedback-layout.log`、`ux-feedback-dialog.log`；对应浏览器脚本保存在同目录。截图/导出位于 `output/playwright/ux-feedback-*`。
+
+本轮U1–U6已按上述范围处理。窄屏导航折叠、诊断文案精简、未发送聊天草稿刷新恢复仍是后续体验事项，不视为已完成。

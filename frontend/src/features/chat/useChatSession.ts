@@ -72,6 +72,12 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
     await switchVisitor(visitorId.value);
   }
 
+  async function retrySession() {
+    if (busy.value) return;
+    if (!activeCharacter.value) await initializeChatSession();
+    else await openSession();
+  }
+
   async function switchVisitor(id: string) {
     if (draftOwner) drafts.set(draftOwner, draft.value);
     draftOwner = "";
@@ -302,5 +308,5 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
 
   return { visitorId, chatPanelRef, characters, selectedCharacterId, activeCharacter, sessionId, messages, draft,
     busy, error, needsReload, canSend, postprocessNotice, memoryPane, promptSlots, characterState, characterBond,
-    initializeChatSession, switchVisitor, openSession, selectCharacter, refreshCharacters, submit, exportDebugBundle };
+    initializeChatSession, retrySession, switchVisitor, openSession, selectCharacter, refreshCharacters, submit, exportDebugBundle };
 }

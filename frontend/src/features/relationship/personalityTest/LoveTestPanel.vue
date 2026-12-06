@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref, watch } from "vue";
 import { loveQuestions } from "./data";
 import type { LoveDimension, LoveGender, LoveProfile } from "./data";
 import { loveDimensionLabels } from "./useLoveTest";
@@ -27,6 +28,20 @@ defineEmits<{
 }>();
 
 const showResultModal = defineModel<boolean>("showResultModal", { default: false });
+const resultDialog = ref<HTMLDialogElement | null>(null);
+function keepFocus(event: KeyboardEvent) {
+  const buttons = Array.from(resultDialog.value?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") || [])
+    .filter(button => button.getClientRects().length > 0);
+  const first = buttons[0], last = buttons.at(-1);
+  if (!first || !last) { event.preventDefault(); resultDialog.value?.focus(); return; }
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+}
+watch([showResultModal, resultDialog], ([visible, dialog]) => {
+  if (!dialog) return;
+  if (visible && !dialog.open) dialog.showModal();
+  else if (!visible && dialog.open) dialog.close();
+}, { flush: "post" });
 </script>
 
 <template>
@@ -82,13 +97,14 @@ const showResultModal = defineModel<boolean>("showResultModal", { default: false
     </section>
   </section>
 
-  <div v-if="showResultModal && loveResult" class="modal-backdrop" @click.self="showResultModal = false">
+  <dialog v-if="loveResult" ref="resultDialog" class="modal-backdrop love-result-dialog" aria-labelledby="love-result-title"
+    @cancel.prevent="showResultModal = false" @close="showResultModal = false" @click.self="showResultModal = false" @keydown.tab="keepFocus">
     <section class="love-modal">
-      <button type="button" class="modal-close" @click="showResultModal = false">Close</button>
+      <button type="button" class="modal-close" autofocus @click="showResultModal = false">关闭</button>
       <div class="modal-art" :style="{ backgroundImage: `url('${loveProfileImageUrl}')` }"></div>
       <div class="modal-copy">
         <p class="eyebrow">Love Type Result</p>
-        <h3>{{ loveResult.name }}</h3>
+        <h3 id="love-result-title">{{ loveResult.name }}</h3>
         <strong>{{ loveGender === "female" ? "女性画像" : "男性画像" }} · {{ loveResult.subtitle }}</strong>
         <p>{{ loveResult.description }}</p>
         <p>{{ selectedLoveDetail }}</p>
@@ -120,5 +136,12 @@ const showResultModal = defineModel<boolean>("showResultModal", { default: false
         <button type="button" class="wide ghost" :disabled="busy || !sessionId" @click="$emit('applyProfile')">写入当前角色记忆</button>
       </div>
     </section>
-  </div>
+  </dialog>
 </template>
+
+<style scoped>
+.love-result-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; color: inherit; }
+.love-result-dialog:not([open]) { display: none; }
+.love-result-dialog::backdrop { background: transparent; }
+.modal-close { color: #fff; background: #30352d; }
+</style>

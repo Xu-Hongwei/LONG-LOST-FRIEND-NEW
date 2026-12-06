@@ -121,6 +121,7 @@ function generationReason(diagnostics: Record<string, unknown>) {
           <span v-if="workshop.generating.value" class="loading-dot"></span>
           {{ workshop.generating.value ? "生成中..." : "AI 扩写并填入" }}
         </button>
+        <p v-if="workshop.error.value && workshop.errorAction.value === 'generate'" class="error" role="alert">{{ workshop.error.value }}</p>
         <div v-if="workshop.generating.value" class="generation-status">
           <span></span>
           <p>正在请求远程结构化 JSON，并填入角色卡草稿。</p>
@@ -186,6 +187,6 @@ function generationReason(diagnostics: Record<string, unknown>) {
       @start-blank="workshop.requestStartBlank"
     />
 
-    <p v-if="workshop.error.value" class="error character-workshop-error">{{ workshop.error.value }}</p>
+    <p v-if="workshop.error.value && workshop.errorAction.value !== 'generate'" class="error character-workshop-error" role="alert">{{ workshop.error.value }}</p>
   </section>
 </template>

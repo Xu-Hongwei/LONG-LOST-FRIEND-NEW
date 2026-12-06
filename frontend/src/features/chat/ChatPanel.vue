@@ -33,8 +33,8 @@ defineExpose({ scrollToBottom });
 
 <template>
   <section class="chat-panel">
-    <header class="chat-header" v-if="activeCharacter">
-      <div>
+    <header class="chat-header">
+      <div v-if="activeCharacter">
         <p class="eyebrow">{{ activeCharacter.archetype }}</p>
         <h2>{{ activeCharacter.name }}</h2>
         <span>{{ activeCharacter.tagline }}</span>
@@ -43,10 +43,14 @@ defineExpose({ scrollToBottom });
           <small>Resonance {{ bondPercent }}%</small>
         </div>
       </div>
+      <div v-else>
+        <h2>{{ busy ? "正在加载角色…" : "暂未加载角色" }}</h2>
+        <p>{{ busy ? "请稍候。" : "请重试加载角色和会话。" }}</p>
+      </div>
       <div class="header-actions">
-        <button type="button" class="ghost muted" :disabled="busy" @click="$emit('reload')">重新加载</button>
-        <button type="button" class="ghost muted" :disabled="busy" @click="$emit('export')">导出</button>
-        <div class="status" :class="{ busy }">{{ busy ? "处理中" : "就绪" }}</div>
+        <button type="button" class="ghost muted" :disabled="busy" @click="$emit('reload')">{{ activeCharacter ? "重新加载" : "重试加载" }}</button>
+        <button type="button" class="ghost muted" :disabled="busy || !activeCharacter" @click="$emit('export')">导出</button>
+        <div class="status" :class="{ busy }">{{ busy ? "处理中" : canSend ? "就绪" : "待恢复" }}</div>
       </div>
     </header>
 

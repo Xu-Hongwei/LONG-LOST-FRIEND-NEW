@@ -16,6 +16,7 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
   const generating = ref(false);
   const busy = ref(false);
   const error = ref("");
+  const errorAction = ref<"generate" | "save" | "delete" | "">("");
   const savedCharacterId = ref("");
   const savedDraft = ref(JSON.stringify(draft));
   const isDirty = computed(() => JSON.stringify(draft) !== savedDraft.value);
@@ -92,6 +93,7 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
     const submittedDraft = JSON.stringify(draft);
     busy.value = true;
     error.value = "";
+    errorAction.value = "save";
     try {
       const result = editingCharacterId.value
         ? await updateCharacter(editingCharacterId.value, draftToWritePayload(draft, visitorId.value))
@@ -120,6 +122,7 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
     generating.value = true;
     busy.value = true;
     error.value = "";
+    errorAction.value = "generate";
     generationDiagnostics.value = {};
     try {
       const template = draftMode.value === "rewrite" ? rewriteDraftTemplate(draft) : currentDraftTemplate(draft);
@@ -159,6 +162,7 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
     const ticket = ++requestId;
     busy.value = true;
     error.value = "";
+    errorAction.value = "delete";
     try {
       await deleteCharacter(character.id, visitorId.value);
       if (ticket !== requestId) return false;
@@ -176,6 +180,7 @@ export function useCharacterWorkshop(visitorId: { value: string }, characters: {
   startBlank();
 
   return {
+    errorAction,
     requestStartBlank,
     requestUseTemplate,
     requestEditCharacter,

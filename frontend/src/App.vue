@@ -47,6 +47,7 @@ const {
   characterState,
   characterBond,
   initializeChatSession,
+  retrySession,
   switchVisitor,
   openSession,
   selectCharacter,
@@ -315,7 +316,7 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
       :error="error"
       @submit="submit"
       @export="exportDebugBundle"
-      @reload="openSession"
+      @reload="retrySession"
     />
 
     <CharacterWorkshopPanel
@@ -380,7 +381,7 @@ async function refreshStoryTags(options: StoryRefreshOptions = {}) {
       />
 
       <ChatMemoryPanel
-        :busy="busy"
+        :busy="busy || !sessionId"
         :saving="memorySaving"
         v-model:manual-note-draft="manualNoteDraft"
         v-model:memory-filter="memoryFilter"
