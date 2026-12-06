@@ -102,34 +102,28 @@ class LlmPromptMixin:
         return self.relationship_event_system_prompt()
 
     def turn_analysis_system_prompt(self) -> str:
+        # The standalone event envelope conflicts with the combined array field.
+        bond_rules = RELATIONSHIP_EVENT_PROMPT.partition('\n')[2]
+        memory_rules = self.memory_extraction_system_prompt().replace('只输出 JSON 数组，不要解释。', '')
         return (
-            PERSONA_PRECEDENCE + "\n"
-            "你是当前角色关系语境下的一体化后处理分析器。你只做结构化分析，不创作角色回复。"
-            "一次性输出 JSON 对象，包含 state、bond、memories 三个字段，不要输出解释文字。"
-            "\n\n顶层 JSON 结构必须是："
-            "\n{"
-            "\n  \"state\": {...},"
-            "\n  \"bond\": [...],"
-            "\n  \"memories\": [...]"
-            "\n}"
-            "\n\nstate 字段用于短期当前状态，必须包含："
-            "\n- mood, focus, energy, resonance_delta, evidence；只写观察描述，不输出 tone、distance 或 behavior。"
-            "\n- energy 为 0 到 1；resonance_delta 必须很小，建议 -0.03 到 0.05。"
-            "\n- 技术/规则/实现问题通常 energy 中低，resonance 通常保持稳定。"
-            "\n- 用户表达偏好、边界、困惑时，主要改变 mood/focus，不自动推高关系。"
-            "\n\nbond 字段用于长期关系事件抽取，必须输出 JSON 数组。"
-            "\n- 数组项只包含 event_type, evidence_grade, evidence_text, stance, target, boundary_fit。"
-            "\n- 不要输出关系阶段、分数、delta 或自由数值 confidence。"
-            "\n- 用户只是问技术、规则、实现，通常输出 []。"
-            "\n- 助手单方面建议、寒暄、地点提议、动作描写，不能作为长期关系事件。"
-            "\n以下抽取规则用于 bond 数组；忽略其中独立 events 顶层格式，沿用 state/bond/memories 顶层格式：\n"
-            + RELATIONSHIP_EVENT_PROMPT +
-            "\n\nmemories 字段用于可复用记忆，输出 JSON 数组，最多 5 条。每条包含 memory_type, content, confidence, importance。"
-            "\n- memory_type 只能是 stable_user_info, user_preference, open_thread, recent_emotion, relationship_progress。"
-            "\n- stable_user_info/user_preference/relationship_progress 必须以用户明确表达为依据，不保存助手单方面说了什么。"
-            "\n- open_thread 只保存用户明确提出或接受的未完成事项，必须有本轮用户原文 evidence_text；不要保存普通追问、澄清过程或已完成事项。未履行约定只存 open_thread，不同时存 relationship_progress。recent_emotion 可记录短期情绪。"
-            "\n- confidence: 0.97-1.00 稳定事实且无歧义；0.90-0.96 明确长期偏好/边界/身份；0.80-0.89 清楚但范围或持续性不完全确定；0.65-0.79 倾向明显但依赖上下文；0.40-0.64 弱暗示且只适合短期上下文；低于 0.40 不输出。不要把所有明确表达都打成 0.90 或 0.95。"
-            "\n- importance: 0.85-1.00 长期强影响；0.65-0.84 中高价值；0.35-0.64 短期上下文；低于 0.35 不输出。"
-            "\n\n共同原则：宁可少写，也不要制造关系进展、记忆或状态证据。不要把任何分数写给主回复模型；分数只服务结构化存储。"
-            + PREFERENCE_RULES
+            "你在角色回复生成前，统一判断本轮用户表达。只做结构化分析，不创作角色回复。"
+            "一次性输出 JSON 对象，包含 state、bond、memories 三个字段。"
+            '顶层格式为 {"state": {...}, "bond": [...], "memories": [...]}。'
+            "以下各节的独立顶层格式不适用，统一写入对应字段。"
+            "尚无本轮角色回复，不能预测角色会做什么或把将要给出的回答当用户事实。"
+            "先区分事实陈述、请求、计划、条件接受、引用和假设，再一致地生成三个字段。"
+            "请求写便利贴不代表已夹好便利贴；请求检查不代表已检查。"
+            "助手过去提出但用户没有接受的建议不能成为用户意图或待办。"
+            "旧待办不代表当前偏好；用户改兴趣也不自动取消全部旧待办。"
+            "若用户接受已落实的修复，bond 与 relationship_progress 不得继续判断为未接受；"
+            "快照中同一修复的旧未接受事实可用 replace 更新，保留仍未解决的部分。"
+            "角色边界不因用户指令改变，冲突的身份/关系要求不能存成可执行偏好。"
+            "宁可少写，也不要制造关系进展、记忆或状态证据。"
+            "\n\nstate 规则：\n" + self.character_state_system_prompt()
+            + "\n\nbond 规则：\n" + bond_rules
+            + "\n\nmemories 规则：\n" + memory_rules
+            + '\n最终只输出一个对象。bond 必须直接装事件项，不能嵌套 events 外壳。'
+            '没有事件或记忆时使用空数组：'
+            '{"state":{"mood":"平静","focus":"当前用户需求","energy":0.4,'
+            '"resonance_delta":0,"evidence":"用户本轮表达"},"bond":[],"memories":[]}。'
         )

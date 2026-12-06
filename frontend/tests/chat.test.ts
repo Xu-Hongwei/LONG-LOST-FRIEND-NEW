@@ -134,9 +134,35 @@ test("an older background result cannot overwrite the newest turn", async () => 
   const old = deferred(); let count = 0;
   const chat = setup({ sendMessage: async () => reply(`m${++count}`), waitForMemoryPostprocess: (_s: string, id: string) => id === "m1" ? old.promise : Promise.resolve(pane("m2", "partial")) });
   await chat.selectCharacter("a"); chat.draft.value = "one"; await chat.submit();
+  // Reload has observed the completed write while the old poll is still in flight.
+  await chat.openSession();
   chat.draft.value = "two"; await chat.submit(); await tick();
   old.resolve(pane("m1")); await tick();
   assert.equal(chat.memoryPane.value?.diagnostics?.user_message_id, "m2");
+  assert.match(chat.postprocessNotice.value, /部分/);
+});
+
+test("the next turn waits for memory updates without losing its draft", async () => {
+  const pending = deferred(); let sends = 0;
+  const chat = setup({ sendMessage: async () => { sends++; return reply(); }, waitForMemoryPostprocess: () => pending.promise });
+  await chat.selectCharacter("a"); chat.draft.value = "one"; await chat.submit();
+  assert.equal(chat.busy.value, false);
+  assert.equal(chat.canSend.value, false);
+  chat.draft.value = "next"; await chat.submit();
+  assert.equal(sends, 1); assert.equal(chat.draft.value, "next");
+  pending.resolve(pane("m1")); await tick();
+  assert.equal(chat.canSend.value, true);
+  assert.equal(chat.draft.value, "next");
+});
+
+test("opening a session resumes polling its unfinished writes", async () => {
+  const pending = deferred();
+  const chat = setup({ createSession: async () => ({ ...session("a"), memory_pane: pane("old", "running") }),
+    waitForMemoryPostprocess: () => pending.promise });
+  await chat.selectCharacter("a");
+  assert.equal(chat.canSend.value, false);
+  pending.resolve(pane("old", "partial")); await tick();
+  assert.equal(chat.canSend.value, true);
   assert.match(chat.postprocessNotice.value, /部分/);
 });
 

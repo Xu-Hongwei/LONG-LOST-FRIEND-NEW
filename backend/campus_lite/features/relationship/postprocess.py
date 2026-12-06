@@ -14,6 +14,7 @@ from ...storage import Storage
 from .bond import CharacterBondService
 from .memory import MemoryService
 from .state import CharacterStateService
+from .turn import PreparedTurn
 
 
 logger = logging.getLogger(__name__)
@@ -56,7 +57,11 @@ class RelationshipPostprocessService:
         reply: str,
         recalled: list,
         recent: list[dict[str, str]],
+        prepared_turn: PreparedTurn | None = None,
     ) -> None:
+        if prepared_turn and (prepared_turn.session_id != session_id or
+                              prepared_turn.source_id != user_message_id or prepared_turn.user_text != user_text):
+            raise ValueError('Prepared turn source mismatch')
         # The desktop server has one worker. Keep each session's reductions in
         # order and read their inputs after the preceding turn has committed.
         lock = self._session_locks.setdefault(session_id, asyncio.Lock())
@@ -68,18 +73,20 @@ class RelationshipPostprocessService:
             if order <= self.storage.postprocess_message_order(session_id, session["postprocess_last_message_id"]):
                 return
             await self._run_turn(visitor_id, session_id, user_message_id, card_id, user_text, reply,
-                                 recalled, recent)
+                                 recalled, recent, prepared_turn)
             self.storage.finish_postprocess_turn(session_id, user_message_id)
 
     async def _run_turn(
         self, visitor_id: str, session_id: str, user_message_id: str, card_id: str,
         user_text: str, reply: str, recalled: list, recent: list[dict[str, str]],
+        prepared_turn: PreparedTurn | None = None,
     ) -> None:
         started = time.perf_counter()
         diagnostics = {
             "status": "running",
             "user_message_id": user_message_id,
             "started_at": utc_timestamp(),
+            "analysis_source": "prepared_turn" if prepared_turn else "legacy_postprocess",
             "stages": {
                 "memory": {"status": "queued"},
                 "state": {"status": "queued"},
@@ -126,8 +133,10 @@ class RelationshipPostprocessService:
                 set_stage("memory", {"status": "skipped", "reason": "session_frozen", "finished_at": utc_timestamp()})
             else:
                 set_stage("memory", {"status": "running", "started_at": utc_timestamp()})
-                memory_context = self.memory.extraction_context(session_id, user_text, card)
-                memory_result = await model_result(self.llm, 'extract_memories', user_text, reply, memory_context)
+                memory_context = (prepared_turn.memory_context if prepared_turn else
+                                  self.memory.extraction_context(session_id, user_text, card))
+                memory_result = (prepared_turn.memory if prepared_turn else
+                                 await model_result(self.llm, 'extract_memories', user_text, reply, memory_context))
                 extracted, memory_error = memory_result.value, memory_result.error
                 recovery = {'attempted': False, 'resolved_count': 0}
                 missing = missing_targets(extracted) if not memory_error else {}
@@ -188,7 +197,8 @@ class RelationshipPostprocessService:
 
             state_started = time.perf_counter()
             set_stage("state", {"status": "running", "started_at": utc_timestamp()})
-            state_result = await model_result(self.llm, 'score_character_state', card, previous_state, recent, user_text, reply, recalled)
+            state_result = (prepared_turn.state if prepared_turn else
+                            await model_result(self.llm, 'score_character_state', card, previous_state, recent, user_text, reply, recalled))
             scored_state, state_error = state_result.value, state_result.error
             if state_error:
                 set_stage(
@@ -218,7 +228,7 @@ class RelationshipPostprocessService:
 
             bond_started = time.perf_counter()
             set_stage("bond", {"status": "running", "started_at": utc_timestamp()})
-            bond_result = await model_result(self.llm, 'extract_relationship_events',
+            bond_result = prepared_turn.bond if prepared_turn else await model_result(self.llm, 'extract_relationship_events',
                 card,
                 previous_bond,
                 previous_state,

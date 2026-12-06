@@ -22,6 +22,7 @@ class LlmChatMixin:
         response_format: dict[str, Any] | None = None,
         temperature: float | None = None,
         require_complete: bool = False,
+        max_tokens: int | None = None,
     ) -> str:
         if not self.provider:
             raise RuntimeError("No remote LLM provider configured")
@@ -31,6 +32,8 @@ class LlmChatMixin:
             "messages": messages,
         }
         body.update(chat_request_options(self.provider))
+        if max_tokens is not None:
+            body['max_tokens'] = max_tokens
         if response_format:
             body["response_format"] = response_format
         headers = {

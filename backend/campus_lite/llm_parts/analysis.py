@@ -6,7 +6,7 @@ import logging
 from typing import Any
 
 from .results import ModelResult, value_adapter
-from .parsing import AnalysisFormatError
+from .parsing import AnalysisFormatError, analysis_json
 from .memory_targets import missing_targets, bind_targets
 from .relationship_prompt import RELATIONSHIP_EVENT_PROMPT, bond_analysis_context, repair_context
 
@@ -21,6 +21,45 @@ BOND_STAGE_TIMEOUT_MS = 24_000
 
 
 class LlmAnalysisMixin:
+    async def prepare_turn_result(self, character, previous_state, previous_bond,
+                                  recent_messages, user_message, recalled_memories, memory_context):
+        """Interpret once before answering; a bad section does not erase valid siblings."""
+        empty = {'memory': [], 'state': None, 'bond': []}
+        if not self.provider:
+            return {key: ModelResult(value, error='not_configured') for key, value in empty.items()}
+        try:
+            text = await self.chat_complete([
+                {'role': 'system', 'content': self.turn_analysis_system_prompt()},
+                {'role': 'user', 'content': json.dumps(dict(
+                    character=character_constraints(character),
+                    previous_state=previous_state, previous_bond=bond_analysis_context(previous_bond),
+                    repair_context=repair_context(previous_bond, recent_messages),
+                    recent_messages=[{'role': m['role'], 'content': m['content']} for m in recent_messages[-12:]],
+                    current_user_message=user_message, memory_context=memory_context,
+                ), ensure_ascii=False)},
+            ], timeout_ms=24_000, response_format={'type': 'json_object'},
+                temperature=0.2, require_complete=True, max_tokens=4096)
+            raw = analysis_json(text, dict)
+        except Exception as exc:
+            logger.warning('turn preparation failed: %s', type(exc).__name__)
+            return {key: ModelResult(value, error=type(exc).__name__) for key, value in empty.items()}
+        results = {}
+        for key, field, parser in (
+            ('memory', 'memories', self._parse_memory_json),
+            ('state', 'state', self._parse_state_json),
+            ('bond', 'bond', self._parse_relationship_events_json),
+        ):
+            try:
+                if field not in raw:
+                    raise AnalysisFormatError('Missing turn field')
+                value = parser(json.dumps(raw[field], ensure_ascii=False))
+                if value is None:
+                    raise AnalysisFormatError('Invalid turn field')
+                results[key] = ModelResult(value)
+            except Exception as exc:
+                results[key] = ModelResult(empty[key], error=type(exc).__name__)
+        return results
+
     async def resolve_memory_targets_result(self, user_message, changes, memory_context) -> ModelResult:
         missing = missing_targets(changes)
         if not missing or not memory_context.get('memories'):

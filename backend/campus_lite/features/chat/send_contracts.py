@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from ...schemas import ChatRequestStatus, ChatResponse, MemoryItem
+from ..relationship.turn import PreparedTurn
 
 
 class EmptyMessage(ValueError):
@@ -25,6 +26,7 @@ class ChatPostprocessTask:
     reply: str
     recalled: list[MemoryItem]
     recent: list[dict[str, Any]]
+    prepared_turn: PreparedTurn | None = None
 
 
 @dataclass(frozen=True)

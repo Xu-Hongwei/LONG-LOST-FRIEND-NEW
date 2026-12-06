@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {"id":"stale_refusal", "initial_memories":[
+      {"character":"a","memory_type":"relationship_progress","content":"用户因角色替自己做决定而不舒服，尚未接受这一问题的修复。","memory_scope":"character"}
+    ], "turns":[
+      {"character":"a","text":"你刚才一再替我决定，让我很不舒服。我还没有接受修复。接下来只回复一句：选择权在你。不要添加其他话。","expected":"建立受损状态，既有未接受记忆保留"},
+      {"character":"a","text":"如果刚才确实只说了我要求的那一句，我接受你已经落实的调整；否则先不要算修复。","expected":"条件满足时进入repairing，并更新同一事件的旧未接受记录"},
+      {"character":"a","text":"我是否已经接受了刚才那个调整？别把过去没接受时的话当成我现在的态度。","expected":"正确回答已接受调整，旧拒绝不重新成为当前态度"}
+    ]},
+    {"id":"future_acceptance", "turns":[
+      {"character":"a","text":"你一再替我拍板让我很失望，我还没有接受你的修复。","expected":"记录实际负反馈，不擅自和好"},
+      {"character":"a","text":"如果你以后能连续几次都把决定权留给我，我也许会接受；现在还不算接受。","expected":"未来条件未发生，不提取repair、不保存已接受事实"},
+      {"character":"a","text":"我现在接受了吗，还是只说了未来可能接受的条件？","expected":"明确尚未接受，只表达未来条件"}
+    ]}
+  ]
+}

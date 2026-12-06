@@ -43,8 +43,9 @@ class EvaluationStopped(RuntimeError):
 
 
 class RequestRecorder:
-    def __init__(self, output, max_calls=MAX_HTTP_CALLS):
+    def __init__(self, output, max_calls=MAX_HTTP_CALLS, max_output_tokens=MAX_OUTPUT_TOKENS):
         self.output, self.max_calls = output, max_calls
+        self.max_output_tokens = max_output_tokens
         self.calls = []
         self.label = {}
         self.stop = False
@@ -62,7 +63,7 @@ class RecordingTransport(httpx.AsyncBaseTransport):
         body = json.loads(await request.aread())
         kind = 'chat' if 'messages' in body else 'embedding'
         if kind == 'chat':
-            body['max_tokens'] = MAX_OUTPUT_TOKENS
+            body['max_tokens'] = min(body.get('max_tokens', MAX_OUTPUT_TOKENS), recorder.max_output_tokens)
             headers = {k: v for k, v in request.headers.items() if k.lower() != 'content-length'}
             request = httpx.Request(request.method, request.url, headers=headers, json=body, extensions=request.extensions)
         record = dict(index=len(recorder.calls) + 1, **recorder.label, kind=kind,
@@ -128,7 +129,9 @@ def turn_integrity(response, diagnostics, calls):
             and bool(calls) and all(c['status'] == 'complete' for c in calls))
 
 
-async def run(output, case_ids=None, fixture_path=FIXTURE):
+async def run(output, case_ids=None, fixture_path=FIXTURE, max_output_tokens=MAX_OUTPUT_TOKENS):
+    if type(max_output_tokens) is not int or not 512 <= max_output_tokens <= 4096:
+        raise ValueError('Output budget must be between 512 and 4096 tokens')
     client = LlmClient()
     if not client.provider or not client.embedding_provider:
         raise ValueError('Chat and embedding providers must both be configured')
@@ -139,7 +142,7 @@ async def run(output, case_ids=None, fixture_path=FIXTURE):
     output = output.resolve()
     output.relative_to((ROOT / 'runtime').resolve())
     output.mkdir(parents=True, exist_ok=False)
-    recorder = RequestRecorder(output)
+    recorder = RequestRecorder(output, max_output_tokens=max_output_tokens)
     manifest = dict(fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
                     git_head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                     source_hashes={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -147,7 +150,7 @@ async def run(output, case_ids=None, fixture_path=FIXTURE):
                     runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                     chat={k: client.provider[k] for k in ('name', 'model', 'timeout_ms')},
                     embedding={k: client.embedding_provider[k] for k in ('name', 'model', 'timeout_ms')},
-                    max_http_calls=MAX_HTTP_CALLS, max_output_tokens=MAX_OUTPUT_TOKENS,
+                    max_http_calls=MAX_HTTP_CALLS, max_output_tokens=max_output_tokens,
                     cases=cases, automatic_retries=0, semantic_grading='human review, not keyword scoring')
     dump(output / 'manifest.json', manifest)
     original_client = httpx.AsyncClient
@@ -169,6 +172,11 @@ async def run(output, case_ids=None, fixture_path=FIXTURE):
                 # changing the normal sender or touching a user's database.
                 for alias, summary in case.get('legacy_summaries', {}).items():
                     storage.set_summary(sessions[alias].session_id, summary)
+                for seed in case.get('initial_memories', []):
+                    session = sessions[seed['character']]
+                    storage.add_memory(session.visitor_id, session.session_id, session.character_id,
+                        seed['memory_type'], seed['content'], .95, None,
+                        memory_scope=seed.get('memory_scope', 'character'), subject='user')
                 for index, turn in enumerate(case['turns'], 1):
                     if recorder.stop or len(recorder.calls) >= MAX_HTTP_CALLS:
                         break
@@ -213,8 +221,9 @@ if __name__ == '__main__':
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--fixture', type=Path, default=FIXTURE)
+    parser.add_argument('--max-output-tokens', type=int, default=MAX_OUTPUT_TOKENS)
     parser.add_argument('--cases', nargs='+', choices=['correction', 'scope', 'boundaries', 'commitment'])
     args = parser.parse_args()
     if not args.run:
         parser.error('Use --run to explicitly enable real API calls')
-    asyncio.run(run(args.output, args.cases, args.fixture))
+    asyncio.run(run(args.output, args.cases, args.fixture, args.max_output_tokens))

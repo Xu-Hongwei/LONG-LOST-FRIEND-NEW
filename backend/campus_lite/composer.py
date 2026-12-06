@@ -32,6 +32,7 @@ class ComposeInput:
     live_state: str = ""
     relationship_memory: str = ""
     time_awareness: str = ""
+    turn_context: str = ""
 
 
 class ContextComposer:
@@ -59,10 +60,12 @@ class ContextComposer:
             *[slot for turn in history for slot in turn],
             self._slot("user.current_message", request.user_message, 96, role="user"),
             self._slot("response.rules", self._response_rules(), 99),
+            self._slot("turn.interpretation", request.turn_context, 99),
             self._slot("session.time_awareness", request.time_awareness, 93),
         ]
         included = [slot for slot in slots if slot.content.strip()]
         protected = {"persona.identity", "persona.boundaries", "memory.manual_note", "user.current_message", "response.rules"}
+        protected.add("turn.interpretation")
         complete_turns = [turn for turn in history if {slot.role for slot in turn} == {"user", "assistant"}]
         latest = complete_turns[-1] if complete_turns else (history[-1] if history else [])
         protected.update(slot.key for slot in latest)

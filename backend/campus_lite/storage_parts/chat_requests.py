@@ -31,7 +31,7 @@ class ChatRequestStorageMixin:
                 WHERE r.session_id=? AND r.request_key=? AND s.visitor_id=?''', (session_id, key, owner)).fetchone()
             return dict(row) if row else None
 
-    def claim_chat_request(self, owner, session_id, key, text, retry_attempt=None):
+    def claim_chat_request(self, owner, session_id, key, text, retry_attempt=None, *, require_postprocess_complete=False):
         with self.transaction() as conn:
             session = conn.execute('SELECT * FROM sessions WHERE id=? AND visitor_id=?', (session_id, owner)).fetchone()
             if session is None:
@@ -52,6 +52,11 @@ class ChatRequestStorageMixin:
                 raise ChatRequestConflict('原请求不存在，不能重试')
             if conn.execute("SELECT 1 FROM chat_requests WHERE session_id=? AND status='processing'", (session_id,)).fetchone():
                 raise ChatRequestConflict('本会话已有消息正在处理，请稍后查询')
+            if require_postprocess_complete and conn.execute(
+                "SELECT 1 FROM chat_requests WHERE session_id=? AND postprocess_status IN ('queued','running')",
+                (session_id,),
+            ).fetchone():
+                raise ChatRequestConflict('上一轮记忆和关系仍在更新，请稍后发送')
             attempt = uuid.uuid4().hex
             if old:
                 conn.execute("UPDATE chat_requests SET attempt_id=?,status='processing',updated_at=datetime('now') WHERE session_id=? AND request_key=?", (attempt, session_id, key))

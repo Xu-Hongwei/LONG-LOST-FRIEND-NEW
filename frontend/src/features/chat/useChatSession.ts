@@ -73,6 +73,7 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
   function characterStorageKey(id: string) { return `${options.characterKey}:${id || "anonymous"}`; }
   function conversationKey(visitor: string, character: string) { return JSON.stringify([visitor, character]); }
   const canSend = computed(() => Boolean(sessionId.value) && !needsReload.value &&
+    !["queued", "running"].includes(String(memoryPane.value?.diagnostics?.status || "")) &&
     loadedOwner === conversationKey(visitorId.value, selectedCharacterId.value));
   function currentView(token: number, visitor: string, character: string) {
     return view === token && visitorId.value === visitor && selectedCharacterId.value === character;
@@ -198,6 +199,10 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
         needsReload.value = true;
         postprocessNotice.value = '暂时无法确认上一条发送状态，请稍后重新加载，避免重复发送。';
       }
+      if (["queued", "running"].includes(String(memoryPane.value?.diagnostics?.status || ""))) {
+        latestAnalysis = String(memoryPane.value?.diagnostics?.user_message_id || "");
+        void refreshMemoryPaneAfterPostprocess(session.session_id, latestAnalysis, isCurrent);
+      }
       try { await options.onSessionOpened?.(session.session_id, isCurrent); }
       catch { if (isCurrent()) postprocessNotice.value = "会话已打开，附加内容加载失败，可重新加载。"; }
       if (isCurrent()) await scrollChatToBottom();
@@ -292,7 +297,7 @@ export function useChatSession(options: ChatSessionOptions, api = defaultApi) {
       promptSlots.value = pane.prompt_slots || [];
       const status = String(pane.diagnostics?.status || "");
       postprocessNotice.value = ["queued", "running"].includes(status)
-        ? "后台仍在处理，可继续聊天或稍后重新加载查看。" : analysisNotice(pane);
+        ? "上一轮仍在整理，完成后即可发送；可稍后重新加载查看。" : analysisNotice(pane);
     } catch {
       if (isCurrent() && latestAnalysis === userMessageId) postprocessNotice.value = "回复已保存，暂时无法获取后台整理结果，可稍后重新加载查看。";
     }

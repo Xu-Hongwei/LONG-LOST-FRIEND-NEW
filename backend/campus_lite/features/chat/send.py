@@ -18,6 +18,7 @@ from ..relationship.bond import CharacterBondService
 from ..relationship.memory import MemoryService
 from ..relationship.postprocess import RelationshipPostprocessService
 from ..relationship.state import CharacterStateService
+from ..relationship.turn import PreparedTurn
 from .send_contracts import ChatPostprocessTask, ChatResourceNotFound, EmptyMessage, SendOutcome
 from .time_awareness import build_time_awareness
 
@@ -66,7 +67,10 @@ class SendMessage:
             raise ContextBudgetExceeded("消息超过上下文预算，请缩短后重试。")
         key = payload.request_key or uuid.uuid4().hex
         try:
-            receipt, claimed = self.storage.claim_chat_request(payload.visitor_id, payload.session_id, key, text, payload.retry_attempt)
+            receipt, claimed = self.storage.claim_chat_request(
+                payload.visitor_id, payload.session_id, key, text, payload.retry_attempt,
+                require_postprocess_complete=bool(self.llm.provider and getattr(self.llm, 'prepare_turn_result', None)),
+            )
         except LookupError as exc:
             raise ChatResourceNotFound(str(exc)) from exc
         if not claimed:
@@ -115,6 +119,16 @@ class SendMessage:
         session = self.storage.get_session(payload.session_id)
         current_state = self.character_state.get_state(payload.session_id, card)
         current_bond = self.character_bond.ensure_bond(payload.visitor_id, card.id, card)
+        analysis_started = time.perf_counter()
+        prepared = None
+        prepare = getattr(self.llm, 'prepare_turn_result', None)
+        if prepare and self.llm.provider:
+            memory_context = self.memory.extraction_context(payload.session_id, user_text, card)
+            interpretation = await prepare(card, current_state, current_bond, recent, user_text,
+                                           prompt_memories, memory_context)
+            prepared = PreparedTurn(payload.session_id, user_message_id, user_text, deepcopy(memory_context),
+                                    **deepcopy(interpretation))
+        analysis_ms = int((time.perf_counter() - analysis_started) * 1000)
         compose_input = ComposeInput(
             character=card,
             recent_messages=recent,
@@ -126,6 +140,7 @@ class SendMessage:
             live_state=self.character_state.state_to_prompt(current_state, card),
             relationship_memory=self.character_bond.bond_to_prompt(current_bond),
             time_awareness=time_awareness,
+            turn_context=prepared.response_context() if prepared else '',
         )
         slots = self.composer.compose(compose_input)
         self.storage.set_prompt_slots(payload.session_id, [slot.model_dump() for slot in slots])
@@ -164,6 +179,7 @@ class SendMessage:
                 assistant_message_id=assistant_message_id, card_id=card.id,
                 user_text=user_text, reply=reply, recalled=deepcopy(prompt_memories),
                 recent=deepcopy(recent),
+                prepared_turn=prepared,
             )
 
             recent_pane = self.memory.build_pane(payload.session_id, recall)
@@ -186,7 +202,7 @@ class SendMessage:
                     "storeUserMs": after_user_ms,
                     "composeMs": after_compose_ms,
                     "replyMs": after_reply_ms,
-                    "analysisMs": 0,
+                    "analysisMs": analysis_ms if prepared else 0,
                     "totalMs": int((time.perf_counter() - started) * 1000),
                     "replySource": 0 if reply_source == "mock" else 1,
                     "embeddingSource": 1 if embedding_provider else 0,
@@ -199,6 +215,8 @@ class SendMessage:
                     "embedding_error": embedding.error,
                     "post_processing": "queued",
                     "postprocess": postprocess_diagnostics,
+                    "turn_analysis": ({key: getattr(prepared, key).error or 'succeeded'
+                                       for key in ('memory', 'state', 'bond')} if prepared else None),
                 },
             )
             self.storage.complete_chat_request(payload.session_id, receipt['request_key'], receipt['attempt_id'], response.model_dump(mode='json'))
@@ -227,6 +245,7 @@ class ChatPostprocessRunner:
                 user_message_id=task.user_message_id, card_id=task.card_id,
                 user_text=task.user_text, reply=task.reply, recalled=task.recalled,
                 recent=task.recent,
+                **({'prepared_turn': task.prepared_turn} if task.prepared_turn else {}),
             )
             self.storage.chat_postprocess_status(task.session_id, task.request_key, 'finished')
         except asyncio.CancelledError:
