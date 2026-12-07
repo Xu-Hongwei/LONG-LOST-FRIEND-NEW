@@ -55,6 +55,7 @@ Detailed notes live beside each module. Start with `backend/README.md`, `fronten
 
 ## Read Next
 
+- Current branch delivery: [改进分支交付状态（2026-12-07）](docs/project-improvement-delivery-2026-12-07.md)
 - Project improvement: [项目改造方案](docs/project-improvement-plan.md) · [执行清单](docs/project-improvement-tasks.md)
 - Long-form workflow redesign: [小说工作流重构设计](docs/novel-workflow-redesign.md) · [M1 数据层](docs/novel-workflow-m1.md) · [M2 页面与迁移](docs/novel-workflow-m2.md) · [M3 单章模型闭环](docs/novel-workflow-m3.md)
 - Frontend domains: `frontend/README.md`, `frontend/src/features/README.md`
